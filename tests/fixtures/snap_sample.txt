@@ -1,0 +1,55 @@
+product/productId: B000000001
+review/userId: U1
+review/profileName: Alice
+review/helpfulness: 1/2
+review/score: 5.0
+review/time: 1609459200
+review/summary: Good
+review/text: First line
+second line of review
+
+product/productId: B000000002
+review/userId: U2
+review/profileName: Bob
+review/helpfulness: 0/0
+review/score: 3.0
+review/time: 1609545600
+review/summary: Okay
+review/text: The other version.
+
+product/productId: B000000003
+review/userId: U3
+review/profileName: Carol
+review/helpfulness: 0/1
+review/score: 4.0
+review/time: 1609632000
+review/summary: TV
+review/text: This is a series.
+
+product/productId: B000000004
+review/userId: U4
+review/profileName: Dan
+review/helpfulness: 0/0
+review/score: 4.0
+review/time: 1609718400
+review/summary: Unknown
+review/text: Needs review.
+
+product/productId: B000000001
+review/userId: U1
+review/profileName: Alice
+review/helpfulness: 1/2
+review/score: 5.0
+review/time: 1609459200
+review/summary: Good
+review/text: First line
+second line of review
+
+product/productId: B000000001
+review/userId: U5
+review/profileName: Eve
+review/helpfulness: 0/0
+review/score: 9.0
+review/time: 1609804800
+review/summary: Bad score
+review/text: Invalid rating.

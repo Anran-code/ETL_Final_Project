@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "asin": "B000000001", "classification": "movie", "evidence": "Artificial fixture: manually verified film mapping",
+      "movie_id": "m1", "version_id": "v1", "title": "示例电影甲", "release_year": 2020,
+      "release_precision": "year", "first_seen_at": "2026-12-01T00:00:00Z", "series_id": "series_demo",
+      "genres": [{"genre_id": "action", "name": "Action"}],
+      "credits": [{"person_id": "a", "name": "Actor A", "role": "actor", "is_lead": true}, {"person_id": "d", "name": "Director D", "role": "director"}]
+    },
+    {
+      "asin": "B000000002", "classification": "movie", "evidence": "Artificial fixture: second release version",
+      "movie_id": "m1", "version_id": "v2", "title": "示例电影甲", "release_year": 2020,
+      "release_precision": "year", "first_seen_at": "2026-12-01T00:00:00Z", "series_id": "series_demo",
+      "genres": [{"genre_id": "action", "name": "Action"}],
+      "credits": [{"person_id": "a", "name": "Actor A", "role": "actor", "is_lead": true}, {"person_id": "d", "name": "Director D", "role": "director"}]
+    },
+    {"asin": "B000000003", "classification": "non_movie", "evidence": "Artificial fixture: television series"},
+    {"asin": "B000000004", "classification": "unknown", "evidence": "Artificial fixture: classification unresolved"}
+  ]
+}
