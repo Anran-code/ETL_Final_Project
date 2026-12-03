@@ -13,6 +13,7 @@ from spark.load import read_receipt
 from spark.query_sql import COVERAGE, MOVIE_REVIEWS, QUERIES
 from spark.runtime import open_session
 from spark.snapshot_schema import check_snapshot_id
+from spark.summary import read_summary, summary_directory
 
 
 OPTIONAL = {"year", "year_start", "year_end", "weekday", "start", "end"}
@@ -72,7 +73,10 @@ def validate_params(query_id, params, snapshot_id):
 class SparkAdapter:
     """One adapter per snapshot; independent SQL views share the caller's SparkContext."""
 
-    def __init__(self, session, warehouse, snapshot_id):
+    def __init__(self, session, warehouse, snapshot_id, *, layout="baseline"):
+        if layout not in ("baseline", "materialized"):
+            raise ValueError("Unknown Spark warehouse layout")
+        self.layout = layout
         self.session = session.newSession()
         self.session.conf.set("spark.sql.session.timeZone", "UTC")
         self.warehouse = Path(warehouse).resolve()
@@ -89,7 +93,13 @@ class SparkAdapter:
                          "source_record", "lineage_link", "lineage_event"):
                 location = self.warehouse / self.snapshot_id / name
                 self.session.read.parquet(location.as_uri()).createOrReplaceTempView(name)
-            self.session.sql(MOVIE_REVIEWS).createOrReplaceTempView("movie_reviews")
+            if self.layout == "materialized":
+                read_summary(self.warehouse, receipt)
+                location = summary_directory(self.warehouse, receipt) / "movie_reviews"
+                reviews = self.session.read.parquet(location.as_uri())
+            else:
+                reviews = self.session.sql(MOVIE_REVIEWS)
+            reviews.createOrReplaceTempView("movie_reviews")
             self.receipt = receipt
 
     def execute(self, query_id, params, snapshot_id, limit=100):
@@ -140,9 +150,10 @@ def main():
     parser.add_argument("--params", default="{}", type=json.loads)
     parser.add_argument("--limit", type=int, default=100)
     parser.add_argument("--master")
+    parser.add_argument("--layout", choices=("baseline", "materialized"), default="baseline")
     args = parser.parse_args()
     with open_session(args.master, "movie-query") as session:
-        adapter = SparkAdapter(session, args.warehouse, args.snapshot_id)
+        adapter = SparkAdapter(session, args.warehouse, args.snapshot_id, layout=args.layout)
         result = adapter.execute(args.query_id, args.params, args.snapshot_id, args.limit)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0 if result["status"] == "ok" else 1
