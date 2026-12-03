@@ -99,6 +99,31 @@ QUERIES = {
                    SELECT 1 FROM credit a WHERE a.movie_id = m.movie_id AND a.role = 'actor'
                                                           AND a.person_id = :actor_id))
                ORDER BY m.movie_id""",
+    "Q17": """SELECT count(DISTINCT CASE WHEN classification='non_movie' THEN s.source_item_id END)
+                         AS non_movie_source_count,
+                     count_if(classification='non_movie' AND r.source_record_id IS NOT NULL)
+                         AS non_movie_record_count,
+                     count(DISTINCT CASE WHEN classification='unknown' THEN s.source_item_id END)
+                         AS unknown_source_count,
+                     count_if(classification='unknown' AND r.source_record_id IS NOT NULL)
+                         AS unknown_record_count
+              FROM source_item s LEFT JOIN source_record r ON s.source_item_id = r.source_item_id""",
+    "Q18": """SELECT movie_id, canonical_title AS title, evidence_ref FROM movie
+              WHERE series_id = :series_id ORDER BY movie_id""",
+    "Q19": """SELECT m.movie_id, count(DISTINCT v.version_id) AS version_count,
+                     count(s.source_item_id) AS source_page_count, count(s.fetched_at) AS fetched_page_count
+              FROM movie m LEFT JOIN version v ON v.movie_id = m.movie_id
+              LEFT JOIN source_item s ON s.version_id = v.version_id
+              WHERE m.series_id = :series_id GROUP BY m.movie_id ORDER BY m.movie_id""",
+    "Q20": """SELECT v.movie_id, v.version_id, s.source_item_id, s.source_url,
+                     e.event_id, e.rule_version, e.reason
+              FROM version v JOIN lineage_link o ON o.entity_id = v.version_id
+                  AND o.entity_type = 'version' AND o.direction = 'output'
+              JOIN lineage_event e ON e.event_id = o.event_id AND e.operation = 'source_to_version'
+              JOIN lineage_link i ON i.event_id = e.event_id AND i.entity_type = 'source_item'
+                  AND i.direction = 'input'
+              JOIN source_item s ON s.source_item_id = i.entity_id AND s.version_id = v.version_id
+              WHERE v.movie_id = :movie_id ORDER BY v.version_id, s.source_item_id, e.event_id""",
 }
 
 # Coverage is computed on the same snapshot and inside the same timed query call.
