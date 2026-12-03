@@ -10,6 +10,21 @@
 
 B 负责测试框架与汇总；A/C 分别负责本引擎查询、优化与故障修复。结果正确性未通过的查询，不纳入“最快系统”结论。
 
+### B01 环境验证
+
+在仓库根目录用 Python 3.10 或 3.11、JDK 11 或 17 和 Spark 3.5.5 运行以下命令。使用独立 Python 环境时，先设置 `JAVA_HOME` 指向 JDK 根目录。集群已有 Spark 时，Python 端与集群使用相同 Spark 版本。
+
+```shell
+python -m pip install -r spark/requirements.txt
+python -m spark.environment --master "local[2]" --output data/reports/spark-environment.json
+```
+
+部署环境可以通过 Spark 配置指定 master，此时省略 `--master`。装载、查询及测试入口统一通过 `spark.runtime.open_session` 获取会话，复用到本次工作结束。SQL 会话使用 UTC。应用启动和查询分别计时。
+
+环境探针在两个分区上汇总 0 至 7，并校验跨 UTC 日界的时间戳。回执中的样本应为 8 行、校验和 28、日期 2020-12-31。回执同时记录实际 master、部署模式、运行时版本、默认文件系统、目录实现、可见主机数和执行资源。主机数取采样时 Spark 报告的活动进程所在主机，包含 driver；local 模式在 driver 内执行，独立 executor 数可为 0。最终环境需重新执行探针，核对分布式部署与资源分配。
+
+本次 [本地模式环境回执](evidence/b01-spark-environment.json) 来自 Linux 容器内的一次真实运行。
+
 ## 2. 输入与模型
 
 输入：统一快照、字段类型、Q01—Q20、A/C 适配器及环境信息。
@@ -17,6 +32,66 @@ B 负责测试框架与汇总；A/C 分别负责本引擎查询、优化与故�
 建议保留来源层、规范实体层和按查询需要建立的汇总层。源文件可以来自原始包，但参与三引擎比较的有效实体集合必须一致。明确每层粒度、更新方式及生成规则。
 
 正式存储可采用 Parquet；评论数据可按评论年份/月分区，电影数据视体量和查询选择布局。避免将人物 ID 等高基数字段直接用作海量小分区，避免为每条记录生成小文件。
+
+### B02 快照装载
+
+在仓库根目录执行以下命令。第一步从人工数据生成冻结快照，第二步将其转换为 Snappy Parquet。
+
+```shell
+python -m etl.pipeline --input tests/fixtures/integration/snap.txt --catalog tests/fixtures/integration/catalog.json --snapshot-id fixture-v1 --output data/fixture-json
+python -m spark.load --source data/fixture-json --warehouse data/spark --master "local[2]"
+```
+
+每个已发布的快照位于 `<warehouse>/<snapshot_id>/`，包含 13 个以实体名命名的 Parquet 目录和 `receipt.json`。基线布局按实体保存，每行粒度和主键沿用 [实体契约](../contracts/entities.json)。作品上映日期存为 DATE，可空的月日保持 null；首次发现与评论时间等带时区的时间戳存为 TIMESTAMP，查询会话采用 UTC。ID 保持字符串。正式分布式环境须让 driver 和各 executor 在同一绝对路径挂载支持原子目录重命名的共享文件系统。
+
+装载使用冻结输入。driver 逐行核对字段、类型、文件 SHA-256 和行数；Spark 显式读取并写入临时目录，回读各表核对行数、唯一主键、主要外键和批次身份。整批通过后发布。再次装载同一输入时复核已发布文件的 SHA-256 与清单；同名快照若来源不同会报错。读取时先用 `spark.load.read_receipt(warehouse, snapshot_id)` 检查快照标识，再读对应实体目录。
+
+本地模式的 [人工样本装载回执](evidence/b02-spark-fixture-load.json) 记录 2 部作品、3 个版本、6 个来源、3 条有效评论，以及各 Parquet 文件的大小与 SHA-256。正式数据交接后，用相同入口生成正式装载回执。
+
+### B03 查询与页面接入
+
+在 B02 已发布的人工快照上，可直接运行评分查询或整套查询验收。
+
+```shell
+python -m spark.query --warehouse data/spark --snapshot-id fixture-v1 --query-id Q09 --master "local[2]"
+python -m unittest discover -s tests -p test_spark_queries.py -v
+```
+
+程序入口为 `spark.query.SparkAdapter(session, warehouse, snapshot_id)`。每个实例绑定一个不可变快照，拥有独立的临时视图，共用调用方维护的 SparkContext。可在接收请求前调用 `prepare()` 注册视图。页面调用 `execute(query_id, params, snapshot_id, limit)` 即得到统一结果。适配器遵循稳定排序，最多多取一行判断截断；计时从提交 SQL 到完整取回规定结果及覆盖信息。
+
+Q01、Q16 的年份范围含起点、不含终点，查询 2020 年时传入 `year_start=2020`、`year_end=2021`。Q04 按 UTC 解释日期，Q05 按不区分大小写的字面子串匹配标题。Q09 的默认均分阈值为严格大于 3；Q16 省略某项条件时不会按该项筛选。合作次数默认下限为 1，排名的 `top_k` 默认 100，外层返回上限 `limit` 默认 100。Q20 保留每个来源到版本的映射事件，统计来源数时按 `source_item_id` 去重。[20 项固定样例及预期列、行与覆盖信息](../tests/fixtures/integration/query_cases.json)
+
+人工快照的 20 项查询已在 Spark 3.5.5 的 `local[2]` 模式下执行，返回列、行与覆盖信息通过固定答案校验。[逐项实测回执](evidence/b03-spark-fixture-queries.json)
+
+### B04 作品评论汇总与物理计划
+
+Q09、Q10、Q14、Q15、Q16 共用同一个作品级汇总。基线在查询时连接评论、来源和发行版本，按作品计算评分总和、有效评论数及正面评论数。物化方案预先执行相同 SQL，将有有效评论的每部作品保存为一行 Snappy Parquet。两种布局通过同一适配器返回相同的列、顺序、截断状态和覆盖信息。
+
+```shell
+python -m spark.optimize --warehouse data/spark --snapshot-id fixture-v1 --master "local[2]"
+python -m spark.query --warehouse data/spark --snapshot-id fixture-v1 --query-id Q09 --layout materialized --master "local[2]"
+python -m spark.compare_layouts --warehouse data/spark --snapshot-id fixture-v1 --master "local[2]" --output data/reports/b04-fixture-layouts.json
+```
+
+新快照或汇总 SQL 变更后运行第一条命令全量重建。路径由快照 ID、源 manifest 的 SHA-256 和汇总 SQL 的 SHA-256 决定。构建先写暂存目录并回读核对作品唯一性和评论数，再原子发布；相同版本重复执行会校验并复用已有文件。查询入口默认使用 `baseline`，也可指定 `materialized`。适配器初始化时核验物化文件清单；每条查询的计时从提交 SQL 开始。
+
+样本实验针对七条原始记录生成的固定答案，先分别验证五项受影响查询，再对 Q09、Q14 各执行五轮。每轮交替两种布局的顺序，使用已预热的会话，无显式 Spark 缓存，保留操作系统文件缓存。回执保存每次耗时和执行前物理计划，包括 Q09 的覆盖率查询。Q09 基线计划扫描 review、source_item 和 version 并按作品聚合；物化计划直接扫描作品汇总。Q14 仍需连接演员与类别。目录中 13 个基线 Parquet 文件共 27,709 字节，汇总增加 1 个 1,341 字节的文件；额外空间按 Parquet 文件字节数计算。[样本耗时、构建成本和物理计划](evidence/b04-spark-fixture-layouts.json)
+
+本地样本上，Q09 的中位耗时由 494.72 毫秒降至 242.31 毫秒，Q14 由 409.92 毫秒降至 262.83 毫秒。本次预先构建并校验汇总用时 2,256.77 毫秒。正式快照应单独测量多节点上的全量构建成本、额外空间和查询时间，用实际读频率判断预先汇总能否抵消刷新成本。
+
+### B05 通用测试框架
+
+使用已发布的 `fixture-v1`，在项目根目录运行以下命令。默认选择全部固定用例；示例只测 Q09，省去其他查询的运行时间。
+
+```powershell
+python -m benchmarks.run --warehouse data/spark --snapshot-id fixture-v1 --query-id Q09 --master "local[2]" --repeats 5 --timeout-s 120 --output data/reports/b05-fixture.json
+```
+
+入口对每个用例先执行一轮预热，并逐引擎同独立答案核对；各引擎全部通过才进入测量。每轮轮换首先执行的引擎，同一时刻只提交一个请求。返回列、计数、ID、空值、截断标识及覆盖统计均须吻合。均分使用绝对容差 `1e-6`。按热度排名的 Q11、Q12、Q14、Q15 保留排序和并列顺序，其余查询在约定的 limit 内规范化行顺序。结果指纹用于追查实际返回数据，容差判定单独执行。错误、超时或答案差异会保留该次记录并使整次验收失败。
+
+回执的 `execution_ms` 来自适配器；框架另记录调用的墙钟时间 `elapsed_ms`。超过墙钟时限时，框架停止整个运行并请求取消当前 Spark 作业组。已提交作业的清理由引擎执行。查询失败、超时及答案不符时，成功耗时字段均为空。单机实测中，Q09 预热 1 次、测量 5 次，六次均返回预期的两行，保存了每轮耗时、哈希、环境和代码指纹。[B05 逐次回执](evidence/b05-spark-fixture-benchmark.json)
+
+跨引擎接入通过 `benchmarks.runner.run_suite` 完成。每个 `Target` 提供引擎及版本、优化布局、资源配置、装载回执中的源 manifest 哈希和约定的 `execute(query_id, params, snapshot_id, limit)`，可附取消回调。所有目标须绑定同一快照和源 manifest。新快照使用 `--cases` 指定对应的独立完整答案，字段和示例见[固定查询用例](../tests/fixtures/integration/query_cases.json)。本次接入 Spark，其他引擎的实际联调待小组同步。
 
 ## 3. 任务拆解
 

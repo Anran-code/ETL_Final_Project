@@ -1,0 +1,176 @@
+{
+  "run_id": "94766cd6d036452d91249dfab3d2a366",
+  "started_at": "2026-12-03T09:35:09.150947+00:00",
+  "snapshot_id": "fixture-v1",
+  "schema_version": "v1.1",
+  "code_version": "828bf237d88f453a99c80a8a87dca37db8e2c10ad5df94c28ba457d5d3186203",
+  "source_manifest_sha256": "5afe75480c4dbe431b894ac96dab1fac4d47042efcfd175ae7dd9e013dc7d0fa",
+  "cache_state": "persistent session, no explicit cache; OS cache retained",
+  "limit": 100,
+  "repeats": 5,
+  "timeout_s": 120.0,
+  "passed": true,
+  "aborted": false,
+  "targets": {
+    "baseline": {
+      "engine": "spark",
+      "version": "3.5.5",
+      "layout": "baseline",
+      "resources": {
+        "master": "local[2]",
+        "deploy_mode": "client",
+        "process_resources": [
+          {
+            "id": "driver",
+            "cores": 2,
+            "storage_memory_bytes": 455501414
+          }
+        ],
+        "observed_host_count_including_driver": 1,
+        "driver_heap_max_bytes": 1073741824,
+        "session_time_zone": "UTC",
+        "default_filesystem": "file:///",
+        "shuffle_partitions": "2"
+      }
+    }
+  },
+  "cases": [
+    {
+      "query_id": "Q09",
+      "params": {
+        "min_score": 3
+      },
+      "answer_sha256": "b281f9c1312e95a339c3636f3bdd03c91d5b07ba951d7a298b4e3324a15bfa48"
+    }
+  ],
+  "runs": [
+    {
+      "target": "baseline",
+      "case_index": 0,
+      "query_id": "Q09",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 2596.0564950000844,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "elapsed_ms": 2601.113525999608
+    },
+    {
+      "target": "baseline",
+      "case_index": 0,
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 786.6828010000972,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "elapsed_ms": 790.163668999412
+    },
+    {
+      "target": "baseline",
+      "case_index": 0,
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 663.8867049996406,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "elapsed_ms": 668.3512380004686
+    },
+    {
+      "target": "baseline",
+      "case_index": 0,
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 678.5287669999889,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "elapsed_ms": 681.9834389998505
+    },
+    {
+      "target": "baseline",
+      "case_index": 0,
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 587.9540799996903,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "elapsed_ms": 599.4301629998517
+    },
+    {
+      "target": "baseline",
+      "case_index": 0,
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 712.0834340003057,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "elapsed_ms": 716.3741449994632
+    }
+  ],
+  "environment": {
+    "observed_at": "2026-12-03T09:35:07.717337+00:00",
+    "application_id": "local-1796290504455",
+    "master": "local[2]",
+    "deploy_mode": "client",
+    "spark_version": "3.5.5",
+    "pyspark_version": "3.5.5",
+    "java_version": "11.0.26",
+    "driver_python_version": "3.11.15",
+    "driver_os": "Linux",
+    "hadoop_version": "3.3.4",
+    "default_filesystem": "file:///",
+    "catalog": "in-memory",
+    "session_time_zone": "UTC",
+    "observed_host_count_including_driver": 1,
+    "active_executor_count_excluding_driver": 0,
+    "process_resources": [
+      {
+        "id": "driver",
+        "cores": 2,
+        "storage_memory_bytes": 455501414
+      }
+    ],
+    "driver_heap_max_bytes": 1073741824,
+    "default_parallelism": 2,
+    "shuffle_partitions": "2",
+    "session_startup_ms": 3828.113108999787,
+    "sample_action_ms": 2813.712322000356,
+    "sample": {
+      "rows": 8,
+      "checksum": 28,
+      "utc_day": "2020-12-31"
+    }
+  },
+  "code_sha256": {
+    "benchmarks/__init__.py": "b2b63e8e6a4f05bce7adbc034a9baf8bd7e501267d9116691f4fa369037b6770",
+    "benchmarks/results.py": "d2e7faa2cc80632e80cceadca6186f22d1e7fcbba6e43139a319792f4f263ea4",
+    "benchmarks/run.py": "dfd180c0ef20cc3c8e30c15b530534e7700a5c65c88bb7492d2c1c6ade8551e0",
+    "benchmarks/runner.py": "c21970c055c11a705b345c5170641734f82d6872cb67999a181fa1edbcf93d7b",
+    "spark/__init__.py": "ac9e1841ae4b96e56cbdaa5cd57dd90c3cd271db97e13d4bb7dc283db6a95e71",
+    "spark/compare_layouts.py": "e2720389adc27c0a2b47eea1b68123dfbe81118c69a8bbd164efbdc43e6ea88f",
+    "spark/environment.py": "7578fd39171748cb2db56646db40e58f1a54a5a9f1366ecba6b3263b20df89e5",
+    "spark/load.py": "0ff95d2fdfb9b975fdb94b99b9fa7c76db3dd447073606b63690940321b122ca",
+    "spark/optimize.py": "5a9f93b297179fa2096ef3645e94018f5b712b9871bf90cdc50bee1371da4303",
+    "spark/query.py": "0cf09ec882042a444cd69cd087b158711d7e27aed0cbde6f21d2fa5fb619f951",
+    "spark/query_sql.py": "e0cc6d3ca38aad08b69c6ab74c18aa6d950ce75a5904aa97c6a9d9450f7a6ed0",
+    "spark/runtime.py": "4138c8de0ac1ffbed406c4c1ff2c9093621a989dee1301b4cac176aff07aa318",
+    "spark/snapshot_schema.py": "3c5eec89d1ec48d5ad3d65092a38f6112d9498a5724b83e75ecc7785c4385828",
+    "spark/summary.py": "bd249c5476660275318419f3351ca27aa0eb05caebc6f3b9d13a9fa683aef804"
+  }
+}
