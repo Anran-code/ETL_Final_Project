@@ -25,6 +25,8 @@ class SummaryPublicationTests(unittest.TestCase):
             self.assertEqual(read_summary(tmp, source), receipt)
             with self.assertRaisesRegex(ValueError, "Build"):
                 read_summary(tmp, {**source, "source_manifest_sha256": "b" * 64})
+            with self.assertRaisesRegex(ValueError, "SHA-256"):
+                read_summary(tmp, {**source, "source_manifest_sha256": "../outside"})
             part.write_bytes(b"changed")
             with self.assertRaisesRegex(ValueError, "verification"):
                 read_summary(tmp, source)

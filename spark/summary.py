@@ -2,6 +2,7 @@
 import errno
 import hashlib
 import json
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter
@@ -10,12 +11,16 @@ from pyspark.sql import functions as F
 
 from spark.load import parquet_inventory
 from spark.query_sql import MOVIE_REVIEWS
+from spark.snapshot_schema import check_snapshot_id
 
 
 def summary_directory(warehouse, receipt):
+    snapshot = check_snapshot_id(receipt["snapshot_id"])
+    manifest = receipt["source_manifest_sha256"]
+    if not isinstance(manifest, str) or not re.fullmatch(r"[a-f0-9]{64}", manifest):
+        raise ValueError("Invalid source manifest SHA-256 in load receipt")
     definition = hashlib.sha256(MOVIE_REVIEWS.encode()).hexdigest()
-    return (Path(warehouse) / ".aggregates" / receipt["snapshot_id"]
-            / receipt["source_manifest_sha256"] / definition)
+    return Path(warehouse) / ".aggregates" / snapshot / manifest / definition
 
 
 def read_summary(warehouse, source):
