@@ -1,0 +1,60 @@
+{
+  "snapshot_id": "integration-release",
+  "passed": true,
+  "errors": [],
+  "counts": {
+    "source_item": 6,
+    "lineage_event": 23,
+    "lineage_link": 33,
+    "movie": 2,
+    "version": 3,
+    "person": 4,
+    "credit": 7,
+    "genre": 2,
+    "movie_genre": 3,
+    "source_record": 7,
+    "review": 3,
+    "user": 3,
+    "batch": 1
+  },
+  "final_status_counts": {
+    "retained": 3,
+    "non_movie": 1,
+    "unknown": 1,
+    "duplicate": 1,
+    "invalid": 1
+  },
+  "raw_record_classification": {
+    "movie": 5,
+    "non_movie": 1,
+    "unknown": 1
+  },
+  "source_classification": {
+    "movie": 4,
+    "non_movie": 1,
+    "unknown": 1
+  },
+  "coverage": {
+    "movie_total": 2,
+    "release_year": 2,
+    "release_date": 2,
+    "actor": 2,
+    "director": 2,
+    "genre": 2,
+    "confirmed_lead": 1
+  },
+  "reason_counts": {
+    "Artificial integration fixture": 3,
+    "Artificial TV fixture": 1,
+    "Artificial unresolved fixture": 1,
+    "identical_normalized_review": 1,
+    "score_or_helpfulness_out_of_range": 1
+  },
+  "harry_potter": [],
+  "limitations": [
+    "ASIN editions are provisional, not confirmed physical-version counts",
+    "Source page IDs do not imply fetched Amazon HTML",
+    "Release dates and confirmed leads have only partial, individually sourced coverage",
+    "Unknown and inferred matches require review; principal cast is incomplete"
+  ]
+}

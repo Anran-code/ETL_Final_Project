@@ -1,0 +1,174 @@
+{
+  "schema_version": "v1.1",
+  "format": "UTF-8 JSONL, one object per line; null is JSON null",
+  "entities": {
+    "movie": {
+      "primary_key": [
+        "movie_id"
+      ],
+      "fields": {
+        "movie_id": "string",
+        "canonical_title": "string",
+        "first_seen_at": "string",
+        "release_year": "integer|null",
+        "release_date": "string|null",
+        "release_precision": "string|null",
+        "series_id": "string|null",
+        "evidence_ref": "string"
+      }
+    },
+    "version": {
+      "primary_key": [
+        "version_id"
+      ],
+      "fields": {
+        "version_id": "string",
+        "movie_id": "string",
+        "version_key": "string",
+        "format": "string|null",
+        "edition": "string|null",
+        "region": "string|null",
+        "language": "string|null"
+      }
+    },
+    "source_item": {
+      "primary_key": [
+        "source_item_id"
+      ],
+      "fields": {
+        "source_item_id": "string",
+        "source_system": "string",
+        "source_key": "string",
+        "source_url": "string|null",
+        "fetched_at": "string|null",
+        "classification": "string",
+        "decision_reason": "string",
+        "version_id": "string|null"
+      }
+    },
+    "person": {
+      "primary_key": [
+        "person_id"
+      ],
+      "fields": {
+        "person_id": "string",
+        "canonical_name": "string"
+      }
+    },
+    "credit": {
+      "primary_key": [
+        "movie_id",
+        "person_id",
+        "role"
+      ],
+      "fields": {
+        "movie_id": "string",
+        "person_id": "string",
+        "role": "string",
+        "is_lead": "boolean|null"
+      }
+    },
+    "genre": {
+      "primary_key": [
+        "genre_id"
+      ],
+      "fields": {
+        "genre_id": "string",
+        "genre_name": "string"
+      }
+    },
+    "movie_genre": {
+      "primary_key": [
+        "movie_id",
+        "genre_id"
+      ],
+      "fields": {
+        "movie_id": "string",
+        "genre_id": "string"
+      }
+    },
+    "user": {
+      "primary_key": [
+        "user_id"
+      ],
+      "fields": {
+        "user_id": "string",
+        "profile_name": "string|null"
+      }
+    },
+    "review": {
+      "primary_key": [
+        "review_id"
+      ],
+      "fields": {
+        "review_id": "string",
+        "source_record_id": "string",
+        "source_item_id": "string",
+        "user_id": "string|null",
+        "profile_name_raw": "string|null",
+        "helpful_yes": "integer",
+        "helpful_total": "integer",
+        "score": "number",
+        "reviewed_at": "string",
+        "summary": "string|null",
+        "text": "string|null"
+      }
+    },
+    "source_record": {
+      "primary_key": [
+        "source_record_id"
+      ],
+      "fields": {
+        "source_record_id": "string",
+        "input_file_id": "string",
+        "record_locator": "string",
+        "raw_hash": "string",
+        "source_item_id": "string|null",
+        "final_status": "string",
+        "reason_code": "string",
+        "source_encoding": "string"
+      }
+    },
+    "lineage_event": {
+      "primary_key": [
+        "event_id"
+      ],
+      "fields": {
+        "event_id": "string",
+        "operation": "string",
+        "batch_id": "string",
+        "rule_version": "string",
+        "reason": "string",
+        "occurred_at": "string"
+      }
+    },
+    "lineage_link": {
+      "primary_key": [
+        "event_id",
+        "direction",
+        "entity_type",
+        "entity_id"
+      ],
+      "fields": {
+        "event_id": "string",
+        "direction": "string",
+        "entity_type": "string",
+        "entity_id": "string"
+      }
+    },
+    "batch": {
+      "primary_key": [
+        "batch_id"
+      ],
+      "fields": {
+        "batch_id": "string",
+        "snapshot_id": "string",
+        "schema_version": "string",
+        "rule_version": "string",
+        "started_at": "string",
+        "status": "string",
+        "finished_at": "string"
+      }
+    }
+  }
+}

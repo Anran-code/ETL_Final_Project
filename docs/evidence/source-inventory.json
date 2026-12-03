@@ -1,0 +1,15 @@
+{
+  "sha256": "4b6ee09ea4880f3fb197b1407d45dfb08a892fbb48a9e7a2d74aa0572cdcc715",
+  "created_at": "2026-12-02T15:11:37.061932Z",
+  "record_count": 7911684,
+  "invalid_counts": {
+    "score_or_helpfulness_out_of_range": 43
+  },
+  "records_with_decode_replacement": 66,
+  "encoding_counts": {
+    "utf-8": 7849599,
+    "latin-1-fallback": 62085
+  },
+  "parser_version": "product-boundary-v2",
+  "gzip_fully_read": true
+}

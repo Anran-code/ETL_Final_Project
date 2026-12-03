@@ -1,0 +1,31 @@
+{
+  "records": 7,
+  "movies": 2,
+  "versions": 3,
+  "sources": 6,
+  "reviews": 3,
+  "statuses": {
+    "retained": 3,
+    "non_movie": 1,
+    "unknown": 1,
+    "duplicate": 1,
+    "invalid": 1
+  },
+  "movie_average_score": {
+    "m1": 4.0,
+    "m2": 4.0
+  },
+  "actor_pair_movie_counts": {
+    "a,b": 2,
+    "a,c": 1,
+    "b,c": 1
+  },
+  "action_pair_review_counts": {
+    "a,b": 3,
+    "a,c": 2,
+    "b,c": 2
+  },
+  "action_triple_review_counts": {
+    "a,b,c": 2
+  }
+}

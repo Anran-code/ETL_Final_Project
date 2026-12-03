@@ -1,0 +1,121 @@
+{
+  "snapshot_id": "snap-full-v4",
+  "schema_version": "v1.1",
+  "rule_version": "snap-imdb-v3",
+  "batch_id": "batch:snap-full-v4",
+  "created_at": "2026-12-03T06:08:22.321641Z",
+  "inputs": {
+    "data\\raw\\movies.txt.gz": "4b6ee09ea4880f3fb197b1407d45dfb08a892fbb48a9e7a2d74aa0572cdcc715",
+    "data\\catalog-final-v5.json": "be3e1747572dd98a24fc399724aae9939435a1472cf438a7f3a641f434a388bf"
+  },
+  "counts": {
+    "source_item": 253059,
+    "lineage_event": 8666475,
+    "lineage_link": 9168207,
+    "movie": 15961,
+    "version": 17752,
+    "person": 85137,
+    "credit": 155568,
+    "genre": 25,
+    "movie_genre": 34388,
+    "source_record": 7911684,
+    "review": 466228,
+    "user": 197898,
+    "batch": 1
+  },
+  "final_status_counts": {
+    "unknown": 7144451,
+    "non_movie": 295816,
+    "retained": 466228,
+    "duplicate": 5146,
+    "invalid": 43
+  },
+  "coverage": {
+    "release_year_known_sources": 17752,
+    "release_date_known_sources": 14,
+    "credits_known_sources": 17659,
+    "genres_known_sources": 17659
+  },
+  "input_inventory": {
+    "sha256": "4b6ee09ea4880f3fb197b1407d45dfb08a892fbb48a9e7a2d74aa0572cdcc715",
+    "created_at": "2026-12-02T15:11:37.061932Z",
+    "record_count": 7911684,
+    "invalid_counts": {
+      "score_or_helpfulness_out_of_range": 43
+    },
+    "records_with_decode_replacement": 66,
+    "encoding_counts": {
+      "utf-8": 7849599,
+      "latin-1-fallback": 62085
+    },
+    "parser_version": "product-boundary-v2",
+    "gzip_fully_read": true
+  },
+  "files": {
+    "movie": {
+      "path": "movie.jsonl",
+      "rows": 15961,
+      "sha256": "6e2c4d63908844d38340ebc3d4c31e5a3b7ad01b0b5b1b71f8a2e6c5ec5e81f0"
+    },
+    "version": {
+      "path": "version.jsonl",
+      "rows": 17752,
+      "sha256": "68b1a439e1ab7f0516b659c38d0e8e6dd93010ad805485c7994408c9a2f9794b"
+    },
+    "source_item": {
+      "path": "source_item.jsonl",
+      "rows": 253059,
+      "sha256": "a8e09631aa7494cda11b0355f6ace8c508874d77ab22bb866084d67109c60205"
+    },
+    "person": {
+      "path": "person.jsonl",
+      "rows": 85137,
+      "sha256": "aead7cb6909f037b4225d5a0023819e3a68a645902632d5b6fb95b03bb265da7"
+    },
+    "credit": {
+      "path": "credit.jsonl",
+      "rows": 155568,
+      "sha256": "8138506dd0ad9e3f8e9836148426954d91718f03fa7c8969de5549611246ca20"
+    },
+    "genre": {
+      "path": "genre.jsonl",
+      "rows": 25,
+      "sha256": "b1be54fc3b6302899a745be00db4f358c3e26cf37f17db57754f34a492734fc8"
+    },
+    "movie_genre": {
+      "path": "movie_genre.jsonl",
+      "rows": 34388,
+      "sha256": "0385f503ba9d53383abc5fcdec301dafa85bc3078416c7cde31662b187901ac5"
+    },
+    "user": {
+      "path": "user.jsonl",
+      "rows": 197898,
+      "sha256": "909c3e6c85f7bb8176b3566414fe4abd39f14bd094aa8fa10eee289a4cbb6bdf"
+    },
+    "review": {
+      "path": "review.jsonl",
+      "rows": 466228,
+      "sha256": "74813126bdcc244ff8c2a25957a1a43fdfffcf9fc2f7c7af6172bee976fdff57"
+    },
+    "source_record": {
+      "path": "source_record.jsonl",
+      "rows": 7911684,
+      "sha256": "223b720c58bb8883d4f890b4f2f1c17e17f7b979c186316cdb95c8755f983e72"
+    },
+    "lineage_event": {
+      "path": "lineage_event.jsonl",
+      "rows": 8666475,
+      "sha256": "9b2f254fddd8dd4f354f3fcfd4d7bcbb37109d805e7c7efe1e363efd1b2640d5"
+    },
+    "lineage_link": {
+      "path": "lineage_link.jsonl",
+      "rows": 9168207,
+      "sha256": "f38b64c88e6700b08ac50a14a8c432030cf4eb2ddb308e85bfcd9b11828d3f49"
+    },
+    "batch": {
+      "path": "batch.jsonl",
+      "rows": 1,
+      "sha256": "e334b78a01514983b0d9e52f22430a250283b5e6d3a180c603aeecfd394c1dea"
+    }
+  }
+}

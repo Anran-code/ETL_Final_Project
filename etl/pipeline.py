@@ -11,13 +11,14 @@ import gzip
 import hashlib
 import json
 import re
+import sqlite3
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterator
 
-SCHEMA_VERSION = "v1"
-RULE_VERSION = "catalog-v1"
+SCHEMA_VERSION = "v1.1"
+RULE_VERSION = "snap-imdb-v3"
 FIELDS = {
     "product/productId", "review/userId", "review/profileName",
     "review/helpfulness", "review/score", "review/time",
@@ -44,32 +45,43 @@ def source_id(asin: str) -> str:
 
 def read_records(path: Path) -> Iterator[tuple[int, dict[str, str], str]]:
     opener = gzip.open if path.suffix == ".gz" else open
-    with opener(path, "rt", encoding="utf-8", errors="replace", newline="") as stream:
+    def parse(start_line, raw_bytes):
+        try:
+            raw = raw_bytes.decode('utf-8')
+            encoding = 'utf-8'
+        except UnicodeDecodeError:
+            # Latin-1 is a reversible fallback, not a claim about source charset.
+            raw = raw_bytes.decode('latin-1')
+            encoding = 'latin-1-fallback'
         fields: dict[str, str] = {}
-        raw_lines: list[str] = []
+        last_key = None
+        for line in raw.rstrip('\r\n').split('\n'):
+            line = line.rstrip('\r')
+            key, sep, value = line.partition(': ')
+            if sep and key in FIELDS:
+                if key in fields:
+                    fields['_parse_error'] = 'duplicate_field'
+                fields[key] = value
+                last_key = key
+            elif last_key in {'review/text', 'review/summary', 'review/profileName'}:
+                fields[last_key] += '\n' + line
+            elif line.strip():
+                fields['_parse_error'] = 'unrecognized_line'
+        fields['_encoding'] = encoding
+        fields['_raw_hash'] = hashlib.sha256(raw_bytes).hexdigest()
+        return start_line, fields, raw
+    with opener(path, 'rb') as stream:
+        raw_lines = []
         start_line = 1
-        last_key: str | None = None
         for line_no, line in enumerate(stream, 1):
-            line = line.rstrip("\r\n")
-            if not line.strip():
-                if raw_lines:
-                    yield start_line, fields, "\n".join(raw_lines)
-                    fields, raw_lines, last_key = {}, [], None
-                start_line = line_no + 1
-                continue
+            if line.startswith(b'product/productId:') and raw_lines:
+                yield parse(start_line, b''.join(raw_lines))
+                raw_lines = []
             if not raw_lines:
                 start_line = line_no
             raw_lines.append(line)
-            key, sep, value = line.partition(": ")
-            if sep and key in FIELDS:
-                fields[key] = value if key not in fields else fields[key] + "\n" + value
-                last_key = key
-            elif last_key == "review/text":
-                fields[last_key] += "\n" + line
-            else:
-                fields["_parse_error"] = "unrecognized_line"
         if raw_lines:
-            yield start_line, fields, "\n".join(raw_lines)
+            yield parse(start_line, b''.join(raw_lines))
 
 
 def load_catalog(path: Path) -> dict[str, dict]:
@@ -80,6 +92,7 @@ def load_catalog(path: Path) -> dict[str, dict]:
     versions: dict[str, tuple] = {}
     people: dict[str, str] = {}
     genres: dict[str, str] = {}
+    credit_states: dict[tuple, bool | None] = {}
     for entry in entries:
         asin = entry["asin"]
         if asin in catalog or not re.fullmatch(r"[A-Z0-9]{10}", asin):
@@ -93,6 +106,11 @@ def load_catalog(path: Path) -> dict[str, dict]:
             for key in ("movie_id", "version_id", "title", "first_seen_at"):
                 if not entry.get(key):
                     raise ValueError(f"Missing {key} for {asin}")
+            discovered = datetime.fromisoformat(entry['first_seen_at'].replace('Z', '+00:00'))
+            if discovered.utcoffset() is None:
+                raise ValueError('first_seen_at must include a timezone')
+            if entry.get('release_year') is not None and (type(entry['release_year']) is not int or not 1800 <= entry['release_year'] <= 2100):
+                raise ValueError('Invalid release_year')
             movie_key = (entry["title"], entry.get("release_year"), entry.get("release_date"),
                          entry.get("release_precision"), entry.get("series_id"), entry["first_seen_at"])
             version_key = (entry["movie_id"], entry.get("version_key", entry["version_id"]),
@@ -105,6 +123,13 @@ def load_catalog(path: Path) -> dict[str, dict]:
             versions[entry["version_id"]] = version_key
             for credit in entry.get("credits", []):
                 person_id, name = credit["person_id"], credit["name"]
+                if credit.get('role') not in {'actor', 'director'} or type(credit.get('is_lead')) not in {bool, type(None)}:
+                    raise ValueError(f'Invalid role or leading-role flag for {asin}')
+                credit_key = (entry['movie_id'], person_id, credit['role'])
+                lead = credit.get('is_lead') if credit['role'] == 'actor' else None
+                if credit_key in credit_states and credit_states[credit_key] != lead:
+                    raise ValueError(f'Conflicting leading-role metadata for {credit_key}')
+                credit_states[credit_key] = lead
                 if person_id in people and people[person_id] != name:
                     raise ValueError(f"Conflicting person name for {person_id}")
                 people[person_id] = name
@@ -134,7 +159,7 @@ def checked_review(fields: dict[str, str]) -> tuple[dict | None, str | None]:
         return None, "score_or_helpfulness_out_of_range"
     return {
         "source_item_id": source_id(asin),
-        "user_id": fields.get("review/userId") or None,
+        "user_id": None if fields.get("review/userId", "").strip().lower() in {"", "unknown"} else fields["review/userId"],
         "profile_name_raw": fields.get("review/profileName") or None,
         "helpful_yes": helpful_yes,
         "helpful_total": helpful_total,
@@ -146,12 +171,38 @@ def checked_review(fields: dict[str, str]) -> tuple[dict | None, str | None]:
 
 
 def build_snapshot(input_path: Path, catalog_path: Path, output_dir: Path, snapshot_id: str) -> dict:
+    """Publish only a completely written snapshot; failed staging remains inspectable."""
+    if output_dir.exists():
+        raise FileExistsError(output_dir)
+    staging = output_dir.with_name(output_dir.name + '.building')
+    result = _build_snapshot(input_path, catalog_path, staging, snapshot_id)
+    staging.rename(output_dir)
+    return result
+
+
+def _build_snapshot(input_path: Path, catalog_path: Path, output_dir: Path, snapshot_id: str) -> dict:
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,79}", snapshot_id):
         raise ValueError("Unsafe snapshot_id")
     if output_dir.exists():
         raise FileExistsError(f"Refusing to overwrite snapshot: {output_dir}")
     catalog = load_catalog(catalog_path)
     input_hash = file_hash(input_path)
+    # Only catalog entries present in this review input belong to its snapshot.
+    observed = set()
+    inventory = None
+    inventory_path = input_path.with_suffix(input_path.suffix + '.inventory.json')
+    if inventory_path.exists():
+        inventory = json.loads(inventory_path.read_text(encoding='utf-8'))
+        if inventory['sha256'] != input_hash:
+            raise ValueError('Source inventory hash mismatch')
+        if inventory.get('parser_version') != 'product-boundary-v2':
+            raise ValueError('Source inventory uses an older parser; regenerate it')
+        observed.update(inventory['product_counts'])
+    else:
+        print('Scanning input product IDs', flush=True)
+        for _, fields, _ in read_records(input_path):
+            observed.add(fields.get('product/productId', ''))
+    catalog = {asin: item for asin, item in catalog.items() if asin in observed}
     catalog_hash = file_hash(catalog_path)
     output_dir.mkdir(parents=True)
     run_time = now()
@@ -159,7 +210,12 @@ def build_snapshot(input_path: Path, catalog_path: Path, output_dir: Path, snaps
     counts: Counter = Counter()
     status_counts: Counter = Counter()
     coverage: Counter = Counter()
-    seen_reviews: set[str] = set()
+    dedup = sqlite3.connect(output_dir / '_dedup.sqlite')
+    # This index is disposable: a failed build is never published and is rebuilt.
+    dedup.execute('PRAGMA journal_mode=OFF')
+    dedup.execute('PRAGMA synchronous=OFF')
+    dedup.execute('PRAGMA cache_size=-1048576')
+    dedup.execute('CREATE TABLE fingerprints (value TEXT PRIMARY KEY) WITHOUT ROWID')
     written: dict[str, set[str]] = defaultdict(set)
     handles = {name: (output_dir / f"{name}.jsonl").open("w", encoding="utf-8", newline="\n") for name in ENTITIES}
 
@@ -174,11 +230,12 @@ def build_snapshot(input_path: Path, catalog_path: Path, output_dir: Path, snaps
     def event(operation: str, inputs: list[tuple[str, str]], outputs: list[tuple[str, str]], reason: str) -> None:
         signature = json.dumps([operation, inputs, outputs, reason], ensure_ascii=False)
         event_id = "event:" + digest(signature)[:24]
-        if event_id in written["lineage_event"]:
+        per_record = operation in {'review_decision', 'record_to_review'}
+        if not per_record and event_id in written["lineage_event"]:
             return
         emit("lineage_event", {"event_id": event_id, "operation": operation,
                                "batch_id": batch_id, "rule_version": RULE_VERSION,
-                               "reason": reason, "occurred_at": run_time}, event_id)
+                               "reason": reason, "occurred_at": run_time}, None if per_record else event_id)
         for direction, links in (("input", inputs), ("output", outputs)):
             for entity_type, entity_id in links:
                 emit("lineage_link", {"event_id": event_id, "direction": direction,
@@ -241,16 +298,20 @@ def build_snapshot(input_path: Path, catalog_path: Path, output_dir: Path, snaps
             fingerprint = digest(json.dumps(review, sort_keys=True, ensure_ascii=False)) if review else None
             if error:
                 status, reason = "invalid", error
-            elif fingerprint in seen_reviews:
+            elif not dedup.execute('INSERT OR IGNORE INTO fingerprints VALUES (?)', (fingerprint,)).rowcount:
                 status, reason = "duplicate", "identical_normalized_review"
             else:
-                seen_reviews.add(fingerprint)
                 classification = catalog.get(asin, {}).get("classification", "unknown")
                 status = {"movie": "retained", "non_movie": "non_movie", "unknown": "unknown"}[classification]
                 reason = catalog.get(asin, {}).get("evidence", "asin_missing_from_catalog")
             status_counts[status] += 1
+            if sum(status_counts.values()) % 100000 == 0:
+                dedup.commit()
+                print(f'Processed {sum(status_counts.values())} records: {dict(status_counts)}', flush=True)
+                (output_dir / 'progress.json').write_text(json.dumps(dict(status_counts)), encoding='utf-8')
             emit("source_record", {"source_record_id": record_id, "input_file_id": input_hash,
-                                   "record_locator": f"line:{start_line}", "raw_hash": digest(raw),
+                                   "record_locator": f"line:{start_line}", "raw_hash": fields['_raw_hash'],
+                                   "source_encoding": fields['_encoding'],
                                    "source_item_id": sid, "final_status": status, "reason_code": reason})
             event("review_decision", [("source_record", record_id)], [], reason)
             if sid and asin not in catalog:
@@ -270,6 +331,8 @@ def build_snapshot(input_path: Path, catalog_path: Path, output_dir: Path, snaps
             event("record_to_review", [("source_record", record_id)], [("review", review_id)], "valid_movie_review")
         if sum(status_counts.values()) != counts["source_record"]:
             raise AssertionError("Record status conservation failed")
+        if inventory and counts['source_record'] != inventory['record_count']:
+            raise AssertionError('Parsed records differ from source inventory')
         for item in catalog.values():
             if item["classification"] == "movie":
                 for field in ("release_year", "release_date", "credits", "genres"):
@@ -280,11 +343,15 @@ def build_snapshot(input_path: Path, catalog_path: Path, output_dir: Path, snaps
     finally:
         for handle in handles.values():
             handle.close()
+        dedup.close()
+    (output_dir / '_dedup.sqlite').unlink()
+    (output_dir / 'progress.json').unlink(missing_ok=True)
     manifest = {"snapshot_id": snapshot_id, "schema_version": SCHEMA_VERSION,
                 "rule_version": RULE_VERSION, "batch_id": batch_id,
                 "created_at": run_time, "inputs": {str(input_path): input_hash, str(catalog_path): catalog_hash},
                 "counts": dict(counts), "final_status_counts": dict(status_counts),
                 "coverage": dict(coverage),
+                "input_inventory": {k: v for k, v in inventory.items() if k != 'product_counts'} if inventory else None,
                 "files": {name: {"path": f"{name}.jsonl", "rows": counts[name],
                                  "sha256": file_hash(output_dir / f"{name}.jsonl")}
                           for name in ENTITIES}}

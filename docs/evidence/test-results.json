@@ -1,0 +1,17 @@
+{
+  "checked_date": "2026-12-03",
+  "python": "3.13.15",
+  "command": "python -m unittest discover -s tests -v",
+  "tests": 10,
+  "passed": true,
+  "coverage": [
+    "record boundaries and multiline legacy encoding",
+    "catalog conflict rejection",
+    "unknown handling",
+    "gzip input and deterministic business output",
+    "checksum corruption detection",
+    "field contract",
+    "sourced enrichment",
+    "independent integration query answers"
+  ]
+}

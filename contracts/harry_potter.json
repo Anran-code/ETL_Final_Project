@@ -1,0 +1,18 @@
+{
+  "series_id": "harry_potter",
+  "reviewed_title_aliases": {
+    "hp7 deathly hallows p2": "tt1201607",
+    "harry potter and the deathly hallows part ii dvd9": "tt1201607"
+  },
+  "evidence": "IMDb title.basics.tsv.gz, downloaded 2026-12-02; tconst, titleType, startYear and runtime inspected. Distinguishes RiffTrax and fan films.",
+  "films": [
+    {"id": "tt0241527", "title": "Harry Potter and the Sorcerer's Stone", "year": 2001},
+    {"id": "tt0295297", "title": "Harry Potter and the Chamber of Secrets", "year": 2002},
+    {"id": "tt0304141", "title": "Harry Potter and the Prisoner of Azkaban", "year": 2004},
+    {"id": "tt0330373", "title": "Harry Potter and the Goblet of Fire", "year": 2005},
+    {"id": "tt0373889", "title": "Harry Potter and the Order of the Phoenix", "year": 2007},
+    {"id": "tt0417741", "title": "Harry Potter and the Half-Blood Prince", "year": 2009},
+    {"id": "tt0926084", "title": "Harry Potter and the Deathly Hallows: Part 1", "year": 2010},
+    {"id": "tt1201607", "title": "Harry Potter and the Deathly Hallows: Part 2", "year": 2011}
+  ]
+}

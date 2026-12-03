@@ -1,0 +1,63 @@
+product/productId: B000000001
+review/userId: u1
+review/profileName: u1
+review/helpfulness: 0/0
+review/score: 5.0
+review/time: 1609459200
+review/summary: Artificial
+review/text: Artificial integration fixture.
+
+product/productId: B000000003
+review/userId: u2
+review/profileName: u2
+review/helpfulness: 0/0
+review/score: 3.0
+review/time: 1609459200
+review/summary: Artificial
+review/text: Artificial integration fixture.
+
+product/productId: B000000004
+review/userId: u3
+review/profileName: u3
+review/helpfulness: 0/0
+review/score: 4.0
+review/time: 1609459200
+review/summary: Artificial
+review/text: Artificial integration fixture.
+
+product/productId: B000000005
+review/userId: u4
+review/profileName: u4
+review/helpfulness: 0/0
+review/score: 4.0
+review/time: 1609459200
+review/summary: Artificial
+review/text: Artificial integration fixture.
+
+product/productId: B000000006
+review/userId: u5
+review/profileName: u5
+review/helpfulness: 0/0
+review/score: 4.0
+review/time: 1609459200
+review/summary: Artificial
+review/text: Artificial integration fixture.
+
+product/productId: B000000001
+review/userId: u1
+review/profileName: u1
+review/helpfulness: 0/0
+review/score: 5.0
+review/time: 1609459200
+review/summary: Artificial
+review/text: Artificial integration fixture.
+
+product/productId: B000000002
+review/userId: u6
+review/profileName: u6
+review/helpfulness: 0/0
+review/score: 9.0
+review/time: 1609459200
+review/summary: Artificial
+review/text: Artificial integration fixture.
+

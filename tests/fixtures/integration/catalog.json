@@ -1,0 +1,204 @@
+{
+  "sources": [
+    {
+      "asin": "B000000001",
+      "classification": "movie",
+      "evidence": "Artificial integration fixture",
+      "source_url": "https://example.test/product/B000000001",
+      "fetched_at": "2026-12-01T00:00:00Z",
+      "movie_id": "m1",
+      "version_id": "v1",
+      "title": "示例电影甲",
+      "release_year": 2020,
+      "release_date": "2020-01-15",
+      "release_precision": "day",
+      "first_seen_at": "2026-12-01T00:00:00Z",
+      "series_id": "series_demo",
+      "credits": [
+        {
+          "person_id": "a",
+          "name": "A",
+          "role": "actor",
+          "is_lead": true
+        },
+        {
+          "person_id": "b",
+          "name": "B",
+          "role": "actor",
+          "is_lead": null
+        },
+        {
+          "person_id": "c",
+          "name": "C",
+          "role": "actor",
+          "is_lead": null
+        },
+        {
+          "person_id": "d",
+          "name": "D",
+          "role": "director"
+        }
+      ],
+      "genres": [
+        {
+          "genre_id": "action",
+          "name": "Action"
+        },
+        {
+          "genre_id": "adventure",
+          "name": "Adventure"
+        }
+      ]
+    },
+    {
+      "asin": "B000000002",
+      "classification": "movie",
+      "evidence": "Artificial integration fixture",
+      "source_url": "https://example.test/product/B000000002",
+      "fetched_at": null,
+      "movie_id": "m1",
+      "version_id": "v1",
+      "title": "示例电影甲",
+      "release_year": 2020,
+      "release_date": "2020-01-15",
+      "release_precision": "day",
+      "first_seen_at": "2026-12-01T00:00:00Z",
+      "series_id": "series_demo",
+      "credits": [
+        {
+          "person_id": "a",
+          "name": "A",
+          "role": "actor",
+          "is_lead": true
+        },
+        {
+          "person_id": "b",
+          "name": "B",
+          "role": "actor",
+          "is_lead": null
+        },
+        {
+          "person_id": "c",
+          "name": "C",
+          "role": "actor",
+          "is_lead": null
+        },
+        {
+          "person_id": "d",
+          "name": "D",
+          "role": "director"
+        }
+      ],
+      "genres": [
+        {
+          "genre_id": "action",
+          "name": "Action"
+        },
+        {
+          "genre_id": "adventure",
+          "name": "Adventure"
+        }
+      ]
+    },
+    {
+      "asin": "B000000003",
+      "classification": "movie",
+      "evidence": "Artificial integration fixture",
+      "source_url": "https://example.test/product/B000000003",
+      "fetched_at": "2026-12-01T00:00:00Z",
+      "movie_id": "m1",
+      "version_id": "v2",
+      "title": "示例电影甲",
+      "release_year": 2020,
+      "release_date": "2020-01-15",
+      "release_precision": "day",
+      "first_seen_at": "2026-12-01T00:00:00Z",
+      "series_id": "series_demo",
+      "credits": [
+        {
+          "person_id": "a",
+          "name": "A",
+          "role": "actor",
+          "is_lead": true
+        },
+        {
+          "person_id": "b",
+          "name": "B",
+          "role": "actor",
+          "is_lead": null
+        },
+        {
+          "person_id": "c",
+          "name": "C",
+          "role": "actor",
+          "is_lead": null
+        },
+        {
+          "person_id": "d",
+          "name": "D",
+          "role": "director"
+        }
+      ],
+      "genres": [
+        {
+          "genre_id": "action",
+          "name": "Action"
+        },
+        {
+          "genre_id": "adventure",
+          "name": "Adventure"
+        }
+      ]
+    },
+    {
+      "asin": "B000000004",
+      "classification": "movie",
+      "evidence": "Artificial integration fixture",
+      "source_url": "https://example.test/product/B000000004",
+      "fetched_at": "2026-12-01T00:00:00Z",
+      "movie_id": "m2",
+      "version_id": "v3",
+      "title": "示例电影乙",
+      "release_year": 2020,
+      "release_date": "2020-04-02",
+      "release_precision": "day",
+      "first_seen_at": "2026-12-02T00:00:00Z",
+      "series_id": "series_demo",
+      "credits": [
+        {
+          "person_id": "a",
+          "name": "A",
+          "role": "actor",
+          "is_lead": null
+        },
+        {
+          "person_id": "b",
+          "name": "B",
+          "role": "actor",
+          "is_lead": false
+        },
+        {
+          "person_id": "d",
+          "name": "D",
+          "role": "director"
+        }
+      ],
+      "genres": [
+        {
+          "genre_id": "action",
+          "name": "Action"
+        }
+      ]
+    },
+    {
+      "asin": "B000000005",
+      "classification": "non_movie",
+      "evidence": "Artificial TV fixture"
+    },
+    {
+      "asin": "B000000006",
+      "classification": "unknown",
+      "evidence": "Artificial unresolved fixture"
+    }
+  ]
+}

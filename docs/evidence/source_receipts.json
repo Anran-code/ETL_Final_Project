@@ -1,0 +1,51 @@
+[
+  {
+    "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_v2/metaFiles2/meta_Movies_and_TV.json.gz",
+    "retrieved_at": "2026-12-02T15:12:06.407674Z",
+    "bytes": 105021691,
+    "etag": "\"64280fb-62be3295ab953\"",
+    "sha256": "b7362b6c0bf92a6c47fbbb7855aea2bffd45042f6f10af73bc3afa3d8716c3e9"
+  },
+  {
+    "url": "https://snap.stanford.edu/data/amazon/productGraph/categoryFiles/meta_Movies_and_TV.json.gz",
+    "retrieved_at": "2026-12-02T07:33:55.345938Z",
+    "bytes": 99875519,
+    "etag": "\"3af913a1-5f3fabf-520844d3a6dc0\"",
+    "sha256": "8af9f02f7741a086ca1df60e17ea0277e8ef879ce3e0420f37d357b36a52fc0a"
+  },
+  {
+    "url": "https://snap.stanford.edu/data/movies.txt.gz",
+    "retrieved_at": "2026-12-02T07:58:30.186538Z",
+    "bytes": 3321791660,
+    "etag": "\"2aa067b-c5fe84ac-4d72732833a80\"",
+    "sha256": "4b6ee09ea4880f3fb197b1407d45dfb08a892fbb48a9e7a2d74aa0572cdcc715"
+  },
+  {
+    "url": "https://datasets.imdbws.com/name.basics.tsv.gz",
+    "retrieved_at": "2026-12-02T07:41:13.659341Z",
+    "bytes": 313795836,
+    "etag": "\"097a27b6c943e650bd885875c75867b8-38\"",
+    "sha256": "01195ed3404acc8f334c62ebb7caea919d546470f10f30edd1e0d41f59c3f412"
+  },
+  {
+    "url": "https://datasets.imdbws.com/title.basics.tsv.gz",
+    "retrieved_at": "2026-12-02T07:39:02.829431Z",
+    "bytes": 231385645,
+    "etag": "\"778ba0e31dead985aff3337f21505587-28\"",
+    "sha256": "1e0cb40944a8f4b315517e2bf3b94ea85ea76ca452cffd14357b9a280428d41f"
+  },
+  {
+    "url": "https://datasets.imdbws.com/title.crew.tsv.gz",
+    "retrieved_at": "2026-12-02T07:38:09.614162Z",
+    "bytes": 84395669,
+    "etag": "\"80c1781dc0bd4783199866cba09a4504-11\"",
+    "sha256": "70cbee8b4d99b6c6aed088f0caead2e78d1f846bacfe68ace39ce6e8ad385107"
+  },
+  {
+    "url": "https://datasets.imdbws.com/title.principals.tsv.gz",
+    "retrieved_at": "2026-12-02T07:45:58.46624Z",
+    "bytes": 793264755,
+    "etag": "\"d5db2300989337ea4de5e2279594d4c0-95\"",
+    "sha256": "1af355c3c96fdb72cdceed63cc64444e640937a67994e576d148a9ade985e3d0"
+  }
+]

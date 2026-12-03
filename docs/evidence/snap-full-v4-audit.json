@@ -1,0 +1,293 @@
+{
+  "snapshot_id": "snap-full-v4",
+  "passed": true,
+  "errors": [],
+  "counts": {
+    "source_item": 253059,
+    "lineage_event": 8666475,
+    "lineage_link": 9168207,
+    "movie": 15961,
+    "version": 17752,
+    "person": 85137,
+    "credit": 155568,
+    "genre": 25,
+    "movie_genre": 34388,
+    "source_record": 7911684,
+    "review": 466228,
+    "user": 197898,
+    "batch": 1
+  },
+  "final_status_counts": {
+    "unknown": 7144451,
+    "non_movie": 295816,
+    "retained": 466228,
+    "duplicate": 5146,
+    "invalid": 43
+  },
+  "raw_record_classification": {
+    "unknown": 7149261,
+    "non_movie": 295906,
+    "movie": 466517
+  },
+  "source_classification": {
+    "unknown": 211733,
+    "movie": 17752,
+    "non_movie": 23574
+  },
+  "coverage": {
+    "movie_total": 15961,
+    "release_year": 15961,
+    "release_date": 8,
+    "actor": 14654,
+    "director": 15829,
+    "genre": 15870,
+    "confirmed_lead": 8
+  },
+  "reason_counts": {
+    "asin_missing_from_catalog": 5705285,
+    "unresolved": 1290987,
+    "unique_normalized_title": 462470,
+    "source_category_TV": 251910,
+    "bundle_or_season_requires_review": 149612,
+    "unique_imdb_tv_match": 43906,
+    "identical_normalized_review": 5146,
+    "unique_normalized_title_and_year": 2325,
+    "score_or_helpfulness_out_of_range": 43
+  },
+  "harry_potter": [
+    {
+      "movie_id": "tt0241527",
+      "title": "Harry Potter and the Sorcerer's Stone",
+      "release_year": 2001,
+      "version_count": 2,
+      "source_page_count": 2,
+      "fetched_page_count": 0,
+      "review_count": 4,
+      "sources": [
+        {
+          "classification": "movie",
+          "decision_reason": "metadata_sha256=8af9f02f7741a086ca1df60e17ea0277e8ef879ce3e0420f37d357b36a52fc0a;line=36670;title=Harry Potter &amp; Sorcerer's Stone [VHS];decision=unresolved;candidate_count=0;series_rule=hp-reviewed-identities-v1;imdb=tt0241527;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_sorcerers_stone;lead_source=https://www.danieljradcliffe.com/bio",
+          "fetched_at": null,
+          "source_item_id": "snap:B00003CXI0",
+          "source_key": "B00003CXI0",
+          "source_system": "snap",
+          "source_url": "https://www.amazon.com/dp/B00003CXI0",
+          "version_id": "asin-edition:B00003CXI0"
+        },
+        {
+          "classification": "movie",
+          "decision_reason": "metadata_sha256=8af9f02f7741a086ca1df60e17ea0277e8ef879ce3e0420f37d357b36a52fc0a;line=36636;title=Harry Potter and the Sorcerer's Stone (Two-Disc Special Widescreen Edition);decision=unique_normalized_title;imdb=tt0241527;match_is_inferred=true;series_rule=hp-reviewed-identities-v1;imdb=tt0241527;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_sorcerers_stone;lead_source=https://www.danieljradcliffe.com/bio",
+          "fetched_at": null,
+          "source_item_id": "snap:B00003CXI1",
+          "source_key": "B00003CXI1",
+          "source_system": "snap",
+          "source_url": "https://www.amazon.com/dp/B00003CXI1",
+          "version_id": "asin-edition:B00003CXI1"
+        }
+      ]
+    },
+    {
+      "movie_id": "tt0295297",
+      "title": "Harry Potter and the Chamber of Secrets",
+      "release_year": 2002,
+      "version_count": 4,
+      "source_page_count": 4,
+      "fetched_page_count": 0,
+      "review_count": 1411,
+      "sources": [
+        {
+          "classification": "movie",
+          "decision_reason": "metadata_sha256=8af9f02f7741a086ca1df60e17ea0277e8ef879ce3e0420f37d357b36a52fc0a;line=53715;title=Harry Potter and the Chamber of Secrets [VHS];decision=unresolved;candidate_count=2;series_rule=hp-reviewed-identities-v1;imdb=tt0295297;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_chamber_of_secrets;lead_source=https://www.danieljradcliffe.com/bio",
+          "fetched_at": null,
+          "source_item_id": "snap:B00008DDXB",
+          "source_key": "B00008DDXB",
+          "source_system": "snap",
+          "source_url": "https://www.amazon.com/dp/B00008DDXB",
+          "version_id": "asin-edition:B00008DDXB"
+        },
+        {
+          "classification": "movie",
+          "decision_reason": "metadata_sha256=8af9f02f7741a086ca1df60e17ea0277e8ef879ce3e0420f37d357b36a52fc0a;line=53690;title=Harry Potter and the Chamber of Secrets (Widescreen Edition);decision=unresolved;candidate_count=2;series_rule=hp-reviewed-identities-v1;imdb=tt0295297;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_chamber_of_secrets;lead_source=https://www.danieljradcliffe.com/bio",
+          "fetched_at": null,
+          "source_item_id": "snap:B00008DDXC",
+          "source_key": "B00008DDXC",
+          "source_system": "snap",
+          "source_url": "https://www.amazon.com/dp/B00008DDXC",
+          "version_id": "asin-edition:B00008DDXC"
+        },
+        {
+          "classification": "movie",
+          "decision_reason": "metadata_sha256=8af9f02f7741a086ca1df60e17ea0277e8ef879ce3e0420f37d357b36a52fc0a;line=53676;title=Harry Potter and the Chamber of Secrets (Full-Screen Edition);decision=unresolved;candidate_count=2;series_rule=hp-reviewed-identities-v1;imdb=tt0295297;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_chamber_of_secrets;lead_source=https://www.danieljradcliffe.com/bio",
+          "fetched_at": null,
+          "source_item_id": "snap:B00008DDXL",
+          "source_key": "B00008DDXL",
+          "source_system": "snap",
+          "source_url": "https://www.amazon.com/dp/B00008DDXL",
+          "version_id": "asin-edition:B00008DDXL"
+        },
+        {
+          "classification": "movie",
+          "decision_reason": "metadata_sha256=8af9f02f7741a086ca1df60e17ea0277e8ef879ce3e0420f37d357b36a52fc0a;line=53749;title=Harry Potter and the Chamber of Secrets;decision=unresolved;candidate_count=2;series_rule=hp-reviewed-identities-v1;imdb=tt0295297;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_chamber_of_secrets;lead_source=https://www.danieljradcliffe.com/bio",
+          "fetched_at": null,
+          "source_item_id": "snap:B00008DZ81",
+          "source_key": "B00008DZ81",
+          "source_system": "snap",
+          "source_url": "https://www.amazon.com/dp/B00008DZ81",
+          "version_id": "asin-edition:B00008DZ81"
+        }
+      ]
+    },
+    {
+      "movie_id": "tt0304141",
+      "title": "Harry Potter and the Prisoner of Azkaban",
+      "release_year": 2004,
+      "version_count": 1,
+      "source_page_count": 1,
+      "fetched_page_count": 0,
+      "review_count": 10,
+      "sources": [
+        {
+          "classification": "movie",
+          "decision_reason": "metadata2018_sha256=b7362b6c0bf92a6c47fbbb7855aea2bffd45042f6f10af73bc3afa3d8716c3e9;line=48804;title=Harry Potter and the Prisoner of Azkaban;decision=unresolved;candidate_count=2;series_rule=hp-reviewed-identities-v1;imdb=tt0304141;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_prisoner_of_azkaban;lead_source=https://www.danieljradcliffe.com/bio",
+          "fetched_at": null,
+          "source_item_id": "snap:B00005JMAH",
+          "source_key": "B00005JMAH",
+          "source_system": "snap",
+          "source_url": "https://www.amazon.com/dp/B00005JMAH",
+          "version_id": "asin-edition:B00005JMAH"
+        }
+      ]
+    },
+    {
+      "movie_id": "tt0330373",
+      "title": "Harry Potter and the Goblet of Fire",
+      "release_year": 2005,
+      "version_count": 2,
+      "source_page_count": 2,
+      "fetched_page_count": 0,
+      "review_count": 1116,
+      "sources": [
+        {
+          "classification": "movie",
+          "decision_reason": "metadata_sha256=8af9f02f7741a086ca1df60e17ea0277e8ef879ce3e0420f37d357b36a52fc0a;line=90637;title=Harry Potter and the Goblet of Fire [HD DVD];decision=unique_normalized_title;imdb=tt0330373;match_is_inferred=true;series_rule=hp-reviewed-identities-v1;imdb=tt0330373;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_goblet_of_fire;lead_source=https://www.danieljradcliffe.com/bio",
+          "fetched_at": null,
+          "source_item_id": "snap:B000E1MTYK",
+          "source_key": "B000E1MTYK",
+          "source_system": "snap",
+          "source_url": "https://www.amazon.com/dp/B000E1MTYK",
+          "version_id": "asin-edition:B000E1MTYK"
+        },
+        {
+          "classification": "movie",
+          "decision_reason": "metadata2018_sha256=b7362b6c0bf92a6c47fbbb7855aea2bffd45042f6f10af73bc3afa3d8716c3e9;line=79416;title=Harry Potter and the Goblet of Fire;decision=unique_normalized_title;imdb=tt0330373;match_is_inferred=true;series_rule=hp-reviewed-identities-v1;imdb=tt0330373;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_goblet_of_fire;lead_source=https://www.danieljradcliffe.com/bio",
+          "fetched_at": null,
+          "source_item_id": "snap:B000E6EK3S",
+          "source_key": "B000E6EK3S",
+          "source_system": "snap",
+          "source_url": "https://www.amazon.com/dp/B000E6EK3S",
+          "version_id": "asin-edition:B000E6EK3S"
+        }
+      ]
+    },
+    {
+      "movie_id": "tt0373889",
+      "title": "Harry Potter and the Order of the Phoenix",
+      "release_year": 2007,
+      "version_count": 1,
+      "source_page_count": 1,
+      "fetched_page_count": 0,
+      "review_count": 826,
+      "sources": [
+        {
+          "classification": "movie",
+          "decision_reason": "metadata2018_sha256=b7362b6c0bf92a6c47fbbb7855aea2bffd45042f6f10af73bc3afa3d8716c3e9;line=49092;title=Harry Potter and the Order of the Phoenix;decision=unique_normalized_title;imdb=tt0373889;match_is_inferred=true;series_rule=hp-reviewed-identities-v1;imdb=tt0373889;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_order_of_the_phoenix;lead_source=https://www.danieljradcliffe.com/bio",
+          "fetched_at": null,
+          "source_item_id": "snap:B00005JPI2",
+          "source_key": "B00005JPI2",
+          "source_system": "snap",
+          "source_url": "https://www.amazon.com/dp/B00005JPI2",
+          "version_id": "asin-edition:B00005JPI2"
+        }
+      ]
+    },
+    {
+      "movie_id": "tt0417741",
+      "title": "Harry Potter and the Half-Blood Prince",
+      "release_year": 2009,
+      "version_count": 2,
+      "source_page_count": 2,
+      "fetched_page_count": 0,
+      "review_count": 1484,
+      "sources": [
+        {
+          "classification": "movie",
+          "decision_reason": "metadata2018_sha256=b7362b6c0bf92a6c47fbbb7855aea2bffd45042f6f10af73bc3afa3d8716c3e9;line=105858;title=Harry Potter and the Half-Blood Prince;decision=unique_normalized_title;imdb=tt0417741;match_is_inferred=true;series_rule=hp-reviewed-identities-v1;imdb=tt0417741;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_half_blood_prince;lead_source=https://www.danieljradcliffe.com/bio",
+          "fetched_at": null,
+          "source_item_id": "snap:B000ZECQ08",
+          "source_key": "B000ZECQ08",
+          "source_system": "snap",
+          "source_url": "https://www.amazon.com/dp/B000ZECQ08",
+          "version_id": "asin-edition:B000ZECQ08"
+        },
+        {
+          "classification": "movie",
+          "decision_reason": "metadata2018_sha256=b7362b6c0bf92a6c47fbbb7855aea2bffd45042f6f10af73bc3afa3d8716c3e9;line=146173;title=Harry Potter and the Half-Blood Prince;decision=unique_normalized_title;imdb=tt0417741;match_is_inferred=true;series_rule=hp-reviewed-identities-v1;imdb=tt0417741;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_half_blood_prince;lead_source=https://www.danieljradcliffe.com/bio",
+          "fetched_at": null,
+          "source_item_id": "snap:B004P9FAK2",
+          "source_key": "B004P9FAK2",
+          "source_system": "snap",
+          "source_url": "https://www.amazon.com/dp/B004P9FAK2",
+          "version_id": "asin-edition:B004P9FAK2"
+        }
+      ]
+    },
+    {
+      "movie_id": "tt0926084",
+      "title": "Harry Potter and the Deathly Hallows: Part 1",
+      "release_year": 2010,
+      "version_count": 1,
+      "source_page_count": 1,
+      "fetched_page_count": 0,
+      "review_count": 832,
+      "sources": [
+        {
+          "classification": "movie",
+          "decision_reason": "metadata2018_sha256=b7362b6c0bf92a6c47fbbb7855aea2bffd45042f6f10af73bc3afa3d8716c3e9;line=127395;title= Harry Potter and the Deathly Hallows, Part 1 [Blu-ray];decision=unique_normalized_title;imdb=tt0926084;match_is_inferred=true;series_rule=hp-reviewed-identities-v1;imdb=tt0926084;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_deathly_hallows_part_1;lead_source=https://www.danieljradcliffe.com/bio",
+          "fetched_at": null,
+          "source_item_id": "snap:B001UV4XI8",
+          "source_key": "B001UV4XI8",
+          "source_system": "snap",
+          "source_url": "https://www.amazon.com/dp/B001UV4XI8",
+          "version_id": "asin-edition:B001UV4XI8"
+        }
+      ]
+    },
+    {
+      "movie_id": "tt1201607",
+      "title": "Harry Potter and the Deathly Hallows: Part 2",
+      "release_year": 2011,
+      "version_count": 1,
+      "source_page_count": 1,
+      "fetched_page_count": 0,
+      "review_count": 10,
+      "sources": [
+        {
+          "classification": "movie",
+          "decision_reason": "metadata2018_sha256=b7362b6c0bf92a6c47fbbb7855aea2bffd45042f6f10af73bc3afa3d8716c3e9;line=127373;title=HP7: Deathly Hallows, P2 (DVD);decision=unresolved;candidate_count=0;series_rule=hp-reviewed-identities-v1;imdb=tt1201607;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_deathly_hallows_part_2;lead_source=https://www.danieljradcliffe.com/bio",
+          "fetched_at": null,
+          "source_item_id": "snap:B001UV4XIS",
+          "source_key": "B001UV4XIS",
+          "source_system": "snap",
+          "source_url": "https://www.amazon.com/dp/B001UV4XIS",
+          "version_id": "asin-edition:B001UV4XIS"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "ASIN editions are provisional, not confirmed physical-version counts",
+    "Source page IDs do not imply fetched Amazon HTML",
+    "Release dates and confirmed leads have only partial, individually sourced coverage",
+    "Unknown and inferred matches require review; principal cast is incomplete"
+  ]
+}
