@@ -79,6 +79,20 @@ python -m spark.compare_layouts --warehouse data/spark --snapshot-id fixture-v1 
 
 本地样本上，Q09 的中位耗时由 494.72 毫秒降至 242.31 毫秒，Q14 由 409.92 毫秒降至 262.83 毫秒。本次预先构建并校验汇总用时 2,256.77 毫秒。正式快照应单独测量多节点上的全量构建成本、额外空间和查询时间，用实际读频率判断预先汇总能否抵消刷新成本。
 
+### B05 通用测试框架
+
+使用已发布的 `fixture-v1`，在项目根目录运行以下命令。默认选择全部固定用例；示例只测 Q09，省去其他查询的运行时间。
+
+```powershell
+python -m benchmarks.run --warehouse data/spark --snapshot-id fixture-v1 --query-id Q09 --master "local[2]" --repeats 5 --timeout-s 120 --output data/reports/b05-fixture.json
+```
+
+入口对每个用例先执行一轮预热，并逐引擎同独立答案核对；各引擎全部通过才进入测量。每轮轮换首先执行的引擎，同一时刻只提交一个请求。返回列、计数、ID、空值、截断标识及覆盖统计均须吻合。均分使用绝对容差 `1e-6`。按热度排名的 Q11、Q12、Q14、Q15 保留排序和并列顺序，其余查询在约定的 limit 内规范化行顺序。结果指纹用于追查实际返回数据，容差判定单独执行。错误、超时或答案差异会保留该次记录并使整次验收失败。
+
+回执的 `execution_ms` 来自适配器；框架另记录调用的墙钟时间 `elapsed_ms`。超过墙钟时限时，框架停止整个运行并请求取消当前 Spark 作业组。已提交作业的清理由引擎执行。查询失败、超时及答案不符时，成功耗时字段均为空。单机实测中，Q09 预热 1 次、测量 5 次，六次均返回预期的两行，保存了每轮耗时、哈希、环境和代码指纹。[B05 逐次回执](evidence/b05-spark-fixture-benchmark.json)
+
+跨引擎接入通过 `benchmarks.runner.run_suite` 完成。每个 `Target` 提供引擎及版本、优化布局、资源配置、装载回执中的源 manifest 哈希和约定的 `execute(query_id, params, snapshot_id, limit)`，可附取消回调。所有目标须绑定同一快照和源 manifest。新快照使用 `--cases` 指定对应的独立完整答案，字段和示例见[固定查询用例](../tests/fixtures/integration/query_cases.json)。本次接入 Spark，其他引擎的实际联调待小组同步。
+
 ## 3. 任务拆解
 
 | 编号 | 任务 | 具体动作 | 完成证据 |
