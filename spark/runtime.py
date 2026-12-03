@@ -1,4 +1,6 @@
 """Application-owned Spark session shared by load, query and test entry points."""
+from __future__ import annotations
+
 from contextlib import contextmanager
 from typing import Iterator
 

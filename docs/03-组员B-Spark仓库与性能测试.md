@@ -10,6 +10,21 @@
 
 B 负责测试框架与汇总；A/C 分别负责本引擎查询、优化与故障修复。结果正确性未通过的查询，不纳入“最快系统”结论。
 
+### B01 环境验证
+
+在仓库根目录用 Python 3.10 或 3.11、JDK 11 或 17 和 Spark 3.5.5 运行以下命令。使用独立 Python 环境时，先设置 `JAVA_HOME` 指向 JDK 根目录。集群已有 Spark 时，Python 端与集群使用相同 Spark 版本。
+
+```shell
+python -m pip install -r spark/requirements.txt
+python -m spark.environment --master "local[2]" --output data/reports/spark-environment.json
+```
+
+部署环境可以通过 Spark 配置指定 master，此时省略 `--master`。装载、查询及测试入口统一通过 `spark.runtime.open_session` 获取会话，复用到本次工作结束。SQL 会话使用 UTC。应用启动和查询分别计时。
+
+环境探针在两个分区上汇总 0 至 7，并校验跨 UTC 日界的时间戳。回执中的样本应为 8 行、校验和 28、日期 2020-12-31。回执同时记录实际 master、部署模式、运行时版本、默认文件系统、目录实现、可见主机数和执行资源。主机数取采样时 Spark 报告的活动进程所在主机，包含 driver；local 模式在 driver 内执行，独立 executor 数可为 0。最终环境需重新执行探针，核对分布式部署与资源分配。
+
+本次 [本地模式环境回执](evidence/b01-spark-environment.json) 来自 Linux 容器内的一次真实运行。
+
 ## 2. 输入与模型
 
 输入：统一快照、字段类型、Q01—Q20、A/C 适配器及环境信息。
