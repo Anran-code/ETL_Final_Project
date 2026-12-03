@@ -1,0 +1,491 @@
+{
+  "run_id": "b19327c47a5b475197928583a9431a38",
+  "started_at": "2026-12-03T09:27:46.172354+00:00",
+  "code_sha256": {
+    "query.py": "0cf09ec882042a444cd69cd087b158711d7e27aed0cbde6f21d2fa5fb619f951",
+    "query_sql.py": "e0cc6d3ca38aad08b69c6ab74c18aa6d950ce75a5904aa97c6a9d9450f7a6ed0",
+    "summary.py": "bd249c5476660275318419f3351ca27aa0eb05caebc6f3b9d13a9fa683aef804",
+    "compare_layouts.py": "e2720389adc27c0a2b47eea1b68123dfbe81118c69a8bbd164efbdc43e6ea88f"
+  },
+  "snapshot_id": "fixture-v1",
+  "source_manifest_sha256": "5afe75480c4dbe431b894ac96dab1fac4d47042efcfd175ae7dd9e013dc7d0fa",
+  "definition_sha256": "59eabc21f1857d992073ab15dc472d9f597b32199c5e0db88b64a66e0e8e4776",
+  "spark_version": "3.5.5",
+  "master": "local[2]",
+  "limit": 100,
+  "shuffle_partitions": "2",
+  "cache_state": "warmed session; no explicit Spark cache; OS cache not cleared",
+  "correctness_queries": [
+    "Q09",
+    "Q10",
+    "Q14",
+    "Q15",
+    "Q16"
+  ],
+  "measured_queries": [
+    "Q09",
+    "Q14"
+  ],
+  "params": {
+    "Q09": {
+      "min_score": 3
+    },
+    "Q10": {},
+    "Q14": {
+      "genre_id": "action",
+      "top_k": 20
+    },
+    "Q15": {
+      "genre_id": "action",
+      "top_k": 20
+    },
+    "Q16": {
+      "year_start": 2020,
+      "year_end": 2021,
+      "genre_id": "adventure",
+      "director_id": "d",
+      "actor_id": "b",
+      "min_score": 3
+    }
+  },
+  "baseline_parquet_bytes": 27709,
+  "baseline_parquet_files": 13,
+  "aggregate_parquet_bytes": 1341,
+  "aggregate_parquet_files": 1,
+  "aggregate_rows": 2,
+  "build_and_check_ms": 2256.7722530002357,
+  "runs": [
+    {
+      "layout": "baseline",
+      "query_id": "Q09",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "row_count": 2,
+      "execution_ms": 2145.8337780004513
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q10",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "row_count": 2,
+      "execution_ms": 385.2071089995661
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q14",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "row_count": 3,
+      "execution_ms": 928.133054000682
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q15",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "row_count": 1,
+      "execution_ms": 772.1110270003919
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q16",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "row_count": 1,
+      "execution_ms": 584.1399889995955
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q09",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "row_count": 2,
+      "execution_ms": 351.02312700018956
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q10",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "row_count": 2,
+      "execution_ms": 111.42291800024395
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q14",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "row_count": 3,
+      "execution_ms": 524.366275999455
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q15",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "row_count": 1,
+      "execution_ms": 490.22656499982986
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q16",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "row_count": 1,
+      "execution_ms": 393.02964600028645
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "row_count": 2,
+      "execution_ms": 984.8793940000178
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "row_count": 2,
+      "execution_ms": 379.96782700065523
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q14",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "row_count": 3,
+      "execution_ms": 442.22726299994974
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q14",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "row_count": 3,
+      "execution_ms": 201.75774000017554
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "row_count": 2,
+      "execution_ms": 173.30818799928238
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "row_count": 2,
+      "execution_ms": 363.1747110002834
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q14",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "row_count": 3,
+      "execution_ms": 197.88664699990477
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q14",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "row_count": 3,
+      "execution_ms": 542.7102809999269
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "row_count": 2,
+      "execution_ms": 508.77535800009355
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "row_count": 2,
+      "execution_ms": 242.30989399984537
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q14",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "row_count": 3,
+      "execution_ms": 409.9213219997182
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q14",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "row_count": 3,
+      "execution_ms": 292.32910599967
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "row_count": 2,
+      "execution_ms": 245.76130800051033
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "row_count": 2,
+      "execution_ms": 454.7290900000007
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q14",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "row_count": 3,
+      "execution_ms": 262.83033399977285
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q14",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "row_count": 3,
+      "execution_ms": 351.35849399921426
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "row_count": 2,
+      "execution_ms": 494.7198499994556
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "row_count": 2,
+      "execution_ms": 216.10215799955768
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q14",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "row_count": 3,
+      "execution_ms": 362.62537499987957
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q14",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "row_count": 3,
+      "execution_ms": 264.5960299996659
+    }
+  ],
+  "plans": {
+    "baseline": {
+      "Q09": {
+        "rows": [
+          "AdaptiveSparkPlan isFinalPlan=false",
+          "+- TakeOrderedAndProject(limit=101, orderBy=[movie_id#17 ASC NULLS FIRST], output=[movie_id#17,average_score#386,review_count#117L])",
+          "   +- Project [movie_id#17, (score_sum#116 / cast(review_count#117L as double)) AS average_score#386, review_count#117L]",
+          "      +- Filter (isnotnull(score_sum#116) AND ((score_sum#116 / cast(review_count#117L as double)) > 3.0))",
+          "         +- HashAggregate(keys=[movie_id#17], functions=[sum(score#53), count(1)], output=[movie_id#17, score_sum#116, review_count#117L])",
+          "            +- Exchange hashpartitioning(movie_id#17, 2), ENSURE_REQUIREMENTS, [plan_id=3933]",
+          "               +- HashAggregate(keys=[movie_id#17], functions=[partial_sum(score#53), partial_count(1)], output=[movie_id#17, sum#256, count#257L])",
+          "                  +- Project [score#53, movie_id#17]",
+          "                     +- BroadcastHashJoin [version_id#37], [version_id#16], Inner, BuildRight, false",
+          "                        :- Project [score#53, version_id#37]",
+          "                        :  +- BroadcastHashJoin [source_item_id#48], [source_item_id#30], Inner, BuildLeft, false",
+          "                        :     :- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=3924]",
+          "                        :     :  +- Filter isnotnull(source_item_id#48)",
+          "                        :     :     +- FileScan parquet [source_item_id#48,score#53] Batched: true, DataFilters: [isnotnull(source_item_id#48)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/member-b-warehouse/fixture-v1/review], PartitionFilters: [], PushedFilters: [IsNotNull(source_item_id)], ReadSchema: struct<source_item_id:string,score:double>",
+          "                        :     +- Filter (isnotnull(source_item_id#30) AND isnotnull(version_id#37))",
+          "                        :        +- FileScan parquet [source_item_id#30,version_id#37] Batched: true, DataFilters: [isnotnull(source_item_id#30), isnotnull(version_id#37)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/member-b-warehouse/fixture-v1/source_item], PartitionFilters: [], PushedFilters: [IsNotNull(source_item_id), IsNotNull(version_id)], ReadSchema: struct<source_item_id:string,version_id:string>",
+          "                        +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=3928]",
+          "                           +- Filter isnotnull(version_id#16)",
+          "                              +- FileScan parquet [version_id#16,movie_id#17] Batched: true, DataFilters: [isnotnull(version_id#16)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/member-b-warehouse/fixture-v1/version], PartitionFilters: [], PushedFilters: [IsNotNull(version_id)], ReadSchema: struct<version_id:string,movie_id:string>"
+        ],
+        "coverage": [
+          "AdaptiveSparkPlan isFinalPlan=false",
+          "+- HashAggregate(keys=[], functions=[count(1)], output=[excluded_movies_without_reviews#390L])",
+          "   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=4034]",
+          "      +- HashAggregate(keys=[], functions=[partial_count(1)], output=[count#394L])",
+          "         +- Project",
+          "            +- SortMergeJoin [movie_id#0], [movie_id#17], LeftAnti",
+          "               :- Sort [movie_id#0 ASC NULLS FIRST], false, 0",
+          "               :  +- Exchange hashpartitioning(movie_id#0, 2), ENSURE_REQUIREMENTS, [plan_id=4027]",
+          "               :     +- FileScan parquet [movie_id#0] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/member-b-warehouse/fixture-v1/movie], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<movie_id:string>",
+          "               +- Sort [movie_id#17 ASC NULLS FIRST], false, 0",
+          "                  +- HashAggregate(keys=[movie_id#17], functions=[], output=[movie_id#17])",
+          "                     +- Exchange hashpartitioning(movie_id#17, 2), ENSURE_REQUIREMENTS, [plan_id=4023]",
+          "                        +- HashAggregate(keys=[movie_id#17], functions=[], output=[movie_id#17])",
+          "                           +- Project [movie_id#17]",
+          "                              +- BroadcastHashJoin [version_id#37], [version_id#16], Inner, BuildRight, false",
+          "                                 :- Project [version_id#37]",
+          "                                 :  +- BroadcastHashJoin [source_item_id#48], [source_item_id#30], Inner, BuildLeft, false",
+          "                                 :     :- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=4014]",
+          "                                 :     :  +- Filter isnotnull(source_item_id#48)",
+          "                                 :     :     +- FileScan parquet [source_item_id#48] Batched: true, DataFilters: [isnotnull(source_item_id#48)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/member-b-warehouse/fixture-v1/review], PartitionFilters: [], PushedFilters: [IsNotNull(source_item_id)], ReadSchema: struct<source_item_id:string>",
+          "                                 :     +- Filter (isnotnull(source_item_id#30) AND isnotnull(version_id#37))",
+          "                                 :        +- FileScan parquet [source_item_id#30,version_id#37] Batched: true, DataFilters: [isnotnull(source_item_id#30), isnotnull(version_id#37)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/member-b-warehouse/fixture-v1/source_item], PartitionFilters: [], PushedFilters: [IsNotNull(source_item_id), IsNotNull(version_id)], ReadSchema: struct<source_item_id:string,version_id:string>",
+          "                                 +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=4018]",
+          "                                    +- Filter (isnotnull(version_id#16) AND isnotnull(movie_id#17))",
+          "                                       +- FileScan parquet [version_id#16,movie_id#17] Batched: true, DataFilters: [isnotnull(version_id#16), isnotnull(movie_id#17)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/member-b-warehouse/fixture-v1/version], PartitionFilters: [], PushedFilters: [IsNotNull(version_id), IsNotNull(movie_id)], ReadSchema: struct<version_id:string,movie_id:string>"
+        ]
+      },
+      "Q14": {
+        "rows": [
+          "AdaptiveSparkPlan isFinalPlan=false",
+          "+- TakeOrderedAndProject(limit=20, orderBy=[review_count#397L DESC NULLS LAST,actor_a#395 ASC NULLS FIRST,actor_b#396 ASC NULLS FIRST], output=[actor_a#395,actor_b#396,review_count#397L])",
+          "   +- HashAggregate(keys=[person_id#69, person_id#417], functions=[sum(coalesce(review_count#117L, 0))], output=[actor_a#395, actor_b#396, review_count#397L])",
+          "      +- Exchange hashpartitioning(person_id#69, person_id#417, 2), ENSURE_REQUIREMENTS, [plan_id=4198]",
+          "         +- HashAggregate(keys=[person_id#69, person_id#417], functions=[partial_sum(coalesce(review_count#117L, 0))], output=[person_id#69, person_id#417, sum#423L])",
+          "            +- Project [person_id#69, person_id#417, review_count#117L]",
+          "               +- SortMergeJoin [movie_id#68], [movie_id#17], LeftOuter",
+          "                  :- Sort [movie_id#68 ASC NULLS FIRST], false, 0",
+          "                  :  +- Exchange hashpartitioning(movie_id#68, 2), ENSURE_REQUIREMENTS, [plan_id=4191]",
+          "                  :     +- Project [movie_id#68, person_id#69, person_id#417]",
+          "                  :        +- BroadcastHashJoin [movie_id#68], [movie_id#416], Inner, BuildRight, (person_id#69 < person_id#417), false",
+          "                  :           :- Project [movie_id#68, person_id#69]",
+          "                  :           :  +- BroadcastHashJoin [movie_id#68], [movie_id#76], Inner, BuildRight, false",
+          "                  :           :     :- Project [movie_id#68, person_id#69]",
+          "                  :           :     :  +- Filter (((isnotnull(role#70) AND (role#70 = actor)) AND isnotnull(movie_id#68)) AND isnotnull(person_id#69))",
+          "                  :           :     :     +- FileScan parquet [movie_id#68,person_id#69,role#70] Batched: true, DataFilters: [isnotnull(role#70), (role#70 = actor), isnotnull(movie_id#68), isnotnull(person_id#69)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/member-b-warehouse/fixture-v1/credit], PartitionFilters: [], PushedFilters: [IsNotNull(role), EqualTo(role,actor), IsNotNull(movie_id), IsNotNull(person_id)], ReadSchema: struct<movie_id:string,person_id:string,role:string>",
+          "                  :           :     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=4168]",
+          "                  :           :        +- Project [movie_id#76]",
+          "                  :           :           +- Filter ((isnotnull(genre_id#77) AND (genre_id#77 = action)) AND isnotnull(movie_id#76))",
+          "                  :           :              +- FileScan parquet [movie_id#76,genre_id#77] Batched: true, DataFilters: [isnotnull(genre_id#77), (genre_id#77 = action), isnotnull(movie_id#76)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/member-b-warehouse/fixture-v1/movie_genre], PartitionFilters: [], PushedFilters: [IsNotNull(genre_id), EqualTo(genre_id,action), IsNotNull(movie_id)], ReadSchema: struct<movie_id:string,genre_id:string>",
+          "                  :           +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=4175]",
+          "                  :              +- Project [movie_id#416, person_id#417]",
+          "                  :                 +- BroadcastHashJoin [movie_id#416], [movie_id#420], Inner, BuildRight, false",
+          "                  :                    :- Project [movie_id#416, person_id#417]",
+          "                  :                    :  +- Filter (((isnotnull(role#418) AND (role#418 = actor)) AND isnotnull(movie_id#416)) AND isnotnull(person_id#417))",
+          "                  :                    :     +- FileScan parquet [movie_id#416,person_id#417,role#418] Batched: true, DataFilters: [isnotnull(role#418), (role#418 = actor), isnotnull(movie_id#416), isnotnull(person_id#417)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/member-b-warehouse/fixture-v1/credit], PartitionFilters: [], PushedFilters: [IsNotNull(role), EqualTo(role,actor), IsNotNull(movie_id), IsNotNull(person_id)], ReadSchema: struct<movie_id:string,person_id:string,role:string>",
+          "                  :                    +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=4171]",
+          "                  :                       +- Project [movie_id#420]",
+          "                  :                          +- Filter ((isnotnull(genre_id#421) AND (genre_id#421 = action)) AND isnotnull(movie_id#420))",
+          "                  :                             +- FileScan parquet [movie_id#420,genre_id#421] Batched: true, DataFilters: [isnotnull(genre_id#421), (genre_id#421 = action), isnotnull(movie_id#420)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/member-b-warehouse/fixture-v1/movie_genre], PartitionFilters: [], PushedFilters: [IsNotNull(genre_id), EqualTo(genre_id,action), IsNotNull(movie_id)], ReadSchema: struct<movie_id:string,genre_id:string>",
+          "                  +- Sort [movie_id#17 ASC NULLS FIRST], false, 0",
+          "                     +- HashAggregate(keys=[movie_id#17], functions=[count(1)], output=[movie_id#17, review_count#117L])",
+          "                        +- Exchange hashpartitioning(movie_id#17, 2), ENSURE_REQUIREMENTS, [plan_id=4187]",
+          "                           +- HashAggregate(keys=[movie_id#17], functions=[partial_count(1)], output=[movie_id#17, count#257L])",
+          "                              +- Project [movie_id#17]",
+          "                                 +- BroadcastHashJoin [version_id#37], [version_id#16], Inner, BuildRight, false",
+          "                                    :- Project [version_id#37]",
+          "                                    :  +- BroadcastHashJoin [source_item_id#48], [source_item_id#30], Inner, BuildLeft, false",
+          "                                    :     :- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=4178]",
+          "                                    :     :  +- Filter isnotnull(source_item_id#48)",
+          "                                    :     :     +- FileScan parquet [source_item_id#48] Batched: true, DataFilters: [isnotnull(source_item_id#48)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/member-b-warehouse/fixture-v1/review], PartitionFilters: [], PushedFilters: [IsNotNull(source_item_id)], ReadSchema: struct<source_item_id:string>",
+          "                                    :     +- Filter (isnotnull(source_item_id#30) AND isnotnull(version_id#37))",
+          "                                    :        +- FileScan parquet [source_item_id#30,version_id#37] Batched: true, DataFilters: [isnotnull(source_item_id#30), isnotnull(version_id#37)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/member-b-warehouse/fixture-v1/source_item], PartitionFilters: [], PushedFilters: [IsNotNull(source_item_id), IsNotNull(version_id)], ReadSchema: struct<source_item_id:string,version_id:string>",
+          "                                    +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=4182]",
+          "                                       +- Filter (isnotnull(version_id#16) AND isnotnull(movie_id#17))",
+          "                                          +- FileScan parquet [version_id#16,movie_id#17] Batched: true, DataFilters: [isnotnull(version_id#16), isnotnull(movie_id#17)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/member-b-warehouse/fixture-v1/version], PartitionFilters: [], PushedFilters: [IsNotNull(version_id), IsNotNull(movie_id)], ReadSchema: struct<version_id:string,movie_id:string>"
+        ]
+      }
+    },
+    "materialized": {
+      "Q09": {
+        "rows": [
+          "TakeOrderedAndProject(limit=101, orderBy=[movie_id#242 ASC NULLS FIRST], output=[movie_id#242,average_score#540,review_count#244L])",
+          "+- *(1) Project [movie_id#242, (score_sum#243 / cast(review_count#244L as double)) AS average_score#540, review_count#244L]",
+          "   +- *(1) Filter ((isnotnull(score_sum#243) AND isnotnull(review_count#244L)) AND ((score_sum#243 / cast(review_count#244L as double)) > 3.0))",
+          "      +- *(1) ColumnarToRow",
+          "         +- FileScan parquet [movie_id#242,score_sum#243,review_count#244L] Batched: true, DataFilters: [isnotnull(score_sum#243), isnotnull(review_count#244L), ((score_sum#243 / cast(review_count#244L..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/member-b-warehouse/.aggregates/fixture-v1/5afe75480c4dbe431b..., PartitionFilters: [], PushedFilters: [IsNotNull(score_sum), IsNotNull(review_count)], ReadSchema: struct<movie_id:string,score_sum:double,review_count:bigint>"
+        ],
+        "coverage": [
+          "AdaptiveSparkPlan isFinalPlan=false",
+          "+- HashAggregate(keys=[], functions=[count(1)], output=[excluded_movies_without_reviews#544L])",
+          "   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=5951]",
+          "      +- HashAggregate(keys=[], functions=[partial_count(1)], output=[count#548L])",
+          "         +- Project",
+          "            +- BroadcastHashJoin [movie_id#126], [movie_id#242], LeftAnti, BuildRight, false",
+          "               :- FileScan parquet [movie_id#126] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/member-b-warehouse/fixture-v1/movie], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<movie_id:string>",
+          "               +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=5946]",
+          "                  +- Filter isnotnull(movie_id#242)",
+          "                     +- FileScan parquet [movie_id#242] Batched: true, DataFilters: [isnotnull(movie_id#242)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/member-b-warehouse/.aggregates/fixture-v1/5afe75480c4dbe431b..., PartitionFilters: [], PushedFilters: [IsNotNull(movie_id)], ReadSchema: struct<movie_id:string>"
+        ]
+      },
+      "Q14": {
+        "rows": [
+          "AdaptiveSparkPlan isFinalPlan=false",
+          "+- TakeOrderedAndProject(limit=20, orderBy=[review_count#551L DESC NULLS LAST,actor_a#549 ASC NULLS FIRST,actor_b#550 ASC NULLS FIRST], output=[actor_a#549,actor_b#550,review_count#551L])",
+          "   +- HashAggregate(keys=[person_id#195, person_id#571], functions=[sum(coalesce(review_count#244L, 0))], output=[actor_a#549, actor_b#550, review_count#551L])",
+          "      +- Exchange hashpartitioning(person_id#195, person_id#571, 2), ENSURE_REQUIREMENTS, [plan_id=6056]",
+          "         +- HashAggregate(keys=[person_id#195, person_id#571], functions=[partial_sum(coalesce(review_count#244L, 0))], output=[person_id#195, person_id#571, sum#577L])",
+          "            +- Project [person_id#195, person_id#571, review_count#244L]",
+          "               +- BroadcastHashJoin [movie_id#194], [movie_id#242], LeftOuter, BuildRight, false",
+          "                  :- Project [movie_id#194, person_id#195, person_id#571]",
+          "                  :  +- BroadcastHashJoin [movie_id#194], [movie_id#570], Inner, BuildRight, (person_id#195 < person_id#571), false",
+          "                  :     :- Project [movie_id#194, person_id#195]",
+          "                  :     :  +- BroadcastHashJoin [movie_id#194], [movie_id#202], Inner, BuildRight, false",
+          "                  :     :     :- Project [movie_id#194, person_id#195]",
+          "                  :     :     :  +- Filter (((isnotnull(role#196) AND (role#196 = actor)) AND isnotnull(movie_id#194)) AND isnotnull(person_id#195))",
+          "                  :     :     :     +- FileScan parquet [movie_id#194,person_id#195,role#196] Batched: true, DataFilters: [isnotnull(role#196), (role#196 = actor), isnotnull(movie_id#194), isnotnull(person_id#195)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/member-b-warehouse/fixture-v1/credit], PartitionFilters: [], PushedFilters: [IsNotNull(role), EqualTo(role,actor), IsNotNull(movie_id), IsNotNull(person_id)], ReadSchema: struct<movie_id:string,person_id:string,role:string>",
+          "                  :     :     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=6040]",
+          "                  :     :        +- Project [movie_id#202]",
+          "                  :     :           +- Filter ((isnotnull(genre_id#203) AND (genre_id#203 = action)) AND isnotnull(movie_id#202))",
+          "                  :     :              +- FileScan parquet [movie_id#202,genre_id#203] Batched: true, DataFilters: [isnotnull(genre_id#203), (genre_id#203 = action), isnotnull(movie_id#202)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/member-b-warehouse/fixture-v1/movie_genre], PartitionFilters: [], PushedFilters: [IsNotNull(genre_id), EqualTo(genre_id,action), IsNotNull(movie_id)], ReadSchema: struct<movie_id:string,genre_id:string>",
+          "                  :     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=6047]",
+          "                  :        +- Project [movie_id#570, person_id#571]",
+          "                  :           +- BroadcastHashJoin [movie_id#570], [movie_id#574], Inner, BuildRight, false",
+          "                  :              :- Project [movie_id#570, person_id#571]",
+          "                  :              :  +- Filter (((isnotnull(role#572) AND (role#572 = actor)) AND isnotnull(movie_id#570)) AND isnotnull(person_id#571))",
+          "                  :              :     +- FileScan parquet [movie_id#570,person_id#571,role#572] Batched: true, DataFilters: [isnotnull(role#572), (role#572 = actor), isnotnull(movie_id#570), isnotnull(person_id#571)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/member-b-warehouse/fixture-v1/credit], PartitionFilters: [], PushedFilters: [IsNotNull(role), EqualTo(role,actor), IsNotNull(movie_id), IsNotNull(person_id)], ReadSchema: struct<movie_id:string,person_id:string,role:string>",
+          "                  :              +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=6043]",
+          "                  :                 +- Project [movie_id#574]",
+          "                  :                    +- Filter ((isnotnull(genre_id#575) AND (genre_id#575 = action)) AND isnotnull(movie_id#574))",
+          "                  :                       +- FileScan parquet [movie_id#574,genre_id#575] Batched: true, DataFilters: [isnotnull(genre_id#575), (genre_id#575 = action), isnotnull(movie_id#574)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/member-b-warehouse/fixture-v1/movie_genre], PartitionFilters: [], PushedFilters: [IsNotNull(genre_id), EqualTo(genre_id,action), IsNotNull(movie_id)], ReadSchema: struct<movie_id:string,genre_id:string>",
+          "                  +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=6051]",
+          "                     +- Filter isnotnull(movie_id#242)",
+          "                        +- FileScan parquet [movie_id#242,review_count#244L] Batched: true, DataFilters: [isnotnull(movie_id#242)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/member-b-warehouse/.aggregates/fixture-v1/5afe75480c4dbe431b..., PartitionFilters: [], PushedFilters: [IsNotNull(movie_id)], ReadSchema: struct<movie_id:string,review_count:bigint>"
+        ]
+      }
+    }
+  }
+}

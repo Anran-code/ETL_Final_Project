@@ -63,6 +63,22 @@ Q01、Q16 的年份范围含起点、不含终点，查询 2020 年时传入 `ye
 
 人工快照的 20 项查询已在 Spark 3.5.5 的 `local[2]` 模式下执行，返回列、行与覆盖信息通过固定答案校验。[逐项实测回执](evidence/b03-spark-fixture-queries.json)
 
+### B04 作品评论汇总与物理计划
+
+Q09、Q10、Q14、Q15、Q16 共用同一个作品级汇总。基线在查询时连接评论、来源和发行版本，按作品计算评分总和、有效评论数及正面评论数。物化方案预先执行相同 SQL，将有有效评论的每部作品保存为一行 Snappy Parquet。两种布局通过同一适配器返回相同的列、顺序、截断状态和覆盖信息。
+
+```shell
+python -m spark.optimize --warehouse data/spark --snapshot-id fixture-v1 --master "local[2]"
+python -m spark.query --warehouse data/spark --snapshot-id fixture-v1 --query-id Q09 --layout materialized --master "local[2]"
+python -m spark.compare_layouts --warehouse data/spark --snapshot-id fixture-v1 --master "local[2]" --output data/reports/b04-fixture-layouts.json
+```
+
+新快照或汇总 SQL 变更后运行第一条命令全量重建。路径由快照 ID、源 manifest 的 SHA-256 和汇总 SQL 的 SHA-256 决定。构建先写暂存目录并回读核对作品唯一性和评论数，再原子发布；相同版本重复执行会校验并复用已有文件。查询入口默认使用 `baseline`，也可指定 `materialized`。适配器初始化时核验物化文件清单；每条查询的计时从提交 SQL 开始。
+
+样本实验针对七条原始记录生成的固定答案，先分别验证五项受影响查询，再对 Q09、Q14 各执行五轮。每轮交替两种布局的顺序，使用已预热的会话，无显式 Spark 缓存，保留操作系统文件缓存。回执保存每次耗时和执行前物理计划，包括 Q09 的覆盖率查询。Q09 基线计划扫描 review、source_item 和 version 并按作品聚合；物化计划直接扫描作品汇总。Q14 仍需连接演员与类别。目录中 13 个基线 Parquet 文件共 27,709 字节，汇总增加 1 个 1,341 字节的文件；额外空间按 Parquet 文件字节数计算。[样本耗时、构建成本和物理计划](evidence/b04-spark-fixture-layouts.json)
+
+本地样本上，Q09 的中位耗时由 494.72 毫秒降至 242.31 毫秒，Q14 由 409.92 毫秒降至 262.83 毫秒。本次预先构建并校验汇总用时 2,256.77 毫秒。正式快照应单独测量多节点上的全量构建成本、额外空间和查询时间，用实际读频率判断预先汇总能否抵消刷新成本。
+
 ## 3. 任务拆解
 
 | 编号 | 任务 | 具体动作 | 完成证据 |
