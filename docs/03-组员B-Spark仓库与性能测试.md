@@ -48,6 +48,21 @@ python -m spark.load --source data/fixture-json --warehouse data/spark --master 
 
 本地模式的 [人工样本装载回执](evidence/b02-spark-fixture-load.json) 记录 2 部作品、3 个版本、6 个来源、3 条有效评论，以及各 Parquet 文件的大小与 SHA-256。正式数据交接后，用相同入口生成正式装载回执。
 
+### B03 查询与页面接入
+
+在 B02 已发布的人工快照上，可直接运行评分查询或整套查询验收。
+
+```shell
+python -m spark.query --warehouse data/spark --snapshot-id fixture-v1 --query-id Q09 --master "local[2]"
+python -m unittest discover -s tests -p test_spark_queries.py -v
+```
+
+程序入口为 `spark.query.SparkAdapter(session, warehouse, snapshot_id)`。每个实例绑定一个不可变快照，拥有独立的临时视图，共用调用方维护的 SparkContext。可在接收请求前调用 `prepare()` 注册视图。页面调用 `execute(query_id, params, snapshot_id, limit)` 即得到统一结果。适配器遵循稳定排序，最多多取一行判断截断；计时从提交 SQL 到完整取回规定结果及覆盖信息。
+
+Q01、Q16 的年份范围含起点、不含终点，查询 2020 年时传入 `year_start=2020`、`year_end=2021`。Q04 按 UTC 解释日期，Q05 按不区分大小写的字面子串匹配标题。Q09 的默认均分阈值为严格大于 3；Q16 省略某项条件时不会按该项筛选。合作次数默认下限为 1，排名的 `top_k` 默认 100，外层返回上限 `limit` 默认 100。Q20 保留每个来源到版本的映射事件，统计来源数时按 `source_item_id` 去重。[20 项固定样例及预期列、行与覆盖信息](../tests/fixtures/integration/query_cases.json)
+
+人工快照的 20 项查询已在 Spark 3.5.5 的 `local[2]` 模式下执行，返回列、行与覆盖信息通过固定答案校验。[逐项实测回执](evidence/b03-spark-fixture-queries.json)
+
 ## 3. 任务拆解
 
 | 编号 | 任务 | 具体动作 | 完成证据 |
