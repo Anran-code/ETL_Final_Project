@@ -33,6 +33,21 @@ python -m spark.environment --master "local[2]" --output data/reports/spark-envi
 
 正式存储可采用 Parquet；评论数据可按评论年份/月分区，电影数据视体量和查询选择布局。避免将人物 ID 等高基数字段直接用作海量小分区，避免为每条记录生成小文件。
 
+### B02 快照装载
+
+在仓库根目录执行以下命令。第一步从人工数据生成冻结快照，第二步将其转换为 Snappy Parquet。
+
+```shell
+python -m etl.pipeline --input tests/fixtures/integration/snap.txt --catalog tests/fixtures/integration/catalog.json --snapshot-id fixture-v1 --output data/fixture-json
+python -m spark.load --source data/fixture-json --warehouse data/spark --master "local[2]"
+```
+
+每个已发布的快照位于 `<warehouse>/<snapshot_id>/`，包含 13 个以实体名命名的 Parquet 目录和 `receipt.json`。基线布局按实体保存，每行粒度和主键沿用 [实体契约](../contracts/entities.json)。作品上映日期存为 DATE，可空的月日保持 null；首次发现与评论时间等带时区的时间戳存为 TIMESTAMP，查询会话采用 UTC。ID 保持字符串。正式分布式环境须让 driver 和各 executor 在同一绝对路径挂载支持原子目录重命名的共享文件系统。
+
+装载使用冻结输入。driver 逐行核对字段、类型、文件 SHA-256 和行数；Spark 显式读取并写入临时目录，回读各表核对行数、唯一主键、主要外键和批次身份。整批通过后发布。再次装载同一输入时复核已发布文件的 SHA-256 与清单；同名快照若来源不同会报错。读取时先用 `spark.load.read_receipt(warehouse, snapshot_id)` 检查快照标识，再读对应实体目录。
+
+本地模式的 [人工样本装载回执](evidence/b02-spark-fixture-load.json) 记录 2 部作品、3 个版本、6 个来源、3 条有效评论，以及各 Parquet 文件的大小与 SHA-256。正式数据交接后，用相同入口生成正式装载回执。
+
 ## 3. 任务拆解
 
 | 编号 | 任务 | 具体动作 | 完成证据 |
