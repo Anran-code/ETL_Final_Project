@@ -1,0 +1,51 @@
+"""CI fails on missing Spark cases, skipped tests, or any test failure."""
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+REQUIRED = {
+    'test_spark_load.ParquetLoadTests.test_publish_empty_entities_replay_and_isolate_failure',
+    'test_spark_queries.SparkQueryTests.test_query_contract',
+    'test_spark_queries.SparkQueryTests.test_limits_threshold_and_failures',
+    'test_spark_schema.SparkInputTests.test_field_types_and_empty_entity',
+    'test_spark_summary.SummaryPublicationTests.test_incomplete_stale_and_damaged_summary_are_rejected',
+}
+
+
+def test_ids(suite):
+    for test in suite:
+        if isinstance(test, unittest.TestSuite):
+            yield from test_ids(test)
+        else:
+            yield test.id()
+
+
+def accepted(result, discovered):
+    return (result.wasSuccessful() and not result.skipped and result.testsRun > 0
+            and REQUIRED.issubset(discovered))
+
+
+def main():
+    suite = unittest.defaultTestLoader.discover(str(ROOT / 'tests'))
+    discovered = set(test_ids(suite))
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    passed = accepted(result, discovered)
+    evidence = {
+        'passed': passed, 'tests_run': result.testsRun,
+        'discovered': sorted(discovered), 'missing_required': sorted(REQUIRED - discovered),
+        'skipped': [(t.id(), reason) for t, reason in result.skipped],
+        'failures': len(result.failures), 'errors': len(result.errors),
+    }
+    destination = ROOT / 'data/ci/tests.json'
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(evidence, indent=2) + '\n', encoding='utf-8')
+    if not passed:
+        print('CI failed: tests must pass, required Spark cases must exist, and no tests may be skipped.', file=sys.stderr)
+    return 0 if passed else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
