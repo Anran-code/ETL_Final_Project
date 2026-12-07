@@ -1,4 +1,4 @@
-"""CI fails on missing Spark cases, skipped tests, or any test failure."""
+"""CI fails on missing required engine cases, skipped tests, or any test failure."""
 import json
 import sys
 import unittest
@@ -12,6 +12,13 @@ REQUIRED = {
     'test_spark_queries.SparkQueryTests.test_limits_threshold_and_failures',
     'test_spark_schema.SparkInputTests.test_field_types_and_empty_entity',
     'test_spark_summary.SummaryPublicationTests.test_incomplete_stale_and_damaged_summary_are_rejected',
+    'test_relational.RelationalTests.test_all_twenty_queries',
+    'test_relational.RelationalTests.test_bad_packages_rollback_and_leave_existing_snapshot_usable',
+    'test_relational.RelationalTests.test_empty_entities_and_self_collaboration',
+    'test_relational.RelationalTests.test_classification_counts_and_multiple_provenance_events',
+    'test_relational.RelationalTests.test_missing_precision_no_reviews_threshold_utc_and_exclusive_end',
+    'test_relational.RelationalTests.test_params_literal_search_limits_timeout_and_offline',
+    'test_relational.RelationalTests.test_replay_and_tampered_source',
 }
 
 
@@ -43,7 +50,7 @@ def main():
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(json.dumps(evidence, indent=2) + '\n', encoding='utf-8')
     if not passed:
-        print('CI failed: tests must pass, required Spark cases must exist, and no tests may be skipped.', file=sys.stderr)
+        print('CI failed: tests must pass, required engine cases must exist, and no tests may be skipped.', file=sys.stderr)
     return 0 if passed else 1
 
 
