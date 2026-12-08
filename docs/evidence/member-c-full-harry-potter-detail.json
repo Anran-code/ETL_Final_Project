@@ -1,0 +1,94 @@
+{
+  "movie_id": "tt0241527",
+  "title": "Harry Potter and the Sorcerer's Stone",
+  "evidence_ref": "metadata_sha256=8af9f02f7741a086ca1df60e17ea0277e8ef879ce3e0420f37d357b36a52fc0a;line=36670;title=Harry Potter &amp; Sorcerer's Stone [VHS];decision=unresolved;candidate_count=0;series_rule=hp-reviewed-identities-v1;imdb=tt0241527;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_sorcerers_stone;lead_source=https://www.danieljradcliffe.com/bio",
+  "snapshot_id": "snap-full-v4",
+  "sources": [
+    {
+      "version_id": "asin-edition:B00003CXI0",
+      "source_item_id": "snap:B00003CXI0",
+      "source_url": "https://www.amazon.com/dp/B00003CXI0",
+      "fetched": false,
+      "fetched_at": null,
+      "classification": "movie",
+      "decision_reason": "metadata_sha256=8af9f02f7741a086ca1df60e17ea0277e8ef879ce3e0420f37d357b36a52fc0a;line=36670;title=Harry Potter &amp; Sorcerer's Stone [VHS];decision=unresolved;candidate_count=0;series_rule=hp-reviewed-identities-v1;imdb=tt0241527;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_sorcerers_stone;lead_source=https://www.danieljradcliffe.com/bio",
+      "events": [
+        {
+          "event_id": "event:6ebe34ac3aebda5ef5dbba51",
+          "operation": "source_to_version",
+          "rule_version": "snap-imdb-v3",
+          "reason": "metadata_sha256=8af9f02f7741a086ca1df60e17ea0277e8ef879ce3e0420f37d357b36a52fc0a;line=36670;title=Harry Potter &amp; Sorcerer's Stone [VHS];decision=unresolved;candidate_count=0;series_rule=hp-reviewed-identities-v1;imdb=tt0241527;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_sorcerers_stone;lead_source=https://www.danieljradcliffe.com/bio"
+        },
+        {
+          "event_id": "event:d2d8ec5f7ff0d3cf9c9b7448",
+          "operation": "version_to_movie",
+          "rule_version": "snap-imdb-v3",
+          "reason": "metadata_sha256=8af9f02f7741a086ca1df60e17ea0277e8ef879ce3e0420f37d357b36a52fc0a;line=36670;title=Harry Potter &amp; Sorcerer's Stone [VHS];decision=unresolved;candidate_count=0;series_rule=hp-reviewed-identities-v1;imdb=tt0241527;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_sorcerers_stone;lead_source=https://www.danieljradcliffe.com/bio"
+        },
+        {
+          "event_id": "event:fff4c8db6d7c9329eeef68e0",
+          "operation": "classification",
+          "rule_version": "snap-imdb-v3",
+          "reason": "metadata_sha256=8af9f02f7741a086ca1df60e17ea0277e8ef879ce3e0420f37d357b36a52fc0a;line=36670;title=Harry Potter &amp; Sorcerer's Stone [VHS];decision=unresolved;candidate_count=0;series_rule=hp-reviewed-identities-v1;imdb=tt0241527;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_sorcerers_stone;lead_source=https://www.danieljradcliffe.com/bio"
+        }
+      ],
+      "records": [
+        {
+          "source_record_id": "snap-record:6aa0afbe347fe914a184c941",
+          "input_file_id": "4b6ee09ea4880f3fb197b1407d45dfb08a892fbb48a9e7a2d74aa0572cdcc715",
+          "record_locator": "line:7487726",
+          "final_status": "retained"
+        },
+        {
+          "source_record_id": "snap-record:9eff033b5d5cf2b686147769",
+          "input_file_id": "4b6ee09ea4880f3fb197b1407d45dfb08a892fbb48a9e7a2d74aa0572cdcc715",
+          "record_locator": "line:7487735",
+          "final_status": "retained"
+        }
+      ]
+    },
+    {
+      "version_id": "asin-edition:B00003CXI1",
+      "source_item_id": "snap:B00003CXI1",
+      "source_url": "https://www.amazon.com/dp/B00003CXI1",
+      "fetched": false,
+      "fetched_at": null,
+      "classification": "movie",
+      "decision_reason": "metadata_sha256=8af9f02f7741a086ca1df60e17ea0277e8ef879ce3e0420f37d357b36a52fc0a;line=36636;title=Harry Potter and the Sorcerer's Stone (Two-Disc Special Widescreen Edition);decision=unique_normalized_title;imdb=tt0241527;match_is_inferred=true;series_rule=hp-reviewed-identities-v1;imdb=tt0241527;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_sorcerers_stone;lead_source=https://www.danieljradcliffe.com/bio",
+      "events": [
+        {
+          "event_id": "event:51017a262bf0fbc84c10eed2",
+          "operation": "classification",
+          "rule_version": "snap-imdb-v3",
+          "reason": "metadata_sha256=8af9f02f7741a086ca1df60e17ea0277e8ef879ce3e0420f37d357b36a52fc0a;line=36636;title=Harry Potter and the Sorcerer's Stone (Two-Disc Special Widescreen Edition);decision=unique_normalized_title;imdb=tt0241527;match_is_inferred=true;series_rule=hp-reviewed-identities-v1;imdb=tt0241527;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_sorcerers_stone;lead_source=https://www.danieljradcliffe.com/bio"
+        },
+        {
+          "event_id": "event:725d75fc1609a5da56e2d78c",
+          "operation": "version_to_movie",
+          "rule_version": "snap-imdb-v3",
+          "reason": "metadata_sha256=8af9f02f7741a086ca1df60e17ea0277e8ef879ce3e0420f37d357b36a52fc0a;line=36636;title=Harry Potter and the Sorcerer's Stone (Two-Disc Special Widescreen Edition);decision=unique_normalized_title;imdb=tt0241527;match_is_inferred=true;series_rule=hp-reviewed-identities-v1;imdb=tt0241527;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_sorcerers_stone;lead_source=https://www.danieljradcliffe.com/bio"
+        },
+        {
+          "event_id": "event:8d79bfa9c5e37b48d4b07a43",
+          "operation": "source_to_version",
+          "rule_version": "snap-imdb-v3",
+          "reason": "metadata_sha256=8af9f02f7741a086ca1df60e17ea0277e8ef879ce3e0420f37d357b36a52fc0a;line=36636;title=Harry Potter and the Sorcerer's Stone (Two-Disc Special Widescreen Edition);decision=unique_normalized_title;imdb=tt0241527;match_is_inferred=true;series_rule=hp-reviewed-identities-v1;imdb=tt0241527;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_sorcerers_stone;lead_source=https://www.danieljradcliffe.com/bio"
+        }
+      ],
+      "records": [
+        {
+          "source_record_id": "snap-record:1a94f137eb5de83ce3b0e34c",
+          "input_file_id": "4b6ee09ea4880f3fb197b1407d45dfb08a892fbb48a9e7a2d74aa0572cdcc715",
+          "record_locator": "line:1282898",
+          "final_status": "retained"
+        },
+        {
+          "source_record_id": "snap-record:60ed72c21a5211246524203e",
+          "input_file_id": "4b6ee09ea4880f3fb197b1407d45dfb08a892fbb48a9e7a2d74aa0572cdcc715",
+          "record_locator": "line:1282907",
+          "final_status": "retained"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,426 @@
+{
+  "snapshot_id": "snap-full-v4",
+  "parameters": {
+    "snapshot_id": "snap-full-v4",
+    "min_movies": 2,
+    "row_limit": 21
+  },
+  "method": "one warmup each, five interleaved trials each; client elapsed; 21 rows to verify top20 truncation",
+  "results_equal": true,
+  "variants": {
+    "baseline": {
+      "cypher": "\nMATCH (a:Person {snapshot_id:$snapshot_id})-[:ACTED_IN]->(m:Movie)\nMATCH (m)<-[:ACTED_IN]-(b:Person)\nWHERE a.person_id < b.person_id\nWITH a, b, count(DISTINCT m) AS movie_count\nWHERE movie_count >= $min_movies\nRETURN a.person_id AS actor_a, b.person_id AS actor_b, movie_count\nORDER BY movie_count DESC, actor_a, actor_b\nLIMIT $row_limit",
+      "execution_ms": [
+        1965.325,
+        2144.099,
+        2096.07,
+        2429.423,
+        2295.592
+      ],
+      "plan": {
+        "root": {
+          "operatorType": "ProduceResults@neo4j",
+          "string-representation": "Cypher 5\n\nPlanner COST\n\nRuntime SLOTTED\n\nRuntime version 5.26\n\n+---------------------+----+--------------------------------------------------------------+----------------+--------------------------------------------+\n| Operator            | Id | Details                                                      | Estimated Rows | Ordered by                                 |\n+---------------------+----+--------------------------------------------------------------+----------------+--------------------------------------------+\n| +ProduceResults     |  0 | actor_a, actor_b, movie_count                                |             40 |                                            |\n| |                   +----+--------------------------------------------------------------+----------------+                                            |\n| +Top                |  1 | movie_count DESC, actor_a ASC, actor_b ASC LIMIT $row_limit  |             40 | movie_count DESC, actor_a ASC, actor_b ASC |\n| |                   +----+--------------------------------------------------------------+----------------+--------------------------------------------+\n| +Projection         |  2 | cache[a.person_id] AS actor_a, cache[b.person_id] AS actor_b |             40 |                                            |\n| |                   +----+--------------------------------------------------------------+----------------+                                            |\n| +Filter             |  3 | movie_count >= $min_movies                                   |             40 |                                            |\n| |                   +----+--------------------------------------------------------------+----------------+                                            |\n| +OrderedAggregation |  4 | a, b, count(DISTINCT m) AS movie_count                       |            134 |                                            |\n| |                   +----+--------------------------------------------------------------+----------------+                                            |\n| +Filter             |  5 | cache[a.person_id] < cache[b.person_id] AND b:Person         |          17882 |                                            |\n| |                   +----+--------------------------------------------------------------+----------------+                                            |\n| +Expand(All)        |  6 | (m)<-[anon_1:ACTED_IN]-(b)                                   |          59608 |                                            |\n| |                   +----+--------------------------------------------------------------+----------------+                                            |\n| +Filter             |  7 | m:Movie                                                      |           6900 |                                            |\n| |                   +----+--------------------------------------------------------------+----------------+                                            |\n| +Expand(All)        |  8 | (a)-[anon_0:ACTED_IN]->(m)                                   |           6900 |                                            |\n| |                   +----+--------------------------------------------------------------+----------------+                                            |\n| +CacheProperties    |  9 | cache[a.person_id]                                           |           4258 |                                            |\n| |                   +----+--------------------------------------------------------------+----------------+                                            |\n| +Filter             | 10 | a.snapshot_id = $snapshot_id                                 |           4258 |                                            |\n| |                   +----+--------------------------------------------------------------+----------------+                                            |\n| +NodeByLabelScan    | 11 | a:Person                                                     |          85157 | a ASC                                      |\n+---------------------+----+--------------------------------------------------------------+----------------+--------------------------------------------+\n\nTotal database accesses: ?\n",
+          "Id": 0,
+          "runtime-impl": "SLOTTED",
+          "planner-impl": "IDP",
+          "runtime-version": "5.26",
+          "planner-version": "5.26",
+          "EstimatedRows": 40.11760318448257,
+          "planner": "COST",
+          "Order": "movie_count DESC, actor_a ASC, actor_b ASC",
+          "runtime": "SLOTTED",
+          "Details": "actor_a, actor_b, movie_count",
+          "version": "5",
+          "identifiers": [
+            "a",
+            "movie_count",
+            "actor_b",
+            "actor_a",
+            "b"
+          ],
+          "children": [
+            {
+              "operatorType": "Top@neo4j",
+              "Details": "movie_count DESC, actor_a ASC, actor_b ASC LIMIT $row_limit",
+              "EstimatedRows": 40.11760318448257,
+              "Order": "movie_count DESC, actor_a ASC, actor_b ASC",
+              "Id": 1,
+              "identifiers": [
+                "a",
+                "movie_count",
+                "actor_b",
+                "actor_a",
+                "b"
+              ],
+              "children": [
+                {
+                  "operatorType": "Projection@neo4j",
+                  "Details": "cache[a.person_id] AS actor_a, cache[b.person_id] AS actor_b",
+                  "EstimatedRows": 40.11760318448257,
+                  "Order": "a ASC",
+                  "Id": 2,
+                  "identifiers": [
+                    "a",
+                    "movie_count",
+                    "actor_b",
+                    "actor_a",
+                    "b"
+                  ],
+                  "children": [
+                    {
+                      "operatorType": "Filter@neo4j",
+                      "Details": "movie_count >= $min_movies",
+                      "EstimatedRows": 40.11760318448257,
+                      "Order": "a ASC",
+                      "Id": 3,
+                      "identifiers": [
+                        "a",
+                        "b",
+                        "movie_count"
+                      ],
+                      "children": [
+                        {
+                          "operatorType": "OrderedAggregation@neo4j",
+                          "Details": "a, b, count(DISTINCT m) AS movie_count",
+                          "EstimatedRows": 133.72534394827522,
+                          "Order": "a ASC",
+                          "Id": 4,
+                          "identifiers": [
+                            "a",
+                            "b",
+                            "movie_count"
+                          ],
+                          "children": [
+                            {
+                              "operatorType": "Filter@neo4j",
+                              "Details": "cache[a.person_id] < cache[b.person_id] AND b:Person",
+                              "EstimatedRows": 17882.467614084508,
+                              "Order": "a ASC",
+                              "Id": 5,
+                              "identifiers": [
+                                "a",
+                                "m",
+                                "b",
+                                "anon_0",
+                                "anon_1"
+                              ],
+                              "children": [
+                                {
+                                  "operatorType": "Expand(All)@neo4j",
+                                  "Details": "(m)<-[anon_1:ACTED_IN]-(b)",
+                                  "EstimatedRows": 59608.2253802817,
+                                  "Order": "a ASC",
+                                  "Id": 6,
+                                  "identifiers": [
+                                    "a",
+                                    "m",
+                                    "b",
+                                    "anon_0",
+                                    "anon_1"
+                                  ],
+                                  "children": [
+                                    {
+                                      "operatorType": "Filter@neo4j",
+                                      "Details": "m:Movie",
+                                      "EstimatedRows": 6900.150000000001,
+                                      "Order": "a ASC",
+                                      "Id": 7,
+                                      "identifiers": [
+                                        "a",
+                                        "anon_0",
+                                        "m"
+                                      ],
+                                      "children": [
+                                        {
+                                          "operatorType": "Expand(All)@neo4j",
+                                          "Details": "(a)-[anon_0:ACTED_IN]->(m)",
+                                          "EstimatedRows": 6900.150000000001,
+                                          "Order": "a ASC",
+                                          "Id": 8,
+                                          "identifiers": [
+                                            "a",
+                                            "anon_0",
+                                            "m"
+                                          ],
+                                          "children": [
+                                            {
+                                              "operatorType": "CacheProperties@neo4j",
+                                              "Details": "cache[a.person_id]",
+                                              "EstimatedRows": 4257.85,
+                                              "Order": "a ASC",
+                                              "Id": 9,
+                                              "identifiers": [
+                                                "a"
+                                              ],
+                                              "children": [
+                                                {
+                                                  "operatorType": "Filter@neo4j",
+                                                  "Details": "a.snapshot_id = $snapshot_id",
+                                                  "EstimatedRows": 4257.85,
+                                                  "Order": "a ASC",
+                                                  "Id": 10,
+                                                  "identifiers": [
+                                                    "a"
+                                                  ],
+                                                  "children": [
+                                                    {
+                                                      "operatorType": "NodeByLabelScan@neo4j",
+                                                      "Details": "a:Person",
+                                                      "EstimatedRows": 85157.0,
+                                                      "Order": "a ASC",
+                                                      "Id": 11,
+                                                      "identifiers": [
+                                                        "a"
+                                                      ],
+                                                      "children": []
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "median_ms": 2144.099
+    },
+    "indexed": {
+      "cypher": "\nMATCH (m:Movie {snapshot_id:$snapshot_id})<-[:ACTED_IN]-(a:Person)\nMATCH (m)<-[:ACTED_IN]-(b:Person)\nWHERE a.person_id < b.person_id\nWITH a, b, count(DISTINCT m) AS movie_count\nWHERE movie_count >= $min_movies\nRETURN a.person_id AS actor_a, b.person_id AS actor_b, movie_count\nORDER BY movie_count DESC, actor_a, actor_b\nLIMIT $row_limit",
+      "execution_ms": [
+        2354.285,
+        1278.488,
+        1949.318,
+        1317.023,
+        1808.686
+      ],
+      "plan": {
+        "root": {
+          "operatorType": "ProduceResults@neo4j",
+          "string-representation": "Cypher 5\n\nPlanner COST\n\nRuntime SLOTTED\n\nRuntime version 5.26\n\n+--------------------+----+-------------------------------------------------------------------+----------------+--------------------------------------------+\n| Operator           | Id | Details                                                           | Estimated Rows | Ordered by                                 |\n+--------------------+----+-------------------------------------------------------------------+----------------+--------------------------------------------+\n| +ProduceResults    |  0 | actor_a, actor_b, movie_count                                     |             75 |                                            |\n| |                  +----+-------------------------------------------------------------------+----------------+                                            |\n| +Top               |  1 | movie_count DESC, actor_a ASC, actor_b ASC LIMIT $row_limit       |             75 | movie_count DESC, actor_a ASC, actor_b ASC |\n| |                  +----+-------------------------------------------------------------------+----------------+--------------------------------------------+\n| +Projection        |  2 | cache[a.person_id] AS actor_a, cache[b.person_id] AS actor_b      |            104 |                                            |\n| |                  +----+-------------------------------------------------------------------+----------------+--------------------------------------------+\n| +Filter            |  3 | movie_count >= $min_movies                                        |            104 |                                            |\n| |                  +----+-------------------------------------------------------------------+----------------+--------------------------------------------+\n| +EagerAggregation  |  4 | a, b, count(DISTINCT m) AS movie_count                            |            345 |                                            |\n| |                  +----+-------------------------------------------------------------------+----------------+--------------------------------------------+\n| +Filter            |  5 | cache[a.person_id] < cache[b.person_id]                           |         119149 |                                            |\n| |                  +----+-------------------------------------------------------------------+----------------+--------------------------------------------+\n| +NodeHashJoin      |  6 | m                                                                 |         397164 |                                            |\n| |\\                 +----+-------------------------------------------------------------------+----------------+--------------------------------------------+\n| | +CacheProperties |  7 | cache[b.person_id]                                                |          45975 |                                            |\n| | |                +----+-------------------------------------------------------------------+----------------+--------------------------------------------+\n| | +Filter          |  8 | b:Person                                                          |          45975 |                                            |\n| | |                +----+-------------------------------------------------------------------+----------------+--------------------------------------------+\n| | +Expand(All)     |  9 | (m)<-[anon_1:ACTED_IN]-(b)                                        |          45975 |                                            |\n| | |                +----+-------------------------------------------------------------------+----------------+--------------------------------------------+\n| | +NodeIndexSeek   | 10 | RANGE INDEX m:Movie(snapshot_id) WHERE snapshot_id = $snapshot_id |           5322 |                                            |\n| |                  +----+-------------------------------------------------------------------+----------------+--------------------------------------------+\n| +CacheProperties   | 11 | cache[a.person_id]                                                |          45975 |                                            |\n| |                  +----+-------------------------------------------------------------------+----------------+--------------------------------------------+\n| +Filter            | 12 | a:Person                                                          |          45975 |                                            |\n| |                  +----+-------------------------------------------------------------------+----------------+--------------------------------------------+\n| +Expand(All)       | 13 | (m)<-[anon_0:ACTED_IN]-(a)                                        |          45975 |                                            |\n| |                  +----+-------------------------------------------------------------------+----------------+--------------------------------------------+\n| +NodeIndexSeek     | 14 | RANGE INDEX m:Movie(snapshot_id) WHERE snapshot_id = $snapshot_id |           5322 |                                            |\n+--------------------+----+-------------------------------------------------------------------+----------------+--------------------------------------------+\n\nTotal database accesses: ?\n",
+          "Id": 0,
+          "runtime-impl": "SLOTTED",
+          "planner-impl": "IDP",
+          "runtime-version": "5.26",
+          "planner-version": "5.26",
+          "EstimatedRows": 75.0,
+          "planner": "COST",
+          "Order": "movie_count DESC, actor_a ASC, actor_b ASC",
+          "runtime": "SLOTTED",
+          "Details": "actor_a, actor_b, movie_count",
+          "version": "5",
+          "identifiers": [
+            "a",
+            "movie_count",
+            "actor_b",
+            "actor_a",
+            "b"
+          ],
+          "children": [
+            {
+              "operatorType": "Top@neo4j",
+              "Details": "movie_count DESC, actor_a ASC, actor_b ASC LIMIT $row_limit",
+              "EstimatedRows": 75.0,
+              "Order": "movie_count DESC, actor_a ASC, actor_b ASC",
+              "Id": 1,
+              "identifiers": [
+                "a",
+                "movie_count",
+                "actor_b",
+                "actor_a",
+                "b"
+              ],
+              "children": [
+                {
+                  "operatorType": "Projection@neo4j",
+                  "Details": "cache[a.person_id] AS actor_a, cache[b.person_id] AS actor_b",
+                  "EstimatedRows": 103.55402353682672,
+                  "Id": 2,
+                  "identifiers": [
+                    "a",
+                    "movie_count",
+                    "actor_b",
+                    "actor_a",
+                    "b"
+                  ],
+                  "children": [
+                    {
+                      "operatorType": "Filter@neo4j",
+                      "Details": "movie_count >= $min_movies",
+                      "EstimatedRows": 103.55402353682672,
+                      "Id": 3,
+                      "identifiers": [
+                        "a",
+                        "b",
+                        "movie_count"
+                      ],
+                      "children": [
+                        {
+                          "operatorType": "EagerAggregation@neo4j",
+                          "Details": "a, b, count(DISTINCT m) AS movie_count",
+                          "EstimatedRows": 345.18007845608906,
+                          "Id": 4,
+                          "identifiers": [
+                            "a",
+                            "b",
+                            "movie_count"
+                          ],
+                          "children": [
+                            {
+                              "operatorType": "Filter@neo4j",
+                              "Details": "cache[a.person_id] < cache[b.person_id]",
+                              "EstimatedRows": 119149.2865629518,
+                              "Id": 5,
+                              "identifiers": [
+                                "a",
+                                "m",
+                                "b",
+                                "anon_0",
+                                "anon_1"
+                              ],
+                              "children": [
+                                {
+                                  "operatorType": "NodeHashJoin@neo4j",
+                                  "Details": "m",
+                                  "EstimatedRows": 397164.2885431727,
+                                  "Id": 6,
+                                  "identifiers": [
+                                    "a",
+                                    "m",
+                                    "b",
+                                    "anon_0",
+                                    "anon_1"
+                                  ],
+                                  "children": [
+                                    {
+                                      "operatorType": "CacheProperties@neo4j",
+                                      "Details": "cache[a.person_id]",
+                                      "EstimatedRows": 45975.08394366197,
+                                      "Id": 11,
+                                      "identifiers": [
+                                        "m",
+                                        "anon_0",
+                                        "a"
+                                      ],
+                                      "children": [
+                                        {
+                                          "operatorType": "Filter@neo4j",
+                                          "Details": "a:Person",
+                                          "EstimatedRows": 45975.08394366197,
+                                          "Id": 12,
+                                          "identifiers": [
+                                            "m",
+                                            "anon_0",
+                                            "a"
+                                          ],
+                                          "children": [
+                                            {
+                                              "operatorType": "Expand(All)@neo4j",
+                                              "Details": "(m)<-[anon_0:ACTED_IN]-(a)",
+                                              "EstimatedRows": 45975.08394366197,
+                                              "Id": 13,
+                                              "identifiers": [
+                                                "m",
+                                                "anon_0",
+                                                "a"
+                                              ],
+                                              "children": [
+                                                {
+                                                  "operatorType": "NodeIndexSeek@neo4j",
+                                                  "Details": "RANGE INDEX m:Movie(snapshot_id) WHERE snapshot_id = $snapshot_id",
+                                                  "EstimatedRows": 5322.0,
+                                                  "Id": 14,
+                                                  "identifiers": [
+                                                    "m"
+                                                  ],
+                                                  "children": []
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "operatorType": "CacheProperties@neo4j",
+                                      "Details": "cache[b.person_id]",
+                                      "EstimatedRows": 45975.08394366197,
+                                      "Id": 7,
+                                      "identifiers": [
+                                        "m",
+                                        "anon_1",
+                                        "b"
+                                      ],
+                                      "children": [
+                                        {
+                                          "operatorType": "Filter@neo4j",
+                                          "Details": "b:Person",
+                                          "EstimatedRows": 45975.08394366197,
+                                          "Id": 8,
+                                          "identifiers": [
+                                            "m",
+                                            "anon_1",
+                                            "b"
+                                          ],
+                                          "children": [
+                                            {
+                                              "operatorType": "Expand(All)@neo4j",
+                                              "Details": "(m)<-[anon_1:ACTED_IN]-(b)",
+                                              "EstimatedRows": 45975.08394366197,
+                                              "Id": 9,
+                                              "identifiers": [
+                                                "m",
+                                                "anon_1",
+                                                "b"
+                                              ],
+                                              "children": [
+                                                {
+                                                  "operatorType": "NodeIndexSeek@neo4j",
+                                                  "Details": "RANGE INDEX m:Movie(snapshot_id) WHERE snapshot_id = $snapshot_id",
+                                                  "EstimatedRows": 5322.0,
+                                                  "Id": 10,
+                                                  "identifiers": [
+                                                    "m"
+                                                  ],
+                                                  "children": []
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "median_ms": 1808.686
+    }
+  }
+}

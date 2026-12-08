@@ -1,0 +1,63 @@
+{
+  "snapshot_id": "snap-full-v4",
+  "limit": 1000,
+  "cases": {
+    "Q01": {
+      "year_start": 1800,
+      "year_end": 2100
+    },
+    "Q02": {
+      "year": 2001
+    },
+    "Q03": {
+      "year": 2001
+    },
+    "Q04": {
+      "start": "1990-01-01T00:00:00Z",
+      "end": "2027-01-01T00:00:00Z",
+      "weekday": 1
+    },
+    "Q05": {
+      "title": "Harry Potter"
+    },
+    "Q06": {
+      "director_id": "nm0001060"
+    },
+    "Q07": {
+      "actor_id": "nm0705356"
+    },
+    "Q08": {
+      "actor_id": "nm0705356"
+    },
+    "Q09": {},
+    "Q10": {},
+    "Q11": {
+      "min_movies": 2
+    },
+    "Q12": {
+      "min_movies": 2
+    },
+    "Q13": {},
+    "Q14": {
+      "genre_id": "adventure"
+    },
+    "Q15": {
+      "genre_id": "adventure"
+    },
+    "Q16": {
+      "year_start": 2001,
+      "year_end": 2011,
+      "actor_id": "nm0705356"
+    },
+    "Q17": {},
+    "Q18": {
+      "series_id": "harry_potter"
+    },
+    "Q19": {
+      "series_id": "harry_potter"
+    },
+    "Q20": {
+      "movie_id": "tt0241527"
+    }
+  }
+}
