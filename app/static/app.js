@@ -233,8 +233,8 @@ async function history() {
     if (!data.passed) box.append(node("p", "该历史实验含失败或结果不一致；下表仅汇总其中成功的测量。", "error-text"));
     if (data.snapshot_id !== state.config.snapshot_id) box.append(node("p", "该历史实验与当前服务快照不同。", "error-text"));
     const table = node("table"), head = node("thead"), row = node("tr");
-    ["引擎 / 布局", "查询", "成功测量", "中位数（ms）"].forEach((t) => row.append(node("th", t))); head.append(row);
-    const body = node("tbody"); for (const sample of data.summary) { const tr = node("tr"); [sample.target, sample.query_id, sample.samples, sample.median_ms.toFixed(2)].forEach((v) => tr.append(node("td", String(v)))); body.append(tr); }
+    ["引擎 / 布局", "查询", "参数", "成功测量", "中位数（ms）"].forEach((t) => row.append(node("th", t))); head.append(row);
+    const body = node("tbody"); for (const sample of data.summary) { const tr = node("tr"); [sample.target, sample.query_id, JSON.stringify(sample.params), sample.samples, sample.median_ms.toFixed(2)].forEach((v) => tr.append(node("td", String(v)))); body.append(tr); }
     table.append(head, body); const scroll = node("div", null, "table-scroll"); scroll.append(table); box.append(scroll);
   } catch (_) { $("benchmark-history").textContent = "历史基准记录暂不可用。"; }
 }

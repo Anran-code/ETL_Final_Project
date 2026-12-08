@@ -3,6 +3,7 @@ import asyncio
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from copy import deepcopy
 from pathlib import Path
 from threading import Event
@@ -174,14 +175,45 @@ class AppTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / 'history.json'
             report = dict(passed=False, snapshot_id='old', source_manifest_sha256='a'*64, repeats=5,
+                          cases=[dict(query_id='Q09', params={'min_score': 3})],
                           cache_state='warm', started_at='2026-12-08T00:00:00Z', runs=[
                               dict(target='relational',query_id='Q09',phase='warmup',status='ok',execution_ms=999),
                               dict(target='relational',query_id='Q09',phase='measurement',status='ok',execution_ms=2),
                               dict(target='relational',query_id='Q09',phase='measurement',status='ok',execution_ms=4),
                               dict(target='relational',query_id='Q09',phase='measurement',status='error',execution_ms=None)])
+            for run in report['runs']:
+                run['case_index'] = 0
             path.write_text(json.dumps(report), encoding='utf-8')
             result = read_history(path)
             self.assertEqual(result['summary'][0]['median_ms'], 3)
             self.assertEqual(result['summary'][0]['samples'], 2)
+            self.assertEqual(result['summary'][0]['params'], {'min_score': 3})
             self.assertFalse(result['passed'])
             self.assertEqual(read_history(None)['status'], 'not_configured')
+
+    def test_historical_benchmarks_keep_parameter_cases_separate(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'history.json'
+            report = dict(passed=True, snapshot_id='fixture-a-v1', source_manifest_sha256='a'*64,
+                          repeats=5, cache_state='warm', started_at='2026-12-08T00:00:00Z',
+                          cases=[dict(query_id='Q09', params={'min_score': 3}),
+                                 dict(query_id='Q09', params={'min_score': 4})], runs=[])
+            for target, factor in [('relational', 1), ('spark', 2)]:
+                for case_index, elapsed in enumerate((10, 1000)):
+                    report['runs'].extend(dict(target=target, case_index=case_index, query_id='Q09',
+                                              phase='measurement', status='ok', execution_ms=elapsed*factor)
+                                          for _ in range(5))
+            path.write_text(json.dumps(report), encoding='utf-8')
+            expected = [dict(target=target, case_index=i, query_id='Q09', params=report['cases'][i]['params'],
+                             samples=5, median_ms=elapsed*factor)
+                        for target, factor in [('relational', 1), ('spark', 2)]
+                        for i, elapsed in enumerate((10, 1000))]
+            with patch.dict('os.environ', APP_BENCHMARK_REPORT=str(path)), self.client() as client:
+                response = client.get('/api/benchmark')
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.json()['summary'], expected)
+            for bad_index in (-1, 2, True, '0'):
+                with self.subTest(case_index=bad_index):
+                    report['runs'][0]['case_index'] = bad_index
+                    path.write_text(json.dumps(report), encoding='utf-8')
+                    self.assertEqual(read_history(path)['status'], 'unavailable')

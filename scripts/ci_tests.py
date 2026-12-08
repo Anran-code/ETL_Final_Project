@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 REQUIRED = {
+    'test_app.AppTests.test_historical_benchmarks_keep_parameter_cases_separate',
     'test_app.AppTests.test_invalid_requests_rejected_before_dispatch',
     'test_app.AppTests.test_different_snapshots_results_and_float_tolerance',
     'test_app.AppTests.test_timeout_remains_bounded_and_late_result_does_not_replace_failure',
