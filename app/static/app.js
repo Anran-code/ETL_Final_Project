@@ -13,6 +13,33 @@ function node(tag, text, className) {
 function button(text, fn, className = "button quiet") {
   const el = node("button", text, className); el.type = "button"; el.addEventListener("click", fn); return el;
 }
+function personPicker(label, input, key) {
+  const role = key === "actor_id" ? "actor" : "director";
+  const box = node("details", null, "person-picker");
+  box.append(node("summary", "按姓名查找标准 ID"));
+  const search = node("input"); search.type = "search"; search.maxLength = 100;
+  search.placeholder = role === "actor" ? "例如 Daniel Radcliffe" : "例如 Chris Columbus";
+  search.setAttribute("aria-label", role === "actor" ? "搜索演员姓名" : "搜索导演姓名");
+  const candidates = node("div", null, "person-candidates"); candidates.setAttribute("aria-live", "polite");
+  const lookup = button("查找", async () => {
+    if (search.value.trim().length < 2) { candidates.textContent = "至少输入 2 个字符"; return; }
+    lookup.disabled = true; candidates.textContent = "正在检索…";
+    try {
+      const data = await getJSON(`/api/people?${new URLSearchParams({q: search.value.trim(), role, snapshot_id: $("snapshot-id").value.trim()})}`);
+      candidates.replaceChildren();
+      for (const person of data.candidates) {
+        candidates.append(button(`${person.canonical_name} · ${person.person_id} · ${person.movie_count} 部作品`, () => {
+          input.value = person.person_id; box.open = false;
+        }, "person-candidate"));
+      }
+      if (!data.candidates.length) candidates.textContent = "当前快照中没有匹配人物";
+      if (data.truncated) candidates.append(node("p", "仅显示前 20 项，请补充姓名后继续查找。", "parameter-help"));
+    } catch (error) { candidates.textContent = error.message; }
+    finally { lookup.disabled = false; }
+  });
+  search.addEventListener("keydown", (event) => { if (event.key === "Enter") { event.preventDefault(); lookup.click(); } });
+  box.append(search, lookup, candidates); label.append(box);
+}
 async function getJSON(url, options) {
   const response = await fetch(url, options);
   const data = await response.json();
@@ -49,6 +76,7 @@ function selectQuery(query) {
   $("query-title").textContent = query.title; $("query-description").textContent = query.description;
   $("parameter-fields").replaceChildren();
   for (const [key, spec] of Object.entries(query.parameters)) {
+    const field = node("div");
     const label = node("label", spec.label); label.htmlFor = `param-${key}`;
     if (spec.required && !spec.allow_empty) label.append(node("span", "*", "required"));
     const input = node("input"); input.id = `param-${key}`; input.name = key; input.autocomplete = "off";
@@ -62,7 +90,9 @@ function selectQuery(query) {
     if (spec.type === "datetime") input.placeholder = "例如 2026-12-01（UTC）";
     label.append(input);
     if (key.endsWith("_id") && key !== "snapshot_id") label.append(node("span", "按标准 ID 筛选", "parameter-help"));
-    $("parameter-fields").append(label);
+    field.append(label);
+    if (["actor_id", "director_id"].includes(key)) personPicker(field, input, key);
+    $("parameter-fields").append(field);
   }
   $("form-error").hidden = true; $("execution-caption").textContent = "尚未执行";
   $("comparison").textContent = "执行后显示跨引擎结果核对状态。"; $("comparison").className = "notice neutral";

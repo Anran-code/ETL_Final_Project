@@ -23,6 +23,9 @@ REQUIRED = {
     'test_relational.RelationalTests.test_missing_precision_no_reviews_threshold_utc_and_exclusive_end',
     'test_relational.RelationalTests.test_params_literal_search_limits_timeout_and_offline',
     'test_relational.RelationalTests.test_replay_and_tampered_source',
+    'test_relational.RelationalTests.test_copy_and_insert_preserve_text_and_nulls',
+    'test_relational.RelationalTests.test_optimization_roundtrip_matches_all_twenty_answers',
+    'test_reference.ReferenceTests.test_independent_answers_match_twenty_hand_authored_cases',
 }
 
 

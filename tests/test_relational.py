@@ -93,6 +93,43 @@ class RelationalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "different manifest"):
             load_snapshot(self.connection, source)
 
+    def test_copy_and_insert_preserve_text_and_nulls(self):
+        from psycopg2 import sql
+        from relational.load import load_snapshot
+        from relational.runtime import schema_name
+        special = "中文\tquote'\"\\N\\.\nsecond\rline\\end"
+        for method in ("copy", "insert"):
+            with self.subTest(method=method):
+                source, sid = self.make_source()
+                self.rewrite(source, "review", lambda rows: rows[0].update(
+                    summary=special, text="", profile_name_raw=None))
+                receipt = load_snapshot(self.connection, source, method=method)
+                self.assertEqual(receipt["load_method"], method)
+                with self.connection, self.connection.cursor() as cursor:
+                    cursor.execute(sql.SQL("SELECT summary, text, profile_name_raw FROM {}.review WHERE summary=%s")
+                                   .format(sql.Identifier(schema_name(sid))), (special,))
+                    self.assertEqual(cursor.fetchone(), (special, "", None))
+
+    def test_optimization_roundtrip_matches_all_twenty_answers(self):
+        from relational.load import load_snapshot
+        from relational.optimize import configure, current_layout
+        from relational.query import RelationalAdapter
+        source, sid = self.make_source()
+        load_snapshot(self.connection, source)
+        adapter = RelationalAdapter(self.connection, sid)
+        cases = json.loads((FIXTURE / 'query_cases.json').read_text(encoding='utf-8'))
+        for layout in ('optimized', 'baseline', 'optimized'):
+            evidence = configure(self.connection, sid, layout)
+            self.assertTrue(evidence['changed'])
+            with self.connection, self.connection.cursor() as cursor:
+                self.assertEqual(current_layout(cursor, sid), layout)
+            self.assertFalse(configure(self.connection, sid, layout)['changed'])
+            for case in cases:
+                result = adapter.execute(case['query_id'], case['params'], sid)
+                self.assertEqual(result['status'], 'ok', result)
+                for key in ('columns', 'rows', 'coverage'):
+                    self.assertEqual(result[key], case[key], (layout, case['query_id'], key))
+
     def test_empty_entities_and_self_collaboration(self):
         from relational.load import load_snapshot
         from relational.query import RelationalAdapter

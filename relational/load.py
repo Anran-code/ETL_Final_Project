@@ -2,8 +2,11 @@
 import argparse
 import hashlib
 import json
+import io
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from time import perf_counter
 
 from psycopg2 import sql
 from psycopg2 import OperationalError
@@ -55,12 +58,15 @@ def validate_relations(cursor, definitions, manifest):
             raise ValueError(f"Lineage link missing {name}")
 
 
-def load_snapshot(connection, source):
+def load_snapshot(connection, source, *, method="copy", progress=None):
     """Owns a transaction; caller supplies a fresh, idle connection.
 
     A bad package never publishes a partial snapshot. Errors identify an entity
     and input line without including private review text or connection secrets.
     """
+    if method not in ("copy", "insert"):
+        raise ValueError("Unknown load method")
+    started = perf_counter()
     source = Path(source).resolve()
     manifest, manifest_hash, definitions = inspect_manifest(source)
     snapshot_id = manifest["snapshot_id"]
@@ -88,21 +94,29 @@ def load_snapshot(connection, source):
             cursor.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(schema)))
             cursor.execute(sql.SQL("SET LOCAL search_path TO {}, pg_catalog").format(sql.Identifier(schema)))
             cursor.execute(Path(__file__).with_name("schema.sql").read_text(encoding="utf-8"))
-            counts = {}
+            counts, timings = {}, {}
             for name in ORDER:
+                entity_started = perf_counter()
                 fields = list(definitions[name]["fields"])
-                statement = sql.SQL("INSERT INTO {} ({}) VALUES %s").format(
+                statement = sql.SQL("INSERT INTO {} ({}) VALUES %s" if method == "insert" else
+                                    "COPY {} ({}) FROM STDIN").format(
                     sql.Identifier(name), sql.SQL(", ").join(map(sql.Identifier, fields))).as_string(connection)
                 chunk, count = [], 0
                 for row in verified_rows(source, name, manifest, definitions):
                     chunk.append(tuple(row[field] for field in fields))
                     count += 1
-                    if len(chunk) == 1000:
-                        insert_chunk(cursor, statement, chunk, name, count)
+                    if len(chunk) == 5000:
+                        write_chunk(cursor, statement, chunk, name, count, method)
                         chunk = []
+                        if progress and count % 100000 == 0:
+                            progress(dict(entity=name, rows=count, total=manifest["counts"][name],
+                                          elapsed_s=round(perf_counter() - entity_started, 3)))
                 if chunk:
-                    insert_chunk(cursor, statement, chunk, name, count)
+                    write_chunk(cursor, statement, chunk, name, count, method)
                 counts[name] = count
+                timings[name] = round(perf_counter() - entity_started, 3)
+                if progress:
+                    progress(dict(entity=name, rows=count, total=count, elapsed_s=timings[name], complete=True))
             validate_relations(cursor, definitions, manifest)
             cursor.execute("CREATE VIEW movie_reviews AS " + MOVIE_REVIEWS)
             receipt = {
@@ -113,6 +127,8 @@ def load_snapshot(connection, source):
                 "counts": counts, "rejected_rows": 0, "primary_foreign_keys": "passed",
                 "lineage_references": "passed", "final_status_counts": manifest["final_status_counts"],
                 "publication": "atomic; reject entire snapshot on any error",
+                "load_method": method, "entity_load_seconds": timings,
+                "load_seconds_before_commit": round(perf_counter() - started, 3),
             }
             cursor.execute("INSERT INTO warehouse_receipt VALUES (%s, %s, %s)",
                            (snapshot_id, manifest_hash, json.dumps(receipt)))
@@ -124,6 +140,27 @@ def insert_chunk(cursor, statement, chunk, name, end_line):
         execute_values(cursor, statement, chunk, page_size=1000)
     except Exception:
         raise ValueError(f"{name}: database rejected input lines {end_line - len(chunk) + 1}–{end_line}") from None
+
+
+def copy_value(value):
+    """PostgreSQL/openGauss COPY text: distinguish NULL, empty text and literal \\N."""
+    if value is None:
+        return r"\N"
+    if type(value) is bool:
+        return "t" if value else "f"
+    return str(value).replace("\\", "\\\\").replace("\t", r"\t").replace("\n", r"\n").replace("\r", r"\r")
+
+
+def write_chunk(cursor, statement, chunk, name, end_line, method):
+    if method == "insert":
+        return insert_chunk(cursor, statement, chunk, name, end_line)
+    buffer = io.StringIO("".join("\t".join(map(copy_value, row)) + "\n" for row in chunk))
+    try:
+        cursor.copy_expert(statement, buffer)
+    except Exception:
+        raise ValueError(f"{name}: database rejected input lines {end_line - len(chunk) + 1}–{end_line}") from None
+    finally:
+        buffer.close()
 
 
 def verified_rows(source, name, manifest, definitions):
@@ -146,11 +183,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", required=True, type=Path)
     parser.add_argument("--receipt", type=Path)
+    parser.add_argument("--method", choices=("copy", "insert"), default="copy")
+    parser.add_argument("--progress", action="store_true", help="JSON progress on stderr; no record contents")
     args = parser.parse_args()
     connection = None
     try:
         connection = connect()
-        receipt = load_snapshot(connection, args.source)
+        progress = (lambda event: print(json.dumps(event), file=sys.stderr, flush=True)) if args.progress else None
+        receipt = load_snapshot(connection, args.source, method=args.method, progress=progress)
     except (ValueError, OperationalError, OSError) as error:
         receipt = dict(status="rejected", imported_rows=0, publication="not published",
                        error=dict(code=type(error).__name__, message=(str(error) if isinstance(error, ValueError)

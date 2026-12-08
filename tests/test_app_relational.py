@@ -30,12 +30,31 @@ class AppRelationalTests(unittest.TestCase):
         try:
             with tempfile.TemporaryDirectory() as temp:
                 source = Path(temp) / 'source'
-                build_snapshot(fixture / 'snap.txt', fixture / 'catalog.json', source, sid)
+                # Two IDs deliberately share one display name: lookup must preserve identity.
+                catalog = json.loads((fixture / 'catalog.json').read_text(encoding='utf-8'))
+                for item in catalog['sources']:
+                    for credit in item.get('credits', []):
+                        if credit['person_id'] in ('a', 'b'):
+                            credit['name'] = 'Shared Actor'
+                catalog_path = Path(temp) / 'catalog.json'
+                catalog_path.write_text(json.dumps(catalog), encoding='utf-8')
+                build_snapshot(fixture / 'snap.txt', catalog_path, source, sid)
                 receipt = load_snapshot(connection, source)
                 cases = json.loads((fixture / 'query_cases.json').read_text(encoding='utf-8'))
                 with patch.dict(os.environ, {'RELATIONAL_DSN': os.environ['RELATIONAL_TEST_DSN']}):
                     service = QueryService({'relational': RelationalEngine(sid, 30000)}, sid, dataset_kind='artificial')
                     with TestClient(create_app(service)) as client:
+                        people = client.get('/api/people', params=dict(q='Shared', role='actor', snapshot_id=sid))
+                        self.assertEqual(people.status_code, 200)
+                        candidates = people.json()
+                        self.assertEqual(candidates['source_manifest_sha256'], receipt['source_manifest_sha256'])
+                        self.assertEqual([p['person_id'] for p in candidates['candidates']], ['a', 'b'])
+                        self.assertEqual([p['movie_count'] for p in candidates['candidates']], [2, 2])
+                        self.assertFalse(candidates['truncated'])
+                        self.assertEqual(client.get('/api/people', params=dict(q='Shared', role='director')).json()['candidates'], [])
+                        self.assertEqual(client.get('/api/people', params=dict(q="Shared' OR 1=1 --")).json()['candidates'], [])
+                        self.assertEqual(client.get('/api/people', params=dict(q='x')).status_code, 400)
+                        self.assertEqual(client.get('/api/people', params=dict(q='Shared', snapshot_id='other')).status_code, 400)
                         for case in cases:
                             with self.subTest(query=case['query_id']):
                                 response = client.post('/api/query', json=dict(query_id=case['query_id'], params=case['params'], snapshot_id=sid))

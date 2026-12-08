@@ -36,6 +36,7 @@ def configured_service():
 
 def create_app(service=None):
     service = service or configured_service()
+    people_gate = asyncio.Lock()
 
     @asynccontextmanager
     async def lifespan(_):
@@ -74,6 +75,24 @@ def create_app(service=None):
     @api.get('/api/benchmark')
     async def benchmark():
         return await asyncio.to_thread(read_history, os.getenv('APP_BENCHMARK_REPORT'))
+
+    @api.get('/api/people')
+    async def people(q: str = '', role: str = 'actor', snapshot_id: str = ''):
+        from app.people import search_people
+        q = q.strip()
+        if not 2 <= len(q) <= 100 or role not in ('actor', 'director'):
+            return JSONResponse(status_code=400, content=dict(error=dict(code='INVALID_PARAMS', message='姓名请输入 2–100 个字符，角色为 actor 或 director')))
+        if (snapshot_id or service.snapshot_id) != service.snapshot_id:
+            return JSONResponse(status_code=400, content=dict(error=dict(code='SNAPSHOT_NOT_FOUND', message='姓名检索仅使用当前服务快照')))
+        if 'relational' not in service.engines:
+            return JSONResponse(status_code=503, content=dict(error=dict(code='ENGINE_NOT_CONFIGURED', message='姓名检索需要关系型仓库')))
+        if people_gate.locked():
+            return JSONResponse(status_code=503, content=dict(error=dict(code='ENGINE_BUSY', message='姓名检索正在执行，请稍后重试')))
+        async with people_gate:
+            try:
+                return await asyncio.to_thread(search_people, service.snapshot_id, q, role)
+            except Exception:
+                return JSONResponse(status_code=503, content=dict(error=dict(code='ENGINE_UNAVAILABLE', message='姓名检索暂不可用，请检查仓库是否已装载当前快照')))
 
     @api.post('/api/query')
     async def query(request: Request):
