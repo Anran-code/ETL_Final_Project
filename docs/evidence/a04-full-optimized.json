@@ -1,0 +1,2451 @@
+{
+  "run_id": "3132e32bab6d4094860ca7b14840b414",
+  "started_at": "2026-12-08T09:28:47.271604+00:00",
+  "snapshot_id": "snap-full-v4",
+  "schema_version": "v1.1",
+  "code_version": "85246c78990a4ea59e5266d44d6bde9d13b2d76c4230b10f45be8c5f5631bb14",
+  "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+  "cache_state": "persistent connection; no explicit cache flush; OS/database cache retained",
+  "limit": 100,
+  "repeats": 5,
+  "timeout_s": 120.0,
+  "passed": true,
+  "aborted": false,
+  "targets": {
+    "relational-optimized": {
+      "engine": "relational",
+      "version": "(openGauss 7.0.0-RC3 build 01b7e318) compiled at 2026-03-25 18:12:24 commit 0 last mr 9114  on x86_64-unknown-linux-gnu, compiled by g++ (GCC) 10.3.0, 64-bit",
+      "layout": "optimized",
+      "resources": {
+        "client_python": "3.10.9 (tags/v3.10.9:1dd9be6, Dec  6 2022, 20:01:21) [MSC v.1934 64 bit (AMD64)]",
+        "client_platform": "Windows-10-10.0.19045-SP0",
+        "driver": "2.9.9 (dt dec pq3 ext lo64)",
+        "database_version": "(openGauss 7.0.0-RC3 build 01b7e318) compiled at 2026-03-25 18:12:24 commit 0 last mr 9114  on x86_64-unknown-linux-gnu, compiled by g++ (GCC) 10.3.0, 64-bit",
+        "statement_timeout_ms": 120000,
+        "allocation": {
+          "docker_cpus": 8,
+          "docker_memory_bytes": 8210571264,
+          "container_memory_limit_bytes": 0,
+          "container_nano_cpus": 0,
+          "shm_bytes": 1073741824,
+          "image": "opengauss/opengauss-server@sha256:fb96626a24a0a5778f5566e361372c20567dad8f60159357a8425cb2f17d3511",
+          "host": "Windows-10-10.0.19045-SP0",
+          "disk_free_bytes": {
+            "C:/": 114349125632,
+            "D:/": 360299364352
+          },
+          "notes": [
+            "Shared local Docker Desktop; no dedicated CPU pinning; other desktop workloads may vary"
+          ]
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "query_id": "Q08",
+      "params": {
+        "actor_id": "nm0705356"
+      },
+      "answer_sha256": "eed7c47063efe90a1f3af2f233732321260ef2712a574c06f69df0bca9b17148"
+    },
+    {
+      "query_id": "Q09",
+      "params": {},
+      "answer_sha256": "c3c1fa498a7ca996489a098efb613904a3c553a33ffa483cbe204e6df2b609a5"
+    },
+    {
+      "query_id": "Q14",
+      "params": {
+        "genre_id": "adventure",
+        "top_k": 20
+      },
+      "answer_sha256": "e5f98b7977977f06eea571f67686ba231522f3f3f84323963274dbaa5595e44d"
+    },
+    {
+      "query_id": "Q16",
+      "params": {
+        "year_start": 2000,
+        "year_end": 2012,
+        "genre_id": "adventure",
+        "director_id": "nm0001060",
+        "actor_id": "nm0705356",
+        "min_score": 3
+      },
+      "answer_sha256": "c2ad5f308f1acfcc08a5845a6f54a7df8f95467a17f7ff6b9908b256ebf64ea7"
+    },
+    {
+      "query_id": "Q17",
+      "params": {},
+      "answer_sha256": "b4000a4cf27a03f27d83bda9c17637f1d57e23c803f4c225c4eac0350d9305ea"
+    },
+    {
+      "query_id": "Q20",
+      "params": {
+        "movie_id": "tt0241527"
+      },
+      "answer_sha256": "5cafecc3f2929f035e440517aae07c779ccc7f34221121557c5a0ac8ecb2b2fa"
+    }
+  ],
+  "runs": [
+    {
+      "target": "relational-optimized",
+      "case_index": 0,
+      "query_id": "Q08",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 1.9371001981198788,
+      "row_count": 1,
+      "result_sha256": "16dc67952747e412c7a66792163ef0fac75476688429c72ac9269da40a956304",
+      "error": null,
+      "elapsed_ms": 22.074999986216426
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 1,
+      "query_id": "Q09",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 14.838200062513351,
+      "row_count": 100,
+      "result_sha256": "4f1c96e1b11ed717511a342ad09fb70e7a3ab7fcfd7f5ed56af1eb7a4cf6ac1e",
+      "error": null,
+      "elapsed_ms": 25.53700003772974
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 2,
+      "query_id": "Q14",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 190.83309988491237,
+      "row_count": 20,
+      "result_sha256": "1489eeb10cc6bc2baf78878001de55f9425a1367800609fc7e7359758a4d49ee",
+      "error": null,
+      "elapsed_ms": 208.80130003206432
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 3,
+      "query_id": "Q16",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 8.695299969986081,
+      "row_count": 2,
+      "result_sha256": "e34764b6a271e592534e0fd1227f9fdeb19dd58fe22f589a1c1d6c31517f6a0a",
+      "error": null,
+      "elapsed_ms": 24.405299918726087
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 4,
+      "query_id": "Q17",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 13054.16930001229,
+      "row_count": 1,
+      "result_sha256": "06b45190dcc73b45e45014644657cbf477e7b52ab9f60429db605b527b4cffa1",
+      "error": null,
+      "elapsed_ms": 13066.902300110087
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 5,
+      "query_id": "Q20",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 13.246500166133046,
+      "row_count": 2,
+      "result_sha256": "c15312953470e3f6b4eeae8a6dd4ed669eb19201589b53bebd1254fb6d93f294",
+      "error": null,
+      "elapsed_ms": 29.751499881967902
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 0,
+      "query_id": "Q08",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 1.1607999913394451,
+      "row_count": 1,
+      "result_sha256": "16dc67952747e412c7a66792163ef0fac75476688429c72ac9269da40a956304",
+      "error": null,
+      "elapsed_ms": 17.11270003579557
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 1,
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 10.736199794337153,
+      "row_count": 100,
+      "result_sha256": "4f1c96e1b11ed717511a342ad09fb70e7a3ab7fcfd7f5ed56af1eb7a4cf6ac1e",
+      "error": null,
+      "elapsed_ms": 21.669800160452724
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 2,
+      "query_id": "Q14",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 178.4377999138087,
+      "row_count": 20,
+      "result_sha256": "1489eeb10cc6bc2baf78878001de55f9425a1367800609fc7e7359758a4d49ee",
+      "error": null,
+      "elapsed_ms": 190.6713000498712
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 3,
+      "query_id": "Q16",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 8.775199996307492,
+      "row_count": 2,
+      "result_sha256": "e34764b6a271e592534e0fd1227f9fdeb19dd58fe22f589a1c1d6c31517f6a0a",
+      "error": null,
+      "elapsed_ms": 21.14400011487305
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 4,
+      "query_id": "Q17",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 13044.258400099352,
+      "row_count": 1,
+      "result_sha256": "06b45190dcc73b45e45014644657cbf477e7b52ab9f60429db605b527b4cffa1",
+      "error": null,
+      "elapsed_ms": 13056.80079990998
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 5,
+      "query_id": "Q20",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 13.81579996086657,
+      "row_count": 2,
+      "result_sha256": "c15312953470e3f6b4eeae8a6dd4ed669eb19201589b53bebd1254fb6d93f294",
+      "error": null,
+      "elapsed_ms": 27.34000002965331
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 0,
+      "query_id": "Q08",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 1.225499901920557,
+      "row_count": 1,
+      "result_sha256": "16dc67952747e412c7a66792163ef0fac75476688429c72ac9269da40a956304",
+      "error": null,
+      "elapsed_ms": 11.073200032114983
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 1,
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 12.27049995213747,
+      "row_count": 100,
+      "result_sha256": "4f1c96e1b11ed717511a342ad09fb70e7a3ab7fcfd7f5ed56af1eb7a4cf6ac1e",
+      "error": null,
+      "elapsed_ms": 19.34410003013909
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 2,
+      "query_id": "Q14",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 191.15400011651218,
+      "row_count": 20,
+      "result_sha256": "1489eeb10cc6bc2baf78878001de55f9425a1367800609fc7e7359758a4d49ee",
+      "error": null,
+      "elapsed_ms": 202.0811999682337
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 3,
+      "query_id": "Q16",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 9.262400213629007,
+      "row_count": 2,
+      "result_sha256": "e34764b6a271e592534e0fd1227f9fdeb19dd58fe22f589a1c1d6c31517f6a0a",
+      "error": null,
+      "elapsed_ms": 22.10559998638928
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 4,
+      "query_id": "Q17",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 13878.86940012686,
+      "row_count": 1,
+      "result_sha256": "06b45190dcc73b45e45014644657cbf477e7b52ab9f60429db605b527b4cffa1",
+      "error": null,
+      "elapsed_ms": 13889.806400053203
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 5,
+      "query_id": "Q20",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 18.167899921536446,
+      "row_count": 2,
+      "result_sha256": "c15312953470e3f6b4eeae8a6dd4ed669eb19201589b53bebd1254fb6d93f294",
+      "error": null,
+      "elapsed_ms": 30.612299917265773
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 0,
+      "query_id": "Q08",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 1.4971999917179346,
+      "row_count": 1,
+      "result_sha256": "16dc67952747e412c7a66792163ef0fac75476688429c72ac9269da40a956304",
+      "error": null,
+      "elapsed_ms": 15.176899963989854
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 1,
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 12.821899959817529,
+      "row_count": 100,
+      "result_sha256": "4f1c96e1b11ed717511a342ad09fb70e7a3ab7fcfd7f5ed56af1eb7a4cf6ac1e",
+      "error": null,
+      "elapsed_ms": 22.623300086706877
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 2,
+      "query_id": "Q14",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 179.11839997395873,
+      "row_count": 20,
+      "result_sha256": "1489eeb10cc6bc2baf78878001de55f9425a1367800609fc7e7359758a4d49ee",
+      "error": null,
+      "elapsed_ms": 189.7691001649946
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 3,
+      "query_id": "Q16",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 8.10549990274012,
+      "row_count": 2,
+      "result_sha256": "e34764b6a271e592534e0fd1227f9fdeb19dd58fe22f589a1c1d6c31517f6a0a",
+      "error": null,
+      "elapsed_ms": 21.07269992120564
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 4,
+      "query_id": "Q17",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 13326.764500001445,
+      "row_count": 1,
+      "result_sha256": "06b45190dcc73b45e45014644657cbf477e7b52ab9f60429db605b527b4cffa1",
+      "error": null,
+      "elapsed_ms": 13337.816199986264
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 5,
+      "query_id": "Q20",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 17.614000011235476,
+      "row_count": 2,
+      "result_sha256": "c15312953470e3f6b4eeae8a6dd4ed669eb19201589b53bebd1254fb6d93f294",
+      "error": null,
+      "elapsed_ms": 47.23330005072057
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 0,
+      "query_id": "Q08",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 3.0845000874251127,
+      "row_count": 1,
+      "result_sha256": "16dc67952747e412c7a66792163ef0fac75476688429c72ac9269da40a956304",
+      "error": null,
+      "elapsed_ms": 24.00169987231493
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 1,
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 12.378199957311153,
+      "row_count": 100,
+      "result_sha256": "4f1c96e1b11ed717511a342ad09fb70e7a3ab7fcfd7f5ed56af1eb7a4cf6ac1e",
+      "error": null,
+      "elapsed_ms": 31.089400174096227
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 2,
+      "query_id": "Q14",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 172.62540012598038,
+      "row_count": 20,
+      "result_sha256": "1489eeb10cc6bc2baf78878001de55f9425a1367800609fc7e7359758a4d49ee",
+      "error": null,
+      "elapsed_ms": 188.7428001500666
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 3,
+      "query_id": "Q16",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 13.37760011665523,
+      "row_count": 2,
+      "result_sha256": "e34764b6a271e592534e0fd1227f9fdeb19dd58fe22f589a1c1d6c31517f6a0a",
+      "error": null,
+      "elapsed_ms": 33.040500013157725
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 4,
+      "query_id": "Q17",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 12720.789600163698,
+      "row_count": 1,
+      "result_sha256": "06b45190dcc73b45e45014644657cbf477e7b52ab9f60429db605b527b4cffa1",
+      "error": null,
+      "elapsed_ms": 12739.578500157222
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 5,
+      "query_id": "Q20",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 13.3477000053972,
+      "row_count": 2,
+      "result_sha256": "c15312953470e3f6b4eeae8a6dd4ed669eb19201589b53bebd1254fb6d93f294",
+      "error": null,
+      "elapsed_ms": 28.615899849683046
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 0,
+      "query_id": "Q08",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 1.824100036174059,
+      "row_count": 1,
+      "result_sha256": "16dc67952747e412c7a66792163ef0fac75476688429c72ac9269da40a956304",
+      "error": null,
+      "elapsed_ms": 18.206199863925576
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 1,
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 11.654699919745326,
+      "row_count": 100,
+      "result_sha256": "4f1c96e1b11ed717511a342ad09fb70e7a3ab7fcfd7f5ed56af1eb7a4cf6ac1e",
+      "error": null,
+      "elapsed_ms": 23.35139992646873
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 2,
+      "query_id": "Q14",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 183.59330017119646,
+      "row_count": 20,
+      "result_sha256": "1489eeb10cc6bc2baf78878001de55f9425a1367800609fc7e7359758a4d49ee",
+      "error": null,
+      "elapsed_ms": 198.58399988152087
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 3,
+      "query_id": "Q16",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 9.188099997118115,
+      "row_count": 2,
+      "result_sha256": "e34764b6a271e592534e0fd1227f9fdeb19dd58fe22f589a1c1d6c31517f6a0a",
+      "error": null,
+      "elapsed_ms": 24.746400071308017
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 4,
+      "query_id": "Q17",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 12623.244100017473,
+      "row_count": 1,
+      "result_sha256": "06b45190dcc73b45e45014644657cbf477e7b52ab9f60429db605b527b4cffa1",
+      "error": null,
+      "elapsed_ms": 12634.349100058898
+    },
+    {
+      "target": "relational-optimized",
+      "case_index": 5,
+      "query_id": "Q20",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 18.54639989323914,
+      "row_count": 2,
+      "result_sha256": "c15312953470e3f6b4eeae8a6dd4ed669eb19201589b53bebd1254fb6d93f294",
+      "error": null,
+      "elapsed_ms": 35.16020020470023
+    }
+  ],
+  "storage": [
+    {
+      "table": "a04_movie_review_summary",
+      "relation_bytes": 1105920,
+      "total_bytes": 1662976
+    },
+    {
+      "table": "batch",
+      "relation_bytes": 8192,
+      "total_bytes": 32768
+    },
+    {
+      "table": "credit",
+      "relation_bytes": 9445376,
+      "total_bytes": 27451392
+    },
+    {
+      "table": "genre",
+      "relation_bytes": 8192,
+      "total_bytes": 32768
+    },
+    {
+      "table": "lineage_event",
+      "relation_bytes": 1646452736,
+      "total_bytes": 2207145984
+    },
+    {
+      "table": "lineage_link",
+      "relation_bytes": 1066590208,
+      "total_bytes": 3443433472
+    },
+    {
+      "table": "movie",
+      "relation_bytes": 4661248,
+      "total_bytes": 5332992
+    },
+    {
+      "table": "movie_genre",
+      "relation_bytes": 1712128,
+      "total_bytes": 4734976
+    },
+    {
+      "table": "person",
+      "relation_bytes": 4767744,
+      "total_bytes": 8388608
+    },
+    {
+      "table": "review",
+      "relation_bytes": 400359424,
+      "total_bytes": 635207680
+    },
+    {
+      "table": "source_item",
+      "relation_bytes": 49979392,
+      "total_bytes": 66420736
+    },
+    {
+      "table": "source_record",
+      "relation_bytes": 2507988992,
+      "total_bytes": 3368083456
+    },
+    {
+      "table": "user",
+      "relation_bytes": 12476416,
+      "total_bytes": 20987904
+    },
+    {
+      "table": "version",
+      "relation_bytes": 1654784,
+      "total_bytes": 2400256
+    },
+    {
+      "table": "warehouse_layout",
+      "relation_bytes": 8192,
+      "total_bytes": 16384
+    },
+    {
+      "table": "warehouse_receipt",
+      "relation_bytes": 8192,
+      "total_bytes": 32768
+    }
+  ],
+  "estimated_plans": [
+    {
+      "query_id": "Q08",
+      "params": {
+        "actor_id": "nm0705356"
+      },
+      "plan": [
+        [
+          [
+            {
+              "Plan": {
+                "Node Type": "Limit",
+                "Startup Cost": 15.89,
+                "Total Cost": 15.9,
+                "Plan Rows": 1,
+                "Plan Width": 8,
+                "Plans": [
+                  {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Plain",
+                    "Parent Relationship": "Outer",
+                    "Startup Cost": 15.89,
+                    "Total Cost": 15.9,
+                    "Plan Rows": 1,
+                    "Plan Width": 8,
+                    "Plans": [
+                      {
+                        "Node Type": "Index Only Scan",
+                        "Parent Relationship": "Outer",
+                        "Scan Direction": "Forward",
+                        "Index Name": "a04_credit_person",
+                        "Relation Name": "credit",
+                        "Alias": "credit",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 15.88,
+                        "Plan Rows": 3,
+                        "Plan Width": 0,
+                        "Index Cond": "((person_id = 'nm0705356'::text) AND (role = 'actor'::text))"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "query_id": "Q09",
+      "params": {},
+      "plan": [
+        [
+          [
+            {
+              "Plan": {
+                "Node Type": "Limit",
+                "Startup Cost": 0.0,
+                "Total Cost": 23.45,
+                "Plan Rows": 101,
+                "Plan Width": 26,
+                "Plans": [
+                  {
+                    "Node Type": "Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Scan Direction": "Forward",
+                    "Index Name": "a04_movie_review_summary_pkey",
+                    "Relation Name": "a04_movie_review_summary",
+                    "Alias": "a04_movie_review_summary",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 1235.16,
+                    "Plan Rows": 5320,
+                    "Plan Width": 26,
+                    "Filter": "(((score_sum * 1::double precision) / (review_count)::double precision) > 3::double precision)"
+                  }
+                ]
+              }
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "query_id": "Q14",
+      "params": {
+        "genre_id": "adventure",
+        "top_k": 20
+      },
+      "plan": [
+        [
+          [
+            {
+              "Plan": {
+                "Node Type": "Limit",
+                "Startup Cost": 26789.54,
+                "Total Cost": 26789.59,
+                "Plan Rows": 20,
+                "Plan Width": 104,
+                "Plans": [
+                  {
+                    "Node Type": "Hash Join",
+                    "Parent Relationship": "InitPlan",
+                    "Subplan Name": "CTE actors",
+                    "Join Type": "Inner",
+                    "Startup Cost": 295.09,
+                    "Total Cost": 4410.45,
+                    "Plan Rows": 15397,
+                    "Plan Width": 20,
+                    "Inner Unique": false,
+                    "Hash Cond": "(c.movie_id = g.movie_id)",
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Relation Name": "credit",
+                        "Alias": "c",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 3097.6,
+                        "Plan Rows": 138207,
+                        "Plan Width": 20,
+                        "Filter": "(role = 'actor'::text)"
+                      },
+                      {
+                        "Node Type": "Hash",
+                        "Parent Relationship": "Inner",
+                        "Startup Cost": 274.54,
+                        "Total Cost": 274.54,
+                        "Plan Rows": 1644,
+                        "Plan Width": 10,
+                        "Plans": [
+                          {
+                            "Node Type": "Bitmap Heap Scan",
+                            "Parent Relationship": "Outer",
+                            "Relation Name": "movie_genre",
+                            "Alias": "g",
+                            "Startup Cost": 44.99,
+                            "Total Cost": 274.54,
+                            "Plan Rows": 1644,
+                            "Plan Width": 10,
+                            "Recheck Cond": "(genre_id = 'adventure'::text)",
+                            "Plans": [
+                              {
+                                "Node Type": "Bitmap Index Scan",
+                                "Parent Relationship": "Outer",
+                                "Index Name": "a04_genre_movie",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 44.58,
+                                "Plan Rows": 1644,
+                                "Plan Width": 0,
+                                "Index Cond": "(genre_id = 'adventure'::text)"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Sort",
+                    "Parent Relationship": "Outer",
+                    "Startup Cost": 22379.09,
+                    "Total Cost": 22479.09,
+                    "Plan Rows": 40000,
+                    "Plan Width": 104,
+                    "Sort Key": [
+                      "((sum(COALESCE(a04_movie_review_summary.review_count, 0::bigint)))::bigint) DESC",
+                      "a.person_id COLLATE \"C\"",
+                      "b.person_id COLLATE \"C\""
+                    ],
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Strategy": "Hashed",
+                        "Parent Relationship": "Outer",
+                        "Startup Cost": 20814.7,
+                        "Total Cost": 21314.7,
+                        "Plan Rows": 40000,
+                        "Plan Width": 104,
+                        "Group By Key": [
+                          "a.person_id",
+                          "b.person_id"
+                        ],
+                        "Plans": [
+                          {
+                            "Node Type": "Hash Join",
+                            "Parent Relationship": "Outer",
+                            "Join Type": "Inner",
+                            "Startup Cost": 994.52,
+                            "Total Cost": 17851.35,
+                            "Plan Rows": 395113,
+                            "Plan Width": 72,
+                            "Inner Unique": false,
+                            "Hash Cond": "(a.movie_id = b.movie_id)",
+                            "Join Filter": "(a.person_id < b.person_id)",
+                            "Plans": [
+                              {
+                                "Node Type": "Hash Join",
+                                "Parent Relationship": "Outer",
+                                "Join Type": "Left",
+                                "Startup Cost": 494.12,
+                                "Total Cost": 1013.77,
+                                "Plan Rows": 15397,
+                                "Plan Width": 72,
+                                "Inner Unique": false,
+                                "Hash Cond": "(a.movie_id = a04_movie_review_summary.movie_id)",
+                                "Plans": [
+                                  {
+                                    "Node Type": "CTE Scan",
+                                    "Parent Relationship": "Outer",
+                                    "CTE Name": "actors",
+                                    "Alias": "a",
+                                    "Startup Cost": 0.0,
+                                    "Total Cost": 307.94,
+                                    "Plan Rows": 15397,
+                                    "Plan Width": 64
+                                  },
+                                  {
+                                    "Node Type": "Hash",
+                                    "Parent Relationship": "Inner",
+                                    "Startup Cost": 294.61,
+                                    "Total Cost": 294.61,
+                                    "Plan Rows": 15961,
+                                    "Plan Width": 18,
+                                    "Plans": [
+                                      {
+                                        "Node Type": "Seq Scan",
+                                        "Parent Relationship": "Outer",
+                                        "Relation Name": "a04_movie_review_summary",
+                                        "Alias": "a04_movie_review_summary",
+                                        "Startup Cost": 0.0,
+                                        "Total Cost": 294.61,
+                                        "Plan Rows": 15961,
+                                        "Plan Width": 18
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "Node Type": "Hash",
+                                "Parent Relationship": "Inner",
+                                "Startup Cost": 307.94,
+                                "Total Cost": 307.94,
+                                "Plan Rows": 15397,
+                                "Plan Width": 64,
+                                "Plans": [
+                                  {
+                                    "Node Type": "CTE Scan",
+                                    "Parent Relationship": "Outer",
+                                    "CTE Name": "actors",
+                                    "Alias": "b",
+                                    "Startup Cost": 0.0,
+                                    "Total Cost": 307.94,
+                                    "Plan Rows": 15397,
+                                    "Plan Width": 64
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "query_id": "Q16",
+      "params": {
+        "year_start": 2000,
+        "year_end": 2012,
+        "genre_id": "adventure",
+        "director_id": "nm0001060",
+        "actor_id": "nm0705356",
+        "min_score": 3
+      },
+      "plan": [
+        [
+          [
+            {
+              "Plan": {
+                "Node Type": "Limit",
+                "Startup Cost": 0.0,
+                "Total Cost": 19.76,
+                "Plan Rows": 1,
+                "Plan Width": 45,
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Parent Relationship": "Outer",
+                    "Join Type": "Inner",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 19.76,
+                    "Plan Rows": 1,
+                    "Plan Width": 45,
+                    "Inner Unique": false,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Parent Relationship": "Outer",
+                        "Join Type": "Semi",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 19.34,
+                        "Plan Rows": 1,
+                        "Plan Width": 59,
+                        "Inner Unique": false,
+                        "Plans": [
+                          {
+                            "Node Type": "Nested Loop",
+                            "Parent Relationship": "Outer",
+                            "Join Type": "Semi",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 17.22,
+                            "Plan Rows": 1,
+                            "Plan Width": 49,
+                            "Inner Unique": false,
+                            "Plans": [
+                              {
+                                "Node Type": "Nested Loop",
+                                "Parent Relationship": "Outer",
+                                "Join Type": "Inner",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 16.56,
+                                "Plan Rows": 1,
+                                "Plan Width": 39,
+                                "Inner Unique": false,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Index Only Scan",
+                                    "Parent Relationship": "Outer",
+                                    "Scan Direction": "Forward",
+                                    "Index Name": "a04_credit_person",
+                                    "Relation Name": "credit",
+                                    "Alias": "d",
+                                    "Startup Cost": 0.0,
+                                    "Total Cost": 8.27,
+                                    "Plan Rows": 1,
+                                    "Plan Width": 10,
+                                    "Index Cond": "((person_id = 'nm0001060'::text) AND (role = 'director'::text))"
+                                  },
+                                  {
+                                    "Node Type": "Index Scan",
+                                    "Parent Relationship": "Inner",
+                                    "Scan Direction": "Forward",
+                                    "Index Name": "movie_pkey",
+                                    "Relation Name": "movie",
+                                    "Alias": "m",
+                                    "Startup Cost": 0.0,
+                                    "Total Cost": 8.28,
+                                    "Plan Rows": 1,
+                                    "Plan Width": 29,
+                                    "Index Cond": "(movie_id = d.movie_id)",
+                                    "Filter": "((release_year >= 2000) AND (release_year < 2012))"
+                                  }
+                                ]
+                              },
+                              {
+                                "Node Type": "Index Only Scan",
+                                "Parent Relationship": "Inner",
+                                "Scan Direction": "Forward",
+                                "Index Name": "a04_genre_movie",
+                                "Relation Name": "movie_genre",
+                                "Alias": "g",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 0.5,
+                                "Plan Rows": 3,
+                                "Plan Width": 10,
+                                "Index Cond": "((genre_id = 'adventure'::text) AND (movie_id = m.movie_id))"
+                              }
+                            ]
+                          },
+                          {
+                            "Node Type": "Index Only Scan",
+                            "Parent Relationship": "Inner",
+                            "Scan Direction": "Forward",
+                            "Index Name": "a04_credit_person",
+                            "Relation Name": "credit",
+                            "Alias": "a",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 1.59,
+                            "Plan Rows": 3,
+                            "Plan Width": 10,
+                            "Index Cond": "((person_id = 'nm0705356'::text) AND (role = 'actor'::text) AND (movie_id = m.movie_id))"
+                          }
+                        ]
+                      },
+                      {
+                        "Node Type": "Index Scan",
+                        "Parent Relationship": "Inner",
+                        "Scan Direction": "Forward",
+                        "Index Name": "a04_movie_review_summary_pkey",
+                        "Relation Name": "a04_movie_review_summary",
+                        "Alias": "a04_movie_review_summary",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 0.4,
+                        "Plan Rows": 1,
+                        "Plan Width": 26,
+                        "Index Cond": "(movie_id = m.movie_id)",
+                        "Filter": "(((score_sum * 1::double precision) / (review_count)::double precision) > 3::double precision)"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "query_id": "Q17",
+      "params": {},
+      "plan": [
+        [
+          [
+            {
+              "Plan": {
+                "Node Type": "Limit",
+                "Startup Cost": 663683.44,
+                "Total Cost": 663683.45,
+                "Plan Rows": 1,
+                "Plan Width": 93,
+                "Plans": [
+                  {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Plain",
+                    "Parent Relationship": "Outer",
+                    "Startup Cost": 663683.44,
+                    "Total Cost": 663683.45,
+                    "Plan Rows": 1,
+                    "Plan Width": 93,
+                    "Plans": [
+                      {
+                        "Node Type": "Hash Join",
+                        "Parent Relationship": "Outer",
+                        "Join Type": "Right",
+                        "Startup Cost": 11794.83,
+                        "Total Cost": 505631.96,
+                        "Plan Rows": 7902574,
+                        "Plan Width": 61,
+                        "Inner Unique": false,
+                        "Hash Cond": "(r.source_item_id = s.source_item_id)",
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Relation Name": "source_record",
+                            "Alias": "r",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 385176.74,
+                            "Plan Rows": 7902574,
+                            "Plan Width": 53
+                          },
+                          {
+                            "Node Type": "Hash",
+                            "Parent Relationship": "Inner",
+                            "Startup Cost": 8631.59,
+                            "Total Cost": 8631.59,
+                            "Plan Rows": 253059,
+                            "Plan Width": 24,
+                            "Plans": [
+                              {
+                                "Node Type": "Seq Scan",
+                                "Parent Relationship": "Outer",
+                                "Relation Name": "source_item",
+                                "Alias": "s",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 8631.59,
+                                "Plan Rows": 253059,
+                                "Plan Width": 24
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "query_id": "Q20",
+      "params": {
+        "movie_id": "tt0241527"
+      },
+      "plan": [
+        [
+          [
+            {
+              "Plan": {
+                "Node Type": "Limit",
+                "Startup Cost": 450.63,
+                "Total Cost": 450.63,
+                "Plan Rows": 1,
+                "Plan Width": 196,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Parent Relationship": "Outer",
+                    "Startup Cost": 450.63,
+                    "Total Cost": 450.63,
+                    "Plan Rows": 1,
+                    "Plan Width": 196,
+                    "Sort Key": [
+                      "v.version_id COLLATE \"C\"",
+                      "s.source_item_id COLLATE \"C\"",
+                      "e.event_id COLLATE \"C\""
+                    ],
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Parent Relationship": "Outer",
+                        "Join Type": "Inner",
+                        "Startup Cost": 423.91,
+                        "Total Cost": 450.62,
+                        "Plan Rows": 1,
+                        "Plan Width": 196,
+                        "Inner Unique": false,
+                        "Join Filter": "(o.event_id = e.event_id)",
+                        "Plans": [
+                          {
+                            "Node Type": "Nested Loop",
+                            "Parent Relationship": "Outer",
+                            "Join Type": "Inner",
+                            "Startup Cost": 423.91,
+                            "Total Cost": 442.57,
+                            "Plan Rows": 1,
+                            "Plan Width": 149,
+                            "Inner Unique": false,
+                            "Plans": [
+                              {
+                                "Node Type": "Nested Loop",
+                                "Parent Relationship": "Outer",
+                                "Join Type": "Inner",
+                                "Startup Cost": 423.91,
+                                "Total Cost": 434.34,
+                                "Plan Rows": 1,
+                                "Plan Width": 118,
+                                "Inner Unique": false,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Merge Join",
+                                    "Parent Relationship": "Outer",
+                                    "Join Type": "Inner",
+                                    "Startup Cost": 423.91,
+                                    "Total Cost": 426.33,
+                                    "Plan Rows": 1,
+                                    "Plan Width": 101,
+                                    "Inner Unique": false,
+                                    "Merge Cond": "(o.entity_id = v.version_id)",
+                                    "Plans": [
+                                      {
+                                        "Node Type": "Index Only Scan",
+                                        "Parent Relationship": "Outer",
+                                        "Scan Direction": "Forward",
+                                        "Index Name": "a04_lineage_entity",
+                                        "Relation Name": "lineage_link",
+                                        "Alias": "o",
+                                        "Startup Cost": 0.0,
+                                        "Total Cost": 4450.61,
+                                        "Plan Rows": 1854,
+                                        "Plan Width": 67,
+                                        "Index Cond": "((entity_type = 'version'::text) AND (direction = 'output'::text))"
+                                      },
+                                      {
+                                        "Node Type": "Sort",
+                                        "Parent Relationship": "Inner",
+                                        "Startup Cost": 423.91,
+                                        "Total Cost": 423.91,
+                                        "Plan Rows": 1,
+                                        "Plan Width": 34,
+                                        "Sort Key": [
+                                          "v.version_id COLLATE \"C\""
+                                        ],
+                                        "Plans": [
+                                          {
+                                            "Node Type": "Seq Scan",
+                                            "Parent Relationship": "Outer",
+                                            "Relation Name": "version",
+                                            "Alias": "v",
+                                            "Startup Cost": 0.0,
+                                            "Total Cost": 423.9,
+                                            "Plan Rows": 1,
+                                            "Plan Width": 34,
+                                            "Filter": "(movie_id = 'tt0241527'::text)"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "Node Type": "Index Scan",
+                                    "Parent Relationship": "Inner",
+                                    "Scan Direction": "Forward",
+                                    "Index Name": "a04_source_version",
+                                    "Relation Name": "source_item",
+                                    "Alias": "s",
+                                    "Startup Cost": 0.0,
+                                    "Total Cost": 8.0,
+                                    "Plan Rows": 1,
+                                    "Plan Width": 77,
+                                    "Index Cond": "(version_id = o.entity_id)"
+                                  }
+                                ]
+                              },
+                              {
+                                "Node Type": "Index Only Scan",
+                                "Parent Relationship": "Inner",
+                                "Scan Direction": "Forward",
+                                "Index Name": "a04_lineage_entity",
+                                "Relation Name": "lineage_link",
+                                "Alias": "i",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 8.22,
+                                "Plan Rows": 1,
+                                "Plan Width": 67,
+                                "Index Cond": "((entity_type = 'source_item'::text) AND (direction = 'input'::text) AND (entity_id = s.source_item_id) AND (event_id = o.event_id))"
+                              }
+                            ]
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Parent Relationship": "Inner",
+                            "Scan Direction": "Forward",
+                            "Index Name": "lineage_event_pkey",
+                            "Relation Name": "lineage_event",
+                            "Alias": "e",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 8.03,
+                            "Plan Rows": 1,
+                            "Plan Width": 109,
+                            "Index Cond": "(event_id = i.event_id)",
+                            "Filter": "(operation = 'source_to_version'::text)"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        ]
+      ]
+    }
+  ],
+  "measured_plans": [
+    {
+      "query_id": "Q08",
+      "params": {
+        "actor_id": "nm0705356"
+      },
+      "plan": [
+        [
+          [
+            {
+              "Plan": {
+                "Node Type": "Limit",
+                "Startup Cost": 15.89,
+                "Total Cost": 15.9,
+                "Plan Rows": 1,
+                "Plan Width": 8,
+                "Actual Startup Time": 0.04,
+                "Actual Total Time": 0.04,
+                "Actual Rows": 1,
+                "Actual Loops": 1,
+                "Plans": [
+                  {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Plain",
+                    "Parent Relationship": "Outer",
+                    "Startup Cost": 15.89,
+                    "Total Cost": 15.9,
+                    "Plan Rows": 1,
+                    "Plan Width": 8,
+                    "Actual Startup Time": 0.039,
+                    "Actual Total Time": 0.039,
+                    "Actual Rows": 1,
+                    "Actual Loops": 1,
+                    "Plans": [
+                      {
+                        "Node Type": "Index Only Scan",
+                        "Parent Relationship": "Outer",
+                        "Scan Direction": "Forward",
+                        "Index Name": "a04_credit_person",
+                        "Relation Name": "credit",
+                        "Alias": "credit",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 15.88,
+                        "Plan Rows": 3,
+                        "Plan Width": 0,
+                        "Actual Startup Time": 0.018,
+                        "Actual Total Time": 0.032,
+                        "Actual Rows": 10,
+                        "Actual Loops": 1,
+                        "Index Cond": "((person_id = 'nm0705356'::text) AND (role = 'actor'::text))",
+                        "Rows Removed by Index Recheck": 0,
+                        "Heap Fetches": 10
+                      }
+                    ]
+                  }
+                ]
+              },
+              "Triggers": [],
+              "Total Runtime": 0.127
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "query_id": "Q09",
+      "params": {},
+      "plan": [
+        [
+          [
+            {
+              "Plan": {
+                "Node Type": "Limit",
+                "Startup Cost": 0.0,
+                "Total Cost": 23.45,
+                "Plan Rows": 101,
+                "Plan Width": 26,
+                "Actual Startup Time": 0.025,
+                "Actual Total Time": 0.173,
+                "Actual Rows": 101,
+                "Actual Loops": 1,
+                "Plans": [
+                  {
+                    "Node Type": "Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Scan Direction": "Forward",
+                    "Index Name": "a04_movie_review_summary_pkey",
+                    "Relation Name": "a04_movie_review_summary",
+                    "Alias": "a04_movie_review_summary",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 1235.16,
+                    "Plan Rows": 5320,
+                    "Plan Width": 26,
+                    "Actual Startup Time": 0.024,
+                    "Actual Total Time": 0.163,
+                    "Actual Rows": 101,
+                    "Actual Loops": 1,
+                    "Filter": "(((score_sum * 1::double precision) / (review_count)::double precision) > 3::double precision)",
+                    "Rows Removed by Filter": 17
+                  }
+                ]
+              },
+              "Triggers": [],
+              "Total Runtime": 0.256
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "query_id": "Q14",
+      "params": {
+        "genre_id": "adventure",
+        "top_k": 20
+      },
+      "plan": [
+        [
+          [
+            {
+              "Plan": {
+                "Node Type": "Limit",
+                "Startup Cost": 26789.54,
+                "Total Cost": 26789.59,
+                "Plan Rows": 20,
+                "Plan Width": 104,
+                "Actual Startup Time": 256.073,
+                "Actual Total Time": 256.077,
+                "Actual Rows": 20,
+                "Actual Loops": 1,
+                "Plans": [
+                  {
+                    "Node Type": "Hash Join",
+                    "Parent Relationship": "InitPlan",
+                    "Subplan Name": "CTE actors",
+                    "Join Type": "Inner",
+                    "Startup Cost": 295.09,
+                    "Total Cost": 4410.45,
+                    "Plan Rows": 15397,
+                    "Plan Width": 20,
+                    "Actual Startup Time": 2.68,
+                    "Actual Total Time": 64.735,
+                    "Actual Rows": 16069,
+                    "Actual Loops": 1,
+                    "Inner Unique": false,
+                    "Hash Cond": "(c.movie_id = g.movie_id)",
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Relation Name": "credit",
+                        "Alias": "c",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 3097.6,
+                        "Plan Rows": 138207,
+                        "Plan Width": 20,
+                        "Actual Startup Time": 0.022,
+                        "Actual Total Time": 34.508,
+                        "Actual Rows": 137978,
+                        "Actual Loops": 1,
+                        "Filter": "(role = 'actor'::text)",
+                        "Rows Removed by Filter": 17590
+                      },
+                      {
+                        "Node Type": "Hash",
+                        "Parent Relationship": "Inner",
+                        "Startup Cost": 274.54,
+                        "Total Cost": 274.54,
+                        "Plan Rows": 1644,
+                        "Plan Width": 10,
+                        "Actual Startup Time": 2.437,
+                        "Actual Total Time": 2.437,
+                        "Actual Rows": 1658,
+                        "Actual Loops": 1,
+                        "Hash Buckets": 32768,
+                        "Original Hash Buckets": 32768,
+                        "Hash Batches": 1,
+                        "Original Hash Batches": 1,
+                        "Peak Memory Usage": 325,
+                        "Plans": [
+                          {
+                            "Node Type": "Bitmap Heap Scan",
+                            "Parent Relationship": "Outer",
+                            "Relation Name": "movie_genre",
+                            "Alias": "g",
+                            "Startup Cost": 44.99,
+                            "Total Cost": 274.54,
+                            "Plan Rows": 1644,
+                            "Plan Width": 10,
+                            "Actual Startup Time": 0.207,
+                            "Actual Total Time": 1.617,
+                            "Actual Rows": 1658,
+                            "Actual Loops": 1,
+                            "Recheck Cond": "(genre_id = 'adventure'::text)",
+                            "Rows Removed by Index Recheck": 0,
+                            "Exact Heap Blocks": 209,
+                            "Lossy Heap Blocks": 0,
+                            "Plans": [
+                              {
+                                "Node Type": "Bitmap Index Scan",
+                                "Parent Relationship": "Outer",
+                                "Index Name": "a04_genre_movie",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 44.58,
+                                "Plan Rows": 1644,
+                                "Plan Width": 0,
+                                "Actual Startup Time": 0.174,
+                                "Actual Total Time": 0.174,
+                                "Actual Rows": 1658,
+                                "Actual Loops": 1,
+                                "Index Cond": "(genre_id = 'adventure'::text)"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Sort",
+                    "Parent Relationship": "Outer",
+                    "Startup Cost": 22379.09,
+                    "Total Cost": 22479.09,
+                    "Plan Rows": 40000,
+                    "Plan Width": 104,
+                    "Actual Startup Time": 256.071,
+                    "Actual Total Time": 256.072,
+                    "Actual Rows": 20,
+                    "Actual Loops": 1,
+                    "Sort Key": [
+                      "((sum(COALESCE(a04_movie_review_summary.review_count, 0::bigint)))::bigint) DESC",
+                      "a.person_id COLLATE \"C\"",
+                      "b.person_id COLLATE \"C\""
+                    ],
+                    "Sort Method": "top-N heapsort",
+                    "Sort Space Used": 28,
+                    "Sort Space Type": "Memory",
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Strategy": "Hashed",
+                        "Parent Relationship": "Outer",
+                        "Startup Cost": 20814.7,
+                        "Total Cost": 21314.7,
+                        "Plan Rows": 40000,
+                        "Plan Width": 104,
+                        "Actual Startup Time": 196.779,
+                        "Actual Total Time": 240.288,
+                        "Actual Rows": 70393,
+                        "Actual Loops": 1,
+                        "Group By Key": [
+                          "a.person_id",
+                          "b.person_id"
+                        ],
+                        "Plans": [
+                          {
+                            "Node Type": "Hash Join",
+                            "Parent Relationship": "Outer",
+                            "Join Type": "Inner",
+                            "Startup Cost": 994.52,
+                            "Total Cost": 17851.35,
+                            "Plan Rows": 395113,
+                            "Plan Width": 72,
+                            "Actual Startup Time": 86.775,
+                            "Actual Total Time": 135.372,
+                            "Actual Rows": 71518,
+                            "Actual Loops": 1,
+                            "Inner Unique": false,
+                            "Hash Cond": "(a.movie_id = b.movie_id)",
+                            "Join Filter": "(a.person_id < b.person_id)",
+                            "Rows Removed by Join Filter": 87587,
+                            "Plans": [
+                              {
+                                "Node Type": "Hash Join",
+                                "Parent Relationship": "Outer",
+                                "Join Type": "Left",
+                                "Startup Cost": 494.12,
+                                "Total Cost": 1013.77,
+                                "Plan Rows": 15397,
+                                "Plan Width": 72,
+                                "Actual Startup Time": 7.881,
+                                "Actual Total Time": 17.435,
+                                "Actual Rows": 16069,
+                                "Actual Loops": 1,
+                                "Inner Unique": false,
+                                "Hash Cond": "(a.movie_id = a04_movie_review_summary.movie_id)",
+                                "Plans": [
+                                  {
+                                    "Node Type": "CTE Scan",
+                                    "Parent Relationship": "Outer",
+                                    "CTE Name": "actors",
+                                    "Alias": "a",
+                                    "Startup Cost": 0.0,
+                                    "Total Cost": 307.94,
+                                    "Plan Rows": 15397,
+                                    "Plan Width": 64,
+                                    "Actual Startup Time": 0.002,
+                                    "Actual Total Time": 2.671,
+                                    "Actual Rows": 16069,
+                                    "Actual Loops": 1
+                                  },
+                                  {
+                                    "Node Type": "Hash",
+                                    "Parent Relationship": "Inner",
+                                    "Startup Cost": 294.61,
+                                    "Total Cost": 294.61,
+                                    "Plan Rows": 15961,
+                                    "Plan Width": 18,
+                                    "Actual Startup Time": 7.591,
+                                    "Actual Total Time": 7.591,
+                                    "Actual Rows": 15961,
+                                    "Actual Loops": 1,
+                                    "Hash Buckets": 32768,
+                                    "Original Hash Buckets": 32768,
+                                    "Hash Batches": 1,
+                                    "Original Hash Batches": 1,
+                                    "Peak Memory Usage": 1036,
+                                    "Plans": [
+                                      {
+                                        "Node Type": "Seq Scan",
+                                        "Parent Relationship": "Outer",
+                                        "Relation Name": "a04_movie_review_summary",
+                                        "Alias": "a04_movie_review_summary",
+                                        "Startup Cost": 0.0,
+                                        "Total Cost": 294.61,
+                                        "Plan Rows": 15961,
+                                        "Plan Width": 18,
+                                        "Actual Startup Time": 0.012,
+                                        "Actual Total Time": 2.509,
+                                        "Actual Rows": 15961,
+                                        "Actual Loops": 1
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "Node Type": "Hash",
+                                "Parent Relationship": "Inner",
+                                "Startup Cost": 307.94,
+                                "Total Cost": 307.94,
+                                "Plan Rows": 15397,
+                                "Plan Width": 64,
+                                "Actual Startup Time": 78.739,
+                                "Actual Total Time": 78.739,
+                                "Actual Rows": 16069,
+                                "Actual Loops": 1,
+                                "Hash Buckets": 32768,
+                                "Original Hash Buckets": 32768,
+                                "Hash Batches": 1,
+                                "Original Hash Batches": 1,
+                                "Peak Memory Usage": 1073,
+                                "Plans": [
+                                  {
+                                    "Node Type": "CTE Scan",
+                                    "Parent Relationship": "Outer",
+                                    "CTE Name": "actors",
+                                    "Alias": "b",
+                                    "Startup Cost": 0.0,
+                                    "Total Cost": 307.94,
+                                    "Plan Rows": 15397,
+                                    "Plan Width": 64,
+                                    "Actual Startup Time": 2.686,
+                                    "Actual Total Time": 73.23,
+                                    "Actual Rows": 16069,
+                                    "Actual Loops": 1
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "Triggers": [],
+              "Total Runtime": 257.017
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "query_id": "Q16",
+      "params": {
+        "year_start": 2000,
+        "year_end": 2012,
+        "genre_id": "adventure",
+        "director_id": "nm0001060",
+        "actor_id": "nm0705356",
+        "min_score": 3
+      },
+      "plan": [
+        [
+          [
+            {
+              "Plan": {
+                "Node Type": "Limit",
+                "Startup Cost": 0.0,
+                "Total Cost": 19.76,
+                "Plan Rows": 1,
+                "Plan Width": 45,
+                "Actual Startup Time": 2.337,
+                "Actual Total Time": 2.837,
+                "Actual Rows": 2,
+                "Actual Loops": 1,
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Parent Relationship": "Outer",
+                    "Join Type": "Inner",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 19.76,
+                    "Plan Rows": 1,
+                    "Plan Width": 45,
+                    "Actual Startup Time": 2.335,
+                    "Actual Total Time": 2.835,
+                    "Actual Rows": 2,
+                    "Actual Loops": 1,
+                    "Inner Unique": false,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Parent Relationship": "Outer",
+                        "Join Type": "Semi",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 19.34,
+                        "Plan Rows": 1,
+                        "Plan Width": 59,
+                        "Actual Startup Time": 2.314,
+                        "Actual Total Time": 2.8,
+                        "Actual Rows": 2,
+                        "Actual Loops": 1,
+                        "Inner Unique": false,
+                        "Plans": [
+                          {
+                            "Node Type": "Nested Loop",
+                            "Parent Relationship": "Outer",
+                            "Join Type": "Semi",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 17.22,
+                            "Plan Rows": 1,
+                            "Plan Width": 49,
+                            "Actual Startup Time": 2.302,
+                            "Actual Total Time": 2.776,
+                            "Actual Rows": 2,
+                            "Actual Loops": 1,
+                            "Inner Unique": false,
+                            "Plans": [
+                              {
+                                "Node Type": "Nested Loop",
+                                "Parent Relationship": "Outer",
+                                "Join Type": "Inner",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 16.56,
+                                "Plan Rows": 1,
+                                "Plan Width": 39,
+                                "Actual Startup Time": 2.282,
+                                "Actual Total Time": 2.741,
+                                "Actual Rows": 2,
+                                "Actual Loops": 1,
+                                "Inner Unique": false,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Index Only Scan",
+                                    "Parent Relationship": "Outer",
+                                    "Scan Direction": "Forward",
+                                    "Index Name": "a04_credit_person",
+                                    "Relation Name": "credit",
+                                    "Alias": "d",
+                                    "Startup Cost": 0.0,
+                                    "Total Cost": 8.27,
+                                    "Plan Rows": 1,
+                                    "Plan Width": 10,
+                                    "Actual Startup Time": 0.02,
+                                    "Actual Total Time": 0.033,
+                                    "Actual Rows": 5,
+                                    "Actual Loops": 1,
+                                    "Index Cond": "((person_id = 'nm0001060'::text) AND (role = 'director'::text))",
+                                    "Rows Removed by Index Recheck": 0,
+                                    "Heap Fetches": 5
+                                  },
+                                  {
+                                    "Node Type": "Index Scan",
+                                    "Parent Relationship": "Inner",
+                                    "Scan Direction": "Forward",
+                                    "Index Name": "movie_pkey",
+                                    "Relation Name": "movie",
+                                    "Alias": "m",
+                                    "Startup Cost": 0.0,
+                                    "Total Cost": 8.28,
+                                    "Plan Rows": 1,
+                                    "Plan Width": 29,
+                                    "Actual Startup Time": 2.689,
+                                    "Actual Total Time": 2.69,
+                                    "Actual Rows": 2,
+                                    "Actual Loops": 5,
+                                    "Index Cond": "(movie_id = d.movie_id)",
+                                    "Rows Removed by Index Recheck": 0,
+                                    "Filter": "((release_year >= 2000) AND (release_year < 2012))",
+                                    "Rows Removed by Filter": 3
+                                  }
+                                ]
+                              },
+                              {
+                                "Node Type": "Index Only Scan",
+                                "Parent Relationship": "Inner",
+                                "Scan Direction": "Forward",
+                                "Index Name": "a04_genre_movie",
+                                "Relation Name": "movie_genre",
+                                "Alias": "g",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 0.5,
+                                "Plan Rows": 3,
+                                "Plan Width": 10,
+                                "Actual Startup Time": 0.023,
+                                "Actual Total Time": 0.023,
+                                "Actual Rows": 2,
+                                "Actual Loops": 2,
+                                "Index Cond": "((genre_id = 'adventure'::text) AND (movie_id = m.movie_id))",
+                                "Rows Removed by Index Recheck": 0,
+                                "Heap Fetches": 2
+                              }
+                            ]
+                          },
+                          {
+                            "Node Type": "Index Only Scan",
+                            "Parent Relationship": "Inner",
+                            "Scan Direction": "Forward",
+                            "Index Name": "a04_credit_person",
+                            "Relation Name": "credit",
+                            "Alias": "a",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 1.59,
+                            "Plan Rows": 3,
+                            "Plan Width": 10,
+                            "Actual Startup Time": 0.018,
+                            "Actual Total Time": 0.018,
+                            "Actual Rows": 2,
+                            "Actual Loops": 2,
+                            "Index Cond": "((person_id = 'nm0705356'::text) AND (role = 'actor'::text) AND (movie_id = m.movie_id))",
+                            "Rows Removed by Index Recheck": 0,
+                            "Heap Fetches": 2
+                          }
+                        ]
+                      },
+                      {
+                        "Node Type": "Index Scan",
+                        "Parent Relationship": "Inner",
+                        "Scan Direction": "Forward",
+                        "Index Name": "a04_movie_review_summary_pkey",
+                        "Relation Name": "a04_movie_review_summary",
+                        "Alias": "a04_movie_review_summary",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 0.4,
+                        "Plan Rows": 1,
+                        "Plan Width": 26,
+                        "Actual Startup Time": 0.022,
+                        "Actual Total Time": 0.022,
+                        "Actual Rows": 2,
+                        "Actual Loops": 2,
+                        "Index Cond": "(movie_id = m.movie_id)",
+                        "Rows Removed by Index Recheck": 0,
+                        "Filter": "(((score_sum * 1::double precision) / (review_count)::double precision) > 3::double precision)",
+                        "Rows Removed by Filter": 0
+                      }
+                    ]
+                  }
+                ]
+              },
+              "Triggers": [],
+              "Total Runtime": 3.032
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "query_id": "Q17",
+      "params": {},
+      "plan": [
+        [
+          [
+            {
+              "Plan": {
+                "Node Type": "Limit",
+                "Startup Cost": 663683.44,
+                "Total Cost": 663683.45,
+                "Plan Rows": 1,
+                "Plan Width": 93,
+                "Actual Startup Time": 14913.335,
+                "Actual Total Time": 14913.337,
+                "Actual Rows": 1,
+                "Actual Loops": 1,
+                "Plans": [
+                  {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Plain",
+                    "Parent Relationship": "Outer",
+                    "Startup Cost": 663683.44,
+                    "Total Cost": 663683.45,
+                    "Plan Rows": 1,
+                    "Plan Width": 93,
+                    "Actual Startup Time": 14913.332,
+                    "Actual Total Time": 14913.332,
+                    "Actual Rows": 1,
+                    "Actual Loops": 1,
+                    "Plans": [
+                      {
+                        "Node Type": "Hash Join",
+                        "Parent Relationship": "Outer",
+                        "Join Type": "Right",
+                        "Startup Cost": 11794.83,
+                        "Total Cost": 505631.96,
+                        "Plan Rows": 7902574,
+                        "Plan Width": 61,
+                        "Actual Startup Time": 162.31,
+                        "Actual Total Time": 6257.384,
+                        "Actual Rows": 7911684,
+                        "Actual Loops": 1,
+                        "Inner Unique": false,
+                        "Hash Cond": "(r.source_item_id = s.source_item_id)",
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Parent Relationship": "Outer",
+                            "Relation Name": "source_record",
+                            "Alias": "r",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 385176.74,
+                            "Plan Rows": 7902574,
+                            "Plan Width": 53,
+                            "Actual Startup Time": 0.086,
+                            "Actual Total Time": 3064.204,
+                            "Actual Rows": 7911684,
+                            "Actual Loops": 1
+                          },
+                          {
+                            "Node Type": "Hash",
+                            "Parent Relationship": "Inner",
+                            "Startup Cost": 8631.59,
+                            "Total Cost": 8631.59,
+                            "Plan Rows": 253059,
+                            "Plan Width": 24,
+                            "Actual Startup Time": 161.157,
+                            "Actual Total Time": 161.157,
+                            "Actual Rows": 253059,
+                            "Actual Loops": 1,
+                            "Hash Buckets": 262144,
+                            "Original Hash Buckets": 262144,
+                            "Hash Batches": 1,
+                            "Original Hash Batches": 1,
+                            "Peak Memory Usage": 15899,
+                            "Plans": [
+                              {
+                                "Node Type": "Seq Scan",
+                                "Parent Relationship": "Outer",
+                                "Relation Name": "source_item",
+                                "Alias": "s",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 8631.59,
+                                "Plan Rows": 253059,
+                                "Plan Width": 24,
+                                "Actual Startup Time": 0.009,
+                                "Actual Total Time": 55.884,
+                                "Actual Rows": 253059,
+                                "Actual Loops": 1
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "Triggers": [],
+              "Total Runtime": 14957.37
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "query_id": "Q20",
+      "params": {
+        "movie_id": "tt0241527"
+      },
+      "plan": [
+        [
+          [
+            {
+              "Plan": {
+                "Node Type": "Limit",
+                "Startup Cost": 450.63,
+                "Total Cost": 450.63,
+                "Plan Rows": 1,
+                "Plan Width": 196,
+                "Actual Startup Time": 8.276,
+                "Actual Total Time": 8.277,
+                "Actual Rows": 2,
+                "Actual Loops": 1,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Parent Relationship": "Outer",
+                    "Startup Cost": 450.63,
+                    "Total Cost": 450.63,
+                    "Plan Rows": 1,
+                    "Plan Width": 196,
+                    "Actual Startup Time": 8.274,
+                    "Actual Total Time": 8.274,
+                    "Actual Rows": 2,
+                    "Actual Loops": 1,
+                    "Sort Key": [
+                      "v.version_id COLLATE \"C\"",
+                      "s.source_item_id COLLATE \"C\"",
+                      "e.event_id COLLATE \"C\""
+                    ],
+                    "Sort Method": "quicksort",
+                    "Sort Space Used": 27,
+                    "Sort Space Type": "Memory",
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Parent Relationship": "Outer",
+                        "Join Type": "Inner",
+                        "Startup Cost": 423.91,
+                        "Total Cost": 450.62,
+                        "Plan Rows": 1,
+                        "Plan Width": 196,
+                        "Actual Startup Time": 8.229,
+                        "Actual Total Time": 8.26,
+                        "Actual Rows": 2,
+                        "Actual Loops": 1,
+                        "Inner Unique": false,
+                        "Join Filter": "(o.event_id = e.event_id)",
+                        "Rows Removed by Join Filter": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Nested Loop",
+                            "Parent Relationship": "Outer",
+                            "Join Type": "Inner",
+                            "Startup Cost": 423.91,
+                            "Total Cost": 442.57,
+                            "Plan Rows": 1,
+                            "Plan Width": 149,
+                            "Actual Startup Time": 8.205,
+                            "Actual Total Time": 8.225,
+                            "Actual Rows": 2,
+                            "Actual Loops": 1,
+                            "Inner Unique": false,
+                            "Plans": [
+                              {
+                                "Node Type": "Nested Loop",
+                                "Parent Relationship": "Outer",
+                                "Join Type": "Inner",
+                                "Startup Cost": 423.91,
+                                "Total Cost": 434.34,
+                                "Plan Rows": 1,
+                                "Plan Width": 118,
+                                "Actual Startup Time": 8.188,
+                                "Actual Total Time": 8.199,
+                                "Actual Rows": 2,
+                                "Actual Loops": 1,
+                                "Inner Unique": false,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Merge Join",
+                                    "Parent Relationship": "Outer",
+                                    "Join Type": "Inner",
+                                    "Startup Cost": 423.91,
+                                    "Total Cost": 426.33,
+                                    "Plan Rows": 1,
+                                    "Plan Width": 101,
+                                    "Actual Startup Time": 8.165,
+                                    "Actual Total Time": 8.172,
+                                    "Actual Rows": 2,
+                                    "Actual Loops": 1,
+                                    "Inner Unique": false,
+                                    "Merge Cond": "(o.entity_id = v.version_id)",
+                                    "Plans": [
+                                      {
+                                        "Node Type": "Index Only Scan",
+                                        "Parent Relationship": "Outer",
+                                        "Scan Direction": "Forward",
+                                        "Index Name": "a04_lineage_entity",
+                                        "Relation Name": "lineage_link",
+                                        "Alias": "o",
+                                        "Startup Cost": 0.0,
+                                        "Total Cost": 4450.61,
+                                        "Plan Rows": 1854,
+                                        "Plan Width": 67,
+                                        "Actual Startup Time": 0.035,
+                                        "Actual Total Time": 3.241,
+                                        "Actual Rows": 5785,
+                                        "Actual Loops": 1,
+                                        "Index Cond": "((entity_type = 'version'::text) AND (direction = 'output'::text))",
+                                        "Rows Removed by Index Recheck": 0,
+                                        "Heap Fetches": 5785
+                                      },
+                                      {
+                                        "Node Type": "Sort",
+                                        "Parent Relationship": "Inner",
+                                        "Startup Cost": 423.91,
+                                        "Total Cost": 423.91,
+                                        "Plan Rows": 1,
+                                        "Plan Width": 34,
+                                        "Actual Startup Time": 4.298,
+                                        "Actual Total Time": 4.299,
+                                        "Actual Rows": 2,
+                                        "Actual Loops": 1,
+                                        "Sort Key": [
+                                          "v.version_id COLLATE \"C\""
+                                        ],
+                                        "Sort Method": "quicksort",
+                                        "Sort Space Used": 25,
+                                        "Sort Space Type": "Memory",
+                                        "Plans": [
+                                          {
+                                            "Node Type": "Seq Scan",
+                                            "Parent Relationship": "Outer",
+                                            "Relation Name": "version",
+                                            "Alias": "v",
+                                            "Startup Cost": 0.0,
+                                            "Total Cost": 423.9,
+                                            "Plan Rows": 1,
+                                            "Plan Width": 34,
+                                            "Actual Startup Time": 1.589,
+                                            "Actual Total Time": 4.283,
+                                            "Actual Rows": 2,
+                                            "Actual Loops": 1,
+                                            "Filter": "(movie_id = 'tt0241527'::text)",
+                                            "Rows Removed by Filter": 17750
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "Node Type": "Index Scan",
+                                    "Parent Relationship": "Inner",
+                                    "Scan Direction": "Forward",
+                                    "Index Name": "a04_source_version",
+                                    "Relation Name": "source_item",
+                                    "Alias": "s",
+                                    "Startup Cost": 0.0,
+                                    "Total Cost": 8.0,
+                                    "Plan Rows": 1,
+                                    "Plan Width": 77,
+                                    "Actual Startup Time": 0.015,
+                                    "Actual Total Time": 0.015,
+                                    "Actual Rows": 2,
+                                    "Actual Loops": 2,
+                                    "Index Cond": "(version_id = o.entity_id)",
+                                    "Rows Removed by Index Recheck": 0
+                                  }
+                                ]
+                              },
+                              {
+                                "Node Type": "Index Only Scan",
+                                "Parent Relationship": "Inner",
+                                "Scan Direction": "Forward",
+                                "Index Name": "a04_lineage_entity",
+                                "Relation Name": "lineage_link",
+                                "Alias": "i",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 8.22,
+                                "Plan Rows": 1,
+                                "Plan Width": 67,
+                                "Actual Startup Time": 0.02,
+                                "Actual Total Time": 0.02,
+                                "Actual Rows": 2,
+                                "Actual Loops": 2,
+                                "Index Cond": "((entity_type = 'source_item'::text) AND (direction = 'input'::text) AND (entity_id = s.source_item_id) AND (event_id = o.event_id))",
+                                "Rows Removed by Index Recheck": 0,
+                                "Heap Fetches": 2
+                              }
+                            ]
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Parent Relationship": "Inner",
+                            "Scan Direction": "Forward",
+                            "Index Name": "lineage_event_pkey",
+                            "Relation Name": "lineage_event",
+                            "Alias": "e",
+                            "Startup Cost": 0.0,
+                            "Total Cost": 8.03,
+                            "Plan Rows": 1,
+                            "Plan Width": 109,
+                            "Actual Startup Time": 0.028,
+                            "Actual Total Time": 0.03,
+                            "Actual Rows": 2,
+                            "Actual Loops": 2,
+                            "Index Cond": "(event_id = i.event_id)",
+                            "Rows Removed by Index Recheck": 0,
+                            "Filter": "(operation = 'source_to_version'::text)",
+                            "Rows Removed by Filter": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "Triggers": [],
+              "Total Runtime": 8.57
+            }
+          ]
+        ]
+      ]
+    }
+  ],
+  "code_sha256": {
+    "relational/__init__.py": "b788b6139db0d9d9bc3ce93654d621fe20aae33a33de3685037363d0b7208f85",
+    "relational/acceptance.py": "5417f530e3b4993099bf77c9b4b8c5244aecbf91addc94bd915041fd21c5220b",
+    "relational/benchmark.py": "a51a72993e1449293db6d8ed8016095e08e2031908cfdd4c674a7ecbd97f7ed3",
+    "relational/environment.py": "dbfe4c2cd3dacbcfddf6d5fb979281305e71a12d5ae28a56f099e96229954fcd",
+    "relational/load.py": "f20131c96e783966df545f2f9e26bce124c88882a9f79edc76ab4c0c936b5dcd",
+    "relational/optimize.py": "6c736051051861a4005d826657674639f364ce7cc7af1aaf764f1177ab21faf8",
+    "relational/params.py": "036903d5b8f9f1757decbd3b2ead204e3226efffff08b976bc437772179833b4",
+    "relational/query.py": "9878c180ba800f3666a1c5c6500df63decaf3df29c12820ca7e52b1c353a5338",
+    "relational/query_sql.py": "9e7726c8bd99a4b5753888912ef52836a110099d132f3ed3ce8d940c6090c8cf",
+    "relational/runtime.py": "75bdb01807d844c4d2c9a779831cee3e228eb186e27ec9fb0901c7238401ed0f",
+    "relational/source.py": "b21f8bd2b4dca83027f500e7f669e7cc0fe7cc8902859286e24ed735f3c29c56",
+    "relational/verify.py": "ff0ccfdd010afb9df2ab754c9aa191fe695977a8b9f683f33335ec9082875a33",
+    "contracts/__init__.py": "ccd90c3e38497fb35bfc9b868b38b891a05dc24be24e41738152ba8adfa47778",
+    "contracts/entities.json": "a74408b026561451ab3c42839004a7e60a159a7cef225f7d14c725dc2fcae732",
+    "contracts/harry_potter.json": "20f2862a1b34cad471c8bc3293e8f2b63fc189fbdac06faf1ff0d8e092c7b38b",
+    "contracts/queries.json": "46c40e9be3592eaf438e17fcf57feb29de72f7fdfe6fdd33cca69559b2c413af",
+    "contracts/queries.py": "c391428a40085c2e8998fd82f7ea6674e2217e40f9fb968396a37d4e93376be2",
+    "contracts/query-result.schema.json": "c4bca1b28c8b6e0a4d197f48fb95d1542e201454eaec6a2483c5d72a81bb2ada",
+    "contracts/verified_enrichment.json": "777a03800d83d38cb28ae6cba1af72244e7a670b424f7c0832af666416632957"
+  },
+  "dataset_kind": "snapshot",
+  "reference_receipt": {
+    "snapshot_id": "snap-full-v4",
+    "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+    "generator_sha256": "5ce34847d0524c8dd1c8d8c6a028e0deeecce298913a2094d666539b8248c092",
+    "answer_sha256": "e541dd5e1e1f7ccd8b2b9c6d63da3d5515328edd1a5eb9ecb5e6270e9a708221",
+    "verified_files": {
+      "movie": {
+        "rows": 15961,
+        "sha256": "6e2c4d63908844d38340ebc3d4c31e5a3b7ad01b0b5b1b71f8a2e6c5ec5e81f0"
+      },
+      "version": {
+        "rows": 17752,
+        "sha256": "68b1a439e1ab7f0516b659c38d0e8e6dd93010ad805485c7994408c9a2f9794b"
+      },
+      "source_item": {
+        "rows": 253059,
+        "sha256": "a8e09631aa7494cda11b0355f6ace8c508874d77ab22bb866084d67109c60205"
+      },
+      "credit": {
+        "rows": 155568,
+        "sha256": "8138506dd0ad9e3f8e9836148426954d91718f03fa7c8969de5549611246ca20"
+      },
+      "movie_genre": {
+        "rows": 34388,
+        "sha256": "0385f503ba9d53383abc5fcdec301dafa85bc3078416c7cde31662b187901ac5"
+      },
+      "review": {
+        "rows": 466228,
+        "sha256": "74813126bdcc244ff8c2a25957a1a43fdfffcf9fc2f7c7af6172bee976fdff57"
+      },
+      "source_record": {
+        "rows": 7911684,
+        "sha256": "223b720c58bb8883d4f890b4f2f1c17e17f7b979c186316cdb95c8755f983e72"
+      },
+      "lineage_event": {
+        "rows": 8666475,
+        "sha256": "9b2f254fddd8dd4f354f3fcfd4d7bcbb37109d805e7c7efe1e363efd1b2640d5"
+      },
+      "lineage_link": {
+        "rows": 9168207,
+        "sha256": "f38b64c88e6700b08ac50a14a8c432030cf4eb2ddb308e85bfcd9b11828d3f49"
+      }
+    },
+    "method": "Independent Python JSONL aggregation; no SQL or query adapter",
+    "generated_at": "2026-12-08T08:47:02.292916+00:00",
+    "elapsed_s": 202.01275789993815,
+    "cases": [
+      {
+        "query_id": "Q01",
+        "params": {},
+        "rows": 100,
+        "coverage": {
+          "excluded_unknown_year": 0
+        }
+      },
+      {
+        "query_id": "Q02",
+        "params": {},
+        "rows": 8,
+        "coverage": {
+          "excluded_insufficient_date_precision": 15953
+        }
+      },
+      {
+        "query_id": "Q03",
+        "params": {},
+        "rows": 8,
+        "coverage": {
+          "excluded_insufficient_date_precision": 15953
+        }
+      },
+      {
+        "query_id": "Q04",
+        "params": {},
+        "rows": 1,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q05",
+        "params": {
+          "title": "Harry Potter"
+        },
+        "rows": 8,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q06",
+        "params": {
+          "director_id": "nm0001060"
+        },
+        "rows": 1,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q07",
+        "params": {
+          "actor_id": "nm0705356"
+        },
+        "rows": 1,
+        "coverage": {
+          "unknown_lead_status": 2
+        }
+      },
+      {
+        "query_id": "Q08",
+        "params": {
+          "actor_id": "nm0705356"
+        },
+        "rows": 1,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q09",
+        "params": {},
+        "rows": 12789,
+        "coverage": {
+          "excluded_movies_without_reviews": 0
+        }
+      },
+      {
+        "query_id": "Q10",
+        "params": {},
+        "rows": 14482,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q11",
+        "params": {
+          "min_movies": 2,
+          "top_k": 20
+        },
+        "rows": 20,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q12",
+        "params": {
+          "min_movies": 2,
+          "top_k": 20
+        },
+        "rows": 20,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q13",
+        "params": {},
+        "rows": 25,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q14",
+        "params": {
+          "genre_id": "adventure",
+          "top_k": 20
+        },
+        "rows": 20,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q15",
+        "params": {
+          "genre_id": "adventure",
+          "top_k": 20
+        },
+        "rows": 20,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q16",
+        "params": {
+          "year_start": 2000,
+          "year_end": 2012,
+          "genre_id": "adventure",
+          "director_id": "nm0001060",
+          "actor_id": "nm0705356",
+          "min_score": 3
+        },
+        "rows": 2,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q17",
+        "params": {},
+        "rows": 1,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q18",
+        "params": {
+          "series_id": "harry_potter"
+        },
+        "rows": 8,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q19",
+        "params": {
+          "series_id": "harry_potter"
+        },
+        "rows": 8,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q20",
+        "params": {
+          "movie_id": "tt0241527"
+        },
+        "rows": 2,
+        "coverage": {}
+      }
+    ]
+  },
+  "notes": [
+    "Layout is checked against warehouse_layout before measurements.",
+    "Estimated plans contain no measured time; measured_plans, when requested, execute after the timed suite.",
+    "Plans use the same return limit as the adapter; coverage execution remains part of adapter timing."
+  ]
+}

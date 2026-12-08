@@ -1,0 +1,2484 @@
+{
+  "checked_at": "2026-12-08T09:46:36.179494+00:00",
+  "dataset_kind": "artificial",
+  "snapshot_id": "fixture-a-v1",
+  "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+  "spark_receipt": {
+    "snapshot_id": "fixture-a-v1",
+    "schema_version": "v1.1",
+    "rule_version": "snap-imdb-v3",
+    "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+    "loaded_at": "2026-12-08T09:46:16.388828+00:00",
+    "spark_version": "3.5.5",
+    "format": "parquet",
+    "compression": "snappy",
+    "counts": {
+      "movie": 2,
+      "version": 3,
+      "source_item": 6,
+      "person": 4,
+      "credit": 7,
+      "genre": 2,
+      "movie_genre": 3,
+      "user": 3,
+      "review": 3,
+      "source_record": 7,
+      "lineage_event": 23,
+      "lineage_link": 33,
+      "batch": 1
+    },
+    "rejected_rows": 0,
+    "files": [
+      {
+        "path": "batch/part-00000-10aa99a8-08b9-4c35-8618-7c37938ebd68-c000.snappy.parquet",
+        "bytes": 2313,
+        "sha256": "0baee0a89cbff4869526b57a13fae711673f5c6fad28ba6f2b493ec28b28ee3d"
+      },
+      {
+        "path": "credit/part-00000-d5632250-cf34-4958-9315-5d7a196d0e77-c000.snappy.parquet",
+        "bytes": 1267,
+        "sha256": "50c7c8a4614869fb084e85a38a1bcbac14680c1c2ddb7c36cf389abd1b2fb021"
+      },
+      {
+        "path": "genre/part-00000-7c2372e0-a59a-47d7-9770-5dd79e570a6b-c000.snappy.parquet",
+        "bytes": 766,
+        "sha256": "08c7b91858cca495103460a4001cc88ae9d31afc99891301966972df51215110"
+      },
+      {
+        "path": "lineage_event/part-00000-7ad5e69e-1c7d-4f53-844a-9edfcf406215-c000.snappy.parquet",
+        "bytes": 3098,
+        "sha256": "38ff8dea4f778284ea41ce432496c15e4c6cce346702d53f5af186b34609e2a6"
+      },
+      {
+        "path": "lineage_link/part-00000-90473eb5-5841-4ccf-be1c-f383a311709c-c000.snappy.parquet",
+        "bytes": 2465,
+        "sha256": "7ec2eca518ce29e74c195345ac4df2b6dcac65db507268b50659439e6f0f3474"
+      },
+      {
+        "path": "movie/part-00000-35048691-0a00-4a8a-974f-f508a1bcd6a7-c000.snappy.parquet",
+        "bytes": 2700,
+        "sha256": "eecff645d6fa5f04ab820600474c740aedbe76368a409bc3dec15d9ff57d1b1b"
+      },
+      {
+        "path": "movie_genre/part-00000-6eace1e7-9f6a-4d8b-8ece-1d06b61cc701-c000.snappy.parquet",
+        "bytes": 800,
+        "sha256": "8b664e50b7d81c6fb1f00b01db326f3e9ed1e5d9164438086f9416e8658a27d0"
+      },
+      {
+        "path": "person/part-00000-3832b23d-8e15-48b8-aedd-cb799cd1992f-c000.snappy.parquet",
+        "bytes": 723,
+        "sha256": "d80bb7440844ba24c4846ddb81ea586b993a10c7b58a5f3319411bf7b0d486dc"
+      },
+      {
+        "path": "review/part-00000-f4c670d3-edfb-4b76-810d-c385a16615bd-c000.snappy.parquet",
+        "bytes": 3899,
+        "sha256": "0e87169f62c734d4d9cdc24aa3d8df8a7e4c142b22eb02e1f4cd68bfcd145a67"
+      },
+      {
+        "path": "source_item/part-00000-69b159b4-9e87-40c1-9d89-fb4fb9c2e619-c000.snappy.parquet",
+        "bytes": 2924,
+        "sha256": "443fb41b518b8cf503dcde066b21512ea23f0340c75276eac635786060f439a3"
+      },
+      {
+        "path": "source_record/part-00000-bccadbc9-be7c-4234-ab63-e06dfca66968-c000.snappy.parquet",
+        "bytes": 4292,
+        "sha256": "d6daf0b762ab86d7c36b7637df68166f0478a87302fd31ed476cc1e595abd43b"
+      },
+      {
+        "path": "user/part-00000-4e0f3837-7267-41b4-89b2-8e00fcbbc897-c000.snappy.parquet",
+        "bytes": 713,
+        "sha256": "ebb6f88adcb565f8e12f0425fcfca40701662f54c5181ef1d0622f1aea2475e4"
+      },
+      {
+        "path": "version/part-00000-18fffa0f-8f3e-48d4-8875-94f4514d8450-c000.snappy.parquet",
+        "bytes": 1790,
+        "sha256": "8a3187966928bfc95aab9f4dfab779ca32c0295980c197716baad6a89e55d190"
+      }
+    ]
+  },
+  "python": "3.10.12 (main, Feb  4 2025, 14:57:36) [GCC 11.4.0]",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "spark_config": {
+    "shuffle_partitions": "2",
+    "default_parallelism": 2,
+    "master": "local[2]"
+  },
+  "java": "openjdk version \"17.0.15\" 2025-04-15\nOpenJDK Runtime Environment Temurin-17.0.15+6 (build 17.0.15+6)\nOpenJDK 64-Bit Server VM Temurin-17.0.15+6 (build 17.0.15+6, mixed mode, sharing)",
+  "cases": [
+    {
+      "query_id": "Q01",
+      "passed": true,
+      "checks": [
+        {
+          "status": "ok",
+          "execution_ms": 4.0979280001920415,
+          "row_count": 1,
+          "result_sha256": "4be5a347bf03d31a3fe3a4bd68fe6e49e064db645a67d4e0df6eec90cba0755e",
+          "error": null
+        },
+        {
+          "status": "ok",
+          "execution_ms": 793.1726970000454,
+          "row_count": 1,
+          "result_sha256": "4be5a347bf03d31a3fe3a4bd68fe6e49e064db645a67d4e0df6eec90cba0755e",
+          "error": null
+        }
+      ],
+      "response": {
+        "query_id": "Q01",
+        "snapshot_id": "fixture-a-v1",
+        "params": {
+          "year_start": 2020,
+          "year_end": 2021
+        },
+        "limit": 100,
+        "dataset_kind": "artificial",
+        "results": [
+          {
+            "engine": "relational",
+            "query_id": "Q01",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "release_year",
+              "movie_count"
+            ],
+            "rows": [
+              [
+                2020,
+                2
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "execution_ms": 4.0979280001920415,
+            "coverage": {
+              "excluded_unknown_year": 0
+            },
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "spark",
+            "query_id": "Q01",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "release_year",
+              "movie_count"
+            ],
+            "rows": [
+              [
+                2020,
+                2
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "execution_ms": 793.1726970000454,
+            "coverage": {
+              "excluded_unknown_year": 0
+            },
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "graph",
+            "query_id": "Q01",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": null,
+            "status": "error",
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "execution_ms": null,
+            "coverage": {},
+            "source_manifest_sha256": null,
+            "error": {
+              "code": "ENGINE_NOT_CONFIGURED",
+              "message": "引擎尚未配置"
+            }
+          }
+        ],
+        "comparison": {
+          "status": "match_partial",
+          "message": "2 个成功引擎的返回结果一致；其他引擎尚未成功",
+          "details": []
+        }
+      }
+    },
+    {
+      "query_id": "Q02",
+      "passed": true,
+      "checks": [
+        {
+          "status": "ok",
+          "execution_ms": 7.168574000388617,
+          "row_count": 2,
+          "result_sha256": "42dc4fee39509d69a616b740de8d3cabb6accf6a966bbe18484751e29e6c61c5",
+          "error": null
+        },
+        {
+          "status": "ok",
+          "execution_ms": 1098.877968999659,
+          "row_count": 2,
+          "result_sha256": "42dc4fee39509d69a616b740de8d3cabb6accf6a966bbe18484751e29e6c61c5",
+          "error": null
+        }
+      ],
+      "response": {
+        "query_id": "Q02",
+        "snapshot_id": "fixture-a-v1",
+        "params": {
+          "year": 2020
+        },
+        "limit": 100,
+        "dataset_kind": "artificial",
+        "results": [
+          {
+            "engine": "relational",
+            "query_id": "Q02",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "release_year",
+              "release_month",
+              "movie_count"
+            ],
+            "rows": [
+              [
+                2020,
+                1,
+                1
+              ],
+              [
+                2020,
+                4,
+                1
+              ]
+            ],
+            "row_count": 2,
+            "truncated": false,
+            "execution_ms": 7.168574000388617,
+            "coverage": {
+              "excluded_insufficient_date_precision": 0
+            },
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "spark",
+            "query_id": "Q02",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "release_year",
+              "release_month",
+              "movie_count"
+            ],
+            "rows": [
+              [
+                2020,
+                1,
+                1
+              ],
+              [
+                2020,
+                4,
+                1
+              ]
+            ],
+            "row_count": 2,
+            "truncated": false,
+            "execution_ms": 1098.877968999659,
+            "coverage": {
+              "excluded_insufficient_date_precision": 0
+            },
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "graph",
+            "query_id": "Q02",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": null,
+            "status": "error",
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "execution_ms": null,
+            "coverage": {},
+            "source_manifest_sha256": null,
+            "error": {
+              "code": "ENGINE_NOT_CONFIGURED",
+              "message": "引擎尚未配置"
+            }
+          }
+        ],
+        "comparison": {
+          "status": "match_partial",
+          "message": "2 个成功引擎的返回结果一致；其他引擎尚未成功",
+          "details": []
+        }
+      }
+    },
+    {
+      "query_id": "Q03",
+      "passed": true,
+      "checks": [
+        {
+          "status": "ok",
+          "execution_ms": 5.497539999851142,
+          "row_count": 2,
+          "result_sha256": "775edd129f17e3829ad3e1105717bc08e6a28d5b5db40bebc3214e449fd784ee",
+          "error": null
+        },
+        {
+          "status": "ok",
+          "execution_ms": 739.6546109994233,
+          "row_count": 2,
+          "result_sha256": "775edd129f17e3829ad3e1105717bc08e6a28d5b5db40bebc3214e449fd784ee",
+          "error": null
+        }
+      ],
+      "response": {
+        "query_id": "Q03",
+        "snapshot_id": "fixture-a-v1",
+        "params": {
+          "year": 2020
+        },
+        "limit": 100,
+        "dataset_kind": "artificial",
+        "results": [
+          {
+            "engine": "relational",
+            "query_id": "Q03",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "release_year",
+              "quarter",
+              "movie_count"
+            ],
+            "rows": [
+              [
+                2020,
+                1,
+                1
+              ],
+              [
+                2020,
+                2,
+                1
+              ]
+            ],
+            "row_count": 2,
+            "truncated": false,
+            "execution_ms": 5.497539999851142,
+            "coverage": {
+              "excluded_insufficient_date_precision": 0
+            },
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "spark",
+            "query_id": "Q03",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "release_year",
+              "quarter",
+              "movie_count"
+            ],
+            "rows": [
+              [
+                2020,
+                1,
+                1
+              ],
+              [
+                2020,
+                2,
+                1
+              ]
+            ],
+            "row_count": 2,
+            "truncated": false,
+            "execution_ms": 739.6546109994233,
+            "coverage": {
+              "excluded_insufficient_date_precision": 0
+            },
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "graph",
+            "query_id": "Q03",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": null,
+            "status": "error",
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "execution_ms": null,
+            "coverage": {},
+            "source_manifest_sha256": null,
+            "error": {
+              "code": "ENGINE_NOT_CONFIGURED",
+              "message": "引擎尚未配置"
+            }
+          }
+        ],
+        "comparison": {
+          "status": "match_partial",
+          "message": "2 个成功引擎的返回结果一致；其他引擎尚未成功",
+          "details": []
+        }
+      }
+    },
+    {
+      "query_id": "Q04",
+      "passed": true,
+      "checks": [
+        {
+          "status": "ok",
+          "execution_ms": 6.222775000424008,
+          "row_count": 1,
+          "result_sha256": "a2e9c31bf71d6cff52dd4be1d7aadf7511d2f6aa8295e097adeb4a91d4d8eb2b",
+          "error": null
+        },
+        {
+          "status": "ok",
+          "execution_ms": 631.3890390001689,
+          "row_count": 1,
+          "result_sha256": "a2e9c31bf71d6cff52dd4be1d7aadf7511d2f6aa8295e097adeb4a91d4d8eb2b",
+          "error": null
+        }
+      ],
+      "response": {
+        "query_id": "Q04",
+        "snapshot_id": "fixture-a-v1",
+        "params": {
+          "start": "2026-12-01T00:00:00+00:00",
+          "end": "2026-12-03T00:00:00+00:00",
+          "weekday": 2
+        },
+        "limit": 100,
+        "dataset_kind": "artificial",
+        "results": [
+          {
+            "engine": "relational",
+            "query_id": "Q04",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "weekday",
+              "movie_count"
+            ],
+            "rows": [
+              [
+                2,
+                1
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "execution_ms": 6.222775000424008,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "spark",
+            "query_id": "Q04",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "weekday",
+              "movie_count"
+            ],
+            "rows": [
+              [
+                2,
+                1
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "execution_ms": 631.3890390001689,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "graph",
+            "query_id": "Q04",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": null,
+            "status": "error",
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "execution_ms": null,
+            "coverage": {},
+            "source_manifest_sha256": null,
+            "error": {
+              "code": "ENGINE_NOT_CONFIGURED",
+              "message": "引擎尚未配置"
+            }
+          }
+        ],
+        "comparison": {
+          "status": "match_partial",
+          "message": "2 个成功引擎的返回结果一致；其他引擎尚未成功",
+          "details": []
+        }
+      }
+    },
+    {
+      "query_id": "Q05",
+      "passed": true,
+      "checks": [
+        {
+          "status": "ok",
+          "execution_ms": 9.13274399954389,
+          "row_count": 2,
+          "result_sha256": "09bb17d91a25ab7cb7e85c3c27826a7aef064dc48b4a58b05f8afa3f96e47e1d",
+          "error": null
+        },
+        {
+          "status": "ok",
+          "execution_ms": 989.8316569997405,
+          "row_count": 2,
+          "result_sha256": "09bb17d91a25ab7cb7e85c3c27826a7aef064dc48b4a58b05f8afa3f96e47e1d",
+          "error": null
+        }
+      ],
+      "response": {
+        "query_id": "Q05",
+        "snapshot_id": "fixture-a-v1",
+        "params": {
+          "title": "示例电影"
+        },
+        "limit": 100,
+        "dataset_kind": "artificial",
+        "results": [
+          {
+            "engine": "relational",
+            "query_id": "Q05",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "movie_id",
+              "title",
+              "version_count"
+            ],
+            "rows": [
+              [
+                "m1",
+                "示例电影甲",
+                2
+              ],
+              [
+                "m2",
+                "示例电影乙",
+                1
+              ]
+            ],
+            "row_count": 2,
+            "truncated": false,
+            "execution_ms": 9.13274399954389,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "spark",
+            "query_id": "Q05",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "movie_id",
+              "title",
+              "version_count"
+            ],
+            "rows": [
+              [
+                "m1",
+                "示例电影甲",
+                2
+              ],
+              [
+                "m2",
+                "示例电影乙",
+                1
+              ]
+            ],
+            "row_count": 2,
+            "truncated": false,
+            "execution_ms": 989.8316569997405,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "graph",
+            "query_id": "Q05",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": null,
+            "status": "error",
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "execution_ms": null,
+            "coverage": {},
+            "source_manifest_sha256": null,
+            "error": {
+              "code": "ENGINE_NOT_CONFIGURED",
+              "message": "引擎尚未配置"
+            }
+          }
+        ],
+        "comparison": {
+          "status": "match_partial",
+          "message": "2 个成功引擎的返回结果一致；其他引擎尚未成功",
+          "details": []
+        }
+      }
+    },
+    {
+      "query_id": "Q06",
+      "passed": true,
+      "checks": [
+        {
+          "status": "ok",
+          "execution_ms": 4.886351999630278,
+          "row_count": 1,
+          "result_sha256": "2c8c03201c0b7316fdcabd0ee181026134e48d7b9b3476deeb1191eeb5891c13",
+          "error": null
+        },
+        {
+          "status": "ok",
+          "execution_ms": 309.1632660007235,
+          "row_count": 1,
+          "result_sha256": "2c8c03201c0b7316fdcabd0ee181026134e48d7b9b3476deeb1191eeb5891c13",
+          "error": null
+        }
+      ],
+      "response": {
+        "query_id": "Q06",
+        "snapshot_id": "fixture-a-v1",
+        "params": {
+          "director_id": "d"
+        },
+        "limit": 100,
+        "dataset_kind": "artificial",
+        "results": [
+          {
+            "engine": "relational",
+            "query_id": "Q06",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "person_id",
+              "movie_count"
+            ],
+            "rows": [
+              [
+                "d",
+                2
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "execution_ms": 4.886351999630278,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "spark",
+            "query_id": "Q06",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "person_id",
+              "movie_count"
+            ],
+            "rows": [
+              [
+                "d",
+                2
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "execution_ms": 309.1632660007235,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "graph",
+            "query_id": "Q06",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": null,
+            "status": "error",
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "execution_ms": null,
+            "coverage": {},
+            "source_manifest_sha256": null,
+            "error": {
+              "code": "ENGINE_NOT_CONFIGURED",
+              "message": "引擎尚未配置"
+            }
+          }
+        ],
+        "comparison": {
+          "status": "match_partial",
+          "message": "2 个成功引擎的返回结果一致；其他引擎尚未成功",
+          "details": []
+        }
+      }
+    },
+    {
+      "query_id": "Q07",
+      "passed": true,
+      "checks": [
+        {
+          "status": "ok",
+          "execution_ms": 2.976275000037276,
+          "row_count": 1,
+          "result_sha256": "955c441b96fbcf1426d62c3c5affd4a564a1ab3291199c4163d79491492660fb",
+          "error": null
+        },
+        {
+          "status": "ok",
+          "execution_ms": 525.808383000367,
+          "row_count": 1,
+          "result_sha256": "955c441b96fbcf1426d62c3c5affd4a564a1ab3291199c4163d79491492660fb",
+          "error": null
+        }
+      ],
+      "response": {
+        "query_id": "Q07",
+        "snapshot_id": "fixture-a-v1",
+        "params": {
+          "actor_id": "a"
+        },
+        "limit": 100,
+        "dataset_kind": "artificial",
+        "results": [
+          {
+            "engine": "relational",
+            "query_id": "Q07",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "person_id",
+              "lead_movie_count"
+            ],
+            "rows": [
+              [
+                "a",
+                1
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "execution_ms": 2.976275000037276,
+            "coverage": {
+              "unknown_lead_status": 1
+            },
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "spark",
+            "query_id": "Q07",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "person_id",
+              "lead_movie_count"
+            ],
+            "rows": [
+              [
+                "a",
+                1
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "execution_ms": 525.808383000367,
+            "coverage": {
+              "unknown_lead_status": 1
+            },
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "graph",
+            "query_id": "Q07",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": null,
+            "status": "error",
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "execution_ms": null,
+            "coverage": {},
+            "source_manifest_sha256": null,
+            "error": {
+              "code": "ENGINE_NOT_CONFIGURED",
+              "message": "引擎尚未配置"
+            }
+          }
+        ],
+        "comparison": {
+          "status": "match_partial",
+          "message": "2 个成功引擎的返回结果一致；其他引擎尚未成功",
+          "details": []
+        }
+      }
+    },
+    {
+      "query_id": "Q08",
+      "passed": true,
+      "checks": [
+        {
+          "status": "ok",
+          "execution_ms": 2.0876930002486915,
+          "row_count": 1,
+          "result_sha256": "2b60ae607eb56b953a1ce6a531b909738674df60f843c205936c7bac58b5325e",
+          "error": null
+        },
+        {
+          "status": "ok",
+          "execution_ms": 240.49982199994702,
+          "row_count": 1,
+          "result_sha256": "2b60ae607eb56b953a1ce6a531b909738674df60f843c205936c7bac58b5325e",
+          "error": null
+        }
+      ],
+      "response": {
+        "query_id": "Q08",
+        "snapshot_id": "fixture-a-v1",
+        "params": {
+          "actor_id": "a"
+        },
+        "limit": 100,
+        "dataset_kind": "artificial",
+        "results": [
+          {
+            "engine": "relational",
+            "query_id": "Q08",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "person_id",
+              "movie_count"
+            ],
+            "rows": [
+              [
+                "a",
+                2
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "execution_ms": 2.0876930002486915,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "spark",
+            "query_id": "Q08",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "person_id",
+              "movie_count"
+            ],
+            "rows": [
+              [
+                "a",
+                2
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "execution_ms": 240.49982199994702,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "graph",
+            "query_id": "Q08",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": null,
+            "status": "error",
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "execution_ms": null,
+            "coverage": {},
+            "source_manifest_sha256": null,
+            "error": {
+              "code": "ENGINE_NOT_CONFIGURED",
+              "message": "引擎尚未配置"
+            }
+          }
+        ],
+        "comparison": {
+          "status": "match_partial",
+          "message": "2 个成功引擎的返回结果一致；其他引擎尚未成功",
+          "details": []
+        }
+      }
+    },
+    {
+      "query_id": "Q09",
+      "passed": true,
+      "checks": [
+        {
+          "status": "ok",
+          "execution_ms": 20.544199000141816,
+          "row_count": 2,
+          "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+          "error": null
+        },
+        {
+          "status": "ok",
+          "execution_ms": 1598.9721400001145,
+          "row_count": 2,
+          "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+          "error": null
+        }
+      ],
+      "response": {
+        "query_id": "Q09",
+        "snapshot_id": "fixture-a-v1",
+        "params": {
+          "min_score": 3.0
+        },
+        "limit": 100,
+        "dataset_kind": "artificial",
+        "results": [
+          {
+            "engine": "relational",
+            "query_id": "Q09",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "movie_id",
+              "average_score",
+              "review_count"
+            ],
+            "rows": [
+              [
+                "m1",
+                4.0,
+                2
+              ],
+              [
+                "m2",
+                4.0,
+                1
+              ]
+            ],
+            "row_count": 2,
+            "truncated": false,
+            "execution_ms": 20.544199000141816,
+            "coverage": {
+              "excluded_movies_without_reviews": 0
+            },
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "spark",
+            "query_id": "Q09",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "movie_id",
+              "average_score",
+              "review_count"
+            ],
+            "rows": [
+              [
+                "m1",
+                4.0,
+                2
+              ],
+              [
+                "m2",
+                4.0,
+                1
+              ]
+            ],
+            "row_count": 2,
+            "truncated": false,
+            "execution_ms": 1598.9721400001145,
+            "coverage": {
+              "excluded_movies_without_reviews": 0
+            },
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "graph",
+            "query_id": "Q09",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": null,
+            "status": "error",
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "execution_ms": null,
+            "coverage": {},
+            "source_manifest_sha256": null,
+            "error": {
+              "code": "ENGINE_NOT_CONFIGURED",
+              "message": "引擎尚未配置"
+            }
+          }
+        ],
+        "comparison": {
+          "status": "match_partial",
+          "message": "2 个成功引擎的返回结果一致；其他引擎尚未成功",
+          "details": []
+        }
+      }
+    },
+    {
+      "query_id": "Q10",
+      "passed": true,
+      "checks": [
+        {
+          "status": "ok",
+          "execution_ms": 4.726336999738123,
+          "row_count": 2,
+          "result_sha256": "804e08fbb8dd1081375c6b88506e0775f6b68ddc8e213488959bf022558d0cc3",
+          "error": null
+        },
+        {
+          "status": "ok",
+          "execution_ms": 531.9440499997654,
+          "row_count": 2,
+          "result_sha256": "804e08fbb8dd1081375c6b88506e0775f6b68ddc8e213488959bf022558d0cc3",
+          "error": null
+        }
+      ],
+      "response": {
+        "query_id": "Q10",
+        "snapshot_id": "fixture-a-v1",
+        "params": {
+          "min_positive_count": 1
+        },
+        "limit": 100,
+        "dataset_kind": "artificial",
+        "results": [
+          {
+            "engine": "relational",
+            "query_id": "Q10",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "movie_id",
+              "positive_review_count"
+            ],
+            "rows": [
+              [
+                "m1",
+                1
+              ],
+              [
+                "m2",
+                1
+              ]
+            ],
+            "row_count": 2,
+            "truncated": false,
+            "execution_ms": 4.726336999738123,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "spark",
+            "query_id": "Q10",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "movie_id",
+              "positive_review_count"
+            ],
+            "rows": [
+              [
+                "m1",
+                1
+              ],
+              [
+                "m2",
+                1
+              ]
+            ],
+            "row_count": 2,
+            "truncated": false,
+            "execution_ms": 531.9440499997654,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "graph",
+            "query_id": "Q10",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": null,
+            "status": "error",
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "execution_ms": null,
+            "coverage": {},
+            "source_manifest_sha256": null,
+            "error": {
+              "code": "ENGINE_NOT_CONFIGURED",
+              "message": "引擎尚未配置"
+            }
+          }
+        ],
+        "comparison": {
+          "status": "match_partial",
+          "message": "2 个成功引擎的返回结果一致；其他引擎尚未成功",
+          "details": []
+        }
+      }
+    },
+    {
+      "query_id": "Q11",
+      "passed": true,
+      "checks": [
+        {
+          "status": "ok",
+          "execution_ms": 2.677547000530467,
+          "row_count": 3,
+          "result_sha256": "b7774c82db095ac249e42838b8fb011d2d172d3fb220fc39a1328e2f58c723ee",
+          "error": null
+        },
+        {
+          "status": "ok",
+          "execution_ms": 539.9606900000435,
+          "row_count": 3,
+          "result_sha256": "b7774c82db095ac249e42838b8fb011d2d172d3fb220fc39a1328e2f58c723ee",
+          "error": null
+        }
+      ],
+      "response": {
+        "query_id": "Q11",
+        "snapshot_id": "fixture-a-v1",
+        "params": {
+          "min_movies": 1,
+          "top_k": 20
+        },
+        "limit": 100,
+        "dataset_kind": "artificial",
+        "results": [
+          {
+            "engine": "relational",
+            "query_id": "Q11",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "actor_a",
+              "actor_b",
+              "movie_count"
+            ],
+            "rows": [
+              [
+                "a",
+                "b",
+                2
+              ],
+              [
+                "a",
+                "c",
+                1
+              ],
+              [
+                "b",
+                "c",
+                1
+              ]
+            ],
+            "row_count": 3,
+            "truncated": false,
+            "execution_ms": 2.677547000530467,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "spark",
+            "query_id": "Q11",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "actor_a",
+              "actor_b",
+              "movie_count"
+            ],
+            "rows": [
+              [
+                "a",
+                "b",
+                2
+              ],
+              [
+                "a",
+                "c",
+                1
+              ],
+              [
+                "b",
+                "c",
+                1
+              ]
+            ],
+            "row_count": 3,
+            "truncated": false,
+            "execution_ms": 539.9606900000435,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "graph",
+            "query_id": "Q11",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": null,
+            "status": "error",
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "execution_ms": null,
+            "coverage": {},
+            "source_manifest_sha256": null,
+            "error": {
+              "code": "ENGINE_NOT_CONFIGURED",
+              "message": "引擎尚未配置"
+            }
+          }
+        ],
+        "comparison": {
+          "status": "match_partial",
+          "message": "2 个成功引擎的返回结果一致；其他引擎尚未成功",
+          "details": []
+        }
+      }
+    },
+    {
+      "query_id": "Q12",
+      "passed": true,
+      "checks": [
+        {
+          "status": "ok",
+          "execution_ms": 2.503231000446249,
+          "row_count": 3,
+          "result_sha256": "4a8f8c3a0a64ce57860bea8dc2dca5acfd654411fb3418400f72761fc0f50422",
+          "error": null
+        },
+        {
+          "status": "ok",
+          "execution_ms": 579.2270179999832,
+          "row_count": 3,
+          "result_sha256": "4a8f8c3a0a64ce57860bea8dc2dca5acfd654411fb3418400f72761fc0f50422",
+          "error": null
+        }
+      ],
+      "response": {
+        "query_id": "Q12",
+        "snapshot_id": "fixture-a-v1",
+        "params": {
+          "min_movies": 1,
+          "top_k": 20
+        },
+        "limit": 100,
+        "dataset_kind": "artificial",
+        "results": [
+          {
+            "engine": "relational",
+            "query_id": "Q12",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "director_id",
+              "actor_id",
+              "movie_count"
+            ],
+            "rows": [
+              [
+                "d",
+                "a",
+                2
+              ],
+              [
+                "d",
+                "b",
+                2
+              ],
+              [
+                "d",
+                "c",
+                1
+              ]
+            ],
+            "row_count": 3,
+            "truncated": false,
+            "execution_ms": 2.503231000446249,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "spark",
+            "query_id": "Q12",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "director_id",
+              "actor_id",
+              "movie_count"
+            ],
+            "rows": [
+              [
+                "d",
+                "a",
+                2
+              ],
+              [
+                "d",
+                "b",
+                2
+              ],
+              [
+                "d",
+                "c",
+                1
+              ]
+            ],
+            "row_count": 3,
+            "truncated": false,
+            "execution_ms": 579.2270179999832,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "graph",
+            "query_id": "Q12",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": null,
+            "status": "error",
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "execution_ms": null,
+            "coverage": {},
+            "source_manifest_sha256": null,
+            "error": {
+              "code": "ENGINE_NOT_CONFIGURED",
+              "message": "引擎尚未配置"
+            }
+          }
+        ],
+        "comparison": {
+          "status": "match_partial",
+          "message": "2 个成功引擎的返回结果一致；其他引擎尚未成功",
+          "details": []
+        }
+      }
+    },
+    {
+      "query_id": "Q13",
+      "passed": true,
+      "checks": [
+        {
+          "status": "ok",
+          "execution_ms": 6.839332000708964,
+          "row_count": 2,
+          "result_sha256": "8656d8292564177aa16b62dc1efabe345054e4ecd8210d1d81b7ec81ee27ac4b",
+          "error": null
+        },
+        {
+          "status": "ok",
+          "execution_ms": 326.5471720005735,
+          "row_count": 2,
+          "result_sha256": "8656d8292564177aa16b62dc1efabe345054e4ecd8210d1d81b7ec81ee27ac4b",
+          "error": null
+        }
+      ],
+      "response": {
+        "query_id": "Q13",
+        "snapshot_id": "fixture-a-v1",
+        "params": {
+          "genre_id": null
+        },
+        "limit": 100,
+        "dataset_kind": "artificial",
+        "results": [
+          {
+            "engine": "relational",
+            "query_id": "Q13",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "genre_id",
+              "movie_count"
+            ],
+            "rows": [
+              [
+                "action",
+                2
+              ],
+              [
+                "adventure",
+                1
+              ]
+            ],
+            "row_count": 2,
+            "truncated": false,
+            "execution_ms": 6.839332000708964,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "spark",
+            "query_id": "Q13",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "genre_id",
+              "movie_count"
+            ],
+            "rows": [
+              [
+                "action",
+                2
+              ],
+              [
+                "adventure",
+                1
+              ]
+            ],
+            "row_count": 2,
+            "truncated": false,
+            "execution_ms": 326.5471720005735,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "graph",
+            "query_id": "Q13",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": null,
+            "status": "error",
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "execution_ms": null,
+            "coverage": {},
+            "source_manifest_sha256": null,
+            "error": {
+              "code": "ENGINE_NOT_CONFIGURED",
+              "message": "引擎尚未配置"
+            }
+          }
+        ],
+        "comparison": {
+          "status": "match_partial",
+          "message": "2 个成功引擎的返回结果一致；其他引擎尚未成功",
+          "details": []
+        }
+      }
+    },
+    {
+      "query_id": "Q14",
+      "passed": true,
+      "checks": [
+        {
+          "status": "ok",
+          "execution_ms": 6.081761999666924,
+          "row_count": 3,
+          "result_sha256": "6d86e4338b61a09b6efe5eaafaf44cf754332a37d3a86ea61cea96a01d0366a9",
+          "error": null
+        },
+        {
+          "status": "ok",
+          "execution_ms": 1298.3072939996418,
+          "row_count": 3,
+          "result_sha256": "6d86e4338b61a09b6efe5eaafaf44cf754332a37d3a86ea61cea96a01d0366a9",
+          "error": null
+        }
+      ],
+      "response": {
+        "query_id": "Q14",
+        "snapshot_id": "fixture-a-v1",
+        "params": {
+          "genre_id": "action",
+          "top_k": 20
+        },
+        "limit": 100,
+        "dataset_kind": "artificial",
+        "results": [
+          {
+            "engine": "relational",
+            "query_id": "Q14",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "actor_a",
+              "actor_b",
+              "review_count"
+            ],
+            "rows": [
+              [
+                "a",
+                "b",
+                3
+              ],
+              [
+                "a",
+                "c",
+                2
+              ],
+              [
+                "b",
+                "c",
+                2
+              ]
+            ],
+            "row_count": 3,
+            "truncated": false,
+            "execution_ms": 6.081761999666924,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "spark",
+            "query_id": "Q14",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "actor_a",
+              "actor_b",
+              "review_count"
+            ],
+            "rows": [
+              [
+                "a",
+                "b",
+                3
+              ],
+              [
+                "a",
+                "c",
+                2
+              ],
+              [
+                "b",
+                "c",
+                2
+              ]
+            ],
+            "row_count": 3,
+            "truncated": false,
+            "execution_ms": 1298.3072939996418,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "graph",
+            "query_id": "Q14",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": null,
+            "status": "error",
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "execution_ms": null,
+            "coverage": {},
+            "source_manifest_sha256": null,
+            "error": {
+              "code": "ENGINE_NOT_CONFIGURED",
+              "message": "引擎尚未配置"
+            }
+          }
+        ],
+        "comparison": {
+          "status": "match_partial",
+          "message": "2 个成功引擎的返回结果一致；其他引擎尚未成功",
+          "details": []
+        }
+      }
+    },
+    {
+      "query_id": "Q15",
+      "passed": true,
+      "checks": [
+        {
+          "status": "ok",
+          "execution_ms": 7.540177000009862,
+          "row_count": 1,
+          "result_sha256": "7fcc68ca6499f70138f4dc3e849d3caca1c947d56387dcd84175a9da404b14af",
+          "error": null
+        },
+        {
+          "status": "ok",
+          "execution_ms": 1309.7491749995243,
+          "row_count": 1,
+          "result_sha256": "7fcc68ca6499f70138f4dc3e849d3caca1c947d56387dcd84175a9da404b14af",
+          "error": null
+        }
+      ],
+      "response": {
+        "query_id": "Q15",
+        "snapshot_id": "fixture-a-v1",
+        "params": {
+          "genre_id": "action",
+          "top_k": 20
+        },
+        "limit": 100,
+        "dataset_kind": "artificial",
+        "results": [
+          {
+            "engine": "relational",
+            "query_id": "Q15",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "actor_a",
+              "actor_b",
+              "actor_c",
+              "review_count"
+            ],
+            "rows": [
+              [
+                "a",
+                "b",
+                "c",
+                2
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "execution_ms": 7.540177000009862,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "spark",
+            "query_id": "Q15",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "actor_a",
+              "actor_b",
+              "actor_c",
+              "review_count"
+            ],
+            "rows": [
+              [
+                "a",
+                "b",
+                "c",
+                2
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "execution_ms": 1309.7491749995243,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "graph",
+            "query_id": "Q15",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": null,
+            "status": "error",
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "execution_ms": null,
+            "coverage": {},
+            "source_manifest_sha256": null,
+            "error": {
+              "code": "ENGINE_NOT_CONFIGURED",
+              "message": "引擎尚未配置"
+            }
+          }
+        ],
+        "comparison": {
+          "status": "match_partial",
+          "message": "2 个成功引擎的返回结果一致；其他引擎尚未成功",
+          "details": []
+        }
+      }
+    },
+    {
+      "query_id": "Q16",
+      "passed": true,
+      "checks": [
+        {
+          "status": "ok",
+          "execution_ms": 13.21698700030538,
+          "row_count": 1,
+          "result_sha256": "501859f9b35bb3ee51788e66f8ee078d4934f504ae624be3899f071769951748",
+          "error": null
+        },
+        {
+          "status": "ok",
+          "execution_ms": 1346.2116489999971,
+          "row_count": 1,
+          "result_sha256": "501859f9b35bb3ee51788e66f8ee078d4934f504ae624be3899f071769951748",
+          "error": null
+        }
+      ],
+      "response": {
+        "query_id": "Q16",
+        "snapshot_id": "fixture-a-v1",
+        "params": {
+          "year_start": 2020,
+          "year_end": 2021,
+          "genre_id": "adventure",
+          "director_id": "d",
+          "actor_id": "b",
+          "min_score": 3.0
+        },
+        "limit": 100,
+        "dataset_kind": "artificial",
+        "results": [
+          {
+            "engine": "relational",
+            "query_id": "Q16",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "movie_id",
+              "title",
+              "average_score",
+              "review_count"
+            ],
+            "rows": [
+              [
+                "m1",
+                "示例电影甲",
+                4.0,
+                2
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "execution_ms": 13.21698700030538,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "spark",
+            "query_id": "Q16",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "movie_id",
+              "title",
+              "average_score",
+              "review_count"
+            ],
+            "rows": [
+              [
+                "m1",
+                "示例电影甲",
+                4.0,
+                2
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "execution_ms": 1346.2116489999971,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "graph",
+            "query_id": "Q16",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": null,
+            "status": "error",
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "execution_ms": null,
+            "coverage": {},
+            "source_manifest_sha256": null,
+            "error": {
+              "code": "ENGINE_NOT_CONFIGURED",
+              "message": "引擎尚未配置"
+            }
+          }
+        ],
+        "comparison": {
+          "status": "match_partial",
+          "message": "2 个成功引擎的返回结果一致；其他引擎尚未成功",
+          "details": []
+        }
+      }
+    },
+    {
+      "query_id": "Q17",
+      "passed": true,
+      "checks": [
+        {
+          "status": "ok",
+          "execution_ms": 5.24107000001095,
+          "row_count": 1,
+          "result_sha256": "b7c668eca4b0367a52bfcf30cf5340e5ee528c2c2d4d31994cc2113efa4829a7",
+          "error": null
+        },
+        {
+          "status": "ok",
+          "execution_ms": 718.1969720004417,
+          "row_count": 1,
+          "result_sha256": "b7c668eca4b0367a52bfcf30cf5340e5ee528c2c2d4d31994cc2113efa4829a7",
+          "error": null
+        }
+      ],
+      "response": {
+        "query_id": "Q17",
+        "snapshot_id": "fixture-a-v1",
+        "params": {},
+        "limit": 100,
+        "dataset_kind": "artificial",
+        "results": [
+          {
+            "engine": "relational",
+            "query_id": "Q17",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "non_movie_source_count",
+              "non_movie_record_count",
+              "unknown_source_count",
+              "unknown_record_count"
+            ],
+            "rows": [
+              [
+                1,
+                1,
+                1,
+                1
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "execution_ms": 5.24107000001095,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "spark",
+            "query_id": "Q17",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "non_movie_source_count",
+              "non_movie_record_count",
+              "unknown_source_count",
+              "unknown_record_count"
+            ],
+            "rows": [
+              [
+                1,
+                1,
+                1,
+                1
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "execution_ms": 718.1969720004417,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "graph",
+            "query_id": "Q17",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": null,
+            "status": "error",
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "execution_ms": null,
+            "coverage": {},
+            "source_manifest_sha256": null,
+            "error": {
+              "code": "ENGINE_NOT_CONFIGURED",
+              "message": "引擎尚未配置"
+            }
+          }
+        ],
+        "comparison": {
+          "status": "match_partial",
+          "message": "2 个成功引擎的返回结果一致；其他引擎尚未成功",
+          "details": []
+        }
+      }
+    },
+    {
+      "query_id": "Q18",
+      "passed": true,
+      "checks": [
+        {
+          "status": "ok",
+          "execution_ms": 2.5762309996935073,
+          "row_count": 2,
+          "result_sha256": "dc8c646cc7d8a6e8e0fe7332526aabe7da2e939cb607515c4afccf953b1f2d22",
+          "error": null
+        },
+        {
+          "status": "ok",
+          "execution_ms": 238.1339769999613,
+          "row_count": 2,
+          "result_sha256": "dc8c646cc7d8a6e8e0fe7332526aabe7da2e939cb607515c4afccf953b1f2d22",
+          "error": null
+        }
+      ],
+      "response": {
+        "query_id": "Q18",
+        "snapshot_id": "fixture-a-v1",
+        "params": {
+          "series_id": "series_demo"
+        },
+        "limit": 100,
+        "dataset_kind": "artificial",
+        "results": [
+          {
+            "engine": "relational",
+            "query_id": "Q18",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "movie_id",
+              "title",
+              "evidence_ref"
+            ],
+            "rows": [
+              [
+                "m1",
+                "示例电影甲",
+                "Artificial integration fixture"
+              ],
+              [
+                "m2",
+                "示例电影乙",
+                "Artificial integration fixture"
+              ]
+            ],
+            "row_count": 2,
+            "truncated": false,
+            "execution_ms": 2.5762309996935073,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "spark",
+            "query_id": "Q18",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "movie_id",
+              "title",
+              "evidence_ref"
+            ],
+            "rows": [
+              [
+                "m1",
+                "示例电影甲",
+                "Artificial integration fixture"
+              ],
+              [
+                "m2",
+                "示例电影乙",
+                "Artificial integration fixture"
+              ]
+            ],
+            "row_count": 2,
+            "truncated": false,
+            "execution_ms": 238.1339769999613,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "graph",
+            "query_id": "Q18",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": null,
+            "status": "error",
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "execution_ms": null,
+            "coverage": {},
+            "source_manifest_sha256": null,
+            "error": {
+              "code": "ENGINE_NOT_CONFIGURED",
+              "message": "引擎尚未配置"
+            }
+          }
+        ],
+        "comparison": {
+          "status": "match_partial",
+          "message": "2 个成功引擎的返回结果一致；其他引擎尚未成功",
+          "details": []
+        }
+      }
+    },
+    {
+      "query_id": "Q19",
+      "passed": true,
+      "checks": [
+        {
+          "status": "ok",
+          "execution_ms": 4.655018000448763,
+          "row_count": 2,
+          "result_sha256": "f1dcee20e009572be0c25580e6575c654fd4fbd65647f0e07265e2e268c16896",
+          "error": null
+        },
+        {
+          "status": "ok",
+          "execution_ms": 695.0634949998857,
+          "row_count": 2,
+          "result_sha256": "f1dcee20e009572be0c25580e6575c654fd4fbd65647f0e07265e2e268c16896",
+          "error": null
+        }
+      ],
+      "response": {
+        "query_id": "Q19",
+        "snapshot_id": "fixture-a-v1",
+        "params": {
+          "series_id": "series_demo"
+        },
+        "limit": 100,
+        "dataset_kind": "artificial",
+        "results": [
+          {
+            "engine": "relational",
+            "query_id": "Q19",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "movie_id",
+              "version_count",
+              "source_page_count",
+              "fetched_page_count"
+            ],
+            "rows": [
+              [
+                "m1",
+                2,
+                3,
+                2
+              ],
+              [
+                "m2",
+                1,
+                1,
+                1
+              ]
+            ],
+            "row_count": 2,
+            "truncated": false,
+            "execution_ms": 4.655018000448763,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "spark",
+            "query_id": "Q19",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "movie_id",
+              "version_count",
+              "source_page_count",
+              "fetched_page_count"
+            ],
+            "rows": [
+              [
+                "m1",
+                2,
+                3,
+                2
+              ],
+              [
+                "m2",
+                1,
+                1,
+                1
+              ]
+            ],
+            "row_count": 2,
+            "truncated": false,
+            "execution_ms": 695.0634949998857,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "graph",
+            "query_id": "Q19",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": null,
+            "status": "error",
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "execution_ms": null,
+            "coverage": {},
+            "source_manifest_sha256": null,
+            "error": {
+              "code": "ENGINE_NOT_CONFIGURED",
+              "message": "引擎尚未配置"
+            }
+          }
+        ],
+        "comparison": {
+          "status": "match_partial",
+          "message": "2 个成功引擎的返回结果一致；其他引擎尚未成功",
+          "details": []
+        }
+      }
+    },
+    {
+      "query_id": "Q20",
+      "passed": true,
+      "checks": [
+        {
+          "status": "ok",
+          "execution_ms": 17.890406000333314,
+          "row_count": 3,
+          "result_sha256": "fd19c16a9aafce01681d912c8a313b37bd96290d8c408726c899eb60619c1903",
+          "error": null
+        },
+        {
+          "status": "ok",
+          "execution_ms": 921.3886120005554,
+          "row_count": 3,
+          "result_sha256": "fd19c16a9aafce01681d912c8a313b37bd96290d8c408726c899eb60619c1903",
+          "error": null
+        }
+      ],
+      "response": {
+        "query_id": "Q20",
+        "snapshot_id": "fixture-a-v1",
+        "params": {
+          "movie_id": "m1"
+        },
+        "limit": 100,
+        "dataset_kind": "artificial",
+        "results": [
+          {
+            "engine": "relational",
+            "query_id": "Q20",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "movie_id",
+              "version_id",
+              "source_item_id",
+              "source_url",
+              "event_id",
+              "rule_version",
+              "reason"
+            ],
+            "rows": [
+              [
+                "m1",
+                "v1",
+                "snap:B000000001",
+                "https://example.test/product/B000000001",
+                "event:031a923c62cfee95313a373b",
+                "snap-imdb-v3",
+                "Artificial integration fixture"
+              ],
+              [
+                "m1",
+                "v1",
+                "snap:B000000002",
+                "https://example.test/product/B000000002",
+                "event:98fce3dbf4f8520c9d3b3173",
+                "snap-imdb-v3",
+                "Artificial integration fixture"
+              ],
+              [
+                "m1",
+                "v2",
+                "snap:B000000003",
+                "https://example.test/product/B000000003",
+                "event:b8c03c3a17f0b9ca53b1e8dc",
+                "snap-imdb-v3",
+                "Artificial integration fixture"
+              ]
+            ],
+            "row_count": 3,
+            "truncated": false,
+            "execution_ms": 17.890406000333314,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "spark",
+            "query_id": "Q20",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": "v1.1",
+            "status": "ok",
+            "columns": [
+              "movie_id",
+              "version_id",
+              "source_item_id",
+              "source_url",
+              "event_id",
+              "rule_version",
+              "reason"
+            ],
+            "rows": [
+              [
+                "m1",
+                "v1",
+                "snap:B000000001",
+                "https://example.test/product/B000000001",
+                "event:031a923c62cfee95313a373b",
+                "snap-imdb-v3",
+                "Artificial integration fixture"
+              ],
+              [
+                "m1",
+                "v1",
+                "snap:B000000002",
+                "https://example.test/product/B000000002",
+                "event:98fce3dbf4f8520c9d3b3173",
+                "snap-imdb-v3",
+                "Artificial integration fixture"
+              ],
+              [
+                "m1",
+                "v2",
+                "snap:B000000003",
+                "https://example.test/product/B000000003",
+                "event:b8c03c3a17f0b9ca53b1e8dc",
+                "snap-imdb-v3",
+                "Artificial integration fixture"
+              ]
+            ],
+            "row_count": 3,
+            "truncated": false,
+            "execution_ms": 921.3886120005554,
+            "coverage": {},
+            "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+            "error": null
+          },
+          {
+            "engine": "graph",
+            "query_id": "Q20",
+            "snapshot_id": "fixture-a-v1",
+            "schema_version": null,
+            "status": "error",
+            "columns": [],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "execution_ms": null,
+            "coverage": {},
+            "source_manifest_sha256": null,
+            "error": {
+              "code": "ENGINE_NOT_CONFIGURED",
+              "message": "引擎尚未配置"
+            }
+          }
+        ],
+        "comparison": {
+          "status": "match_partial",
+          "message": "2 个成功引擎的返回结果一致；其他引擎尚未成功",
+          "details": []
+        }
+      }
+    }
+  ],
+  "offline_probe": {
+    "passed": true,
+    "response": {
+      "query_id": "Q01",
+      "snapshot_id": "fixture-a-v1",
+      "params": {
+        "year_start": null,
+        "year_end": null
+      },
+      "limit": 100,
+      "dataset_kind": "artificial",
+      "results": [
+        {
+          "engine": "relational",
+          "query_id": "Q01",
+          "snapshot_id": "fixture-a-v1",
+          "schema_version": null,
+          "status": "error",
+          "columns": [],
+          "rows": [],
+          "row_count": 0,
+          "truncated": false,
+          "execution_ms": null,
+          "coverage": {},
+          "source_manifest_sha256": null,
+          "error": {
+            "code": "ENGINE_UNAVAILABLE",
+            "message": "无法连接引擎，或运行环境尚未就绪"
+          }
+        },
+        {
+          "engine": "spark",
+          "query_id": "Q01",
+          "snapshot_id": "fixture-a-v1",
+          "schema_version": "v1.1",
+          "status": "ok",
+          "columns": [
+            "release_year",
+            "movie_count"
+          ],
+          "rows": [
+            [
+              2020,
+              2
+            ]
+          ],
+          "row_count": 1,
+          "truncated": false,
+          "execution_ms": 908.4288490003019,
+          "coverage": {
+            "excluded_unknown_year": 0
+          },
+          "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+          "error": null
+        },
+        {
+          "engine": "graph",
+          "query_id": "Q01",
+          "snapshot_id": "fixture-a-v1",
+          "schema_version": null,
+          "status": "error",
+          "columns": [],
+          "rows": [],
+          "row_count": 0,
+          "truncated": false,
+          "execution_ms": null,
+          "coverage": {},
+          "source_manifest_sha256": null,
+          "error": {
+            "code": "ENGINE_NOT_CONFIGURED",
+            "message": "引擎尚未配置"
+          }
+        }
+      ],
+      "comparison": {
+        "status": "insufficient",
+        "message": "成功引擎不足两个，尚未验证跨引擎一致性",
+        "details": []
+      }
+    }
+  },
+  "passed": true,
+  "notes": [
+    "Real database and Spark execution through production configured_service.",
+    "Artificial fixture only. No formal Spark load or cross-engine performance claim.",
+    "Graph remains unconfigured. match_partial never means three engines agreed."
+  ]
+}

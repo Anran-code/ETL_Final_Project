@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-12-08T09:33:29.237473+00:00",
+  "passed": true,
+  "browser": "msedge",
+  "browser_version": "158.0.4370.61",
+  "real_engine": "openGauss frozen snap-full-v4",
+  "checks": [
+    "real snapshot identity and no artificial example button",
+    "Q07: real HTTP answer, coverage, truncation and unavailable engines",
+    "real name candidate selection fills stable actor ID",
+    "Q02: real HTTP answer, coverage, truncation and unavailable engines",
+    "Q05: real HTTP answer, coverage, truncation and unavailable engines",
+    "Q16: real HTTP answer, coverage, truncation and unavailable engines",
+    "Q17: real HTTP answer, coverage, truncation and unavailable engines",
+    "Q18: real HTTP answer, coverage, truncation and unavailable engines",
+    "Q19: real HTTP answer, coverage, truncation and unavailable engines",
+    "Q09: real HTTP answer, coverage, truncation and unavailable engines",
+    "pagination over real 100-row truncated result",
+    "Q09: real HTTP answer, coverage, truncation and unavailable engines",
+    "strict score threshold empty success on real data",
+    "Q20: real HTTP answer, coverage, truncation and unavailable engines",
+    "Harry Potter first-film provenance and actual JSON export",
+    "real-data 390px mobile layout has no document-level overflow"
+  ],
+  "browser_errors": [],
+  "notes": [
+    "All application responses use the real database. No HTTP interception."
+  ]
+}

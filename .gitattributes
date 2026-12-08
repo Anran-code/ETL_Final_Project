@@ -1,0 +1,5 @@
+# Preserve bytes of A's measured evidence so recorded SHA-256 values survive checkout.
+docs/evidence/a*-full-*.json -text whitespace=cr-at-eol
+docs/evidence/a01-a07-*.json -text whitespace=cr-at-eol
+docs/evidence/a07-*.json -text whitespace=cr-at-eol
+docs/evidence/a04-full-latency.svg -text whitespace=cr-at-eol

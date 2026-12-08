@@ -1,0 +1,118 @@
+{
+  "checked_at": "2026-12-08T08:39:31.148988+00:00",
+  "snapshot_id": "snap-full-v4",
+  "schema_version": "v1.1",
+  "method": "Move-Item on same drive; no dataset copy",
+  "destination": "data/snapshots/snap-full-v4",
+  "source_snapshot_absent": true,
+  "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+  "total_bytes": 7954995084,
+  "entity_files": 13,
+  "audit_passed": true,
+  "audit_errors": [],
+  "local_audit_sha256": "480f7609a48b34bbaff3caf1659e74f9c652f1ea89918936ce1d8f3a4e5c4c90",
+  "counts": {
+    "source_item": 253059,
+    "lineage_event": 8666475,
+    "lineage_link": 9168207,
+    "movie": 15961,
+    "version": 17752,
+    "person": 85137,
+    "credit": 155568,
+    "genre": 25,
+    "movie_genre": 34388,
+    "source_record": 7911684,
+    "review": 466228,
+    "user": 197898,
+    "batch": 1
+  },
+  "files": {
+    "movie": {
+      "path": "movie.jsonl",
+      "rows": 15961,
+      "sha256": "6e2c4d63908844d38340ebc3d4c31e5a3b7ad01b0b5b1b71f8a2e6c5ec5e81f0"
+    },
+    "version": {
+      "path": "version.jsonl",
+      "rows": 17752,
+      "sha256": "68b1a439e1ab7f0516b659c38d0e8e6dd93010ad805485c7994408c9a2f9794b"
+    },
+    "source_item": {
+      "path": "source_item.jsonl",
+      "rows": 253059,
+      "sha256": "a8e09631aa7494cda11b0355f6ace8c508874d77ab22bb866084d67109c60205"
+    },
+    "person": {
+      "path": "person.jsonl",
+      "rows": 85137,
+      "sha256": "aead7cb6909f037b4225d5a0023819e3a68a645902632d5b6fb95b03bb265da7"
+    },
+    "credit": {
+      "path": "credit.jsonl",
+      "rows": 155568,
+      "sha256": "8138506dd0ad9e3f8e9836148426954d91718f03fa7c8969de5549611246ca20"
+    },
+    "genre": {
+      "path": "genre.jsonl",
+      "rows": 25,
+      "sha256": "b1be54fc3b6302899a745be00db4f358c3e26cf37f17db57754f34a492734fc8"
+    },
+    "movie_genre": {
+      "path": "movie_genre.jsonl",
+      "rows": 34388,
+      "sha256": "0385f503ba9d53383abc5fcdec301dafa85bc3078416c7cde31662b187901ac5"
+    },
+    "user": {
+      "path": "user.jsonl",
+      "rows": 197898,
+      "sha256": "909c3e6c85f7bb8176b3566414fe4abd39f14bd094aa8fa10eee289a4cbb6bdf"
+    },
+    "review": {
+      "path": "review.jsonl",
+      "rows": 466228,
+      "sha256": "74813126bdcc244ff8c2a25957a1a43fdfffcf9fc2f7c7af6172bee976fdff57"
+    },
+    "source_record": {
+      "path": "source_record.jsonl",
+      "rows": 7911684,
+      "sha256": "223b720c58bb8883d4f890b4f2f1c17e17f7b979c186316cdb95c8755f983e72"
+    },
+    "lineage_event": {
+      "path": "lineage_event.jsonl",
+      "rows": 8666475,
+      "sha256": "9b2f254fddd8dd4f354f3fcfd4d7bcbb37109d805e7c7efe1e363efd1b2640d5"
+    },
+    "lineage_link": {
+      "path": "lineage_link.jsonl",
+      "rows": 9168207,
+      "sha256": "f38b64c88e6700b08ac50a14a8c432030cf4eb2ddb308e85bfcd9b11828d3f49"
+    },
+    "batch": {
+      "path": "batch.jsonl",
+      "rows": 1,
+      "sha256": "e334b78a01514983b0d9e52f22430a250283b5e6d3a180c603aeecfd394c1dea"
+    }
+  },
+  "handoff_originals": {
+    "00-\u63a5\u6536\u4e0e\u4f7f\u7528\u8bf4\u660e.md": {
+      "bytes": 1827,
+      "sha256": "94cbb2b0e5b2067dbb9f709445ddd268ffed124fd67582841b889b31bc5a54ee"
+    },
+    "desktop-delivery-verification.json": {
+      "bytes": 1980,
+      "sha256": "5f636d9f7b4bb36ec4cb70b0a544a85328033009f7f4f8357bab9f24be5e7d81"
+    },
+    "contracts/entities.json": {
+      "bytes": 4133,
+      "sha256": "a74408b026561451ab3c42839004a7e60a159a7cef225f7d14c725dc2fcae732"
+    },
+    "contracts/harry_potter.json": {
+      "bytes": 1088,
+      "sha256": "50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6"
+    },
+    "contracts/verified_enrichment.json": {
+      "bytes": 1274,
+      "sha256": "34e2b66e705d05318036a7ae0912e9bedda8d76ec5df410a8a39e835f9d4a9cb"
+    }
+  }
+}
