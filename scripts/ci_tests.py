@@ -7,6 +7,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 REQUIRED = {
+    'test_app.AppTests.test_invalid_requests_rejected_before_dispatch',
+    'test_app.AppTests.test_different_snapshots_results_and_float_tolerance',
+    'test_app.AppTests.test_timeout_remains_bounded_and_late_result_does_not_replace_failure',
+    'test_app_relational.AppRelationalTests.test_all_twenty_http_queries_against_independent_answers',
     'test_spark_load.ParquetLoadTests.test_publish_empty_entities_replay_and_isolate_failure',
     'test_spark_queries.SparkQueryTests.test_query_contract',
     'test_spark_queries.SparkQueryTests.test_limits_threshold_and_failures',

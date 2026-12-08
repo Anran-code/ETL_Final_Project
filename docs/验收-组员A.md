@@ -2,6 +2,8 @@
 
 验收日期：2026-12-07（Asia/Singapore）。接收组长的 v1.1 字段契约与 `tests/fixtures/integration/` 人工样本，在分支 `member-a/a01-a03-relational` 实现并验证。实现文件 SHA-256 见[环境证据](evidence/a01-relational-environment.json)，提交记录由该分支的 Git 历史追踪。
 
+后续记录：A01–A03 已提交为 `4110e92`。2026-12-08 分支重命名为 `member-a/relational-and-query-app`，后续服务、界面与基准入口进展见[文档 14](14-组员A-统一服务与查询工作台.md)。本回执保留原阶段验收范围。
+
 - 快照：`fixture-a-v1`，Schema `v1.1`，规则 `snap-imdb-v3`。
 - manifest SHA-256：`bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34`。
 - 运行环境：Windows 主机、Docker Linux 容器；openGauss 7.0.0-RC3 build 01b7e318，PG 兼容模式、UTF8、UTC；Python 3.10 / psycopg2 2.9.9。完整版本与镜像摘要见环境证据。

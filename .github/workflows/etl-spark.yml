@@ -2,7 +2,7 @@ name: ETL, Spark and relational regression
 on:
   pull_request:
   push:
-    branches: [main, 'codex/**']
+    branches: [main, 'codex/**', 'member-a/**']
 permissions:
   contents: read
 concurrency:
@@ -39,12 +39,13 @@ jobs:
           cache-dependency-path: |
             spark/requirements.txt
             relational/requirements.txt
+            app/requirements.txt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
       - name: Install Spark and relational driver
-        run: python -m pip install -r spark/requirements.txt -r relational/requirements.txt
+        run: python -m pip install -r spark/requirements.txt -r relational/requirements.txt -r app/requirements.txt
       - name: Verify real Spark environment
         run: python -m spark.environment --master 'local[2]' --output data/ci/environment.json
       - name: Rebuild and audit the shared fixture

@@ -1,0 +1,611 @@
+{
+  "contract_version": "v1.0",
+  "dataset_schema_version": "v1.1",
+  "timezone": "UTC",
+  "interval": "[start,end)",
+  "queries": [
+    {
+      "query_id": "Q01",
+      "title": "上映年度",
+      "group": "时间统计",
+      "description": "按作品去重；未知上映年单独报告。",
+      "parameters": {
+        "year_start": {
+          "type": "integer",
+          "label": "起始上映年（含）",
+          "required": false,
+          "nullable": true,
+          "default": null,
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "year_end": {
+          "type": "integer",
+          "label": "结束上映年（不含）",
+          "required": false,
+          "nullable": true,
+          "default": null,
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "columns": [
+        "release_year",
+        "movie_count"
+      ],
+      "example": {
+        "year_start": 2020,
+        "year_end": 2021
+      },
+      "coverage": [
+        "excluded_unknown_year"
+      ]
+    },
+    {
+      "query_id": "Q02",
+      "title": "上映月份",
+      "group": "时间统计",
+      "description": "仅使用至少精确到月的上映日期。",
+      "parameters": {
+        "year": {
+          "type": "integer",
+          "label": "上映年",
+          "required": false,
+          "nullable": true,
+          "default": null,
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "columns": [
+        "release_year",
+        "release_month",
+        "movie_count"
+      ],
+      "example": {
+        "year": 2020
+      },
+      "coverage": [
+        "excluded_insufficient_date_precision"
+      ]
+    },
+    {
+      "query_id": "Q03",
+      "title": "上映季度",
+      "group": "时间统计",
+      "description": "季度为 1–4；排除日期精度不足的作品。",
+      "parameters": {
+        "year": {
+          "type": "integer",
+          "label": "上映年",
+          "required": false,
+          "nullable": true,
+          "default": null,
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "columns": [
+        "release_year",
+        "quarter",
+        "movie_count"
+      ],
+      "example": {
+        "year": 2020
+      },
+      "coverage": [
+        "excluded_insufficient_date_precision"
+      ]
+    },
+    {
+      "query_id": "Q04",
+      "title": "首次发现星期",
+      "group": "时间统计",
+      "description": "采用作品 first_seen_at 和 UTC；区间左闭右开。",
+      "parameters": {
+        "start": {
+          "type": "datetime",
+          "label": "首次发现起始时间（含）",
+          "required": false,
+          "nullable": true,
+          "default": null
+        },
+        "end": {
+          "type": "datetime",
+          "label": "首次发现结束时间（不含）",
+          "required": false,
+          "nullable": true,
+          "default": null
+        },
+        "weekday": {
+          "type": "integer",
+          "label": "ISO 星期（1–7）",
+          "required": false,
+          "nullable": true,
+          "default": null,
+          "minimum": 1,
+          "maximum": 7
+        }
+      },
+      "columns": [
+        "weekday",
+        "movie_count"
+      ],
+      "example": {
+        "start": "2026-12-01",
+        "end": "2026-12-03",
+        "weekday": 2
+      },
+      "coverage": []
+    },
+    {
+      "query_id": "Q05",
+      "title": "名称与版本",
+      "group": "作品与人物",
+      "description": "名称子串搜索；同名作品各自返回，版本按 version_id 去重。",
+      "parameters": {
+        "title": {
+          "type": "string",
+          "label": "标题包含",
+          "required": true,
+          "nullable": false,
+          "allow_empty": true
+        }
+      },
+      "columns": [
+        "movie_id",
+        "title",
+        "version_count"
+      ],
+      "example": {
+        "title": "示例电影"
+      },
+      "coverage": []
+    },
+    {
+      "query_id": "Q06",
+      "title": "导演作品",
+      "group": "作品与人物",
+      "description": "按导演标准 ID 查询，同一作品多版本只计一次。",
+      "parameters": {
+        "director_id": {
+          "type": "string",
+          "label": "导演 ID",
+          "required": true,
+          "nullable": false
+        }
+      },
+      "columns": [
+        "person_id",
+        "movie_count"
+      ],
+      "example": {
+        "director_id": "d"
+      },
+      "coverage": []
+    },
+    {
+      "query_id": "Q07",
+      "title": "主演作品",
+      "group": "作品与人物",
+      "description": "仅计算 is_lead=true，未知主演状态单独报告。",
+      "parameters": {
+        "actor_id": {
+          "type": "string",
+          "label": "演员 ID",
+          "required": true,
+          "nullable": false
+        }
+      },
+      "columns": [
+        "person_id",
+        "lead_movie_count"
+      ],
+      "example": {
+        "actor_id": "a"
+      },
+      "coverage": [
+        "unknown_lead_status"
+      ]
+    },
+    {
+      "query_id": "Q08",
+      "title": "参演作品",
+      "group": "作品与人物",
+      "description": "包含主演，按作品计数。",
+      "parameters": {
+        "actor_id": {
+          "type": "string",
+          "label": "演员 ID",
+          "required": true,
+          "nullable": false
+        }
+      },
+      "columns": [
+        "person_id",
+        "movie_count"
+      ],
+      "example": {
+        "actor_id": "a"
+      },
+      "coverage": []
+    },
+    {
+      "query_id": "Q09",
+      "title": "平均评分",
+      "group": "评分与筛选",
+      "description": "先聚合作品所有有效版本的有效评论；无评论不按 0 分处理。",
+      "parameters": {
+        "min_score": {
+          "type": "number",
+          "label": "平均评分严格大于",
+          "required": false,
+          "nullable": false,
+          "default": 3
+        }
+      },
+      "columns": [
+        "movie_id",
+        "average_score",
+        "review_count"
+      ],
+      "example": {
+        "min_score": 3
+      },
+      "coverage": [
+        "excluded_movies_without_reviews"
+      ]
+    },
+    {
+      "query_id": "Q10",
+      "title": "正面评价",
+      "group": "评分与筛选",
+      "description": "正面评价指评分 >=4，不代表文本情感分析。",
+      "parameters": {
+        "min_positive_count": {
+          "type": "integer",
+          "label": "最少正面评论数",
+          "required": false,
+          "nullable": false,
+          "default": 1,
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "columns": [
+        "movie_id",
+        "positive_review_count"
+      ],
+      "example": {
+        "min_positive_count": 1
+      },
+      "coverage": []
+    },
+    {
+      "query_id": "Q11",
+      "title": "演员合作",
+      "group": "合作与类型",
+      "description": "二人组无序、按作品去重；并列按人物 ID 排序。",
+      "parameters": {
+        "min_movies": {
+          "type": "integer",
+          "label": "最少合作作品数",
+          "required": false,
+          "nullable": false,
+          "default": 1,
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "top_k": {
+          "type": "integer",
+          "label": "组合排名上限",
+          "required": false,
+          "nullable": false,
+          "default": 100,
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "columns": [
+        "actor_a",
+        "actor_b",
+        "movie_count"
+      ],
+      "example": {
+        "min_movies": 1,
+        "top_k": 20
+      },
+      "coverage": []
+    },
+    {
+      "query_id": "Q12",
+      "title": "导演演员合作",
+      "group": "合作与类型",
+      "description": "导演与演员角色有方向；排除同人自合作。",
+      "parameters": {
+        "min_movies": {
+          "type": "integer",
+          "label": "最少合作作品数",
+          "required": false,
+          "nullable": false,
+          "default": 1,
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "top_k": {
+          "type": "integer",
+          "label": "组合排名上限",
+          "required": false,
+          "nullable": false,
+          "default": 100,
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "columns": [
+        "director_id",
+        "actor_id",
+        "movie_count"
+      ],
+      "example": {
+        "min_movies": 1,
+        "top_k": 20
+      },
+      "coverage": []
+    },
+    {
+      "query_id": "Q13",
+      "title": "类别统计",
+      "group": "合作与类型",
+      "description": "不选类别时逐类统计，桥接关系不重复。",
+      "parameters": {
+        "genre_id": {
+          "type": "string",
+          "label": "类别 ID",
+          "required": false,
+          "nullable": true,
+          "default": null
+        }
+      },
+      "columns": [
+        "genre_id",
+        "movie_count"
+      ],
+      "example": {},
+      "coverage": []
+    },
+    {
+      "query_id": "Q14",
+      "title": "类型热门二人组",
+      "group": "合作与类型",
+      "description": "仅目标类别作品贡献评论热度。",
+      "parameters": {
+        "genre_id": {
+          "type": "string",
+          "label": "类别 ID",
+          "required": true,
+          "nullable": false
+        },
+        "top_k": {
+          "type": "integer",
+          "label": "组合排名上限",
+          "required": false,
+          "nullable": false,
+          "default": 100,
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "columns": [
+        "actor_a",
+        "actor_b",
+        "review_count"
+      ],
+      "example": {
+        "genre_id": "action",
+        "top_k": 20
+      },
+      "coverage": []
+    },
+    {
+      "query_id": "Q15",
+      "title": "类型热门三人组",
+      "group": "合作与类型",
+      "description": "三个不同人物，每部作品的唯一评论只贡献一次。",
+      "parameters": {
+        "genre_id": {
+          "type": "string",
+          "label": "类别 ID",
+          "required": true,
+          "nullable": false
+        },
+        "top_k": {
+          "type": "integer",
+          "label": "组合排名上限",
+          "required": false,
+          "nullable": false,
+          "default": 100,
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "columns": [
+        "actor_a",
+        "actor_b",
+        "actor_c",
+        "review_count"
+      ],
+      "example": {
+        "genre_id": "action",
+        "top_k": 20
+      },
+      "coverage": []
+    },
+    {
+      "query_id": "Q16",
+      "title": "综合筛选",
+      "group": "评分与筛选",
+      "description": "填写的条件取 AND；不填的条件不限制。",
+      "parameters": {
+        "year_start": {
+          "type": "integer",
+          "label": "起始上映年（含）",
+          "required": false,
+          "nullable": true,
+          "default": null,
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "year_end": {
+          "type": "integer",
+          "label": "结束上映年（不含）",
+          "required": false,
+          "nullable": true,
+          "default": null,
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "genre_id": {
+          "type": "string",
+          "label": "类别 ID",
+          "required": false,
+          "nullable": true,
+          "default": null
+        },
+        "director_id": {
+          "type": "string",
+          "label": "导演 ID",
+          "required": false,
+          "nullable": true,
+          "default": null
+        },
+        "actor_id": {
+          "type": "string",
+          "label": "演员 ID",
+          "required": false,
+          "nullable": true,
+          "default": null
+        },
+        "min_score": {
+          "type": "number",
+          "label": "平均评分严格大于",
+          "required": false,
+          "nullable": true,
+          "default": null
+        }
+      },
+      "columns": [
+        "movie_id",
+        "title",
+        "average_score",
+        "review_count"
+      ],
+      "example": {
+        "year_start": 2020,
+        "year_end": 2021,
+        "genre_id": "adventure",
+        "director_id": "d",
+        "actor_id": "b",
+        "min_score": 3
+      },
+      "coverage": []
+    },
+    {
+      "query_id": "Q17",
+      "title": "非电影过滤",
+      "group": "血缘溯源",
+      "description": "按来源分类计数，分别报告来源数与原始记录数。",
+      "parameters": {
+        "snapshot_id": {
+          "type": "string",
+          "label": "快照 ID（可选核对）",
+          "required": false,
+          "nullable": true,
+          "default": null
+        }
+      },
+      "columns": [
+        "non_movie_source_count",
+        "non_movie_record_count",
+        "unknown_source_count",
+        "unknown_record_count"
+      ],
+      "example": {},
+      "coverage": []
+    },
+    {
+      "query_id": "Q18",
+      "title": "系列作品",
+      "group": "血缘溯源",
+      "description": "依据系列归属与来源证据，不预设作品数量。",
+      "parameters": {
+        "series_id": {
+          "type": "string",
+          "label": "系列 ID",
+          "required": true,
+          "nullable": false
+        }
+      },
+      "columns": [
+        "movie_id",
+        "title",
+        "evidence_ref"
+      ],
+      "example": {
+        "series_id": "series_demo"
+      },
+      "coverage": []
+    },
+    {
+      "query_id": "Q19",
+      "title": "系列版本与网页",
+      "group": "血缘溯源",
+      "description": "区分版本、来源页标识和成功抓取页数。",
+      "parameters": {
+        "series_id": {
+          "type": "string",
+          "label": "系列 ID",
+          "required": true,
+          "nullable": false
+        }
+      },
+      "columns": [
+        "movie_id",
+        "version_count",
+        "source_page_count",
+        "fetched_page_count"
+      ],
+      "example": {
+        "series_id": "series_demo"
+      },
+      "coverage": []
+    },
+    {
+      "query_id": "Q20",
+      "title": "作品合并溯源",
+      "group": "血缘溯源",
+      "description": "保留每条合并事件与依据；网页数按来源 ID 去重。",
+      "parameters": {
+        "movie_id": {
+          "type": "string",
+          "label": "作品 ID",
+          "required": true,
+          "nullable": false
+        }
+      },
+      "columns": [
+        "movie_id",
+        "version_id",
+        "source_item_id",
+        "source_url",
+        "event_id",
+        "rule_version",
+        "reason"
+      ],
+      "example": {
+        "movie_id": "m1"
+      },
+      "coverage": []
+    }
+  ]
+}

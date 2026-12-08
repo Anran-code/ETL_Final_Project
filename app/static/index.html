@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>电影数据仓库 · 查询工作台</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="查询工作台首页"><span class="brand-mark">M</span><span>电影数据仓库<small>MOVIE WAREHOUSE</small></span></a>
+    <div class="sidebar-label">查询目录 <span>20</span></div>
+    <label class="search-label" for="query-search">搜索查询</label>
+    <input id="query-search" class="search" type="search" placeholder="搜索名称或 Q01…" autocomplete="off">
+    <nav id="query-nav" aria-label="标准查询目录"></nav>
+    <div class="sidebar-footer">关系型 · Spark · 图数据库<br><span>同一份数据，三种查询方式</span></div>
+  </aside>
+  <main>
+    <header class="topbar"><span>数据应用 <span class="slash">/</span> 查询工作台</span><span class="topbar-meta">统一口径 · UTC</span></header>
+    <div class="workspace">
+      <div class="page-heading"><div><p class="eyebrow">EXPLORE & COMPARE</p><h1>让电影数据，回答问题。</h1><p class="muted">选择业务条件，查看各引擎的结果、覆盖信息与本次查询耗时。</p></div><span id="dataset-badge" class="badge">读取配置中</span></div>
+      <div id="boot-error" class="notice danger" role="alert" hidden></div>
+      <section class="panel query-panel" aria-labelledby="query-title">
+        <div class="panel-heading"><div><p id="query-kicker" class="eyebrow">标准查询</p><h2 id="query-title">正在读取查询目录</h2></div><div class="actions"><button id="fill-example" type="button" class="button secondary">填入样本条件</button><button id="clear-form" type="button" class="button quiet">清空条件</button></div></div>
+        <p id="query-description" class="query-description"></p>
+        <form id="query-form">
+          <div id="parameter-fields" class="fields"></div>
+          <div class="query-bottom"><div class="request-settings"><label>请求快照<input id="snapshot-id" type="text" required maxlength="80" autocomplete="off"></label><label>返回上限<select id="result-limit"><option>25</option><option selected>100</option><option>500</option><option>1000</option></select></label></div><button id="run-query" type="submit" class="button primary">执行三引擎查询</button></div>
+          <p id="form-error" class="error-text" role="alert" hidden></p>
+        </form>
+      </section>
+      <section aria-labelledby="execution-title"><div class="section-heading"><h2 id="execution-title">本次查询</h2><span id="execution-caption" class="muted">尚未执行</span></div><div id="engine-cards" class="engine-cards"></div></section>
+      <div id="comparison" class="notice neutral" role="status" aria-live="polite">执行后显示跨引擎结果核对状态。</div>
+      <div class="result-grid">
+        <section class="panel results-panel" aria-labelledby="results-title"><div class="panel-heading"><h2 id="results-title">查询结果</h2><button id="download-results" class="button quiet" type="button" disabled>导出 JSON</button></div><div id="engine-tabs" class="tabs" role="tablist" aria-label="选择引擎结果"></div><div id="result-content" role="tabpanel" aria-live="polite"></div></section>
+        <section class="panel timing-panel" aria-labelledby="timing-title"><p class="eyebrow">CURRENT EXECUTION</p><h2 id="timing-title">本次耗时对照</h2><p class="muted timing-description">单位：毫秒（ms）</p><div id="timing-chart"></div><p class="footnote">从提交业务查询到消费结果及覆盖信息。建连与页面渲染不计入。</p></section>
+      </div>
+      <section class="panel history-panel"><details><summary>历史基准实验 <span class="muted">与本次查询分别记录</span></summary><div id="benchmark-history" class="history-content"></div></details></section>
+      <footer class="page-footer"><span>统计粒度：作品 / 版本 / 来源页 / 评论分别计数</span><span>Query contract v1.0</span></footer>
+    </div>
+  </main>
+</body>
+</html>
