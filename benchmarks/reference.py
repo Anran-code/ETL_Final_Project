@@ -14,6 +14,7 @@ from pathlib import Path
 from time import perf_counter
 
 from contracts.queries import QUERIES, validate_params
+from contracts.dates import calendar_date
 
 
 def real_requests():
@@ -102,7 +103,7 @@ class Reference:
                     if m['release_date'] is None or m['release_precision'] not in ('day', 'month'):
                         coverage['excluded_insufficient_date_precision'] = coverage.get('excluded_insufficient_date_precision', 0) + 1
                     else:
-                        month = int(m['release_date'][5:7])
+                        month = calendar_date(m['release_date']).month
                         totals[(year, month if qid == 'Q02' else (month - 1) // 3 + 1)] += 1
                 else:
                     instant = datetime.fromisoformat(m['first_seen_at'].replace('Z', '+00:00')).astimezone(timezone.utc)

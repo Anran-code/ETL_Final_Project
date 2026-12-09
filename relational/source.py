@@ -2,10 +2,11 @@
 import hashlib
 import json
 import math
-from datetime import date, datetime
+from datetime import datetime
 from pathlib import Path
 
 from relational.runtime import check_snapshot_id
+from contracts.dates import calendar_date
 
 CONTRACT_PATH = Path(__file__).resolve().parents[1] / "contracts/entities.json"
 TIMESTAMPS = {"first_seen_at", "fetched_at", "reviewed_at", "occurred_at", "started_at", "finished_at"}
@@ -28,7 +29,7 @@ def validate_row(row, definition):
             if datetime.fromisoformat(value.replace("Z", "+00:00")).utcoffset() is None:
                 raise ValueError(f"{key} requires a UTC offset")
         elif key == "release_date":
-            date.fromisoformat(value)
+            calendar_date(value)
         elif isinstance(value, float) and not math.isfinite(value):
             raise ValueError(f"Nonfinite {key}")
 
