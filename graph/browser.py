@@ -9,6 +9,39 @@ from urllib.parse import parse_qs, quote, unquote, urlparse
 from .client import Neo4jHTTP
 
 
+def list_page(client, snapshot_id, kind, page=1, page_size=200):
+    if type(page) is not int or page<1 or type(page_size) is not int or not 1<=page_size<=200:
+        raise ValueError('invalid page or page size')
+    if kind not in ('movies','sources'): raise ValueError('invalid list')
+    state=client.run('MATCH (s:Snapshot {snapshot_id:$snapshot_id}) RETURN s.status AS status',
+                     {'snapshot_id':snapshot_id})
+    if not state or state[0]['status']!='ready': raise ValueError('snapshot not ready')
+    sql=('MATCH (m:Movie {snapshot_id:$snapshot_id}) RETURN m.movie_id AS movie_id, '
+         'm.canonical_title AS title ORDER BY title, movie_id' if kind=='movies' else
+         'MATCH (s:SourceItem {snapshot_id:$snapshot_id}) WHERE s.classification IN ["non_movie","unknown"] '
+         'RETURN s.source_item_id AS source_item_id, s.classification AS classification, '
+         's.decision_reason AS reason ORDER BY classification, source_item_id')
+    rows=client.run(sql+' SKIP $offset LIMIT $row_limit',
+                    {'snapshot_id':snapshot_id,'offset':(page-1)*page_size,'row_limit':page_size+1})
+    return {'rows':rows[:page_size],'has_next':len(rows)>page_size,'page':page,'page_size':page_size}
+
+
+def _list_html(result, kind):
+    movies=kind=='movies'
+    parts=['<meta charset="utf-8"><h1>'+('作品血缘' if movies else '过滤/待判定来源')+'</h1>',
+           '<p><a href="/">作品列表</a> · <a href="/sources">过滤/待判定来源</a></p>',
+           f'<p>第 {result["page"]} 页，每页最多 {result["page_size"]} 条，本页 {len(result["rows"])} 条；本页条数不是总数。</p><ul>']
+    for row in result['rows']:
+        key=row['movie_id'] if movies else row['source_item_id']
+        label=row['title'] if movies else key+'：'+row['classification']+'；'+row['reason']
+        parts.append(f'<li><a href="/{"movie" if movies else "source"}/{quote(key,safe="")}">{html.escape(label)}</a></li>')
+    parts.append('</ul><nav>')
+    if result['page']>1: parts.append(f'<a href="?page={result["page"]-1}">上一页</a> ')
+    if result['has_next']: parts.append(f'<a href="?page={result["page"]+1}">下一页</a>')
+    parts.append('</nav>')
+    return ''.join(parts)
+
+
 def movie_detail(client, snapshot_id: str, movie_id: str) -> dict:
     status = client.run('MATCH (s:Snapshot {snapshot_id:$snapshot_id}) RETURN s.status AS status',
                         {'snapshot_id': snapshot_id})
@@ -99,6 +132,7 @@ def _page(detail):
              'table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border:1px solid #bbb;padding:.5rem}'
              'th{background:#eee;text-align:left}code{overflow-wrap:anywhere}</style>',
              f'<h1>{esc(detail["title"])}</h1>',
+             '<p>版本条目不一定对应已核实的物理发行版本。来源 URL 不代表页面已成功抓取；请分别核对下方抓取状态和来源证据。</p>',
              f'<p>作品 ID：<code>{esc(detail["movie_id"])}</code>；证据：{esc(detail["evidence_ref"])}</p>']
     for source in detail['sources']:
         parts.append(f'<h2>版本 {esc(source["version_id"])} · 来源 {esc(source["source_item_id"])}</h2>')
@@ -122,6 +156,7 @@ def _source_page(detail):
     esc = lambda value: html.escape(str(value if value is not None else ''))
     parts = ['<!doctype html><html lang="zh"><meta charset="utf-8"><title>来源证据</title>',
              f'<h1>来源 {esc(detail["source_item_id"])}</h1>',
+             '<p>来源 URL 仅表示页面地址，不代表已成功抓取网页。</p>',
              f'<p>分类：{esc(detail["classification"])}；依据：{esc(detail["decision_reason"])}；'
              f'URL：{esc(detail["source_url"])}</p>',
              '<h2>处理事件</h2><table border="1"><tr><th>事件</th><th>操作</th><th>规则</th><th>原因</th></tr>']
@@ -143,26 +178,10 @@ def serve(snapshot_id: str, host='127.0.0.1', port=8765):
         def do_GET(self):
             path = urlparse(self.path)
             try:
-                if path.path == '/':
-                    rows = client.run('MATCH (m:Movie {snapshot_id:$snapshot_id}) '
-                                      'RETURN m.movie_id AS movie_id, m.canonical_title AS title '
-                                      'ORDER BY title LIMIT 200', {'snapshot_id': snapshot_id})
-                    body = '<meta charset="utf-8"><h1>作品血缘</h1><p><a href="/sources">查看过滤/待判定来源</a></p><ul>' + ''.join(
-                        f'<li><a href="/movie/{quote(row["movie_id"])}">{html.escape(row["title"])}</a></li>'
-                        for row in rows) + '</ul>'
-                    kind = 'text/html; charset=utf-8'
-                elif path.path == '/sources':
-                    rows = client.run('MATCH (s:SourceItem {snapshot_id:$snapshot_id}) '
-                                      'WHERE s.classification IN ["non_movie","unknown"] '
-                                      'RETURN s.source_item_id AS source_item_id, '
-                                      's.classification AS classification, s.decision_reason AS reason '
-                                      'ORDER BY classification, source_item_id LIMIT 200',
-                                      {'snapshot_id': snapshot_id})
-                    body = '<meta charset="utf-8"><h1>过滤/待判定来源（前 200 条）</h1><ul>' + ''.join(
-                        f'<li><a href="/source/{quote(row["source_item_id"])}">'
-                        f'{html.escape(row["source_item_id"])}</a>：'
-                        f'{html.escape(row["classification"])}；{html.escape(row["reason"])}</li>'
-                        for row in rows) + '</ul>'
+                if path.path in ('/', '/sources'):
+                    kind_name = 'movies' if path.path == '/' else 'sources'
+                    page = int(parse_qs(path.query).get('page', ['1'])[0])
+                    body = _list_html(list_page(client, snapshot_id, kind_name, page), kind_name)
                     kind = 'text/html; charset=utf-8'
                 elif path.path.startswith('/movie/') or path.path.startswith('/api/movie/'):
                     movie_id = unquote(path.path.rsplit('/', 1)[-1])

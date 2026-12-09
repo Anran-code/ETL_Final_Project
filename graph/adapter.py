@@ -6,6 +6,7 @@ from datetime import datetime
 
 from .client import GraphError, Neo4jHTTP
 from .queries import QUERIES
+from .coverage import COVERAGE
 
 DEFAULTS = {'min_positive_count': 1, 'min_movies': 1, 'top_k': 20}
 ID_FIELDS = {'title', 'director_id', 'actor_id', 'genre_id', 'series_id', 'movie_id'}
@@ -81,11 +82,15 @@ def execute(query_id, params, snapshot_id, limit=100, client=None):
         start = time.perf_counter()
         rows = client.run(definition.cypher + '\nLIMIT $row_limit', query_params)
         elapsed = (time.perf_counter() - start) * 1000
+        coverage = {}
+        if query_id in COVERAGE:
+            measured = client.run(COVERAGE[query_id], query_params)
+            coverage = measured[0] if measured else {}
         result.update(status='ok', rows=[[row.get(column) for column in columns]
                                          for row in rows[:effective_limit]],
                       row_count=min(len(rows), effective_limit),
                       truncated=len(rows) > effective_limit,
-                      execution_ms=round(elapsed, 3), error=None)
+                      execution_ms=round(elapsed, 3), coverage=coverage, error=None)
     except GraphError as exc:
         result['status'] = 'timeout' if exc.code == 'QUERY_TIMEOUT' else 'error'
         result['error'] = {'code': exc.code, 'message': str(exc)}

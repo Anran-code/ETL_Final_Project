@@ -12,6 +12,7 @@ from .client import Neo4jHTTP
 from .importer import import_snapshot
 from .snapshot import validate_snapshot
 from .progress import write_progress
+from .exporter import export_query
 
 
 def parse_params(raw, pairs):
@@ -61,6 +62,14 @@ def main():
     timing.add_argument('--params', default='{}')
     timing.add_argument('--param', action='append', default=[], help='KEY=VALUE; repeatable')
     timing.add_argument('--repetitions', type=int, default=5)
+    export = commands.add_parser('export', help='export JSONL plus a completion manifest')
+    export.add_argument('query_id')
+    export.add_argument('snapshot_id')
+    export.add_argument('output', type=Path)
+    export.add_argument('--params', default='{}')
+    export.add_argument('--param', action='append', default=[])
+    export.add_argument('--page-size', type=int, default=1000)
+    export.add_argument('--all-combinations', action='store_true')
     args = parser.parse_args()
     if args.command == 'verify':
         manifest = validate_snapshot(args.directory)
@@ -77,6 +86,9 @@ def main():
         except Exception as exc:
             progress({'phase': 'failed', 'error': str(exc)})
             raise
+    elif args.command == 'export':
+        output = export_query(Neo4jHTTP(), args.query_id, parse_params(args.params, args.param),
+                              args.snapshot_id, args.output, args.page_size, args.all_combinations)
     elif args.command == 'query':
         output = execute(args.query_id, parse_params(args.params, args.param), args.snapshot_id, args.limit)
     elif args.command == 'detail':

@@ -68,6 +68,24 @@ Q09 省略 `min_score` 时默认 3；Q16 省略或传入 null 时不设置评分
 
 ## 已知限制
 
+## 分页、覆盖信息与导出
+
+独立血缘页面 `/` 和 `/sources` 现在每页最多200条，提供上一页/下一页；标题相同时按作品ID稳定排序。`?page=2` 访问第二页，页面条数不是总量。作品详情明确提示版本条目和抓取状态的含义。
+
+Q01、Q02/Q03、Q07、Q09 的 `coverage` 分别提供未知年份、日期精度不足、主演身份未知和无评论作品计数，字段名沿用既有Spark实现。覆盖统计来自图数据库，不根据截断结果推算；主查询 `execution_ms` 继续只计主查询，覆盖统计在其后执行。历史证据不会自动重写。
+
+统一 `execute` 接口和默认返回上限保持不变。需要完整文件时使用独立CLI命令（先配置GRAPH_PASSWORD）：
+
+```powershell
+python -m graph export Q09 snap-full-v4 data/exports/q09.jsonl --param min_score=3
+python -m graph export Q11 snap-full-v4 data/exports/q11-top20.jsonl --param min_movies=2
+python -m graph export Q11 snap-full-v4 data/exports/q11-all.jsonl --param min_movies=2 --all-combinations
+```
+
+JSONL每行是按查询列名组织的对象，保留数字/null类型。附带 `.manifest.json` 记录快照、实际参数、列、范围、行数、coverage、状态和成功文件SHA-256。非排行查询不再受接口1000行总上限限制；排行默认仍保留top_k，明确指定 `--all-combinations` 才导出所有符合其余条件的组合。每批默认1000行，可通过 `--page-size` 调整为1–1000。
+
+只有清单 `status=complete` 才表示完整导出。失败保留 `.partial` 和failed清单，不发布最终文件；已有目标、清单或partial文件时拒绝覆盖，请使用新的文件名。完整导出会多次执行固定排序查询，可能比单次查询慢；超时按原客户端策略报错，不会悄悄裁剪结果。应在冻结且ready的快照上导出，避免同时重导同一快照。
+
 Windows 上进度文件被其他程序占用时，原子替换会有限重试；仍失败则写入同目录的 `member-c-full-progress.warnings.log`（名称跟随进度文件），继续数据库导入。进度显示可能暂时滞后；确认成功必须同时查看当前运行的导入回执和进程退出结果，不能只凭进度文件。没有证据确定具体是哪个程序占用了文件。
 
 正式导入建议加 `--progress-file docs/evidence/member-c-full-progress.json`。该文件原子更新，`phase` 为 `validating`、`importing`、`retrying`、`failed` 或 `ready`；导入期间提供已成功执行的请求数量及最近批次大小，不把请求数当作实体完成百分比。校验阶段可能持续较久，更新时间不代表周期心跳。仅 `ready` 和成功回执才证明导入完成。TEMP/TMP 应指向 F 盘项目的 `data/tmp`。

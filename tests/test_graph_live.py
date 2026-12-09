@@ -15,6 +15,24 @@ from etl.pipeline import build_snapshot
 
 @unittest.skipUnless(os.getenv('GRAPH_LIVE') == '1', 'requires running Neo4j')
 class LiveGraphTests(unittest.TestCase):
+    def test_coverage_pagination_and_jsonl_export(self):
+        from graph.browser import list_page, _list_html
+        from graph.exporter import export_query
+        result = execute('Q02', {'year': 2020}, self.snapshot, 100, self.client)
+        self.assertEqual(result['coverage'], {'excluded_insufficient_date_precision': 0})
+        first = list_page(self.client, self.snapshot, 'movies', 1, 1)
+        second = list_page(self.client, self.snapshot, 'movies', 2, 1)
+        self.assertNotEqual(first['rows'][0]['movie_id'], second['rows'][0]['movie_id'])
+        self.assertIn('下一页', _list_html(first, 'movies'))
+        self.assertFalse(second['has_next'])
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / 'series.jsonl'
+            receipt = export_query(self.client, 'Q19', {'series_id': 'series_demo'},
+                                   self.snapshot, dest, page_size=1)
+            self.assertEqual(receipt['row_count'], 2)
+            self.assertEqual(receipt['status'], 'complete')
+            self.assertEqual(len(dest.read_text(encoding='utf-8').splitlines()), 2)
+
     @classmethod
     def setUpClass(cls):
         cls.client = Neo4jHTTP()
