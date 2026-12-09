@@ -1,0 +1,53 @@
+{
+  "snapshot_id": "snap-full-v4",
+  "schema_version": "v1.1",
+  "rule_version": "snap-imdb-v3",
+  "batch_id": "batch:snap-full-v4",
+  "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+  "schema": "rel_88ede46f093cd78cebf039be3f721415",
+  "loaded_at": "2026-12-08T09:18:39.907149+00:00",
+  "database_version": "(openGauss 7.0.0-RC3 build 01b7e318) compiled at 2026-03-25 18:12:24 commit 0 last mr 9114  on x86_64-unknown-linux-gnu, compiled by g++ (GCC) 10.3.0, 64-bit",
+  "counts": {
+    "batch": 1,
+    "movie": 15961,
+    "person": 85137,
+    "genre": 25,
+    "user": 197898,
+    "version": 17752,
+    "source_item": 253059,
+    "credit": 155568,
+    "movie_genre": 34388,
+    "source_record": 7911684,
+    "review": 466228,
+    "lineage_event": 8666475,
+    "lineage_link": 9168207
+  },
+  "rejected_rows": 0,
+  "primary_foreign_keys": "passed",
+  "lineage_references": "passed",
+  "final_status_counts": {
+    "unknown": 7144451,
+    "non_movie": 295816,
+    "retained": 466228,
+    "duplicate": 5146,
+    "invalid": 43
+  },
+  "publication": "atomic; reject entire snapshot on any error",
+  "load_method": "copy",
+  "entity_load_seconds": {
+    "batch": 0.005,
+    "movie": 0.547,
+    "person": 1.256,
+    "genre": 0.003,
+    "user": 3.1,
+    "version": 1.67,
+    "source_item": 7.871,
+    "credit": 22.489,
+    "movie_genre": 4.527,
+    "source_record": 912.837,
+    "review": 178.48,
+    "lineage_event": 826.883,
+    "lineage_link": 1068.069
+  },
+  "load_seconds_before_commit": 3245.517
+}

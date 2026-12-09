@@ -60,9 +60,9 @@ python -m graph benchmark Q11 snap-full-v4 --param min_movies=2 --param top_k=20
 
 主要关系：VERSION_OF、SOURCE_OF、ACTED_IN、DIRECTED、HAS_GENRE、REVIEWS_SOURCE、FROM_RECORD、RECORD_OF、WROTE、IN_BATCH、LINEAGE_INPUT、LINEAGE_OUTPUT。credit、movie_genre、lineage_link 是边，其他十类实体是节点。导入前校验 manifest SHA、行数、字段、主键和引用；导入后核对节点与关键关系数量，状态变为 ready 才允许查询。相同 manifest 可重跑，其他内容不得复用同一 snapshot_id。浏览器的“过滤/待判定来源”入口和 `source` 命令可核对没有 Movie 的来源分类依据、处理事件及原始行号。
 
-Q01–Q20 均在 Cypher 中计算。Q01/Q16 年份上下界包含端点；Q04 UTC 时间范围采用 `[start,end)`。Q09 均分严格大于阈值，Q10 正面评分定义为 >=4。Q11/Q14/Q15 演员组合使用稳定人物 ID 排序，电影和评论分别按唯一节点去重。Q19 `source_page_count` 为来源商品/页面标识数，`url_page_count` 为有 URL 的标识数，`fetched_page_count` 才是有成功抓取时间的数量。Q20 返回真实来源到版本映射事件；详情页补充原始记录定位和其他事件。
+Q01–Q20 均在 Cypher 中计算。Q01/Q16 年份范围为左闭右开 `[year_start,year_end)`；Q04 UTC 时间范围采用 `[start,end)`。Q09 均分严格大于阈值，Q10 正面评分定义为 >=4。Q11/Q14/Q15 演员组合使用稳定人物 ID 排序，电影和评论分别按唯一节点去重。Q19 `source_page_count` 为来源商品/页面标识数，有 URL 的来源可在详情中核对，公共 Q19 不增加 URL 计数列；`fetched_page_count` 才是有成功抓取时间的数量。Q20 返回真实来源到版本映射事件；详情页补充原始记录定位和其他事件。
 
-`execute(query_id, params, snapshot_id, limit)` 返回统一 QueryResult；`execution_ms` 只计提交 Cypher 到结果完整读取的耗时，不含状态检查、建连、页面渲染。默认最多返回 100 行，最大 1000；演员组合的 `top_k` 默认 20。`truncated=true` 表示被接口行数限制，算法本身不裁剪演员或电影。服务端 HTTP 超时默认 60 秒。错误结果不提供成功耗时。
+`execute(query_id, params, snapshot_id, limit)` 返回统一 QueryResult；`execution_ms` 只计提交 Cypher 到结果完整读取的耗时，包含coverage读取，不含状态检查与页面渲染。默认最多返回 100 行，limit遵循公共正整数范围；演员组合的 `top_k` 默认 100。`top_k` 定义排行结果集合，仅limit截掉该集合时 `truncated=true`，算法本身不裁剪演员或电影。服务端 HTTP 超时默认 60 秒。错误结果不提供成功耗时。
 
 Q09 省略 `min_score` 时默认 3；Q16 省略或传入 null 时不设置评分门槛，低分和无评论作品仍会返回。`query` 命令会在 QueryResult 的 `status` 非 `ok` 时返回非零退出码，便于脚本验收。
 
@@ -72,13 +72,13 @@ Q09 省略 `min_score` 时默认 3；Q16 省略或传入 null 时不设置评分
 
 独立血缘页面 `/` 和 `/sources` 现在每页最多200条，提供上一页/下一页；标题相同时按作品ID稳定排序。`?page=2` 访问第二页，页面条数不是总量。作品详情明确提示版本条目和抓取状态的含义。
 
-Q01、Q02/Q03、Q07、Q09 的 `coverage` 分别提供未知年份、日期精度不足、主演身份未知和无评论作品计数，字段名沿用既有Spark实现。覆盖统计来自图数据库，不根据截断结果推算；主查询 `execution_ms` 继续只计主查询，覆盖统计在其后执行。历史证据不会自动重写。
+Q01、Q02/Q03、Q07、Q09 的 `coverage` 分别提供未知年份、日期精度不足、主演身份未知和无评论作品计数，字段名沿用既有Spark实现。覆盖统计来自图数据库，不根据截断结果推算；`execution_ms` 包含主查询及coverage完整读取时间。历史证据不会自动重写。
 
 统一 `execute` 接口和默认返回上限保持不变。需要完整文件时使用独立CLI命令（先配置GRAPH_PASSWORD）：
 
 ```powershell
 python -m graph export Q09 snap-full-v4 data/exports/q09.jsonl --param min_score=3
-python -m graph export Q11 snap-full-v4 data/exports/q11-top20.jsonl --param min_movies=2
+python -m graph export Q11 snap-full-v4 data/exports/q11-top20.jsonl --param min_movies=2 --param top_k=20
 python -m graph export Q11 snap-full-v4 data/exports/q11-all.jsonl --param min_movies=2 --all-combinations
 ```
 

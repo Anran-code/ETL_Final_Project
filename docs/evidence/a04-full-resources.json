@@ -1,0 +1,16 @@
+{
+  "docker_cpus": 8,
+  "docker_memory_bytes": 8210571264,
+  "container_memory_limit_bytes": 0,
+  "container_nano_cpus": 0,
+  "shm_bytes": 1073741824,
+  "image": "opengauss/opengauss-server@sha256:fb96626a24a0a5778f5566e361372c20567dad8f60159357a8425cb2f17d3511",
+  "host": "Windows-10-10.0.19045-SP0",
+  "disk_free_bytes": {
+    "C:/": 114349125632,
+    "D:/": 360299364352
+  },
+  "notes": [
+    "Shared local Docker Desktop; no dedicated CPU pinning; other desktop workloads may vary"
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "passed": true,
+  "snapshot_id": "snap-full-v4",
+  "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+  "repeats": 5,
+  "limit": 100,
+  "queries": [
+    {
+      "query_id": "Q08",
+      "params": {
+        "actor_id": "nm0705356"
+      },
+      "baseline_median_ms": 32.48269995674491,
+      "optimized_median_ms": 1.4971999917179346,
+      "speedup": 21.695631937235873,
+      "baseline_samples_ms": [
+        34.97490007430315,
+        32.48269995674491,
+        25.167400017380714,
+        56.905100122094154,
+        27.725700056180358
+      ],
+      "optimized_samples_ms": [
+        1.1607999913394451,
+        1.225499901920557,
+        1.4971999917179346,
+        3.0845000874251127,
+        1.824100036174059
+      ]
+    },
+    {
+      "query_id": "Q09",
+      "params": {},
+      "baseline_median_ms": 1182.9184000380337,
+      "optimized_median_ms": 12.27049995213747,
+      "speedup": 96.4034395217918,
+      "baseline_samples_ms": [
+        1182.9184000380337,
+        1360.3462998289615,
+        1047.7420000825077,
+        1638.4150001686066,
+        1091.6071000974625
+      ],
+      "optimized_samples_ms": [
+        10.736199794337153,
+        12.27049995213747,
+        12.821899959817529,
+        12.378199957311153,
+        11.654699919745326
+      ]
+    },
+    {
+      "query_id": "Q14",
+      "params": {
+        "genre_id": "adventure",
+        "top_k": 20
+      },
+      "baseline_median_ms": 851.3352000154555,
+      "optimized_median_ms": 179.11839997395873,
+      "speedup": 4.752918740560587,
+      "baseline_samples_ms": [
+        884.3344999477267,
+        851.3352000154555,
+        772.1482999622822,
+        1052.6795000769198,
+        740.5298999510705
+      ],
+      "optimized_samples_ms": [
+        178.4377999138087,
+        191.15400011651218,
+        179.11839997395873,
+        172.62540012598038,
+        183.59330017119646
+      ]
+    },
+    {
+      "query_id": "Q16",
+      "params": {
+        "year_start": 2000,
+        "year_end": 2012,
+        "genre_id": "adventure",
+        "director_id": "nm0001060",
+        "actor_id": "nm0705356",
+        "min_score": 3
+      },
+      "baseline_median_ms": 560.9695001039654,
+      "optimized_median_ms": 9.188099997118115,
+      "speedup": 61.053917597753156,
+      "baseline_samples_ms": [
+        586.956299841404,
+        579.5789000112563,
+        527.2235998418182,
+        518.4375001117587,
+        560.9695001039654
+      ],
+      "optimized_samples_ms": [
+        8.775199996307492,
+        9.262400213629007,
+        8.10549990274012,
+        13.37760011665523,
+        9.188099997118115
+      ]
+    },
+    {
+      "query_id": "Q17",
+      "params": {},
+      "baseline_median_ms": 12814.382000127807,
+      "optimized_median_ms": 13044.258400099352,
+      "speedup": 0.9823771967005963,
+      "baseline_samples_ms": [
+        13930.116000119597,
+        13002.244699979201,
+        12814.382000127807,
+        12710.244100075215,
+        12743.83860011585
+      ],
+      "optimized_samples_ms": [
+        13044.258400099352,
+        13878.86940012686,
+        13326.764500001445,
+        12720.789600163698,
+        12623.244100017473
+      ]
+    },
+    {
+      "query_id": "Q20",
+      "params": {
+        "movie_id": "tt0241527"
+      },
+      "baseline_median_ms": 3417.2920999117196,
+      "optimized_median_ms": 17.614000011235476,
+      "speedup": 194.00999760031368,
+      "baseline_samples_ms": [
+        3428.329600021243,
+        3417.2920999117196,
+        3600.9714000392705,
+        3189.670199993998,
+        3199.1294999606907
+      ],
+      "optimized_samples_ms": [
+        13.81579996086657,
+        18.167899921536446,
+        17.614000011235476,
+        13.3477000053972,
+        18.54639989323914
+      ]
+    }
+  ],
+  "storage": {
+    "baseline_total_bytes": 8492179456,
+    "optimized_total_bytes": 9791365120,
+    "added_bytes": 1299185664
+  },
+  "limitations": [
+    "Sequential baseline then optimized runs on a shared workstation; not a cold-cache experiment.",
+    "Medians describe these fixed parameters and limits; no universal speedup claim.",
+    "One warmup per case is excluded. Adapter timing includes coverage queries.",
+    "Storage delta includes summary, secondary indices and layout metadata."
+  ],
+  "baseline_report": "docs\\evidence\\a04-full-baseline.json",
+  "optimized_report": "docs\\evidence\\a04-full-optimized.json"
+}

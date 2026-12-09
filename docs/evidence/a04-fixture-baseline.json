@@ -1,0 +1,343 @@
+{
+  "run_id": "ecb253e309794df6a9a2f819129c93f5",
+  "started_at": "2026-12-07T17:24:46.398800+00:00",
+  "snapshot_id": "fixture-a-v1",
+  "schema_version": "v1.1",
+  "code_version": "2dede252f73e281f0a88873e0172d0c537352e98a2d07dbda0495d3bae4a5bce",
+  "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+  "cache_state": "persistent connection; no explicit cache flush; OS/database cache retained",
+  "limit": 100,
+  "repeats": 5,
+  "timeout_s": 30,
+  "passed": true,
+  "aborted": false,
+  "targets": {
+    "relational-baseline": {
+      "engine": "relational",
+      "version": "(openGauss 7.0.0-RC3 build 01b7e318) compiled at 2026-03-25 18:12:24 commit 0 last mr 9114  on x86_64-unknown-linux-gnu, compiled by g++ (GCC) 10.3.0, 64-bit",
+      "layout": "baseline",
+      "resources": {
+        "client_python": "3.10.9 (tags/v3.10.9:1dd9be6, Dec  6 2022, 20:01:21) [MSC v.1934 64 bit (AMD64)]",
+        "client_platform": "Windows-10-10.0.19045-SP0",
+        "driver": "2.9.9 (dt dec pq3 ext lo64)",
+        "database_version": "(openGauss 7.0.0-RC3 build 01b7e318) compiled at 2026-03-25 18:12:24 commit 0 last mr 9114  on x86_64-unknown-linux-gnu, compiled by g++ (GCC) 10.3.0, 64-bit",
+        "statement_timeout_ms": 30000
+      }
+    }
+  },
+  "cases": [
+    {
+      "query_id": "Q09",
+      "params": {
+        "min_score": 3
+      },
+      "answer_sha256": "b281f9c1312e95a339c3636f3bdd03c91d5b07ba951d7a298b4e3324a15bfa48"
+    }
+  ],
+  "runs": [
+    {
+      "target": "relational-baseline",
+      "case_index": 0,
+      "query_id": "Q09",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 12.828300008550286,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "elapsed_ms": 33.478999976068735
+    },
+    {
+      "target": "relational-baseline",
+      "case_index": 0,
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 5.051599815487862,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "elapsed_ms": 15.412300126627088
+    },
+    {
+      "target": "relational-baseline",
+      "case_index": 0,
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 6.031899945810437,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "elapsed_ms": 14.586699893698096
+    },
+    {
+      "target": "relational-baseline",
+      "case_index": 0,
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 7.579299854114652,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "elapsed_ms": 17.273300094529986
+    },
+    {
+      "target": "relational-baseline",
+      "case_index": 0,
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 5.63320005312562,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "elapsed_ms": 14.973099809139967
+    },
+    {
+      "target": "relational-baseline",
+      "case_index": 0,
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 6.697300123050809,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "elapsed_ms": 15.526599949225783
+    }
+  ],
+  "storage": [
+    {
+      "table": "batch",
+      "relation_bytes": 8192,
+      "total_bytes": 32768
+    },
+    {
+      "table": "credit",
+      "relation_bytes": 8192,
+      "total_bytes": 32768
+    },
+    {
+      "table": "genre",
+      "relation_bytes": 8192,
+      "total_bytes": 32768
+    },
+    {
+      "table": "lineage_event",
+      "relation_bytes": 8192,
+      "total_bytes": 32768
+    },
+    {
+      "table": "lineage_link",
+      "relation_bytes": 8192,
+      "total_bytes": 32768
+    },
+    {
+      "table": "movie",
+      "relation_bytes": 8192,
+      "total_bytes": 32768
+    },
+    {
+      "table": "movie_genre",
+      "relation_bytes": 8192,
+      "total_bytes": 32768
+    },
+    {
+      "table": "person",
+      "relation_bytes": 8192,
+      "total_bytes": 32768
+    },
+    {
+      "table": "review",
+      "relation_bytes": 8192,
+      "total_bytes": 49152
+    },
+    {
+      "table": "source_item",
+      "relation_bytes": 8192,
+      "total_bytes": 32768
+    },
+    {
+      "table": "source_record",
+      "relation_bytes": 8192,
+      "total_bytes": 32768
+    },
+    {
+      "table": "user",
+      "relation_bytes": 8192,
+      "total_bytes": 32768
+    },
+    {
+      "table": "version",
+      "relation_bytes": 8192,
+      "total_bytes": 32768
+    },
+    {
+      "table": "warehouse_receipt",
+      "relation_bytes": 8192,
+      "total_bytes": 32768
+    }
+  ],
+  "estimated_plans": [
+    {
+      "query_id": "Q09",
+      "params": {
+        "min_score": 3
+      },
+      "plan": [
+        [
+          [
+            {
+              "Plan": {
+                "Node Type": "Sort",
+                "Startup Cost": 74.91,
+                "Total Cost": 75.41,
+                "Plan Rows": 200,
+                "Plan Width": 48,
+                "Sort Key": [
+                  "movie_reviews.movie_id COLLATE \"C\""
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Subquery Scan",
+                    "Parent Relationship": "Outer",
+                    "Alias": "movie_reviews",
+                    "Startup Cost": 59.77,
+                    "Total Cost": 67.27,
+                    "Plan Rows": 200,
+                    "Plan Width": 48,
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Strategy": "Hashed",
+                        "Parent Relationship": "Subquery",
+                        "Startup Cost": 59.77,
+                        "Total Cost": 63.77,
+                        "Plan Rows": 200,
+                        "Plan Width": 80,
+                        "Group By Key": [
+                          "v.movie_id"
+                        ],
+                        "Filter": "(((sum(r.score) * 1::double precision) / (count(*))::double precision) > 3::double precision)",
+                        "Plans": [
+                          {
+                            "Node Type": "Hash Join",
+                            "Parent Relationship": "Outer",
+                            "Join Type": "Inner",
+                            "Startup Cost": 33.68,
+                            "Total Cost": 54.76,
+                            "Plan Rows": 286,
+                            "Plan Width": 40,
+                            "Inner Unique": false,
+                            "Hash Cond": "(s.version_id = v.version_id)",
+                            "Plans": [
+                              {
+                                "Node Type": "Hash Join",
+                                "Parent Relationship": "Outer",
+                                "Join Type": "Inner",
+                                "Startup Cost": 16.43,
+                                "Total Cost": 33.59,
+                                "Plan Rows": 286,
+                                "Plan Width": 40,
+                                "Inner Unique": false,
+                                "Hash Cond": "(s.source_item_id = r.source_item_id)",
+                                "Plans": [
+                                  {
+                                    "Node Type": "Seq Scan",
+                                    "Parent Relationship": "Outer",
+                                    "Relation Name": "source_item",
+                                    "Alias": "s",
+                                    "Startup Cost": 0.0,
+                                    "Total Cost": 13.12,
+                                    "Plan Rows": 312,
+                                    "Plan Width": 64
+                                  },
+                                  {
+                                    "Node Type": "Hash",
+                                    "Parent Relationship": "Inner",
+                                    "Startup Cost": 12.86,
+                                    "Total Cost": 12.86,
+                                    "Plan Rows": 286,
+                                    "Plan Width": 40,
+                                    "Plans": [
+                                      {
+                                        "Node Type": "Seq Scan",
+                                        "Parent Relationship": "Outer",
+                                        "Relation Name": "review",
+                                        "Alias": "r",
+                                        "Startup Cost": 0.0,
+                                        "Total Cost": 12.86,
+                                        "Plan Rows": 286,
+                                        "Plan Width": 40
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "Node Type": "Hash",
+                                "Parent Relationship": "Inner",
+                                "Startup Cost": 13.22,
+                                "Total Cost": 13.22,
+                                "Plan Rows": 322,
+                                "Plan Width": 64,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Seq Scan",
+                                    "Parent Relationship": "Outer",
+                                    "Relation Name": "version",
+                                    "Alias": "v",
+                                    "Startup Cost": 0.0,
+                                    "Total Cost": 13.22,
+                                    "Plan Rows": 322,
+                                    "Plan Width": 64
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        ]
+      ]
+    }
+  ],
+  "code_sha256": {
+    "relational/__init__.py": "b788b6139db0d9d9bc3ce93654d621fe20aae33a33de3685037363d0b7208f85",
+    "relational/benchmark.py": "1a1f11e300b24858ac4cb712fa9dda46c538af3ba14b48074426f1fc3aeae2ab",
+    "relational/environment.py": "dbfe4c2cd3dacbcfddf6d5fb979281305e71a12d5ae28a56f099e96229954fcd",
+    "relational/load.py": "921935b6b921da51a4756fe6320b11e7d228b9cdee7030ad2d45c103fd5f297d",
+    "relational/params.py": "036903d5b8f9f1757decbd3b2ead204e3226efffff08b976bc437772179833b4",
+    "relational/query.py": "9878c180ba800f3666a1c5c6500df63decaf3df29c12820ca7e52b1c353a5338",
+    "relational/query_sql.py": "9e7726c8bd99a4b5753888912ef52836a110099d132f3ed3ce8d940c6090c8cf",
+    "relational/runtime.py": "75bdb01807d844c4d2c9a779831cee3e228eb186e27ec9fb0901c7238401ed0f",
+    "relational/source.py": "b21f8bd2b4dca83027f500e7f669e7cc0fe7cc8902859286e24ed735f3c29c56",
+    "relational/verify.py": "ff0ccfdd010afb9df2ab754c9aa191fe695977a8b9f683f33335ec9082875a33",
+    "contracts/__init__.py": "ccd90c3e38497fb35bfc9b868b38b891a05dc24be24e41738152ba8adfa47778",
+    "contracts/entities.json": "a74408b026561451ab3c42839004a7e60a159a7cef225f7d14c725dc2fcae732",
+    "contracts/harry_potter.json": "20f2862a1b34cad471c8bc3293e8f2b63fc189fbdac06faf1ff0d8e092c7b38b",
+    "contracts/queries.json": "46c40e9be3592eaf438e17fcf57feb29de72f7fdfe6fdd33cca69559b2c413af",
+    "contracts/queries.py": "c391428a40085c2e8998fd82f7ea6674e2217e40f9fb968396a37d4e93376be2",
+    "contracts/query-result.schema.json": "c4bca1b28c8b6e0a4d197f48fb95d1542e201454eaec6a2483c5d72a81bb2ada",
+    "contracts/verified_enrichment.json": "777a03800d83d38cb28ae6cba1af72244e7a670b424f7c0832af666416632957"
+  },
+  "dataset_kind": "artificial",
+  "notes": [
+    "Baseline only. No optimization benefit is claimed.",
+    "Estimated plans do not contain measured execution time."
+  ]
+}

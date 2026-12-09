@@ -1,5 +1,15 @@
 # 组员 C 图模块验收回执
 
+## PR #4 公共契约修正
+
+已同步包含PR #3的main，并在CI中同时保留PostgreSQL、Neo4j与Spark验证。图参数校验复用 `contracts.queries.validate_params`；年份采用左闭右开区间；排行默认top_k=100，top_k定义结果集合，limit才触发truncated。Q06–Q08无匹配时返回请求人物ID和0。
+
+公共Q19为movie_id、version_count、source_page_count、fetched_page_count四列；URL和完整来源信息保留在详情中。公共Q20仅返回source_to_version事件，version_to_movie仍通过详情查看。带coverage的execution_ms包含主查询及coverage完整读取。
+
+修正后的正式Q01/Q02/Q03/Q07/Q09/Q19/Q20结果与新耗时见 `evidence/member-c-contract-review-results.json`，均通过统一服务checked_reply校验；Q19/Q20与已有来源证据逐行核对一致。正式Q20现在是2行。测试使用共享20项样例和B的独立Reference，补充空筛选、空标题、年份上界相等、无人物/无主演及大阈值边界，并经统一服务校验。
+
+下方及旧 `member-c-full-queries.json`、旧性能记录是修正前历史证据，不能作为当前Q19列定义、Q20行数、top_k默认值、truncated或coverage耗时的契约依据。图端使用B的参考实现进行验证，不等于B已签收，也不表示正式三引擎实验已经完成。完整合并CI仍需提交推送后实际运行。
+
 ## 最新状态（2026-12-09）
 
 正式快照已于 2026-12-08 23:08（北京时间）导入完成，导入与自动后续验收退出码均为 0。清单 SHA-256 为 `b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3`。本次运行使用完整校验路径，后来新增的 trust 选项没有影响已启动进程。

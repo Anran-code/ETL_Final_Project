@@ -1,0 +1,57 @@
+test_repeated_runs_require_identical_results (test_graph_benchmark.BenchmarkTests.test_repeated_runs_require_identical_results) ... ok
+test_filtered_source_keeps_classification_reason_and_raw_locator (test_graph_browser.DetailTests.test_filtered_source_keeps_classification_reason_and_raw_locator) ... ok
+test_movie_detail_keeps_original_locator_and_unfetched_state (test_graph_browser.DetailTests.test_movie_detail_keeps_original_locator_and_unfetched_state) ... ok
+test_native_shell_friendly_key_value_parameters (test_graph_cli.CommandLineTests.test_native_shell_friendly_key_value_parameters) ... ok
+test_query_error_returns_nonzero_exit_code_and_json (test_graph_cli.CommandLineTests.test_query_error_returns_nonzero_exit_code_and_json) ... ok
+test_transport_timeout_has_query_timeout_code (test_graph_client.ClientTests.test_transport_timeout_has_query_timeout_code) ... ok
+test_columns_follow_public_catalog (test_graph_contract_review.ReviewTests.test_columns_follow_public_catalog) ... ok
+test_coverage_is_included_in_timing (test_graph_contract_review.ReviewTests.test_coverage_is_included_in_timing) ... ok
+test_public_parameters (test_graph_contract_review.ReviewTests.test_public_parameters) ... ok
+test_top_k_is_not_interface_truncation (test_graph_contract_review.ReviewTests.test_top_k_is_not_interface_truncation) ... ok
+test_coverage_returned (test_graph_delivery.DeliveryTests.test_coverage_returned) ... ok
+test_export_all_rows_and_no_overwrite (test_graph_delivery.DeliveryTests.test_export_all_rows_and_no_overwrite) ... ok
+test_failure_never_publishes_complete_output (test_graph_delivery.DeliveryTests.test_failure_never_publishes_complete_output) ... ok
+test_list_pages_have_no_overlap (test_graph_delivery.DeliveryTests.test_list_pages_have_no_overlap) ... ok
+test_top_k_preserved_unless_explicit (test_graph_delivery.DeliveryTests.test_top_k_preserved_unless_explicit) ... ok
+test_explicit_trust_skips_full_validation_and_records_receipt (test_graph_import.ImportTests.test_explicit_trust_skips_full_validation_and_records_receipt) ... Scanning input product IDs
+ok
+test_import_batches_all_entities_and_marks_ready_last (test_graph_import.ImportTests.test_import_batches_all_entities_and_marks_ready_last) ... Scanning input product IDs
+ok
+test_locked_progress_file_does_not_fail_import (test_graph_import.ImportTests.test_locked_progress_file_does_not_fail_import) ... Scanning input product IDs
+ok
+test_permanent_error_is_not_retried_and_original_is_preserved (test_graph_import.ImportTests.test_permanent_error_is_not_retried_and_original_is_preserved) ... Scanning input product IDs
+ok
+test_retries_are_bounded (test_graph_import.ImportTests.test_retries_are_bounded) ... ok
+test_transient_failure_replays_same_batch_and_records_progress (test_graph_import.ImportTests.test_transient_failure_replays_same_batch_and_records_progress) ... Scanning input product IDs
+ok
+test_trusted_import_still_rejects_changed_manifest_identity (test_graph_import.ImportTests.test_trusted_import_still_rejects_changed_manifest_identity) ... Scanning input product IDs
+ok
+test_all_twenty_queries_execute_and_match_known_answers (test_graph_live.LiveGraphTests.test_all_twenty_queries_execute_and_match_known_answers) ... ok
+test_coverage_pagination_and_jsonl_export (test_graph_live.LiveGraphTests.test_coverage_pagination_and_jsonl_export) ... ok
+test_dual_role_and_duplicate_credit_do_not_inflate_counts (test_graph_live.LiveGraphTests.test_dual_role_and_duplicate_credit_do_not_inflate_counts) ... Scanning input product IDs
+ok
+test_movie_detail_has_source_and_raw_evidence (test_graph_live.LiveGraphTests.test_movie_detail_has_source_and_raw_evidence) ... ok
+test_non_movie_source_retains_reason_and_raw_record (test_graph_live.LiveGraphTests.test_non_movie_source_retains_reason_and_raw_record) ... ok
+test_public_shared_answers_and_review_boundaries (test_graph_live.LiveGraphTests.test_public_shared_answers_and_review_boundaries) ... ok
+test_persistent_lock_does_not_abort_import_and_records_warning (test_graph_progress.ProgressTests.test_persistent_lock_does_not_abort_import_and_records_warning) ... ok
+test_unwritable_directory_does_not_raise (test_graph_progress.ProgressTests.test_unwritable_directory_does_not_raise) ... ok
+test_windows_sharing_failure_retries_and_recovers (test_graph_progress.ProgressTests.test_windows_sharing_failure_retries_and_recovers) ... ok
+test_all_twenty_queries_have_fixed_columns (test_graph_queries.QueryAdapterTests.test_all_twenty_queries_have_fixed_columns) ... ok
+test_invalid_params_do_not_reach_neo4j (test_graph_queries.QueryAdapterTests.test_invalid_params_do_not_reach_neo4j) ... ok
+test_q09_keeps_default_score_threshold (test_graph_queries.QueryAdapterTests.test_q09_keeps_default_score_threshold) ... ok
+test_q16_omitted_or_null_score_has_no_threshold (test_graph_queries.QueryAdapterTests.test_q16_omitted_or_null_score_has_no_threshold) ... ok
+test_result_columns_order_and_truncation (test_graph_queries.QueryAdapterTests.test_result_columns_order_and_truncation) ... ok
+test_unready_snapshot_is_not_queryable (test_graph_queries.QueryAdapterTests.test_unready_snapshot_is_not_queryable) ... ok
+test_corrupt_file_is_rejected (test_graph_snapshot.SnapshotValidationTests.test_corrupt_file_is_rejected) ... Scanning input product IDs
+ok
+test_fixture_validates_all_entities (test_graph_snapshot.SnapshotValidationTests.test_fixture_validates_all_entities) ... Scanning input product IDs
+ok
+test_manifest_status_counts_must_match_records (test_graph_snapshot.SnapshotValidationTests.test_manifest_status_counts_must_match_records) ... Scanning input product IDs
+ok
+test_unknown_lineage_endpoint_is_rejected (test_graph_snapshot.SnapshotValidationTests.test_unknown_lineage_endpoint_is_rejected) ... Scanning input product IDs
+ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 54.229s
+
+OK

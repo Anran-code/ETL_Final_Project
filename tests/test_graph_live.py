@@ -15,6 +15,30 @@ from etl.pipeline import build_snapshot
 
 @unittest.skipUnless(os.getenv('GRAPH_LIVE') == '1', 'requires running Neo4j')
 class LiveGraphTests(unittest.TestCase):
+    def test_public_shared_answers_and_review_boundaries(self):
+        from benchmarks.reference import Reference
+        from app.service import checked_reply
+        from types import SimpleNamespace
+        import hashlib
+        cases=json.loads((Path(__file__).parent/'fixtures/integration/query_cases.json').read_text(encoding='utf-8'))
+        cases += [{'query_id':q,'params':p} for q,p in [
+            ('Q01',{}),('Q02',{}),('Q03',{}),('Q04',{}),('Q05',{'title':''}),
+            ('Q01',{'year_start':2020,'year_end':2020}),
+            ('Q16',{'year_start':2020,'year_end':2020}),
+            ('Q06',{'director_id':'missing'}),('Q07',{'actor_id':'b'}),
+            ('Q08',{'actor_id':'missing'}),('Q10',{'min_positive_count':1001})]]
+        reference=Reference(Path(__file__).resolve().parents[1]/'data/graph-fixture', cases)
+        for case in cases:
+            with self.subTest(query=case['query_id'],params=case['params']):
+                expected=reference.answer(case)
+                actual=execute(case['query_id'],case['params'],self.snapshot,1000,self.client)
+                digest=hashlib.sha256((Path(__file__).resolve().parents[1]/'data/graph-fixture/manifest.json').read_bytes()).hexdigest()
+                checked_reply(SimpleNamespace(result=actual,receipt={'snapshot_id':self.snapshot,
+                    'schema_version':'v1.1','source_manifest_sha256':digest}), 'graph',case['query_id'],self.snapshot,1000)
+                self.assertEqual(actual['status'],'ok',actual['error'])
+                for key in ('columns','rows','coverage'): self.assertEqual(actual[key],expected[key],key)
+                self.assertFalse(actual['truncated'])
+
     def test_coverage_pagination_and_jsonl_export(self):
         from graph.browser import list_page, _list_html
         from graph.exporter import export_query
@@ -48,7 +72,7 @@ class LiveGraphTests(unittest.TestCase):
 
     def test_all_twenty_queries_execute_and_match_known_answers(self):
         cases = {
-            'Q01': ({'year_start': 2020, 'year_end': 2020}, [[2020, 2]]),
+            'Q01': ({'year_start': 2020, 'year_end': 2021}, [[2020, 2]]),
             'Q02': ({'year': 2020}, [[2020, 1, 1], [2020, 4, 1]]),
             'Q03': ({'year': 2020}, [[2020, 1, 1], [2020, 2, 1]]),
             'Q04': ({'start': '2026-12-01T00:00:00Z', 'end': '2026-12-03T00:00:00Z', 'weekday': 2}, [[2, 1]]),
@@ -63,12 +87,12 @@ class LiveGraphTests(unittest.TestCase):
             'Q13': ({}, [['action', 2], ['adventure', 1]]),
             'Q14': ({'genre_id': 'action'}, [['a', 'b', 3], ['a', 'c', 2], ['b', 'c', 2]]),
             'Q15': ({'genre_id': 'action'}, [['a', 'b', 'c', 2]]),
-            'Q16': ({'year_start': 2020, 'year_end': 2020, 'genre_id': 'adventure',
+            'Q16': ({'year_start': 2020, 'year_end': 2021, 'genre_id': 'adventure',
                      'director_id': 'd', 'actor_id': 'b', 'min_score': 3},
                     [['m1', '示例电影甲', 4.0, 2]]),
             'Q17': ({}, [[1, 1, 1, 1]]),
             'Q18': ({'series_id': 'series_demo'}, None),
-            'Q19': ({'series_id': 'series_demo'}, [['m1', 2, 3, 3, 2], ['m2', 1, 1, 1, 1]]),
+            'Q19': ({'series_id': 'series_demo'}, [['m1', 2, 3, 2], ['m2', 1, 1, 1]]),
             'Q20': ({'movie_id': 'm1'}, None),
         }
         for query_id, (params, expected) in cases.items():

@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-12-08T09:17:36.604121+00:00",
+  "full_namespace_visible": false,
+  "existing_fixture_usable": true,
+  "fixture_result": {
+    "engine": "relational",
+    "query_id": "Q01",
+    "snapshot_id": "fixture-a-v1",
+    "schema_version": "v1.1",
+    "status": "ok",
+    "columns": [
+      "release_year",
+      "movie_count"
+    ],
+    "rows": [
+      [
+        2020,
+        2
+      ]
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "execution_ms": 8.623900124803185,
+    "coverage": {
+      "excluded_unknown_year": 0
+    },
+    "error": null
+  },
+  "phase": "observed while full loader had not returned",
+  "after_publication": {
+    "checked_at": "2026-12-08T09:20:18.249824+00:00",
+    "full_namespace_visible": true
+  },
+  "passed": true
+}

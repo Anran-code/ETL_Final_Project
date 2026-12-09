@@ -19,7 +19,7 @@ def benchmark(client, snapshot_id, query_id, params, repetitions=5, limit=100):
     definition, values = _validate(query_id, params, snapshot_id, limit)
     client.run('EXPLAIN ' + definition.cypher + '\nLIMIT $row_limit',
                {**values, 'snapshot_id': snapshot_id,
-                'row_limit': min(limit, values.get('top_k', limit)) + 1})
+                'row_limit': min(limit + 1, values.get('top_k', limit + 1))})
     return {'query_id': query_id, 'snapshot_id': snapshot_id, 'parameters': params,
             'rows': results[0]['rows'], 'execution_ms': [r['execution_ms'] for r in results],
             'explain': getattr(client, 'last_plan', None),

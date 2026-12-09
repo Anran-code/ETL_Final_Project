@@ -8,6 +8,8 @@ from .coverage import COVERAGE
 
 
 def export_query(client, query_id, params, snapshot_id, output, page_size=1000, all_combinations=False):
+    if type(page_size) is not int or not 1 <= page_size <= 1000:
+        raise ValueError('page_size must be 1..1000')
     definition, values = _validate(query_id, params, snapshot_id, page_size)
     if all_combinations and 'top_k' not in values:
         raise ValueError('all-combinations applies only to ranked combination queries')
