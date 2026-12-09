@@ -9,6 +9,7 @@ from time import perf_counter
 from psycopg2 import sql
 
 from benchmarks.results import assess, canonical
+from contracts.queries import QUERIES
 from relational.load import ORDER, read_receipt
 from relational.optimize import current_layout
 from relational.query import RelationalAdapter
@@ -21,6 +22,13 @@ def ordered_equal(actual, expected):
     # assess checks all cells with average-score tolerance. Check identity ordering too.
     indexes = [i for i, c in enumerate(actual['columns']) if c != 'average_score']
     return all([a[i] for i in indexes] == [b[i] for i in indexes] for a, b in zip(actual['rows'], expected))
+
+
+def validate_complete_cases(cases):
+    if not isinstance(cases, list) or not cases or any(not isinstance(c, dict) for c in cases):
+        raise ValueError('Complete acceptance requires Q01-Q20')
+    if {c.get('query_id') for c in cases} != set(QUERIES):
+        raise ValueError('Complete acceptance requires every query Q01-Q20, with no unknown IDs')
 
 
 def main():
@@ -36,6 +44,7 @@ def main():
     cases, reference = json.loads(raw), json.loads(args.reference_receipt.read_text(encoding='utf-8'))
     if reference['answer_sha256'] != hashlib.sha256(raw).hexdigest() or reference['snapshot_id'] != args.snapshot_id:
         raise ValueError('Reference answers differ from their receipt')
+    validate_complete_cases(cases)
     started = perf_counter()
     connection = connect()
     try:
