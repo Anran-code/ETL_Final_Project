@@ -2,6 +2,7 @@
 import hashlib
 import json
 import math
+import re
 from datetime import datetime
 from pathlib import Path
 
@@ -50,10 +51,13 @@ def inspect_manifest(source):
             raise ValueError("Unsupported schema version")
         if manifest["files"].keys() != definitions.keys():
             raise ValueError("Manifest entity list differs from contract")
+        if not isinstance(manifest["counts"], dict):
+            raise ValueError("Invalid manifest counts")
         for name in definitions:
             info = manifest["files"][name]
             if (info["path"] != f"{name}.jsonl" or type(info["rows"]) is not int or info["rows"] < 0
-                    or manifest["counts"].get(name, 0) != info["rows"]):
+                    or type(manifest["counts"].get(name, 0)) is not int or manifest["counts"].get(name, 0) != info["rows"]
+                    or not isinstance(info["sha256"], str) or not re.fullmatch(r"[a-f0-9]{64}", info["sha256"])):
                 raise ValueError(f"{name}: inconsistent manifest")
     except (KeyError, TypeError, AttributeError):
         raise ValueError("Malformed source manifest") from None
