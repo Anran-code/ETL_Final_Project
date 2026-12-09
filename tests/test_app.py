@@ -110,6 +110,16 @@ class AppTests(unittest.TestCase):
                 else:
                     self.assertEqual(actual['error']['code'], 'INVALID_ENGINE_RESPONSE')
 
+    def test_api_docs_are_local_and_keep_strict_csp(self):
+        with self.client() as client:
+            response = client.get('/docs')
+            self.assertEqual(response.status_code, 200)
+            self.assertIn('/static/docs.js', response.text)
+            self.assertNotIn('cdn.jsdelivr', response.text)
+            self.assertIn("script-src 'self'", response.headers['content-security-policy'])
+            self.assertEqual(client.get('/static/docs.js').status_code, 200)
+            self.assertEqual(len(client.get('/openapi.json').json()['paths']), 7)
+
     def test_missing_engines_never_look_like_empty_success(self):
         with self.client() as client:
             response = client.post('/api/query', json=self.request()).json()

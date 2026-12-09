@@ -43,7 +43,8 @@ def create_app(service=None):
         yield
         await asyncio.to_thread(service.close)
 
-    api = FastAPI(title='电影数据仓库 · 统一查询服务', version='1.0', lifespan=lifespan)
+    api = FastAPI(title='电影数据仓库 · 统一查询服务', version='1.0', lifespan=lifespan,
+                  docs_url=None, redoc_url=None)
     api.state.service = service
 
     @api.middleware('http')
@@ -57,6 +58,10 @@ def create_app(service=None):
     @api.get('/')
     async def index():
         return FileResponse(STATIC / 'index.html')
+
+    @api.get('/docs', include_in_schema=False)
+    async def api_docs():
+        return FileResponse(STATIC / 'docs.html')
 
     @api.get('/api/catalog')
     async def catalog():
