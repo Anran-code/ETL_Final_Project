@@ -79,6 +79,23 @@ class AppRelationalTests(unittest.TestCase):
                     self.assertEqual(len(report['runs']), 6)
                     self.assertEqual(len(report['estimated_plans']), 1)
                     self.assertEqual(len(report['storage']), 14)
+                    # A valid independent reference must not promote artificial input to formal data.
+                    import hashlib
+                    reference_path = Path(temp) / 'reference.json'
+                    reference_path.write_text(json.dumps(dict(snapshot_id=sid,
+                        answer_sha256=hashlib.sha256((fixture / 'query_cases.json').read_bytes()).hexdigest(),
+                        source_manifest_sha256=receipt['source_manifest_sha256'])), encoding='utf-8')
+                    for with_reference in (False, True):
+                        command = [sys.executable, '-m', 'relational.benchmark', '--snapshot-id', sid,
+                                   '--cases', str(fixture / 'query_cases.json'), '--query-id', 'Q09',
+                                   '--dataset-kind', 'artificial', '--output', str(destination)]
+                        if with_reference:
+                            command += ['--reference-receipt', str(reference_path)]
+                        process = subprocess.run(command, env=env, capture_output=True, text=True, timeout=30)
+                        self.assertEqual(process.returncode, 0, 'Relational benchmark CLI failed')
+                        report = json.loads(destination.read_text(encoding='utf-8'))
+                        self.assertTrue(report['passed'])
+                        self.assertEqual(report['dataset_kind'], 'artificial')
         finally:
             with connection, connection.cursor() as cursor:
                 cursor.execute(sql.SQL('DROP SCHEMA IF EXISTS {} CASCADE').format(sql.Identifier(schema_name(sid))))

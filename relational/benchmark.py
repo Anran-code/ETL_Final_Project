@@ -33,8 +33,12 @@ def main():
     parser.add_argument('--layout', choices=('baseline', 'optimized'), default='baseline')
     parser.add_argument('--reference-receipt', type=Path, help='bind real-data independent answers to source manifest')
     parser.add_argument('--resources', type=Path, help='record measured container/host resource allocation')
+    parser.add_argument('--dataset-kind', choices=('artificial', 'snapshot', 'unverified'),
+                        help='explicitly label provenance; a reference receipt alone does not establish real data')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
+    if args.dataset_kind == 'snapshot' and (not args.reference_receipt or args.snapshot_id == 'fixture-a-v1'):
+        parser.error('A formal snapshot requires a reference receipt and cannot be fixture-a-v1')
     if not args.cases and args.snapshot_id != 'fixture-a-v1':
         parser.error('Supply --cases with independent expected answers for a non-fixture snapshot')
     cases = json.loads((args.cases or ROOT / 'tests/fixtures/integration/query_cases.json').read_text(encoding='utf-8'))
@@ -98,9 +102,9 @@ def main():
                             cursor.execute('EXPLAIN (ANALYZE, FORMAT JSON) ' + bind(statement), values)
                             report['measured_plans'].append(dict(query_id=case['query_id'], params=case['params'], plan=cursor.fetchall()))
         report['code_sha256'] = code
-        report['dataset_kind'] = 'artificial' if args.snapshot_id == 'fixture-a-v1' else 'unverified'
+        report['dataset_kind'] = ('artificial' if args.snapshot_id == 'fixture-a-v1'
+                                  else args.dataset_kind or 'unverified')
         if reference:
-            report['dataset_kind'] = 'snapshot'
             report['reference_receipt'] = reference
         report['notes'] = ['Layout is checked against warehouse_layout before measurements.',
                            'Estimated plans contain no measured time; measured_plans, when requested, execute after the timed suite.',
