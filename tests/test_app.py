@@ -89,6 +89,27 @@ class AppTests(unittest.TestCase):
             self.assertEqual(client.post('/api/query', content=' ' * 65537).status_code, 413)
         self.assertEqual(engine.calls, [])
 
+    def test_nullable_snapshot_and_numeric_score_follow_shared_contract(self):
+        for value in (None, 'fixture-a-v1'):
+            with self.subTest(snapshot_id=value), self.client() as client:
+                request = dict(query_id='Q17', params={'snapshot_id': value}, snapshot_id='fixture-a-v1')
+                response = client.post('/api/query', json=request)
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.json()['results'][0]['status'], 'ok')
+        for value in ('4', '4.0000001', 'NaN', 'Infinity', 'invalid', True):
+            with self.subTest(score=value):
+                def change(result):
+                    result['rows'][0][1] = value
+                with self.client({'relational': Engine('relational'), 'spark': Engine('spark', change=change)}) as client:
+                    body = client.post('/api/query', json=self.request()).json()
+                actual = body['results'][1]
+                if value in ('4', '4.0000001'):
+                    self.assertEqual(actual['status'], 'ok')
+                    self.assertIs(type(actual['rows'][0][1]), float)
+                    self.assertEqual(body['comparison']['status'], 'match_partial')
+                else:
+                    self.assertEqual(actual['error']['code'], 'INVALID_ENGINE_RESPONSE')
+
     def test_missing_engines_never_look_like_empty_success(self):
         with self.client() as client:
             response = client.post('/api/query', json=self.request()).json()

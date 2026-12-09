@@ -58,10 +58,11 @@ def checked_reply(reply, engine, query_id, snapshot_id, limit):
             or result['row_count'] != len(rows) or len(rows) > limit
             or type(result.get('truncated')) is not bool):
         raise ValueError('Invalid row count')
-    for row in rows:
+    for row_index, row in enumerate(rows):
         if not isinstance(row, (list, tuple)) or len(row) != len(result['columns']):
             raise ValueError('Invalid row shape')
-        for column, value in zip(result['columns'], row):
+        row = rows[row_index] = list(row)
+        for column_index, (column, value) in enumerate(zip(result['columns'], row)):
             if column.endswith('_count'):
                 if type(value) is not int or value < 0:
                     raise ValueError('Count must be an integer')
@@ -69,8 +70,10 @@ def checked_reply(reply, engine, query_id, snapshot_id, limit):
                 if type(value) is not int:
                     raise ValueError('Calendar field must be an integer')
             elif column == 'average_score':
-                if value is not None and (type(value) not in (int, float) or not math.isfinite(value)):
-                    raise ValueError('Invalid average')
+                if value is not None:
+                    if type(value) not in (int, float, str) or not math.isfinite(float(value)):
+                        raise ValueError('Invalid average')
+                    row[column_index] = float(value)
             elif value is not None and not isinstance(value, str):
                 raise ValueError('Invalid text field')
     coverage = result.get('coverage')

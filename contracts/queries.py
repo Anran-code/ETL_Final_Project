@@ -26,7 +26,7 @@ def validate_params(query_id, params, snapshot_id):
     for key, spec in specs.items():
         value = params.get(key, spec.get('default'))
         if key == 'snapshot_id':
-            if key in params and value != snapshot_id:
+            if value is not None and value != snapshot_id:
                 raise ValueError('Conflicting snapshot_id')
             continue
         if value is None and spec['nullable']:
