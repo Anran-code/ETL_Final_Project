@@ -1,0 +1,79 @@
+name: ETL and Spark regression
+on:
+  pull_request:
+  push:
+    branches: [main, 'codex/**']
+permissions:
+  contents: read
+concurrency:
+  group: etl-spark-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  regression:
+    name: etl-spark-regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      neo4j:
+        image: neo4j:5.26.0-community
+        env:
+          NEO4J_AUTH: neo4j/ci-graph-test-password
+          NEO4J_server_memory_heap_initial__size: 256M
+          NEO4J_server_memory_heap_max__size: 512M
+          NEO4J_server_memory_pagecache_size: 256M
+        ports:
+          - 7475:7474
+        options: >-
+          --health-cmd "cypher-shell -u neo4j -p ci-graph-test-password 'RETURN 1'"
+          --health-interval 10s
+          --health-timeout 10s
+          --health-retries 18
+          --health-start-period 30s
+    env:
+      GRAPH_LIVE: '1'
+      GRAPH_HTTP_URL: http://127.0.0.1:7475
+      GRAPH_USER: neo4j
+      GRAPH_PASSWORD: ci-graph-test-password
+      SPARK_LOCAL_IP: 127.0.0.1
+      PYSPARK_PYTHON: python
+      PYSPARK_SUBMIT_ARGS: '--conf spark.sql.shuffle.partitions=2 --conf spark.default.parallelism=2 pyspark-shell'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: spark/requirements.txt
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Spark
+        run: python -m pip install -r spark/requirements.txt
+      - name: Verify real Spark environment
+        run: python -m spark.environment --master 'local[2]' --output data/ci/environment.json
+      - name: Rebuild and audit the shared fixture
+        run: |
+          python -m etl.pipeline --input tests/fixtures/integration/snap.txt --catalog tests/fixtures/integration/catalog.json --output data/ci/source --snapshot-id fixture-v1
+          python -m etl.audit data/ci/source --output data/ci/audit.json
+          python -m spark.load --source data/ci/source --warehouse data/ci/warehouse --master 'local[2]'
+      - name: Build Neo4j integration fixture
+        run: python -m etl.pipeline --input tests/fixtures/integration/snap.txt --catalog tests/fixtures/integration/catalog.json --output data/graph-fixture --snapshot-id graph-fixture
+      - name: Run all tests with no skips allowed
+        env:
+          SPARK_FIXTURE_WAREHOUSE: data/ci/warehouse
+        run: python scripts/ci_tests.py
+      - name: Check materialized queries against independent answers
+        run: python -m spark.compare_layouts --warehouse data/ci/warehouse --snapshot-id fixture-v1 --master 'local[2]' --output data/ci/layouts.json
+      - name: Exercise the benchmark entry point
+        run: python -m benchmarks.run --warehouse data/ci/warehouse --snapshot-id fixture-v1 --query-id Q09 --master 'local[2]' --output data/ci/benchmark.json
+      - name: Save validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: etl-spark-evidence
+          path: |
+            data/ci/*.json
+            data/ci/source/manifest.json
+            data/ci/warehouse/fixture-v1/receipt.json
+          if-no-files-found: warn

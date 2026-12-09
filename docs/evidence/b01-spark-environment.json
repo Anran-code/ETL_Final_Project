@@ -1,0 +1,34 @@
+{
+  "observed_at": "2026-12-03T09:03:17.434098+00:00",
+  "application_id": "local-1796288591484",
+  "master": "local[2]",
+  "deploy_mode": "client",
+  "spark_version": "3.5.5",
+  "pyspark_version": "3.5.5",
+  "java_version": "11.0.26",
+  "driver_python_version": "3.11.15",
+  "driver_os": "Linux",
+  "hadoop_version": "3.3.4",
+  "default_filesystem": "file:///",
+  "catalog": "in-memory",
+  "session_time_zone": "UTC",
+  "observed_host_count_including_driver": 1,
+  "active_executor_count_excluding_driver": 0,
+  "process_resources": [
+    {
+      "id": "driver",
+      "cores": 2,
+      "storage_memory_bytes": 455501414
+    }
+  ],
+  "driver_heap_max_bytes": 1073741824,
+  "default_parallelism": 2,
+  "shuffle_partitions": "2",
+  "session_startup_ms": 3108.6145669996768,
+  "sample_action_ms": 5321.7093469993415,
+  "sample": {
+    "rows": 8,
+    "checksum": 28,
+    "utc_day": "2020-12-31"
+  }
+}

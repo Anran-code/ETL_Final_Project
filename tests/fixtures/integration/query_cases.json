@@ -1,0 +1,142 @@
+[
+  {
+    "query_id": "Q01",
+    "params": {"year_start":2020,"year_end":2021},
+    "columns": ["release_year","movie_count"],
+    "rows": [[2020,2]],
+    "coverage": {"excluded_unknown_year":0}
+  },
+  {
+    "query_id": "Q02",
+    "params": {"year":2020},
+    "columns": ["release_year","release_month","movie_count"],
+    "rows": [[2020,1,1],[2020,4,1]],
+    "coverage": {"excluded_insufficient_date_precision":0}
+  },
+  {
+    "query_id": "Q03",
+    "params": {"year":2020},
+    "columns": ["release_year","quarter","movie_count"],
+    "rows": [[2020,1,1],[2020,2,1]],
+    "coverage": {"excluded_insufficient_date_precision":0}
+  },
+  {
+    "query_id": "Q04",
+    "params": {"start":"2026-12-01","end":"2026-12-03","weekday":2},
+    "columns": ["weekday","movie_count"],
+    "rows": [[2,1]],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q05",
+    "params": {"title":"示例电影"},
+    "columns": ["movie_id","title","version_count"],
+    "rows": [["m1","示例电影甲",2],["m2","示例电影乙",1]],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q06",
+    "params": {"director_id":"d"},
+    "columns": ["person_id","movie_count"],
+    "rows": [["d",2]],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q07",
+    "params": {"actor_id":"a"},
+    "columns": ["person_id","lead_movie_count"],
+    "rows": [["a",1]],
+    "coverage": {"unknown_lead_status":1}
+  },
+  {
+    "query_id": "Q08",
+    "params": {"actor_id":"a"},
+    "columns": ["person_id","movie_count"],
+    "rows": [["a",2]],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q09",
+    "params": {"min_score":3},
+    "columns": ["movie_id","average_score","review_count"],
+    "rows": [["m1",4,2],["m2",4,1]],
+    "coverage": {"excluded_movies_without_reviews":0}
+  },
+  {
+    "query_id": "Q10",
+    "params": {},
+    "columns": ["movie_id","positive_review_count"],
+    "rows": [["m1",1],["m2",1]],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q11",
+    "params": {"min_movies":1,"top_k":20},
+    "columns": ["actor_a","actor_b","movie_count"],
+    "rows": [["a","b",2],["a","c",1],["b","c",1]],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q12",
+    "params": {"min_movies":1,"top_k":20},
+    "columns": ["director_id","actor_id","movie_count"],
+    "rows": [["d","a",2],["d","b",2],["d","c",1]],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q13",
+    "params": {},
+    "columns": ["genre_id","movie_count"],
+    "rows": [["action",2],["adventure",1]],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q14",
+    "params": {"genre_id":"action","top_k":20},
+    "columns": ["actor_a","actor_b","review_count"],
+    "rows": [["a","b",3],["a","c",2],["b","c",2]],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q15",
+    "params": {"genre_id":"action","top_k":20},
+    "columns": ["actor_a","actor_b","actor_c","review_count"],
+    "rows": [["a","b","c",2]],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q16",
+    "params": {"year_start":2020,"year_end":2021,"genre_id":"adventure","director_id":"d","actor_id":"b","min_score":3},
+    "columns": ["movie_id","title","average_score","review_count"],
+    "rows": [["m1","示例电影甲",4,2]],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q17",
+    "params": {},
+    "columns": ["non_movie_source_count","non_movie_record_count","unknown_source_count","unknown_record_count"],
+    "rows": [[1,1,1,1]],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q18",
+    "params": {"series_id":"series_demo"},
+    "columns": ["movie_id","title","evidence_ref"],
+    "rows": [["m1","示例电影甲","Artificial integration fixture"],["m2","示例电影乙","Artificial integration fixture"]],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q19",
+    "params": {"series_id":"series_demo"},
+    "columns": ["movie_id","version_count","source_page_count","fetched_page_count"],
+    "rows": [["m1",2,3,2],["m2",1,1,1]],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q20",
+    "params": {"movie_id":"m1"},
+    "columns": ["movie_id","version_id","source_item_id","source_url","event_id","rule_version","reason"],
+    "rows": [["m1","v1","snap:B000000001","https://example.test/product/B000000001","event:031a923c62cfee95313a373b","snap-imdb-v3","Artificial integration fixture"],["m1","v1","snap:B000000002","https://example.test/product/B000000002","event:98fce3dbf4f8520c9d3b3173","snap-imdb-v3","Artificial integration fixture"],["m1","v2","snap:B000000003","https://example.test/product/B000000003","event:b8c03c3a17f0b9ca53b1e8dc","snap-imdb-v3","Artificial integration fixture"]],
+    "coverage": {}
+  }
+]
