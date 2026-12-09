@@ -60,7 +60,8 @@ QUERIES = {
               WHERE :weekday IS NULL OR weekday = :weekday GROUP BY weekday ORDER BY weekday""",
     "Q05": """SELECT m.movie_id, m.canonical_title AS title, count(v.version_id) AS version_count
               FROM movie m LEFT JOIN version v ON m.movie_id = v.movie_id
-              WHERE strpos(lower(m.canonical_title), lower(CAST(:title AS TEXT))) > 0
+              WHERE CAST(:title_movie_ids AS TEXT[]) IS NULL
+                 OR m.movie_id = ANY(CAST(:title_movie_ids AS TEXT[]))
               GROUP BY m.movie_id, m.canonical_title ORDER BY m.movie_id""",
     "Q06": """SELECT :director_id AS person_id, count(*) AS movie_count FROM credit
               WHERE role = 'director' AND person_id = :director_id""",

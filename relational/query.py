@@ -19,6 +19,23 @@ def bind(statement):
     return re.sub(r":([a-z_]+)", r"%(\1)s", statement)
 
 
+def prepare_values(cursor, query_id, values):
+    if query_id == 'Q05':
+        # Match Python/Spark Unicode lower semantics even when LC_CTYPE is C.
+        # Only the movie dimension is scanned; version counts and limits remain SQL.
+        needle = values['title'].lower()
+        values['title_movie_ids'] = None
+        if needle:
+            cursor.execute('SELECT movie_id, canonical_title FROM movie')
+            matches = []
+            while True:
+                rows = cursor.fetchmany(1000)
+                if not rows:
+                    break
+                matches.extend(mid for mid, title in rows if needle in title.lower())
+            values['title_movie_ids'] = matches
+
+
 class RelationalAdapter:
     """Own one idle connection per adapter; serialize calls on that connection."""
 
@@ -60,6 +77,7 @@ class RelationalAdapter:
                     cursor.execute(sql.SQL("SET LOCAL search_path TO {}, pg_catalog")
                                    .format(sql.Identifier(schema_name(snapshot_id))))
                     started = perf_counter()
+                    prepare_values(cursor, query_id, values)
                     # Preserve the top-level ORDER BY and fetch one extra row.
                     statement = QUERIES[query_id]
                     if "top_k" in values:

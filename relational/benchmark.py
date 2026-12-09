@@ -12,7 +12,7 @@ from psycopg2 import sql
 from benchmarks.runner import Target, run_suite
 from contracts.queries import validate_params
 from relational.load import read_receipt
-from relational.query import RelationalAdapter, bind
+from relational.query import RelationalAdapter, bind, prepare_values
 from relational.query_sql import QUERIES
 from relational.optimize import current_layout
 from relational.runtime import connect, schema_name
@@ -85,6 +85,7 @@ def main():
                         report['measured_plans'] = []
                     for case in cases:
                         values = validate_params(case['query_id'], case['params'], args.snapshot_id)
+                        prepare_values(cursor, case['query_id'], values)
                         statement = QUERIES[case['query_id']]
                         if 'top_k' in values:
                             values['top_k'] = min(values['top_k'], args.limit + 1)

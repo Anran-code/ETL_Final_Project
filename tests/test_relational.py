@@ -93,6 +93,33 @@ class RelationalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "different manifest"):
             load_snapshot(self.connection, source)
 
+    def test_unicode_title_search_and_basic_date_match_independent_answers(self):
+        from benchmarks.reference import Reference
+        from relational.load import load_snapshot
+        from relational.query import RelationalAdapter
+        source, sid = self.make_source()
+        def mutate(rows):
+            for row in rows:
+                if row['movie_id'] == 'm1':
+                    row.update(canonical_title='AMÉLIE', release_date='20201201')
+        self.rewrite(source, 'movie', mutate)
+        load_snapshot(self.connection, source)
+        adapter = RelationalAdapter(self.connection, sid)
+        reference = Reference(source, [])
+        for request in [dict(query_id='Q02', params={}), dict(query_id='Q03', params={}),
+                        dict(query_id='Q05', params={'title': 'amélie'}),
+                        dict(query_id='Q05', params={'title': ''}),
+                        dict(query_id='Q05', params={'title': '%'}),
+                        dict(query_id='Q05', params={'title': "' OR 1=1 --"})]:
+            with self.subTest(request=request):
+                result = adapter.execute(request['query_id'], request['params'], sid)
+                self.assertEqual(result['status'], 'ok', result)
+                self.assertEqual(result['rows'], reference.answer(request)['rows'])
+        self.assertEqual(adapter.execute('Q05', {'title': 'amélie'}, sid)['rows'], [['m1', 'AMÉLIE', 2]])
+        limited = adapter.execute('Q05', {'title': ''}, sid, 1)
+        self.assertEqual(limited['row_count'], 1)
+        self.assertTrue(limited['truncated'])
+
     def test_copy_and_insert_preserve_text_and_nulls(self):
         from psycopg2 import sql
         from relational.load import load_snapshot
