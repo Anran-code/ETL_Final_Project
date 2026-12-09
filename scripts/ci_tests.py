@@ -7,6 +7,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 REQUIRED = {
+    'test_acceptance.AcceptanceTests.test_incomplete_or_empty_answers_cannot_pass_full_acceptance',
+    'test_manifest.ManifestTests.test_missing_or_invalid_checksum_produces_rejected_receipt',
+    'test_reference.ReferenceTests.test_calendar_answers_accept_basic_and_extended_iso_dates',
+    'test_relational.RelationalTests.test_unicode_title_search_and_basic_date_match_independent_answers',
+    'test_app.AppTests.test_nullable_snapshot_and_numeric_score_follow_shared_contract',
+    'test_app.AppTests.test_api_docs_are_local_and_keep_strict_csp',
     'test_app.AppTests.test_historical_benchmarks_keep_parameter_cases_separate',
     'test_app.AppTests.test_invalid_requests_rejected_before_dispatch',
     'test_app.AppTests.test_different_snapshots_results_and_float_tolerance',
