@@ -86,7 +86,7 @@ function selectQuery(query) {
     if (spec.maximum !== undefined) input.max = String(spec.maximum);
     input.required = spec.required && !spec.allow_empty;
     input.value = spec.default ?? "";
-    input.placeholder = spec.allow_empty ? "留空搜索全部标题" : spec.required ? "请输入标准 ID" : "不限";
+    input.placeholder = spec.default !== null && spec.default !== undefined ? `默认：${spec.default}` : spec.allow_empty ? "留空搜索全部标题" : spec.required ? "请输入标准 ID" : "不限";
     if (spec.type === "datetime") input.placeholder = "例如 2026-12-01（UTC）";
     label.append(input);
     if (key.endsWith("_id") && key !== "snapshot_id") label.append(node("span", "按标准 ID 筛选", "parameter-help"));
@@ -246,7 +246,7 @@ async function boot() {
     $("fill-example").hidden = state.config.dataset_kind !== "artificial";
     $("query-search").addEventListener("input", nav); $("query-form").addEventListener("submit", execute);
     $("fill-example").addEventListener("click", fillExample);
-    $("clear-form").addEventListener("click", () => { for (const key of Object.keys(state.query.parameters)) $(`param-${key}`).value = ""; });
+    $("clear-form").addEventListener("click", () => { for (const [key, spec] of Object.entries(state.query.parameters)) $(`param-${key}`).value = spec.default ?? ""; });
     $("download-results").addEventListener("click", () => {
       if (!state.last) return;
       const url = URL.createObjectURL(new Blob([JSON.stringify(state.last, null, 2)], {type: "application/json"}));
