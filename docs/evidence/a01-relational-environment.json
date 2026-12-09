@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-12-07T13:59:36.538745+00:00",
+  "database_version": "(openGauss 7.0.0-RC3 build 01b7e318) compiled at 2026-03-25 18:12:24 commit 0 last mr 9114  on x86_64-unknown-linux-gnu, compiled by g++ (GCC) 10.3.0, 64-bit",
+  "encoding": "UTF8",
+  "query_timezone": "UTC",
+  "iso_tuesday": 2,
+  "python": "3.10.9 (tags/v3.10.9:1dd9be6, Dec  6 2022, 20:01:21) [MSC v.1934 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "driver": "2.9.9 (dt dec pq3 ext lo64)",
+  "image_digest": "opengauss/opengauss-server@sha256:fb96626a24a0a5778f5566e361372c20567dad8f60159357a8425cb2f17d3511",
+  "empty_strings_preserved": true,
+  "sql_compatibility": "PG",
+  "passed": true,
+  "source_sha256": {
+    "relational/.env.example": "36addcef484d05ad0f9cb1c40542d0250eba0b4c09863794f9a574c6baddd61e",
+    "relational/__init__.py": "b788b6139db0d9d9bc3ce93654d621fe20aae33a33de3685037363d0b7208f85",
+    "relational/compose.yaml": "f4ceb6b5298709838a77571561c8204ebcb6115d3b83582427152def257724ac",
+    "relational/environment.py": "dbfe4c2cd3dacbcfddf6d5fb979281305e71a12d5ae28a56f099e96229954fcd",
+    "relational/init.sql": "0e01054f3c37edcf7d027b8645d6cd04e97b1f6588f097003260f4228a7cde10",
+    "relational/load.py": "921935b6b921da51a4756fe6320b11e7d228b9cdee7030ad2d45c103fd5f297d",
+    "relational/params.py": "063e451015023937f19b16785bff04932017ae244dd4d303fe8633d991d8e3fc",
+    "relational/query.py": "9878c180ba800f3666a1c5c6500df63decaf3df29c12820ca7e52b1c353a5338",
+    "relational/query_sql.py": "9e7726c8bd99a4b5753888912ef52836a110099d132f3ed3ce8d940c6090c8cf",
+    "relational/requirements.txt": "7fe09dd9582bfe56507a1eebb6d6e2fb8ec541d0996f90f486839a3664f166d9",
+    "relational/runtime.py": "75bdb01807d844c4d2c9a779831cee3e228eb186e27ec9fb0901c7238401ed0f",
+    "relational/schema.sql": "17d9799b8f463cc60a107c72741ae4e91709293f14148b62e0e92f03b6158a12",
+    "relational/source.py": "b21f8bd2b4dca83027f500e7f669e7cc0fe7cc8902859286e24ed735f3c29c56",
+    "relational/verify.py": "ff0ccfdd010afb9df2ab754c9aa191fe695977a8b9f683f33335ec9082875a33",
+    "contracts/entities.json": "a74408b026561451ab3c42839004a7e60a159a7cef225f7d14c725dc2fcae732",
+    "tests/test_relational.py": "845751c8282698829bb087bb33ec8df95fbf1bb106cd40360d639048aae19320",
+    "tests/fixtures/integration/query_cases.json": "dcf3402207a26c2f7936ca87474219edb2d3d5178eb9931d7d5ead5e31236684"
+  },
+  "fresh_volume_reproduction": {
+    "passed": true,
+    "encoding": "UTF8",
+    "sql_compatibility": "PG",
+    "empty_strings_preserved": true,
+    "method": "docker compose up -d --wait with a new project and empty named volume; init.sql creates movie_warehouse automatically"
+  }
+}

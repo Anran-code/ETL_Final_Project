@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QueryResult v1.0",
+  "type": "object",
+  "required": ["engine", "query_id", "snapshot_id", "schema_version", "status", "columns", "rows", "row_count", "truncated", "execution_ms", "coverage", "error"],
+  "properties": {
+    "engine": {"enum": ["relational", "spark", "graph"]},
+    "query_id": {"type": "string", "pattern": "^Q(0[1-9]|1[0-9]|20)$"},
+    "snapshot_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"},
+    "schema_version": {"type": ["string", "null"]},
+    "status": {"enum": ["ok", "error", "timeout"]},
+    "columns": {"type": "array", "items": {"type": "string"}},
+    "rows": {"type": "array", "items": {"type": "array", "items": {"type": ["string", "number", "null"]}}},
+    "row_count": {"type": "integer", "minimum": 0},
+    "truncated": {"type": "boolean"},
+    "execution_ms": {"type": ["number", "null"], "minimum": 0},
+    "coverage": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+    "source_manifest_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+    "error": {"oneOf": [{"type": "null"}, {"type": "object", "required": ["code", "message"], "properties": {"code": {"type": "string"}, "message": {"type": "string"}}, "additionalProperties": false}]}
+  },
+  "allOf": [
+    {"if": {"properties": {"status": {"const": "ok"}}}, "then": {"properties": {"error": {"type": "null"}, "execution_ms": {"type": "number"}, "schema_version": {"type": "string"}}}, "else": {"properties": {"rows": {"maxItems": 0}, "row_count": {"const": 0}, "execution_ms": {"type": "null"}, "error": {"type": "object"}}}}
+  ],
+  "additionalProperties": false
+}

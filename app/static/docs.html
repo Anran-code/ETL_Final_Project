@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>统一查询服务 · 接口说明</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/docs.js" defer></script>
+</head>
+<body>
+  <main class="api-docs">
+    <h1>统一查询服务 · 接口说明</h1>
+    <p><a href="/">返回查询工作台</a> · <a href="/openapi.json">下载 OpenAPI 定义</a></p>
+    <p>查询条件和返回列见 <a href="/api/catalog">查询目录</a>。POST /api/query 接收 query_id、params、snapshot_id、limit 和可选 engines。</p>
+    <p>默认返回上限为 100，最大 1,000 行。引擎错误在 results 中分别返回，失败耗时为 null；非法请求返回 HTTP 400。</p>
+    <div id="api-paths" aria-live="polite">正在加载接口定义…</div>
+    <h2>请求和响应类型</h2>
+    <div id="api-schemas"></div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,22 @@
+services:
+  opengauss:
+    image: ${OPENGAUSS_IMAGE:-opengauss/opengauss-server@sha256:fb96626a24a0a5778f5566e361372c20567dad8f60159357a8425cb2f17d3511}
+    privileged: true
+    environment:
+      GS_PASSWORD: ${GS_PASSWORD:?Set a local GS_PASSWORD}
+      GS_USERNAME: gaussdb
+      GS_DB: postgres
+    ports:
+      - "127.0.0.1:${RELATIONAL_PORT:-15432}:5432"
+    volumes:
+      - warehouse:/var/lib/opengauss
+      - ./init.sql:/docker-entrypoint-initdb.d/10-warehouse.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "su - omm -c 'gsql -d postgres -p 5432 -c \"SELECT 1\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    shm_size: 1gb
+
+volumes:
+  warehouse:

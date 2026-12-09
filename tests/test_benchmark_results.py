@@ -5,6 +5,30 @@ from benchmarks.results import assess
 
 
 class ComparisonTests(unittest.TestCase):
+    def test_layout_comparison_rejects_mixed_experiments_and_retains_regressions(self):
+        from benchmarks.compare_relational import compare
+        base = dict(snapshot_id='s', source_manifest_sha256='same', schema_version='v1', limit=100,
+                    repeats=5, cases=[dict(query_id='Q09', params={})], code_version='code', cache_state='warm',
+                    passed=True, aborted=False, targets={'test': dict(layout='baseline', resources={})},
+                    runs=[dict(phase='warmup', status='ok', case_index=0, execution_ms=9999)] +
+                         [dict(phase='measurement', status='ok', case_index=0, execution_ms=t) for t in (8, 9, 10, 11, 12)],
+                    storage=[dict(total_bytes=100)])
+        optimized = deepcopy(base)
+        optimized['targets']['test']['layout'] = 'optimized'
+        optimized['storage'] = [dict(total_bytes=120)]
+        for r in optimized['runs']:
+            r['execution_ms'] *= 2
+        result = compare(base, optimized)
+        self.assertEqual(result['queries'][0]['speedup'], 0.5)
+        self.assertEqual(result['storage']['added_bytes'], 20)
+        for key, value in (('limit', 25), ('source_manifest_sha256', 'different'), ('passed', False), ('code_version', 'other')):
+            damaged = dict(optimized, **{key: value})
+            with self.assertRaises(ValueError):
+                compare(base, damaged)
+        optimized['runs'].pop()
+        with self.assertRaises(ValueError):
+            compare(base, optimized)
+
     def test_scores_are_tolerant_but_counts_and_coverage_are_exact(self):
         case = dict(query_id="Q09", columns=["movie_id", "average_score", "review_count"],
                     rows=[["a", 4, 2], ["b", 4, 1]], coverage={"excluded": 0})

@@ -1,0 +1,18 @@
+{
+  "snapshot_id": "snap-full-v4",
+  "layout": "optimized",
+  "changed": true,
+  "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+  "changed_at": "2026-12-08T09:27:20.277100+00:00",
+  "elapsed_s": 78.22406640020199,
+  "indices": [
+    "a04_credit_person",
+    "a04_genre_movie",
+    "a04_source_version",
+    "a04_record_source",
+    "a04_lineage_entity"
+  ],
+  "summary": "a04_movie_review_summary",
+  "consistency": "immutable snapshot; validated sum(review_count); atomically switched view",
+  "including_statistics_elapsed_s": 107.92228850000538
+}

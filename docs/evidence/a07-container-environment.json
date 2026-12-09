@@ -1,0 +1,30 @@
+{
+  "image": "spark@sha256:d0c02f74817a50a5954bfa10f345fb8491c5eefdc6650e441d201504b8cdd62b",
+  "container": "etl-a-query-spark-check",
+  "memory_limit_bytes": 3221225472,
+  "nano_cpus": 2000000000,
+  "packages": [
+    "annotated-doc==0.0.6",
+    "annotated-types==0.8.0",
+    "anyio==4.16.0",
+    "certifi==2026.11.20",
+    "click==8.5.1",
+    "exceptiongroup==1.3.2",
+    "fastapi==0.136.1",
+    "h11==0.16.0",
+    "httpcore==1.0.9",
+    "httpx==0.28.1",
+    "idna==3.21",
+    "psycopg2-binary==2.9.9",
+    "pydantic==2.14.4",
+    "pydantic_core==2.50.5",
+    "starlette==1.7.0",
+    "typing-inspection==0.4.5",
+    "typing_extensions==4.16.0",
+    "uvicorn==0.46.0"
+  ],
+  "notes": [
+    "Mounted repository and credentials are not copied into the image.",
+    "Transient regression schemas are cleaned by the tests."
+  ]
+}
