@@ -14,6 +14,21 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     services:
+      neo4j:
+        image: neo4j:5.26.0-community
+        env:
+          NEO4J_AUTH: neo4j/ci-graph-test-password
+          NEO4J_server_memory_heap_initial__size: 256M
+          NEO4J_server_memory_heap_max__size: 512M
+          NEO4J_server_memory_pagecache_size: 256M
+        ports:
+          - 7475:7474
+        options: >-
+          --health-cmd "cypher-shell -u neo4j -p ci-graph-test-password 'RETURN 1'"
+          --health-interval 10s
+          --health-timeout 10s
+          --health-retries 18
+          --health-start-period 30s
       relational:
         image: postgres:17-alpine
         env:
@@ -26,6 +41,10 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     env:
+      GRAPH_LIVE: '1'
+      GRAPH_HTTP_URL: http://127.0.0.1:7475
+      GRAPH_USER: neo4j
+      GRAPH_PASSWORD: ci-graph-test-password
       RELATIONAL_TEST_DSN: host=127.0.0.1 port=5432 dbname=postgres user=postgres password=fixture_ci_only
       SPARK_LOCAL_IP: 127.0.0.1
       PYSPARK_PYTHON: python
@@ -53,6 +72,8 @@ jobs:
           python -m etl.pipeline --input tests/fixtures/integration/snap.txt --catalog tests/fixtures/integration/catalog.json --output data/ci/source --snapshot-id fixture-v1
           python -m etl.audit data/ci/source --output data/ci/audit.json
           python -m spark.load --source data/ci/source --warehouse data/ci/warehouse --master 'local[2]'
+      - name: Build Neo4j integration fixture
+        run: python -m etl.pipeline --input tests/fixtures/integration/snap.txt --catalog tests/fixtures/integration/catalog.json --output data/graph-fixture --snapshot-id graph-fixture
       - name: Run all tests with no skips allowed
         env:
           SPARK_FIXTURE_WAREHOUSE: data/ci/warehouse

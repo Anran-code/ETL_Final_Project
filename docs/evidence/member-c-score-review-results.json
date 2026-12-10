@@ -1,0 +1,129 @@
+{
+  "checked_at": "2026-12-10T11:18:35.000487+00:00",
+  "snapshot_id": "snap-full-v4",
+  "schema_version": "v1.1",
+  "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+  "checked_files": {
+    "movie": {
+      "rows": 15961,
+      "sha256": "6e2c4d63908844d38340ebc3d4c31e5a3b7ad01b0b5b1b71f8a2e6c5ec5e81f0"
+    },
+    "version": {
+      "rows": 17752,
+      "sha256": "68b1a439e1ab7f0516b659c38d0e8e6dd93010ad805485c7994408c9a2f9794b"
+    },
+    "source_item": {
+      "rows": 253059,
+      "sha256": "a8e09631aa7494cda11b0355f6ace8c508874d77ab22bb866084d67109c60205"
+    },
+    "credit": {
+      "rows": 155568,
+      "sha256": "8138506dd0ad9e3f8e9836148426954d91718f03fa7c8969de5549611246ca20"
+    },
+    "movie_genre": {
+      "rows": 34388,
+      "sha256": "0385f503ba9d53383abc5fcdec301dafa85bc3078416c7cde31662b187901ac5"
+    },
+    "review": {
+      "rows": 466228,
+      "sha256": "74813126bdcc244ff8c2a25957a1a43fdfffcf9fc2f7c7af6172bee976fdff57"
+    },
+    "source_record": {
+      "rows": 7911684,
+      "sha256": "223b720c58bb8883d4f890b4f2f1c17e17f7b979c186316cdb95c8755f983e72"
+    }
+  },
+  "cases": [
+    {
+      "query_id": "Q09",
+      "params": {},
+      "status": "ok",
+      "columns": [
+        "movie_id",
+        "average_score",
+        "review_count"
+      ],
+      "row_count": 12789,
+      "truncated": false,
+      "execution_ms": 13351.749,
+      "coverage": {
+        "excluded_movies_without_reviews": 0
+      },
+      "rows_sha256": "c7d02a67a935f185c4dde39ecb1774f37e00a31f9ff6b97d804a508176d6189f",
+      "all_rows_match_reference": true,
+      "reported_movie_rows": []
+    },
+    {
+      "query_id": "Q16",
+      "params": {
+        "year_start": 2001,
+        "year_end": 2011,
+        "actor_id": "nm0705356"
+      },
+      "status": "ok",
+      "columns": [
+        "movie_id",
+        "title",
+        "average_score",
+        "review_count"
+      ],
+      "row_count": 9,
+      "truncated": false,
+      "execution_ms": 913.905,
+      "coverage": {},
+      "rows_sha256": "3e3750cc7901e5f16990cb25cd16f666c07e038ce185dc10d15ff6d97026afee",
+      "all_rows_match_reference": true,
+      "reported_movie_rows": []
+    },
+    {
+      "query_id": "Q16",
+      "params": {
+        "min_score": 3
+      },
+      "status": "ok",
+      "columns": [
+        "movie_id",
+        "title",
+        "average_score",
+        "review_count"
+      ],
+      "row_count": 12789,
+      "truncated": false,
+      "execution_ms": 2291.108,
+      "coverage": {},
+      "rows_sha256": "2a2d7b0bdf148b26e1201b83c60897053673c1581e2b77e8c269507653a4c26f",
+      "all_rows_match_reference": true,
+      "reported_movie_rows": []
+    },
+    {
+      "query_id": "Q16",
+      "params": {},
+      "status": "ok",
+      "columns": [
+        "movie_id",
+        "title",
+        "average_score",
+        "review_count"
+      ],
+      "row_count": 15961,
+      "truncated": false,
+      "execution_ms": 1217.407,
+      "coverage": {},
+      "rows_sha256": "1a7dfbda5c591bb823d56ea97effdb70cc27166688f692b4423488a29c230ec8",
+      "all_rows_match_reference": true,
+      "reported_movie_rows": [
+        [
+          "tt0013367",
+          "The Man from Beyond",
+          3.0,
+          7
+        ]
+      ]
+    }
+  ],
+  "reported_movie": {
+    "movie_id": "tt0013367",
+    "score_sum": 21.0,
+    "review_count": 7
+  }
+}

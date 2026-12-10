@@ -1,0 +1,287 @@
+{
+  "method": "Independent JSONL aggregation; not another database engine",
+  "q11_top20_match": true,
+  "q11_expected": [
+    [
+      "nm0001678",
+      "nm1022326",
+      29
+    ],
+    [
+      "nm0001678",
+      "nm0371025",
+      23
+    ],
+    [
+      "nm0001678",
+      "nm0262661",
+      18
+    ],
+    [
+      "nm0262661",
+      "nm1022326",
+      18
+    ],
+    [
+      "nm0001889",
+      "nm0801330",
+      15
+    ],
+    [
+      "nm0001889",
+      "nm0931054",
+      15
+    ],
+    [
+      "nm0801330",
+      "nm0931054",
+      15
+    ],
+    [
+      "nm0416228",
+      "nm0801330",
+      14
+    ],
+    [
+      "nm0001889",
+      "nm0416228",
+      13
+    ],
+    [
+      "nm0416228",
+      "nm0931054",
+      13
+    ],
+    [
+      "nm0175427",
+      "nm0801330",
+      12
+    ],
+    [
+      "nm0107805",
+      "nm0801330",
+      11
+    ],
+    [
+      "nm0175427",
+      "nm0416228",
+      11
+    ],
+    [
+      "nm0562770",
+      "nm1224044",
+      11
+    ],
+    [
+      "nm0000810",
+      "nm0122470",
+      10
+    ],
+    [
+      "nm0001889",
+      "nm0175427",
+      10
+    ],
+    [
+      "nm0175427",
+      "nm0931054",
+      10
+    ],
+    [
+      "nm0181003",
+      "nm0855579",
+      10
+    ],
+    [
+      "nm0352475",
+      "nm0454559",
+      10
+    ],
+    [
+      "nm0415150",
+      "nm0931054",
+      10
+    ]
+  ],
+  "q19_match": true,
+  "q19_expected": [
+    [
+      "tt0241527",
+      2,
+      2,
+      2,
+      0
+    ],
+    [
+      "tt0295297",
+      4,
+      4,
+      4,
+      0
+    ],
+    [
+      "tt0304141",
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      "tt0330373",
+      2,
+      2,
+      2,
+      0
+    ],
+    [
+      "tt0373889",
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      "tt0417741",
+      2,
+      2,
+      2,
+      0
+    ],
+    [
+      "tt0926084",
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      "tt1201607",
+      1,
+      1,
+      1,
+      0
+    ]
+  ],
+  "query_summary": {
+    "Q01": {
+      "status": "ok",
+      "row_count": 100,
+      "truncated": false,
+      "execution_ms": 307.369
+    },
+    "Q02": {
+      "status": "ok",
+      "row_count": 1,
+      "truncated": false,
+      "execution_ms": 177.557
+    },
+    "Q03": {
+      "status": "ok",
+      "row_count": 1,
+      "truncated": false,
+      "execution_ms": 155.589
+    },
+    "Q04": {
+      "status": "ok",
+      "row_count": 0,
+      "truncated": false,
+      "execution_ms": 305.444
+    },
+    "Q05": {
+      "status": "ok",
+      "row_count": 8,
+      "truncated": false,
+      "execution_ms": 431.283
+    },
+    "Q06": {
+      "status": "ok",
+      "row_count": 1,
+      "truncated": false,
+      "execution_ms": 302.223
+    },
+    "Q07": {
+      "status": "ok",
+      "row_count": 1,
+      "truncated": false,
+      "execution_ms": 123.257
+    },
+    "Q08": {
+      "status": "ok",
+      "row_count": 1,
+      "truncated": false,
+      "execution_ms": 226.767
+    },
+    "Q09": {
+      "status": "ok",
+      "row_count": 1000,
+      "truncated": true,
+      "execution_ms": 7900.599
+    },
+    "Q10": {
+      "status": "ok",
+      "row_count": 1000,
+      "truncated": true,
+      "execution_ms": 1074.999
+    },
+    "Q11": {
+      "status": "ok",
+      "row_count": 20,
+      "truncated": true,
+      "execution_ms": 2167.529
+    },
+    "Q12": {
+      "status": "ok",
+      "row_count": 20,
+      "truncated": true,
+      "execution_ms": 1091.4
+    },
+    "Q13": {
+      "status": "ok",
+      "row_count": 25,
+      "truncated": false,
+      "execution_ms": 176.514
+    },
+    "Q14": {
+      "status": "ok",
+      "row_count": 20,
+      "truncated": true,
+      "execution_ms": 3491.303
+    },
+    "Q15": {
+      "status": "ok",
+      "row_count": 20,
+      "truncated": true,
+      "execution_ms": 8183.882
+    },
+    "Q16": {
+      "status": "ok",
+      "row_count": 10,
+      "truncated": false,
+      "execution_ms": 496.456
+    },
+    "Q17": {
+      "status": "ok",
+      "row_count": 1,
+      "truncated": false,
+      "execution_ms": 17898.914
+    },
+    "Q18": {
+      "status": "ok",
+      "row_count": 8,
+      "truncated": false,
+      "execution_ms": 227.557
+    },
+    "Q19": {
+      "status": "ok",
+      "row_count": 8,
+      "truncated": false,
+      "execution_ms": 241.115
+    },
+    "Q20": {
+      "status": "ok",
+      "row_count": 4,
+      "truncated": false,
+      "execution_ms": 363.043
+    }
+  }
+}

@@ -1,0 +1,16 @@
+services:
+  member-c-neo4j:
+    image: neo4j:5.26.0-community
+    container_name: member-c-neo4j
+    ports:
+      - "7475:7474"
+      - "7688:7687"
+    environment:
+      NEO4J_AUTH: neo4j/${GRAPH_PASSWORD:?Set GRAPH_PASSWORD in .env}
+      NEO4J_server_memory_heap_initial__size: 1G
+      NEO4J_server_memory_heap_max__size: 2G
+    volumes:
+      - member-c-neo4j-data:/data
+
+volumes:
+  member-c-neo4j-data:

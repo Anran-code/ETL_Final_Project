@@ -1,5 +1,7 @@
 # Local datasets and database state
 /data/
+/ETL正式数据交接-snap-full-v4/
+/ETL正式数据交接-snap-full-v4.zip
 /neo4j-data/
 /postgres-data/
 /spark-warehouse/
@@ -22,3 +24,13 @@ node_modules/
 *.log
 .DS_Store
 Thumbs.db
+
+# Member C local planning and runtime records (retain final evidence)
+/docs/superpowers/plans/2026-12-04-member-c-graph.md
+/docs/superpowers/specs/2026-12-03-member-c-graph-design.md
+/docs/evidence/member-c-full-import-error.txt
+/docs/evidence/member-c-full-validation.json
+/docs/evidence/member-c-full-progress.json
+/docs/evidence/member-c-import-error-*.txt
+/docs/evidence/member-c-live-tests.txt
+/docs/evidence/member-c-retry-tests.txt

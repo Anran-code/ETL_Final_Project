@@ -1,0 +1,110 @@
+Scanning input product IDs
+{
+  "snapshot_id": "unknown",
+  "passed": true,
+  "errors": [],
+  "counts": {
+    "source_record": 6,
+    "lineage_event": 10,
+    "lineage_link": 10,
+    "source_item": 4,
+    "batch": 1
+  },
+  "final_status_counts": {
+    "unknown": 4,
+    "duplicate": 1,
+    "invalid": 1
+  },
+  "raw_record_classification": {
+    "unknown": 6
+  },
+  "source_classification": {
+    "unknown": 4
+  },
+  "coverage": {
+    "movie_total": 0,
+    "release_year": 0,
+    "release_date": 0,
+    "actor": 0,
+    "director": 0,
+    "genre": 0,
+    "confirmed_lead": 0
+  },
+  "limitations": [
+    "ASIN editions are provisional, not confirmed physical-version counts",
+    "Source page IDs do not imply fetched Amazon HTML",
+    "Release dates and confirmed leads have only partial, individually sourced coverage",
+    "Unknown and inferred matches require review; principal cast is incomplete"
+  ]
+}
+Scanning input product IDs
+Scanning input product IDs
+{
+  "snapshot_id": "same-input",
+  "passed": true,
+  "errors": [],
+  "counts": {
+    "source_item": 4,
+    "lineage_event": 16,
+    "lineage_link": 22,
+    "movie": 1,
+    "version": 2,
+    "person": 2,
+    "credit": 2,
+    "genre": 1,
+    "movie_genre": 1,
+    "source_record": 6,
+    "review": 2,
+    "user": 2,
+    "batch": 1
+  },
+  "final_status_counts": {
+    "retained": 2,
+    "non_movie": 1,
+    "unknown": 1,
+    "duplicate": 1,
+    "invalid": 1
+  },
+  "raw_record_classification": {
+    "movie": 4,
+    "non_movie": 1,
+    "unknown": 1
+  },
+  "source_classification": {
+    "movie": 2,
+    "non_movie": 1,
+    "unknown": 1
+  },
+  "coverage": {
+    "movie_total": 1,
+    "release_year": 1,
+    "release_date": 0,
+    "actor": 1,
+    "director": 1,
+    "genre": 1,
+    "confirmed_lead": 1
+  },
+  "limitations": [
+    "ASIN editions are provisional, not confirmed physical-version counts",
+    "Source page IDs do not imply fetched Amazon HTML",
+    "Release dates and confirmed leads have only partial, individually sourced coverage",
+    "Unknown and inferred matches require review; principal cast is incomplete"
+  ]
+}
+Scanning input product IDs
+Applied individually sourced date/lead facts to 1 source products
+Scanning input product IDs
+Scanning input product IDs
+Scanning input product IDs
+Scanning input product IDs
+Scanning input product IDs
+Scanning input product IDs
+Scanning input product IDs
+Scanning input product IDs
+Scanning input product IDs
+Scanning input product IDs
+Scanning input product IDs
+----------------------------------------------------------------------
+Ran 38 tests in 35.281s
+
+OK

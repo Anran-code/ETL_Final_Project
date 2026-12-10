@@ -1,0 +1,21 @@
+{
+  "snapshot_id": "snap-full-v4",
+  "schema_version": "v1.1",
+  "manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+  "counts": {
+    "source_item": 253059,
+    "lineage_event": 8666475,
+    "lineage_link": 9168207,
+    "movie": 15961,
+    "version": 17752,
+    "person": 85137,
+    "credit": 155568,
+    "genre": 25,
+    "movie_genre": 34388,
+    "source_record": 7911684,
+    "review": 466228,
+    "user": 197898,
+    "batch": 1
+  },
+  "status": "ready"
+}
