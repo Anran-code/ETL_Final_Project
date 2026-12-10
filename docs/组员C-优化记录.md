@@ -1,5 +1,20 @@
 # 图查询优化记录
 
+## 2026-12-10 当前接口口径复测
+
+本轮保留 Movie 起点的查询改写，不新增物化边。使用与独立答案一致的 min_movies=2、top_k=100，返回 100 行；各预热一次、交错实测五次，十二次执行均与独立答案一致。先校验答案文件哈希、数据库 schema 与源 manifest，再允许生成优化通过记录。
+
+| 方案 | 实测中位数 ms |
+| --- | ---: |
+| Person 起点基线 | 1765.213 |
+| Movie 起点当前写法 | 1301.878 |
+
+本轮中位耗时降低 26.25%。这是本机暖缓存、当前参数下的观测，不是所有查询的收益，也不是三引擎性能比较。源哈希、答案哈希、逐次耗时、两份执行计划见 `evidence/member-c-integration-optimization.json`；环境见 `evidence/member-c-integration-environment.json`。
+
+全部 Q01–Q20 另使用 B 的共享 runner 完成一次预热和五次实测（120 次），完整正确性核对先于测时，见 `evidence/member-c-integration-benchmark.json`。复现命令见 `验收-组员C.md`。
+
+下面保留历史结果，旧的 top20 多取1行与当前 top_k 语义不同，不将两轮数值直接作为同参数趋势。
+
 ## 2026-12-09 正式快照对比
 
 正式快照 `snap-full-v4` 已导入，以下结果取代旧记录中“正式快照未到位”的当前状态描述。完整证据见 `evidence/member-c-q11-comparison.json`，复现脚本为 `evidence/member-c-review.py`。

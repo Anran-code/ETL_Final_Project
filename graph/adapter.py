@@ -19,7 +19,7 @@ def _validate(query_id, params, snapshot_id, limit):
 
 
 def execute(query_id, params, snapshot_id, limit=100, client=None):
-    columns = list(QUERIES[query_id].columns) if query_id in QUERIES else []
+    columns = list(QUERIES[query_id].columns) if isinstance(query_id, str) and query_id in QUERIES else []
     result = {'engine': 'graph', 'query_id': query_id, 'snapshot_id': snapshot_id,
               'schema_version': 'v1.1', 'status': 'error', 'columns': columns,
               'rows': [], 'row_count': 0, 'truncated': False, 'execution_ms': None,

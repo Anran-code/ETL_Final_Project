@@ -2,9 +2,42 @@
 
 本模块消费组长发布的 Schema v1.1 JSONL 快照。无需完整数据即可先使用人工联调样本开发；真实哈利波特证据和全量性能必须在组长的正式快照上复查。
 
+## 接入统一查询页面（C → A）
+
+安装 `app/requirements.txt`，配置现有 GRAPH_PASSWORD 与 GRAPH_HTTP_URL 后，在仓库根目录运行：
+
+```powershell
+$env:APP_SNAPSHOT_ID = 'snap-full-v4'
+$env:APP_DATASET_KIND = 'snapshot'
+$env:APP_GRAPH_FACTORY = 'graph.query:create_adapter'
+$env:APP_GRAPH_BROWSER_URL = 'http://127.0.0.1:8765'
+$env:APP_TIMEOUT_S = '180'
+# 仅检查 C 时关闭其他引擎；正式三引擎联调时由 A 配置真实关系型与 Spark 环境。
+$env:APP_RELATIONAL_ENABLED = '0'
+$env:APP_SPARK_WAREHOUSE = ''
+python -m app.server
+```
+
+另一个同样配置 GRAPH_* 的终端运行 `python -m graph serve snap-full-v4`。打开 `http://127.0.0.1:8000`，执行 Q20（movie_id=tt0241527），选择“图数据库”结果，并使用页脚“打开血缘与来源详情”入口。入口携带服务快照 ID，详情服务快照不一致时返回 409；页面中的其他引擎未配置状态不代表三引擎已验收。
+
+工厂返回 `execute/receipt/cancel/close` 适配器。receipt 从 Neo4j 的 ready Snapshot 节点读取，不使用硬编码哈希。每次调用独占一个显式只读用途事务；超时或关闭时请求回滚该事务，正常完成也回滚释放资源。取消不涉及其他查询。网络完全断开时不能保证即时收到回滚确认，服务器的空闲事务超时负责兜底。该实现沿用项目锁定的 Neo4j 5.26 HTTP 事务 API。
+
+真实数据库回归：设置 GRAPH_LIVE=1 后执行 `python -m unittest discover -s tests -p "test_graph*.py" -v`。页面验收需 Playwright 与本机 Edge：`python scripts/check_graph_ui.py --url http://127.0.0.1:8000 --output data/graph-browser-check.json`。
+
+## 正式正确性与共享测时（C → B）
+
+独立答案由 `benchmarks.reference` 从冻结 JSONL 生成，先完整核对每项结果，再用 B 的 `benchmarks.runner` 进行一次预热和至少五次测量。输入答案文件的 SHA 必须匹配独立回执，图端源 manifest 必须一致。
+
+```powershell
+python -m benchmarks.reference --source "ETL正式数据交接-snap-full-v4/data/snapshots/snap-full-v4" --output data/graph-answers.json --receipt data/graph-reference.json
+python -m graph.acceptance --cases data/graph-answers.json --reference-receipt data/graph-reference.json --output data/graph-benchmark.json --limit 1000 --repeats 5
+```
+
+上述默认使用 B 的正式请求集；复现 C 冻结请求时，将 `docs/evidence/member-c-query-cases.json` 的 cases 映射转成 query_id/params 列表，通过 reference 的 `--requests` 传入。报告记录完整答案核对、源哈希、代码哈希、逐次耗时与返回上限；它是图端真实测试，不替代 A/B 实际执行及接收方签收。
+
 ## 环境与启动
 
-- Python 3.10+，只使用标准库。
+- Python 3.10+；图端核心只使用标准库，统一应用另需 `app/requirements.txt`。
 - Neo4j Community 5.26.0；Docker Compose 文件为 [docker-compose.yml](docker-compose.yml)。端口 7475/7688，独立卷 `member-c-neo4j-data`。本机 Docker Desktop 要先处于 running 状态。
 - 在 `graph/` 目录复制 `.env.example` 为 `.env` 并设置本地密码。`.env` 已由仓库忽略。把同一密码设置到当前 PowerShell 的 `$env:GRAPH_PASSWORD`；`GRAPH_HTTP_URL` 默认 `http://127.0.0.1:7475`。
 

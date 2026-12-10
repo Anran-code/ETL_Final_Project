@@ -1,0 +1,14 @@
+﻿{
+    "checked_at":  "2026-12-10T11:56:20.5221596Z",
+    "cpu":  "13th Gen Intel(R) Core(TM) i5-1340P",
+    "logical_processors":  16,
+    "host_memory_bytes":  16908148736,
+    "docker_image":  "neo4j:5.26.0-community",
+    "container_memory_limit_bytes":  0,
+    "container_nano_cpus":  0,
+    "neo4j_memory_settings":  [
+                                  "NEO4J_server_memory_heap_initial__size=1G",
+                                  "NEO4J_server_memory_heap_max__size=2G"
+                              ],
+    "note":  "Host resources are not dedicated to this container; warm-cache measurements on this machine only."
+}

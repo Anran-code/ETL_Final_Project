@@ -6,7 +6,7 @@ import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, quote, unquote, urlparse
 
-from .client import Neo4jHTTP
+from .client import GraphError, Neo4jHTTP
 
 
 def list_page(client, snapshot_id, kind, page=1, page_size=200):
@@ -129,7 +129,8 @@ def _page(detail):
     esc = lambda value: html.escape(str(value if value is not None else ''))
     parts = ['<!doctype html><html lang="zh"><meta charset="utf-8"><title>作品血缘</title>',
              '<style>body{font:16px system-ui;max-width:1100px;margin:2rem auto;padding:0 1rem}'
-             'table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border:1px solid #bbb;padding:.5rem}'
+             'table{border-collapse:collapse;width:100%;table-layout:fixed;margin:1rem 0}td,th{border:1px solid #bbb;padding:.5rem}'
+             'body,td,th{overflow-wrap:anywhere}'
              'th{background:#eee;text-align:left}code{overflow-wrap:anywhere}</style>',
              f'<h1>{esc(detail["title"])}</h1>',
              '<p>版本条目不一定对应已核实的物理发行版本。来源 URL 不代表页面已成功抓取；请分别核对下方抓取状态和来源证据。</p>',
@@ -155,6 +156,8 @@ def _page(detail):
 def _source_page(detail):
     esc = lambda value: html.escape(str(value if value is not None else ''))
     parts = ['<!doctype html><html lang="zh"><meta charset="utf-8"><title>来源证据</title>',
+             '<style>body{font:16px system-ui;max-width:1100px;margin:2rem auto;padding:0 1rem;overflow-wrap:anywhere}'
+             'table{width:100%;table-layout:fixed;border-collapse:collapse}td,th{padding:.5rem}</style>',
              f'<h1>来源 {esc(detail["source_item_id"])}</h1>',
              '<p>来源 URL 仅表示页面地址，不代表已成功抓取网页。</p>',
              f'<p>分类：{esc(detail["classification"])}；依据：{esc(detail["decision_reason"])}；'
@@ -178,6 +181,10 @@ def serve(snapshot_id: str, host='127.0.0.1', port=8765):
         def do_GET(self):
             path = urlparse(self.path)
             try:
+                requested = parse_qs(path.query).get('snapshot_id', [snapshot_id])
+                if requested != [snapshot_id]:
+                    self.send_error(409, 'Snapshot mismatch')
+                    return
                 if path.path in ('/', '/sources'):
                     kind_name = 'movies' if path.path == '/' else 'sources'
                     page = int(parse_qs(path.query).get('page', ['1'])[0])
@@ -207,6 +214,11 @@ def serve(snapshot_id: str, host='127.0.0.1', port=8765):
             except ValueError as exc:
                 self.send_error(404, str(exc))
                 return
+            except GraphError:
+                self.send_error(503, 'Graph database unavailable')
+                return
+            if kind.startswith('text/html'):
+                body += '<p>快照：' + html.escape(snapshot_id) + '</p>'
             payload = body.encode('utf-8')
             self.send_response(200)
             self.send_header('Content-Type', kind)

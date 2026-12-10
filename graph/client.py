@@ -27,14 +27,17 @@ class Neo4jHTTP:
             raise GraphError('GRAPH_PASSWORD is required')
 
     def run(self, statement: str, params: dict | None = None) -> list[dict]:
-        url = f'{self.url}/db/{self.database}/tx/commit'
-        payload = json.dumps({'statements': [{'statement': statement,
-                                             'parameters': params or {},
-                                             'resultDataContents': ['row']}]}).encode('utf-8')
+        body = self.request(f'/db/{self.database}/tx/commit', [{'statement': statement,
+                            'parameters': params or {}, 'resultDataContents': ['row']}])
+        return self.rows(body)
+
+    def request(self, path, statements=None, method='POST'):
+        url = self.url + path
+        payload = None if method == 'DELETE' else json.dumps({'statements': statements or []}).encode('utf-8')
         token = base64.b64encode(f'{self.user}:{self.password}'.encode()).decode()
         request = urllib.request.Request(url, payload,
                                          {'Content-Type': 'application/json',
-                                          'Authorization': f'Basic {token}'})
+                                          'Authorization': f'Basic {token}'}, method=method)
         try:
             if urlsplit(self.url).hostname in {'localhost', '127.0.0.1', '::1'}:
                 opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -54,6 +57,9 @@ class Neo4jHTTP:
             if 'Timeout' in code or 'terminated' in message.lower():
                 raise GraphError('Neo4j query timed out', 'QUERY_TIMEOUT')
             raise GraphError(f'Neo4j query failed: {message}', 'INTERNAL_ERROR')
+        return body
+
+    def rows(self, body):
         results = body.get('results', [])
         if not results:
             return []

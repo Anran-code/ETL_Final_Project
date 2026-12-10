@@ -1,0 +1,55 @@
+{
+  "checked_at": "2026-12-10T11:55:37.337551+00:00",
+  "snapshot_id": "snap-full-v4",
+  "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+  "browser": "158.0.4370.61",
+  "checks": [
+    "Unified page executes real graph Q20 and displays rows, hash and timing",
+    "Lineage entry validates snapshot; movie details expose sources, rules and raw locators"
+  ],
+  "errors": [],
+  "query_result": {
+    "engine": "graph",
+    "query_id": "Q20",
+    "snapshot_id": "snap-full-v4",
+    "schema_version": "v1.1",
+    "status": "ok",
+    "columns": [
+      "movie_id",
+      "version_id",
+      "source_item_id",
+      "source_url",
+      "event_id",
+      "rule_version",
+      "reason"
+    ],
+    "rows": [
+      [
+        "tt0241527",
+        "asin-edition:B00003CXI0",
+        "snap:B00003CXI0",
+        "https://www.amazon.com/dp/B00003CXI0",
+        "event:6ebe34ac3aebda5ef5dbba51",
+        "snap-imdb-v3",
+        "metadata_sha256=8af9f02f7741a086ca1df60e17ea0277e8ef879ce3e0420f37d357b36a52fc0a;line=36670;title=Harry Potter &amp; Sorcerer's Stone [VHS];decision=unresolved;candidate_count=0;series_rule=hp-reviewed-identities-v1;imdb=tt0241527;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_sorcerers_stone;lead_source=https://www.danieljradcliffe.com/bio"
+      ],
+      [
+        "tt0241527",
+        "asin-edition:B00003CXI1",
+        "snap:B00003CXI1",
+        "https://www.amazon.com/dp/B00003CXI1",
+        "event:8d79bfa9c5e37b48d4b07a43",
+        "snap-imdb-v3",
+        "metadata_sha256=8af9f02f7741a086ca1df60e17ea0277e8ef879ce3e0420f37d357b36a52fc0a;line=36636;title=Harry Potter and the Sorcerer's Stone (Two-Disc Special Widescreen Edition);decision=unique_normalized_title;imdb=tt0241527;match_is_inferred=true;series_rule=hp-reviewed-identities-v1;imdb=tt0241527;config_sha256=50cbb12bb8557305804f49e3a5289f1c7e639a9d62ae8b240783600af515e5b6;release_date_source=https://www.rottentomatoes.com/m/harry_potter_and_the_sorcerers_stone;lead_source=https://www.danieljradcliffe.com/bio"
+      ]
+    ],
+    "row_count": 2,
+    "truncated": false,
+    "execution_ms": 194.491,
+    "coverage": {},
+    "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+    "error": null
+  },
+  "source_count": 2,
+  "note": "Local real graph integration; not A/B human sign-off or three-engine acceptance."
+}
