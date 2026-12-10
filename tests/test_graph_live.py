@@ -15,6 +15,49 @@ from etl.pipeline import build_snapshot
 
 @unittest.skipUnless(os.getenv('GRAPH_LIVE') == '1', 'requires running Neo4j')
 class LiveGraphTests(unittest.TestCase):
+    def test_score_threshold_is_strict_and_independent_of_review_order(self):
+        import math
+        from graph.exporter import export_query
+
+        snapshot = 'score-boundary-' + uuid.uuid4().hex[:12]
+        scores = [4, 3, 2, 3, 1, 3, 5]  # Exactly 21 / 7 = 3.
+        groups = {'equal': scores, 'above': scores + [4],
+                  'below': scores + [2], 'empty': []}
+        try:
+            self.client.run('CREATE (:Snapshot {snapshot_id:$s, status:"ready"})', {'s': snapshot})
+            for order in ('original', 'reverse', 'sorted'):
+                for name, values in groups.items():
+                    ordered = values if order == 'original' else (values[::-1] if order == 'reverse' else sorted(values))
+                    movie_id = name + '-' + order
+                    self.client.run('''CREATE (m:Movie {snapshot_id:$s, movie_id:$id,
+                        canonical_title:$id})<-[:VERSION_OF]-(v:Version {snapshot_id:$s})
+                        <-[:SOURCE_OF]-(src:SourceItem {snapshot_id:$s})
+                        WITH src UNWIND $scores AS score
+                        CREATE (:Review {snapshot_id:$s, score:score})-[:REVIEWS_SOURCE]->(src)''',
+                        {'s': snapshot, 'id': movie_id, 'scores': [float(v) for v in ordered]})
+            for query in ('Q09', 'Q16'):
+                for threshold, prefixes in [(3, {'above'}),
+                        (math.nextafter(3, -math.inf), {'equal', 'above'}),
+                        (math.nextafter(3, math.inf), {'above'}),
+                        (2.875, {'equal', 'above'}), (3.125, set())]:
+                    with self.subTest(query=query, threshold=threshold):
+                        result = execute(query, {'min_score': threshold}, snapshot, 100, self.client)
+                        self.assertEqual(result['status'], 'ok', result['error'])
+                        self.assertEqual({r[0] for r in result['rows']},
+                            {p + '-' + o for p in prefixes for o in ('original', 'reverse', 'sorted')})
+                with tempfile.TemporaryDirectory() as tmp:
+                    path = Path(tmp) / 'scores.jsonl'
+                    receipt = export_query(self.client, query, {'min_score': 3}, snapshot, path, page_size=1)
+                    self.assertEqual(receipt['row_count'], 3)
+            unfiltered = execute('Q16', {}, snapshot, 100, self.client)
+            self.assertEqual(unfiltered['status'], 'ok', unfiltered['error'])
+            self.assertEqual(len(unfiltered['rows']), 12)
+            for row in unfiltered['rows']:
+                self.assertEqual(row[2:], {'equal': [3.0, 7], 'above': [3.125, 8],
+                    'below': [2.875, 8], 'empty': [None, 0]}[row[0].split('-')[0]])
+        finally:
+            self.client.run('MATCH (n {snapshot_id:$s}) DETACH DELETE n', {'s': snapshot})
+
     def test_public_shared_answers_and_review_boundaries(self):
         from benchmarks.reference import Reference
         from app.service import checked_reply

@@ -1,5 +1,21 @@
 # 组员 C 图模块验收回执
 
+## PR #4 评分边界修正（2026-12-10）
+
+Q09/Q16 不再直接使用 Neo4j 的增量浮点 avg 判断阈值，改为对规范化的 1–5 整数评分求和后除以评论数，仍采用严格大于比较，不增加 epsilon。Q16 无评论作品仍返回 null 均分及 0 条评论。共用查询的 JSONL 分页导出同步修正。
+
+真实 Neo4j 回归先复现了均分恰好为 3、3.125 时错误入选及导出多行，再验证修复。新增用例覆盖阈值相等、上下两侧、3 的相邻浮点阈值、原序/逆序/排序输入、无评论及分页导出。图模块 42 项测试通过、0 跳过；扩大到全项目发现 90 项，74 项通过，16 项因本机缺少 Spark/关系型环境跳过，0 失败、0 错误。记录见 `evidence/member-c-score-review-tests.txt`，该记录不能代替完整 CI。
+
+正式快照逐行核对使用独立 `benchmarks.reference.Reference`，并校验其读取的 JSONL 文件哈希及行数。Q09 默认条件和 Q16 的 min_score=3 均为 12,789 行；Q16 原交接参数为 9 行，无筛选为 15,961 行。四组均完整返回、无截断，columns/rows/coverage 与独立答案一致，并通过统一应用响应校验。作品 tt0013367 的总分为 21、评论数为 7，在严格大于 3 的结果中已排除。
+
+本轮正式结果摘要、完整行集哈希及耗时见 `evidence/member-c-score-review-results.json`；只读复现脚本为 `evidence/member-c-score-review.py`：
+
+```powershell
+python docs/evidence/member-c-score-review.py --source "ETL正式数据交接-snap-full-v4/data/snapshots/snap-full-v4" --output data/score-review-results.json
+```
+
+运行前配置 GRAPH_* 连接环境变量。旧 `member-c-contract-review-results.json` 中的 Q09 和旧 `member-c-full-queries.json` 中的 Q09/Q16 是修正前历史结果，不再作为评分阈值正确性依据。本轮完整 CI 结果以 PR #4 中本次提交对应的运行记录为准；上述本地测试不代表完整 CI 已通过。
+
 ## PR #4 公共契约修正
 
 已同步包含PR #3的main，并在CI中同时保留PostgreSQL、Neo4j与Spark验证。图参数校验复用 `contracts.queries.validate_params`；年份采用左闭右开区间；排行默认top_k=100，top_k定义结果集合，limit才触发truncated。Q06–Q08无匹配时返回请求人物ID和0。

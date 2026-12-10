@@ -54,7 +54,10 @@ RETURN $actor_id AS person_id, count(DISTINCT m) AS movie_count''', ('actor_id',
     'Q09': Query(('movie_id', 'average_score', 'review_count'), '''
 MATCH (m:Movie {snapshot_id:$snapshot_id})<-[:VERSION_OF]-(:Version)<-[:SOURCE_OF]-(:SourceItem)<-[:REVIEWS_SOURCE]-(r:Review)
 WITH DISTINCT m, r
-WITH m, avg(r.score) AS average_score, count(r) AS review_count
+// Canonical scores are integers 1..5. Sum exactly before one division;
+// incremental floating-point avg can move an equal score above the threshold.
+WITH m, sum(toInteger(r.score)) AS score_sum, count(r) AS review_count
+WITH m, toFloat(score_sum) / review_count AS average_score, review_count
 WHERE average_score > $min_score
 RETURN m.movie_id AS movie_id, average_score, review_count
 ORDER BY movie_id''', (), ('min_score',)),
@@ -112,7 +115,9 @@ WHERE ($year_start IS NULL OR m.release_year >= $year_start)
   AND ($actor_id IS NULL OR EXISTS { MATCH (:Person {person_id:$actor_id})-[:ACTED_IN]->(m) })
 OPTIONAL MATCH (m)<-[:VERSION_OF]-(:Version)<-[:SOURCE_OF]-(:SourceItem)<-[:REVIEWS_SOURCE]-(r:Review)
 WITH DISTINCT m, r
-WITH m, avg(r.score) AS average_score, count(r) AS review_count
+WITH m, sum(toInteger(r.score)) AS score_sum, count(r) AS review_count
+WITH m, CASE WHEN review_count = 0 THEN null
+            ELSE toFloat(score_sum) / review_count END AS average_score, review_count
 WHERE $min_score IS NULL OR average_score > $min_score
 RETURN m.movie_id AS movie_id, m.canonical_title AS title,
        average_score, review_count ORDER BY movie_id''', (),

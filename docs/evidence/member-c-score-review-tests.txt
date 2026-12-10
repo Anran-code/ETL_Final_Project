@@ -1,0 +1,206 @@
+Scanning input product IDs
+{
+  "snapshot_id": "unknown",
+  "passed": true,
+  "errors": [],
+  "counts": {
+    "source_record": 6,
+    "lineage_event": 10,
+    "lineage_link": 10,
+    "source_item": 4,
+    "batch": 1
+  },
+  "final_status_counts": {
+    "unknown": 4,
+    "duplicate": 1,
+    "invalid": 1
+  },
+  "raw_record_classification": {
+    "unknown": 6
+  },
+  "source_classification": {
+    "unknown": 4
+  },
+  "coverage": {
+    "movie_total": 0,
+    "release_year": 0,
+    "release_date": 0,
+    "actor": 0,
+    "director": 0,
+    "genre": 0,
+    "confirmed_lead": 0
+  },
+  "limitations": [
+    "ASIN editions are provisional, not confirmed physical-version counts",
+    "Source page IDs do not imply fetched Amazon HTML",
+    "Release dates and confirmed leads have only partial, individually sourced coverage",
+    "Unknown and inferred matches require review; principal cast is incomplete"
+  ]
+}
+Scanning input product IDs
+Scanning input product IDs
+{
+  "snapshot_id": "same-input",
+  "passed": true,
+  "errors": [],
+  "counts": {
+    "source_item": 4,
+    "lineage_event": 16,
+    "lineage_link": 22,
+    "movie": 1,
+    "version": 2,
+    "person": 2,
+    "credit": 2,
+    "genre": 1,
+    "movie_genre": 1,
+    "source_record": 6,
+    "review": 2,
+    "user": 2,
+    "batch": 1
+  },
+  "final_status_counts": {
+    "retained": 2,
+    "non_movie": 1,
+    "unknown": 1,
+    "duplicate": 1,
+    "invalid": 1
+  },
+  "raw_record_classification": {
+    "movie": 4,
+    "non_movie": 1,
+    "unknown": 1
+  },
+  "source_classification": {
+    "movie": 2,
+    "non_movie": 1,
+    "unknown": 1
+  },
+  "coverage": {
+    "movie_total": 1,
+    "release_year": 1,
+    "release_date": 0,
+    "actor": 1,
+    "director": 1,
+    "genre": 1,
+    "confirmed_lead": 1
+  },
+  "limitations": [
+    "ASIN editions are provisional, not confirmed physical-version counts",
+    "Source page IDs do not imply fetched Amazon HTML",
+    "Release dates and confirmed leads have only partial, individually sourced coverage",
+    "Unknown and inferred matches require review; principal cast is incomplete"
+  ]
+}
+Scanning input product IDs
+Applied individually sourced date/lead facts to 1 source products
+Scanning input product IDs
+Scanning input product IDs
+Scanning input product IDs
+Scanning input product IDs
+Scanning input product IDs
+Scanning input product IDs
+Scanning input product IDs
+Scanning input product IDs
+Scanning input product IDs
+Scanning input product IDs
+Scanning input product IDs
+Scanning input product IDs
+Scanning input product IDs
+Scanning input product IDs
+Scanning input product IDs
+Scanning input product IDs
+test_incomplete_or_empty_answers_cannot_pass_full_acceptance (test_acceptance.AcceptanceTests.test_incomplete_or_empty_answers_cannot_pass_full_acceptance) ... ok
+test_api_docs_are_local_and_keep_strict_csp (test_app.AppTests.test_api_docs_are_local_and_keep_strict_csp) ... ok
+test_catalog_shared_defaults_and_static_routes (test_app.AppTests.test_catalog_shared_defaults_and_static_routes) ... ok
+test_different_snapshots_results_and_float_tolerance (test_app.AppTests.test_different_snapshots_results_and_float_tolerance) ... ok
+test_dispatch_same_normalized_params_and_partial_comparison (test_app.AppTests.test_dispatch_same_normalized_params_and_partial_comparison) ... ok
+test_engine_errors_and_invalid_responses_are_sanitized (test_app.AppTests.test_engine_errors_and_invalid_responses_are_sanitized) ... ok
+test_historical_benchmarks_ignore_warmup_and_failed_timings (test_app.AppTests.test_historical_benchmarks_ignore_warmup_and_failed_timings) ... ok
+test_historical_benchmarks_keep_parameter_cases_separate (test_app.AppTests.test_historical_benchmarks_keep_parameter_cases_separate) ... ok
+test_invalid_requests_rejected_before_dispatch (test_app.AppTests.test_invalid_requests_rejected_before_dispatch) ... ok
+test_missing_engines_never_look_like_empty_success (test_app.AppTests.test_missing_engines_never_look_like_empty_success) ... ok
+test_nullable_snapshot_and_numeric_score_follow_shared_contract (test_app.AppTests.test_nullable_snapshot_and_numeric_score_follow_shared_contract) ... ok
+test_timeout_remains_bounded_and_late_result_does_not_replace_failure (test_app.AppTests.test_timeout_remains_bounded_and_late_result_does_not_replace_failure) ... ok
+test_all_twenty_http_queries_against_independent_answers (test_app_relational.AppRelationalTests.test_all_twenty_http_queries_against_independent_answers) ... skipped 'requires RELATIONAL_TEST_DSN and a real database'
+test_layout_comparison_rejects_mixed_experiments_and_retains_regressions (test_benchmark_results.ComparisonTests.test_layout_comparison_rejects_mixed_experiments_and_retains_regressions) ... ok
+test_preserves_rank_and_failure_semantics (test_benchmark_results.ComparisonTests.test_preserves_rank_and_failure_semantics) ... ok
+test_scores_are_tolerant_but_counts_and_coverage_are_exact (test_benchmark_results.ComparisonTests.test_scores_are_tolerant_but_counts_and_coverage_are_exact) ... ok
+test_failed_correctness_gate_and_invalid_response (test_benchmark_runner.RunnerTests.test_failed_correctness_gate_and_invalid_response) ... ok
+test_global_rotation_and_adapter_timing (test_benchmark_runner.RunnerTests.test_global_rotation_and_adapter_timing) ... ok
+test_reject_different_data_or_short_run (test_benchmark_runner.RunnerTests.test_reject_different_data_or_short_run) ... ok
+test_timeout_requests_cancel_and_stops_subsequent_work (test_benchmark_runner.RunnerTests.test_timeout_requests_cancel_and_stops_subsequent_work) ... ok
+test_absent_catalog_product_is_unknown (test_governance.GovernanceTests.test_absent_catalog_product_is_unknown) ... ok
+test_gzip_repeatability_and_integrity (test_governance.GovernanceTests.test_gzip_repeatability_and_integrity) ... ok
+test_output_matches_handoff_field_contract (test_governance.GovernanceTests.test_output_matches_handoff_field_contract) ... ok
+test_real_multiline_profile_and_legacy_bytes (test_governance.GovernanceTests.test_real_multiline_profile_and_legacy_bytes) ... ok
+test_sourced_enrichment_does_not_invent_other_leads (test_governance.GovernanceTests.test_sourced_enrichment_does_not_invent_other_leads) ... ok
+test_title_rules_preserve_subtitles (test_governance.GovernanceTests.test_title_rules_preserve_subtitles) ... ok
+test_repeated_runs_require_identical_results (test_graph_benchmark.BenchmarkTests.test_repeated_runs_require_identical_results) ... ok
+test_filtered_source_keeps_classification_reason_and_raw_locator (test_graph_browser.DetailTests.test_filtered_source_keeps_classification_reason_and_raw_locator) ... ok
+test_movie_detail_keeps_original_locator_and_unfetched_state (test_graph_browser.DetailTests.test_movie_detail_keeps_original_locator_and_unfetched_state) ... ok
+test_native_shell_friendly_key_value_parameters (test_graph_cli.CommandLineTests.test_native_shell_friendly_key_value_parameters) ... ok
+test_query_error_returns_nonzero_exit_code_and_json (test_graph_cli.CommandLineTests.test_query_error_returns_nonzero_exit_code_and_json) ... ok
+test_transport_timeout_has_query_timeout_code (test_graph_client.ClientTests.test_transport_timeout_has_query_timeout_code) ... ok
+test_columns_follow_public_catalog (test_graph_contract_review.ReviewTests.test_columns_follow_public_catalog) ... ok
+test_coverage_is_included_in_timing (test_graph_contract_review.ReviewTests.test_coverage_is_included_in_timing) ... ok
+test_public_parameters (test_graph_contract_review.ReviewTests.test_public_parameters) ... ok
+test_top_k_is_not_interface_truncation (test_graph_contract_review.ReviewTests.test_top_k_is_not_interface_truncation) ... ok
+test_coverage_returned (test_graph_delivery.DeliveryTests.test_coverage_returned) ... ok
+test_export_all_rows_and_no_overwrite (test_graph_delivery.DeliveryTests.test_export_all_rows_and_no_overwrite) ... ok
+test_failure_never_publishes_complete_output (test_graph_delivery.DeliveryTests.test_failure_never_publishes_complete_output) ... ok
+test_list_pages_have_no_overlap (test_graph_delivery.DeliveryTests.test_list_pages_have_no_overlap) ... ok
+test_top_k_preserved_unless_explicit (test_graph_delivery.DeliveryTests.test_top_k_preserved_unless_explicit) ... ok
+test_explicit_trust_skips_full_validation_and_records_receipt (test_graph_import.ImportTests.test_explicit_trust_skips_full_validation_and_records_receipt) ... ok
+test_import_batches_all_entities_and_marks_ready_last (test_graph_import.ImportTests.test_import_batches_all_entities_and_marks_ready_last) ... ok
+test_locked_progress_file_does_not_fail_import (test_graph_import.ImportTests.test_locked_progress_file_does_not_fail_import) ... ok
+test_permanent_error_is_not_retried_and_original_is_preserved (test_graph_import.ImportTests.test_permanent_error_is_not_retried_and_original_is_preserved) ... ok
+test_retries_are_bounded (test_graph_import.ImportTests.test_retries_are_bounded) ... ok
+test_transient_failure_replays_same_batch_and_records_progress (test_graph_import.ImportTests.test_transient_failure_replays_same_batch_and_records_progress) ... ok
+test_trusted_import_still_rejects_changed_manifest_identity (test_graph_import.ImportTests.test_trusted_import_still_rejects_changed_manifest_identity) ... ok
+test_all_twenty_queries_execute_and_match_known_answers (test_graph_live.LiveGraphTests.test_all_twenty_queries_execute_and_match_known_answers) ... ok
+test_coverage_pagination_and_jsonl_export (test_graph_live.LiveGraphTests.test_coverage_pagination_and_jsonl_export) ... ok
+test_dual_role_and_duplicate_credit_do_not_inflate_counts (test_graph_live.LiveGraphTests.test_dual_role_and_duplicate_credit_do_not_inflate_counts) ... ok
+test_movie_detail_has_source_and_raw_evidence (test_graph_live.LiveGraphTests.test_movie_detail_has_source_and_raw_evidence) ... ok
+test_non_movie_source_retains_reason_and_raw_record (test_graph_live.LiveGraphTests.test_non_movie_source_retains_reason_and_raw_record) ... ok
+test_public_shared_answers_and_review_boundaries (test_graph_live.LiveGraphTests.test_public_shared_answers_and_review_boundaries) ... ok
+test_score_threshold_is_strict_and_independent_of_review_order (test_graph_live.LiveGraphTests.test_score_threshold_is_strict_and_independent_of_review_order) ... ok
+test_persistent_lock_does_not_abort_import_and_records_warning (test_graph_progress.ProgressTests.test_persistent_lock_does_not_abort_import_and_records_warning) ... ok
+test_unwritable_directory_does_not_raise (test_graph_progress.ProgressTests.test_unwritable_directory_does_not_raise) ... ok
+test_windows_sharing_failure_retries_and_recovers (test_graph_progress.ProgressTests.test_windows_sharing_failure_retries_and_recovers) ... ok
+test_all_twenty_queries_have_fixed_columns (test_graph_queries.QueryAdapterTests.test_all_twenty_queries_have_fixed_columns) ... ok
+test_invalid_params_do_not_reach_neo4j (test_graph_queries.QueryAdapterTests.test_invalid_params_do_not_reach_neo4j) ... ok
+test_q09_keeps_default_score_threshold (test_graph_queries.QueryAdapterTests.test_q09_keeps_default_score_threshold) ... ok
+test_q16_omitted_or_null_score_has_no_threshold (test_graph_queries.QueryAdapterTests.test_q16_omitted_or_null_score_has_no_threshold) ... ok
+test_result_columns_order_and_truncation (test_graph_queries.QueryAdapterTests.test_result_columns_order_and_truncation) ... ok
+test_unready_snapshot_is_not_queryable (test_graph_queries.QueryAdapterTests.test_unready_snapshot_is_not_queryable) ... ok
+test_corrupt_file_is_rejected (test_graph_snapshot.SnapshotValidationTests.test_corrupt_file_is_rejected) ... ok
+test_fixture_validates_all_entities (test_graph_snapshot.SnapshotValidationTests.test_fixture_validates_all_entities) ... ok
+test_manifest_status_counts_must_match_records (test_graph_snapshot.SnapshotValidationTests.test_manifest_status_counts_must_match_records) ... ok
+test_unknown_lineage_endpoint_is_rejected (test_graph_snapshot.SnapshotValidationTests.test_unknown_lineage_endpoint_is_rejected) ... ok
+test_expected_queries (test_integration.HandoffTests.test_expected_queries) ... ok
+test_missing_or_invalid_checksum_produces_rejected_receipt (test_manifest.ManifestTests.test_missing_or_invalid_checksum_produces_rejected_receipt) ... ok
+test_conflicting_catalog_mapping_is_rejected (test_pipeline.PipelineTests.test_conflicting_catalog_mapping_is_rejected) ... ok
+test_record_boundaries (test_pipeline.PipelineTests.test_record_boundaries) ... ok
+test_streaming_snapshot_and_lineage (test_pipeline.PipelineTests.test_streaming_snapshot_and_lineage) ... ok
+test_calendar_answers_accept_basic_and_extended_iso_dates (test_reference.ReferenceTests.test_calendar_answers_accept_basic_and_extended_iso_dates) ... ok
+test_independent_answers_match_twenty_hand_authored_cases (test_reference.ReferenceTests.test_independent_answers_match_twenty_hand_authored_cases) ... ok
+test_all_twenty_queries (test_relational.RelationalTests.test_all_twenty_queries) ... skipped 'requires RELATIONAL_TEST_DSN and openGauss'
+test_bad_packages_rollback_and_leave_existing_snapshot_usable (test_relational.RelationalTests.test_bad_packages_rollback_and_leave_existing_snapshot_usable) ... skipped 'requires RELATIONAL_TEST_DSN and openGauss'
+test_classification_counts_and_multiple_provenance_events (test_relational.RelationalTests.test_classification_counts_and_multiple_provenance_events) ... skipped 'requires RELATIONAL_TEST_DSN and openGauss'
+test_copy_and_insert_preserve_text_and_nulls (test_relational.RelationalTests.test_copy_and_insert_preserve_text_and_nulls) ... skipped 'requires RELATIONAL_TEST_DSN and openGauss'
+test_empty_entities_and_self_collaboration (test_relational.RelationalTests.test_empty_entities_and_self_collaboration) ... skipped 'requires RELATIONAL_TEST_DSN and openGauss'
+test_missing_precision_no_reviews_threshold_utc_and_exclusive_end (test_relational.RelationalTests.test_missing_precision_no_reviews_threshold_utc_and_exclusive_end) ... skipped 'requires RELATIONAL_TEST_DSN and openGauss'
+test_optimization_roundtrip_matches_all_twenty_answers (test_relational.RelationalTests.test_optimization_roundtrip_matches_all_twenty_answers) ... skipped 'requires RELATIONAL_TEST_DSN and openGauss'
+test_params_literal_search_limits_timeout_and_offline (test_relational.RelationalTests.test_params_literal_search_limits_timeout_and_offline) ... skipped 'requires RELATIONAL_TEST_DSN and openGauss'
+test_replay_and_tampered_source (test_relational.RelationalTests.test_replay_and_tampered_source) ... skipped 'requires RELATIONAL_TEST_DSN and openGauss'
+test_unicode_title_search_and_basic_date_match_independent_answers (test_relational.RelationalTests.test_unicode_title_search_and_basic_date_match_independent_answers) ... skipped 'requires RELATIONAL_TEST_DSN and openGauss'
+test_publish_empty_entities_replay_and_isolate_failure (test_spark_load.ParquetLoadTests.test_publish_empty_entities_replay_and_isolate_failure) ... skipped 'requires spark/requirements.txt'
+test_limits_threshold_and_failures (test_spark_queries.SparkQueryTests.test_limits_threshold_and_failures) ... skipped 'requires spark/requirements.txt'
+test_query_contract (test_spark_queries.SparkQueryTests.test_query_contract) ... skipped 'requires spark/requirements.txt'
+test_field_types_and_empty_entity (test_spark_schema.SparkInputTests.test_field_types_and_empty_entity) ... skipped 'requires spark/requirements.txt'
+test_incomplete_stale_and_damaged_summary_are_rejected (test_spark_summary.SummaryPublicationTests.test_incomplete_stale_and_damaged_summary_are_rejected) ... skipped 'requires spark/requirements.txt'
+
+----------------------------------------------------------------------
+Ran 90 tests in 24.546s
+
+OK (skipped=16)
