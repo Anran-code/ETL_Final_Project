@@ -78,6 +78,17 @@ jobs:
         env:
           SPARK_FIXTURE_WAREHOUSE: data/ci/warehouse
         run: python scripts/ci_tests.py
+      - name: Accept all three real engines through the shared HTTP service
+        env:
+          RELATIONAL_DSN: ${{ env.RELATIONAL_TEST_DSN }}
+          APP_SPARK_WAREHOUSE: data/ci/warehouse
+          APP_SPARK_MASTER: local[2]
+          APP_GRAPH_FACTORY: graph.query:create_adapter
+        run: |
+          python -m relational.load --source data/ci/source --receipt data/ci/three-engine-relational-load.json
+          python -m graph import data/ci/source
+          python -m benchmarks.reference --source data/ci/source --requests tests/fixtures/integration/query_cases.json --output data/ci/three-engine-answers.json --receipt data/ci/three-engine-reference.json
+          python scripts/check_three_engines.py --snapshot-id fixture-v1 --dataset-kind artificial --cases data/ci/three-engine-answers.json --reference-receipt data/ci/three-engine-reference.json --output data/ci/three-engine-acceptance.json
       - name: Check materialized queries against independent answers
         run: python -m spark.compare_layouts --warehouse data/ci/warehouse --snapshot-id fixture-v1 --master 'local[2]' --output data/ci/layouts.json
       - name: Exercise the benchmark entry point
