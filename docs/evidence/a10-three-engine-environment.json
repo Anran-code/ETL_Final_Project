@@ -1,0 +1,266 @@
+{
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.10.12 (main, Feb  4 2025, 14:57:36) [GCC 11.4.0]",
+  "relational": "(openGauss 7.0.0-RC3 build 01b7e318) compiled at 2026-03-25 18:12:24 commit 0 last mr 9114  on x86_64-unknown-linux-gnu, compiled by g++ (GCC) 10.3.0, 64-bit",
+  "graph": [
+    {
+      "name": "Neo4j Kernel",
+      "versions": [
+        "5.26.0"
+      ]
+    }
+  ],
+  "spark": "3.5.5",
+  "dependencies": {
+    "fastapi": "0.136.1",
+    "starlette": "1.7.0",
+    "httpx": "0.28.1",
+    "psycopg2-binary": "2.9.9"
+  },
+  "java": "openjdk version \"17.0.15\" 2025-04-15\nOpenJDK Runtime Environment Temurin-17.0.15+6 (build 17.0.15+6)\nOpenJDK 64-Bit Server VM Temurin-17.0.15+6 (build 17.0.15+6, mixed mode, sharing)",
+  "note": "Local Docker fixture validation only; not a formal cross-engine performance experiment.",
+  "checked_at": "2026-12-11T09:06:43.531039+00:00",
+  "host_platform": "Windows-10-10.0.19045-SP0",
+  "base_commit": "08ac3fd600a63e8d112ab50a91c73ce40a416ee4",
+  "containers": [
+    {
+      "name": "etl-a-relational-opengauss-1",
+      "image_id": "sha256:53e473900ef29562927e1fc0fbfea67385e851d7ad0f21900eb71f5af8eef76c",
+      "image": "opengauss/opengauss-server@sha256:fb96626a24a0a5778f5566e361372c20567dad8f60159357a8425cb2f17d3511",
+      "repo_digests": [
+        "opengauss/opengauss-server@sha256:d554be1b8b08165a8b19348f0ca236b5d61a4832ffadac0340ded973c34f38e4",
+        "opengauss/opengauss-server@sha256:fb96626a24a0a5778f5566e361372c20567dad8f60159357a8425cb2f17d3511"
+      ],
+      "memory_limit_bytes": 0,
+      "nano_cpus": 0
+    },
+    {
+      "name": "etl-a-query-spark-check",
+      "image_id": "sha256:09ac5ee30aebfe63aece97aa079dff19f5138c554fb0216efca5f219ff470cc7",
+      "image": "spark@sha256:d0c02f74817a50a5954bfa10f345fb8491c5eefdc6650e441d201504b8cdd62b",
+      "repo_digests": [
+        "spark@sha256:d0c02f74817a50a5954bfa10f345fb8491c5eefdc6650e441d201504b8cdd62b"
+      ],
+      "memory_limit_bytes": 3221225472,
+      "nano_cpus": 2000000000
+    },
+    {
+      "name": "etl-a-integration-app",
+      "image_id": "sha256:65f60f0da85e67531e206463dc975a578f684ad992238de4a42063aa0365b017",
+      "image": "etl-a-integration-runtime:local",
+      "repo_digests": [],
+      "memory_limit_bytes": 3221225472,
+      "nano_cpus": 2000000000
+    },
+    {
+      "name": "etl-a-integration-neo4j",
+      "image_id": "sha256:3b9cf65b6cae8b166d5091969e80a5600028aa2e8676a45a925dcc15c379024e",
+      "image": "neo4j:5.26.0-community",
+      "repo_digests": [
+        "neo4j@sha256:5a015e53de1895e7eee1574ae0325cf8c4b89587222778108c594bdd45a474b5"
+      ],
+      "memory_limit_bytes": 1610612736,
+      "nano_cpus": 2000000000
+    }
+  ],
+  "fixture_manifest": {
+    "snapshot_id": "fixture-a-v1",
+    "schema_version": "v1.1",
+    "rule_version": "snap-imdb-v3",
+    "batch_id": "batch:fixture-a-v1",
+    "created_at": "2026-12-07T13:58:41.101431Z",
+    "inputs": {
+      "tests\\fixtures\\integration\\snap.txt": "f541fa1da8bc8a52c71dd10da38cf8f8f103c641c6eacd257060aec82f117191",
+      "tests\\fixtures\\integration\\catalog.json": "f9fa8952d51c5de0fbfabf1af3d1d82c78de5e779761a608eadba6ada2cb5cc0"
+    },
+    "counts": {
+      "source_item": 6,
+      "lineage_event": 23,
+      "lineage_link": 33,
+      "movie": 2,
+      "version": 3,
+      "person": 4,
+      "credit": 7,
+      "genre": 2,
+      "movie_genre": 3,
+      "source_record": 7,
+      "review": 3,
+      "user": 3,
+      "batch": 1
+    },
+    "final_status_counts": {
+      "retained": 3,
+      "non_movie": 1,
+      "unknown": 1,
+      "duplicate": 1,
+      "invalid": 1
+    },
+    "coverage": {
+      "release_year_known_sources": 4,
+      "release_date_known_sources": 4,
+      "credits_known_sources": 4,
+      "genres_known_sources": 4
+    },
+    "input_inventory": null,
+    "files": {
+      "movie": {
+        "path": "movie.jsonl",
+        "rows": 2,
+        "sha256": "416bfdc5d03d256a9861bcf71b6e21604da1057a80631fdfdedf3518c63611bf"
+      },
+      "version": {
+        "path": "version.jsonl",
+        "rows": 3,
+        "sha256": "b94836d79f70fdd9a307f80911bfe0bcb2325ceaecc05455364d5b583736898a"
+      },
+      "source_item": {
+        "path": "source_item.jsonl",
+        "rows": 6,
+        "sha256": "29a5b1cdd5fc300b5f3425bd933607aa6889fdfa2029cf0e6ac55064108dffd6"
+      },
+      "person": {
+        "path": "person.jsonl",
+        "rows": 4,
+        "sha256": "cb0c8e3952ae3f14e5862de098ce61eb6079d14d0c38776c14d3d46a41d29291"
+      },
+      "credit": {
+        "path": "credit.jsonl",
+        "rows": 7,
+        "sha256": "0bf60a92bdecd5072aea2283eeacfacc3cc260eb92c5155f04f22ea0ce1e58f8"
+      },
+      "genre": {
+        "path": "genre.jsonl",
+        "rows": 2,
+        "sha256": "234efa9ce733c2e6fe8c7deaea89f074a4afd9966a1c893204f06d5a0f8f0db5"
+      },
+      "movie_genre": {
+        "path": "movie_genre.jsonl",
+        "rows": 3,
+        "sha256": "54be0e5890dd838f3f318664ceb8624f3ecba644c2d838b4d3893c39dd7b2f42"
+      },
+      "user": {
+        "path": "user.jsonl",
+        "rows": 3,
+        "sha256": "0b1c72c34c85bb9844abd590b80667b25b1e36d378e587b990e4ec9d399b95e9"
+      },
+      "review": {
+        "path": "review.jsonl",
+        "rows": 3,
+        "sha256": "5f9d2efd8bc6c186ab2eb025e6cedb43697830d6db21c1021776153eaf7c64ac"
+      },
+      "source_record": {
+        "path": "source_record.jsonl",
+        "rows": 7,
+        "sha256": "cf261dd46c181d44ffcd4fc04f16962b32f1d6b739b88b9692f3896798f87e29"
+      },
+      "lineage_event": {
+        "path": "lineage_event.jsonl",
+        "rows": 23,
+        "sha256": "2f68f684718b48cfe026488dd3c8bf4acd9fb89a77f322f659683ded3918d11d"
+      },
+      "lineage_link": {
+        "path": "lineage_link.jsonl",
+        "rows": 33,
+        "sha256": "34b02adda7cb8962a597f051c89490e23c438ee8e63706ee469779bcfada2c5b"
+      },
+      "batch": {
+        "path": "batch.jsonl",
+        "rows": 1,
+        "sha256": "f842954f83ada41111df2086469d12757ddd602b37a98ccb61586f7d17c6c35c"
+      }
+    }
+  },
+  "spark_receipt": {
+    "snapshot_id": "fixture-a-v1",
+    "schema_version": "v1.1",
+    "rule_version": "snap-imdb-v3",
+    "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+    "loaded_at": "2026-12-08T09:46:16.388828+00:00",
+    "spark_version": "3.5.5",
+    "format": "parquet",
+    "compression": "snappy",
+    "counts": {
+      "movie": 2,
+      "version": 3,
+      "source_item": 6,
+      "person": 4,
+      "credit": 7,
+      "genre": 2,
+      "movie_genre": 3,
+      "user": 3,
+      "review": 3,
+      "source_record": 7,
+      "lineage_event": 23,
+      "lineage_link": 33,
+      "batch": 1
+    },
+    "rejected_rows": 0,
+    "files": [
+      {
+        "path": "batch/part-00000-10aa99a8-08b9-4c35-8618-7c37938ebd68-c000.snappy.parquet",
+        "bytes": 2313,
+        "sha256": "0baee0a89cbff4869526b57a13fae711673f5c6fad28ba6f2b493ec28b28ee3d"
+      },
+      {
+        "path": "credit/part-00000-d5632250-cf34-4958-9315-5d7a196d0e77-c000.snappy.parquet",
+        "bytes": 1267,
+        "sha256": "50c7c8a4614869fb084e85a38a1bcbac14680c1c2ddb7c36cf389abd1b2fb021"
+      },
+      {
+        "path": "genre/part-00000-7c2372e0-a59a-47d7-9770-5dd79e570a6b-c000.snappy.parquet",
+        "bytes": 766,
+        "sha256": "08c7b91858cca495103460a4001cc88ae9d31afc99891301966972df51215110"
+      },
+      {
+        "path": "lineage_event/part-00000-7ad5e69e-1c7d-4f53-844a-9edfcf406215-c000.snappy.parquet",
+        "bytes": 3098,
+        "sha256": "38ff8dea4f778284ea41ce432496c15e4c6cce346702d53f5af186b34609e2a6"
+      },
+      {
+        "path": "lineage_link/part-00000-90473eb5-5841-4ccf-be1c-f383a311709c-c000.snappy.parquet",
+        "bytes": 2465,
+        "sha256": "7ec2eca518ce29e74c195345ac4df2b6dcac65db507268b50659439e6f0f3474"
+      },
+      {
+        "path": "movie/part-00000-35048691-0a00-4a8a-974f-f508a1bcd6a7-c000.snappy.parquet",
+        "bytes": 2700,
+        "sha256": "eecff645d6fa5f04ab820600474c740aedbe76368a409bc3dec15d9ff57d1b1b"
+      },
+      {
+        "path": "movie_genre/part-00000-6eace1e7-9f6a-4d8b-8ece-1d06b61cc701-c000.snappy.parquet",
+        "bytes": 800,
+        "sha256": "8b664e50b7d81c6fb1f00b01db326f3e9ed1e5d9164438086f9416e8658a27d0"
+      },
+      {
+        "path": "person/part-00000-3832b23d-8e15-48b8-aedd-cb799cd1992f-c000.snappy.parquet",
+        "bytes": 723,
+        "sha256": "d80bb7440844ba24c4846ddb81ea586b993a10c7b58a5f3319411bf7b0d486dc"
+      },
+      {
+        "path": "review/part-00000-f4c670d3-edfb-4b76-810d-c385a16615bd-c000.snappy.parquet",
+        "bytes": 3899,
+        "sha256": "0e87169f62c734d4d9cdc24aa3d8df8a7e4c142b22eb02e1f4cd68bfcd145a67"
+      },
+      {
+        "path": "source_item/part-00000-69b159b4-9e87-40c1-9d89-fb4fb9c2e619-c000.snappy.parquet",
+        "bytes": 2924,
+        "sha256": "443fb41b518b8cf503dcde066b21512ea23f0340c75276eac635786060f439a3"
+      },
+      {
+        "path": "source_record/part-00000-bccadbc9-be7c-4234-ab63-e06dfca66968-c000.snappy.parquet",
+        "bytes": 4292,
+        "sha256": "d6daf0b762ab86d7c36b7637df68166f0478a87302fd31ed476cc1e595abd43b"
+      },
+      {
+        "path": "user/part-00000-4e0f3837-7267-41b4-89b2-8e00fcbbc897-c000.snappy.parquet",
+        "bytes": 713,
+        "sha256": "ebb6f88adcb565f8e12f0425fcfca40701662f54c5181ef1d0622f1aea2475e4"
+      },
+      {
+        "path": "version/part-00000-18fffa0f-8f3e-48d4-8875-94f4514d8450-c000.snappy.parquet",
+        "bytes": 1790,
+        "sha256": "8a3187966928bfc95aab9f4dfab779ca32c0295980c197716baad6a89e55d190"
+      }
+    ]
+  }
+}
