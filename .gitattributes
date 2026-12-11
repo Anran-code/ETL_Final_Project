@@ -4,3 +4,5 @@ docs/evidence/a01-a07-*.json -text whitespace=cr-at-eol
 docs/evidence/a07-*.json -text whitespace=cr-at-eol
 docs/evidence/a09-*.json -text whitespace=cr-at-eol
 docs/evidence/a04-full-latency.svg -text whitespace=cr-at-eol
+# Keep the answer and raw-run hashes in the B06 and B07 receipts reproducible.
+docs/evidence/b06-fixture-*.json -text

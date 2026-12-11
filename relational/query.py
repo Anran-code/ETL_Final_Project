@@ -39,15 +39,18 @@ def prepare_values(cursor, query_id, values):
 class RelationalAdapter:
     """Own one idle connection per adapter; serialize calls on that connection."""
 
-    def __init__(self, connection, snapshot_id, *, timeout_ms=30000):
+    def __init__(self, connection, snapshot_id, *, timeout_ms=30000, expected_layout=None):
         self.connection = connection
         self.snapshot_id = check_snapshot_id(snapshot_id)
         if type(timeout_ms) is not int or not 1 <= timeout_ms <= INT_MAX:
             raise ValueError("timeout_ms must be a positive integer")
         self.timeout_ms = timeout_ms
+        self.expected_layout = expected_layout
         self._lock = Lock()
+        self.receipt = None
 
     def execute(self, query_id, params, snapshot_id, limit=100):
+        self.receipt = None
         result = dict(engine="relational", query_id=query_id, snapshot_id=snapshot_id,
                       schema_version=None, status="error", columns=[], rows=[], row_count=0,
                       truncated=False, execution_ms=None, coverage={}, error=None)
@@ -74,6 +77,12 @@ class RelationalAdapter:
                         return result
                     receipt = read_receipt(cursor, snapshot_id)
                     result["schema_version"] = receipt["schema_version"]
+                    if self.expected_layout is not None:
+                        from relational.optimize import current_layout
+                        if current_layout(cursor, snapshot_id) != self.expected_layout:
+                            result["error"] = dict(code="LAYOUT_MISMATCH",
+                                                   message="Published layout changed during benchmark")
+                            return result
                     cursor.execute(sql.SQL("SET LOCAL search_path TO {}, pg_catalog")
                                    .format(sql.Identifier(schema_name(snapshot_id))))
                     started = perf_counter()
@@ -97,6 +106,7 @@ class RelationalAdapter:
                     rows = [[float(v) if isinstance(v, Decimal) else v for v in row] for row in rows[:limit]]
             result.update(status="ok", columns=columns, rows=rows, row_count=len(rows),
                           truncated=truncated, execution_ms=elapsed, coverage=coverage)
+            self.receipt = receipt
         except psycopg2.errors.QueryCanceled:
             result.update(status="timeout", error=dict(code="QUERY_TIMEOUT", message="Query timed out"))
         except (psycopg2.OperationalError, psycopg2.InterfaceError):

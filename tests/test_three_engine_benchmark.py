@@ -1,0 +1,165 @@
+import hashlib
+import importlib.util
+import json
+import tempfile
+import threading
+import unittest
+from contextlib import ExitStack, redirect_stderr, redirect_stdout
+from io import StringIO
+from pathlib import Path
+from unittest.mock import MagicMock, patch
+
+from benchmarks.runner import Target
+from benchmarks.three_engines import ENGINES, main, release_when_idle
+
+
+class ThreeEngineBenchmarkTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.cases = self.root / "cases.json"
+        self.reference = self.root / "reference.json"
+        self.output = self.root / "report.json"
+        self.digest = "a" * 64
+        self.case = {"query_id": "Q01", "params": {}, "columns": ["release_year", "movie_count"],
+                     "rows": [[2020, 2]], "coverage": {}}
+        self.cases.write_text(json.dumps([self.case]), encoding="utf-8")
+        self.reference.write_text(json.dumps({
+            "snapshot_id": "fixture-v1", "source_manifest_sha256": self.digest,
+            "answer_sha256": hashlib.sha256(self.cases.read_bytes()).hexdigest()}), encoding="utf-8")
+        self.options = ["--warehouse", str(self.root / "warehouse"), "--snapshot-id", "fixture-v1",
+                        "--cases", str(self.cases), "--reference-receipt", str(self.reference),
+                        "--dataset-kind", "artificial", "--output", str(self.output), "--query-id", "Q01"]
+        self.receipts = {engine: {"snapshot_id": "fixture-v1", "schema_version": "v1.1",
+                                 "source_manifest_sha256": self.digest} for engine in ENGINES}
+        self.calls = []
+        self.closed = []
+        self.close_events = {name: threading.Event() for name in ENGINES}
+        self.cancel = threading.Event()
+        self.finished = threading.Event()
+        self.take_action = lambda engine: None
+        self.reverse_engine = None
+
+    def open_targets(self, stack, args):
+        def target(engine):
+            def execute(qid, params, sid, limit):
+                self.calls.append(engine)
+                self.take_action(engine)
+                rows = self.case["rows"][:limit]
+                if engine == self.reverse_engine:
+                    rows = list(reversed(rows))
+                return dict(self.case, snapshot_id=sid, schema_version="v1.1", engine=engine,
+                            status="ok", query_id=qid, execution_ms=7.0, rows=rows, row_count=len(rows),
+                            truncated=len(self.case["rows"]) > limit, error=None)
+
+            client = stack.enter_context(ExitStack())
+            client.callback(self.close_events[engine].set)
+            client.callback(lambda: self.closed.append(engine))
+            bound = Target(engine, "1.0", "baseline", {}, self.digest, execute, self.cancel.set,
+                           lambda: self.receipts[engine])
+            stack.callback(release_when_idle, bound, client)
+            return bound
+        return {name: target(name) for name in ENGINES}, {}, "v1.1"
+
+    def run_cli(self, *extra):
+        with patch("benchmarks.three_engines.open_targets", self.open_targets), redirect_stdout(StringIO()):
+            return main(self.options + list(extra))
+
+    def test_three_engines_rotate_and_publish_bound_report(self):
+        self.assertEqual(self.run_cli("--dataset-kind", "unverified"), 0)
+        report = json.loads(self.output.read_bytes())
+        self.assertEqual(self.calls[:6], ["relational", "spark", "graph", "spark", "graph", "relational"])
+        self.assertEqual(len(report["runs"]), 18)
+        self.assertEqual(set(self.closed), set(ENGINES))
+        self.assertEqual(report["dataset_kind"], "artificial")
+        self.assertEqual(report["answer_sha256"], report["reference_receipt"]["answer_sha256"])
+        self.assertTrue(all(run["source_manifest_sha256"] == self.digest for run in report["runs"]))
+
+    def test_reordered_truncated_prefix_fails_before_measurement(self):
+        self.case["rows"] = [[2020, 2], [2021, 3], [2022, 1]]
+        self.cases.write_text(json.dumps([self.case]), encoding="utf-8")
+        receipt = json.loads(self.reference.read_bytes())
+        receipt["answer_sha256"] = hashlib.sha256(self.cases.read_bytes()).hexdigest()
+        self.reference.write_text(json.dumps(receipt), encoding="utf-8")
+        self.reverse_engine = "graph"
+        self.assertEqual(self.run_cli("--limit", "2"), 1)
+        report = json.loads(self.output.read_bytes())
+        self.assertEqual(report["row_order"], "ordered")
+        self.assertEqual([r["status"] for r in report["runs"]], ["ok", "ok", "mismatch"])
+        self.assertTrue(all(r["phase"] == "warmup" for r in report["runs"]))
+        self.assertIsNone(report["runs"][-1]["execution_ms"])
+
+    def test_output_inside_warehouse_is_rejected_before_dispatch(self):
+        receipt = self.root / "warehouse" / "fixture-v1" / "receipt.json"
+        receipt.parent.mkdir(parents=True)
+        receipt.write_bytes(b"published")
+        with self.assertRaises(SystemExit), redirect_stderr(StringIO()):
+            self.run_cli("--output", str(receipt))
+        self.assertEqual(receipt.read_bytes(), b"published")
+        self.assertFalse(self.calls)
+
+    @unittest.skipUnless(importlib.util.find_spec("psycopg2"), "requires relational driver")
+    def test_layout_switch_is_rejected_in_the_query_transaction(self):
+        from relational.query import RelationalAdapter
+
+        connection = MagicMock()
+        cursor = connection.cursor.return_value.__enter__.return_value
+        cursor.fetchone.return_value = (1,)
+        adapter = RelationalAdapter(connection, "fixture-v1", expected_layout="baseline")
+        with (patch("relational.query.read_receipt", return_value=self.receipts["relational"]) as read,
+              patch("relational.optimize.current_layout", return_value="optimized") as layout):
+            result = adapter.execute("Q01", {}, "fixture-v1", 2)
+        read.assert_called_once_with(cursor, "fixture-v1")
+        layout.assert_called_once_with(cursor, "fixture-v1")
+        self.assertEqual(result["error"]["code"], "LAYOUT_MISMATCH")
+        self.assertIsNone(result["execution_ms"])
+        self.assertIsNone(adapter.receipt)
+
+    def test_graph_receipt_changes_after_warmup(self):
+        def change(engine):
+            if engine == "graph" and self.calls.count(engine) == 2:
+                self.receipts[engine]["source_manifest_sha256"] = "b" * 64
+        self.take_action = change
+        self.assertEqual(self.run_cli(), 1)
+        report = json.loads(self.output.read_bytes())
+        failure, = [run for run in report["runs"] if run["status"] != "ok"]
+        self.assertIsNone(failure["execution_ms"])
+        self.assertEqual((failure["target"], failure["error"]["code"]), ("graph", "SOURCE_MISMATCH"))
+        self.assertEqual(failure["source_manifest_sha256"], "b" * 64)
+        self.assertFalse(report["passed"])
+        self.assertEqual(set(self.closed), set(ENGINES))
+
+    def test_unresponsive_driver_preserves_timeout_evidence_and_other_clients_close(self):
+        release = threading.Event()
+        self.addCleanup(release.set)
+        self.take_action = lambda engine: release.wait(3)
+        with patch("benchmarks.three_engines.CLEANUP_GRACE_S", 0.01):
+            self.assertEqual(self.run_cli("--timeout-s", "0.02"), 1)
+        report = json.loads(self.output.read_bytes())
+        self.assertEqual(report["pending_client_cleanup"], ["relational"])
+        self.assertCountEqual(self.closed, ["spark", "graph"])
+        release.set()
+        self.assertTrue(self.close_events["relational"].wait(1))
+
+    def test_timeout_aborts_and_releases_clients_after_worker_finishes(self):
+        def wait_for_cancel(engine):
+            if engine == "relational":
+                self.cancel.wait(2)
+                self.assertFalse(self.closed)
+                self.finished.set()
+        self.take_action = wait_for_cancel
+        self.assertEqual(self.run_cli("--timeout-s", "0.05"), 1)
+        report = json.loads(self.output.read_bytes())
+        self.assertTrue(self.cancel.is_set() and self.finished.is_set())
+        self.assertEqual(self.calls, ["relational"])
+        self.assertTrue(report["aborted"])
+        self.assertIsNone(report["runs"][0]["execution_ms"])
+        self.assertEqual(set(self.closed), set(ENGINES))
+
+    def test_bad_reference_never_calls_engines(self):
+        self.cases.write_bytes(self.cases.read_bytes() + b" ")
+        with self.assertRaises(SystemExit) as raised, redirect_stderr(StringIO()):
+            self.run_cli()
+        self.assertEqual(raised.exception.code, 2)
+        self.assertFalse(self.calls)

@@ -7,7 +7,6 @@ import argparse
 import hashlib
 import json
 import os
-import re
 import sys
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -16,25 +15,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from benchmarks.answers import load_answers
 from benchmarks.results import assess
 from contracts.queries import QUERIES
 
 
 def read_answers(cases_path, receipt_path, snapshot_id):
-    raw = cases_path.read_bytes()
-    cases = json.loads(raw)
-    receipt = json.loads(receipt_path.read_text(encoding='utf-8'))
-    if (not isinstance(cases, list) or not cases
-            or any(not isinstance(c, dict) for c in cases)
-            or {c.get('query_id') for c in cases} != set(QUERIES)):
-        raise ValueError('Acceptance requires the complete Q01-Q20 workload')
-    if (receipt.get('snapshot_id') != snapshot_id
-            or receipt.get('answer_sha256') != hashlib.sha256(raw).hexdigest()):
-        raise ValueError('Independent answer receipt does not match answers or snapshot')
-    digest = receipt.get('source_manifest_sha256')
-    if not isinstance(digest, str) or not re.fullmatch('[a-f0-9]{64}', digest):
-        raise ValueError('Independent answer receipt requires a source manifest SHA-256')
-    return cases, receipt
+    return load_answers(cases_path, receipt_path, snapshot_id, required_query_ids=QUERIES)
 
 
 def check_response(body, case, snapshot_id, digest, limit):
@@ -43,14 +30,9 @@ def check_response(body, case, snapshot_id, digest, limit):
         raise ValueError('All three real engines must return independent results')
     checked = []
     for result in results:
-        check = assess(result, case, snapshot_id, result['engine'], 'v1.1', limit)
-        # assess allows unordered non-ranking answers; UI pagination also needs stable order.
-        identity = [i for i, c in enumerate(case['columns']) if c != 'average_score']
-        ordered = len(result['rows']) == len(case['rows'][:limit]) and all(
-            [row[i] for i in identity] == [expected[i] for i in identity]
-            for row, expected in zip(result['rows'], case['rows'][:limit]))
+        check = assess(result, case, snapshot_id, result['engine'], 'v1.1', limit, ordered=True)
         checked.append(dict(engine=result['engine'], passed=check['status'] == 'ok'
-                            and ordered and result.get('source_manifest_sha256') == digest,
+                            and result.get('source_manifest_sha256') == digest,
                             check=check, columns=result['columns'], coverage=result['coverage'],
                             truncated=result['truncated'], sample_rows=result['rows'][:3]))
     expected_status = 'prefix_match' if len(case['rows']) > limit else 'match'
@@ -143,6 +125,7 @@ def main():
     paths = [p for d in ('app', 'scripts', 'contracts', 'graph', 'spark', 'relational')
              for p in (ROOT / d).rglob('*') if p.is_file()
              and p.suffix in ('.py', '.js', '.html', '.css', '.sql', '.json')]
+    paths.extend(ROOT / 'benchmarks' / name for name in ('answers.py', 'results.py'))
     report = dict(checked_at=datetime.now(timezone.utc).isoformat(), snapshot_id=args.snapshot_id,
         dataset_kind=args.dataset_kind, source_manifest_sha256=reference['source_manifest_sha256'],
         answer_sha256=reference['answer_sha256'], cases=checks, probes=probes,

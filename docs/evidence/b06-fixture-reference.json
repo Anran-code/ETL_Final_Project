@@ -1,0 +1,225 @@
+{
+  "snapshot_id": "fixture-v1",
+  "source_manifest_sha256": "65f363276d3653d57ad4497c098c0aca0413c3442e32cc17870b271ba4b75bd1",
+  "generator_sha256": "53b27aef51a862b40b616c79c6bfd993a667827a96ce83633490b8f753405f95",
+  "answer_sha256": "a3a5605eb73ae6a795b2a40d9e5a12a9c873f4237aae84cdb784ef71e56fa78c",
+  "verified_files": {
+    "movie": {
+      "rows": 2,
+      "sha256": "416bfdc5d03d256a9861bcf71b6e21604da1057a80631fdfdedf3518c63611bf"
+    },
+    "version": {
+      "rows": 3,
+      "sha256": "b94836d79f70fdd9a307f80911bfe0bcb2325ceaecc05455364d5b583736898a"
+    },
+    "source_item": {
+      "rows": 6,
+      "sha256": "29a5b1cdd5fc300b5f3425bd933607aa6889fdfa2029cf0e6ac55064108dffd6"
+    },
+    "credit": {
+      "rows": 7,
+      "sha256": "0bf60a92bdecd5072aea2283eeacfacc3cc260eb92c5155f04f22ea0ce1e58f8"
+    },
+    "movie_genre": {
+      "rows": 3,
+      "sha256": "54be0e5890dd838f3f318664ceb8624f3ecba644c2d838b4d3893c39dd7b2f42"
+    },
+    "review": {
+      "rows": 3,
+      "sha256": "5f9d2efd8bc6c186ab2eb025e6cedb43697830d6db21c1021776153eaf7c64ac"
+    },
+    "source_record": {
+      "rows": 7,
+      "sha256": "cf261dd46c181d44ffcd4fc04f16962b32f1d6b739b88b9692f3896798f87e29"
+    },
+    "lineage_event": {
+      "rows": 23,
+      "sha256": "a12cc6eceb2314dea87da5a2f37139dfb3a7d4607b9786452ff4cd658beddc6c"
+    },
+    "lineage_link": {
+      "rows": 33,
+      "sha256": "34b02adda7cb8962a597f051c89490e23c438ee8e63706ee469779bcfada2c5b"
+    }
+  },
+  "method": "Independent Python JSONL aggregation; no SQL or query adapter",
+  "generated_at": "2026-12-11T17:26:36.080510+00:00",
+  "elapsed_s": 0.03686987399998998,
+  "cases": [
+    {
+      "query_id": "Q01",
+      "params": {
+        "year_start": 2020,
+        "year_end": 2021
+      },
+      "rows": 1,
+      "coverage": {
+        "excluded_unknown_year": 0
+      }
+    },
+    {
+      "query_id": "Q02",
+      "params": {
+        "year": 2020
+      },
+      "rows": 2,
+      "coverage": {
+        "excluded_insufficient_date_precision": 0
+      }
+    },
+    {
+      "query_id": "Q03",
+      "params": {
+        "year": 2020
+      },
+      "rows": 2,
+      "coverage": {
+        "excluded_insufficient_date_precision": 0
+      }
+    },
+    {
+      "query_id": "Q04",
+      "params": {
+        "start": "2026-12-01",
+        "end": "2026-12-03",
+        "weekday": 2
+      },
+      "rows": 1,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q05",
+      "params": {
+        "title": "示例电影"
+      },
+      "rows": 2,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q06",
+      "params": {
+        "director_id": "d"
+      },
+      "rows": 1,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q07",
+      "params": {
+        "actor_id": "a"
+      },
+      "rows": 1,
+      "coverage": {
+        "unknown_lead_status": 1
+      }
+    },
+    {
+      "query_id": "Q08",
+      "params": {
+        "actor_id": "a"
+      },
+      "rows": 1,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q09",
+      "params": {
+        "min_score": 3
+      },
+      "rows": 2,
+      "coverage": {
+        "excluded_movies_without_reviews": 0
+      }
+    },
+    {
+      "query_id": "Q10",
+      "params": {},
+      "rows": 2,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q11",
+      "params": {
+        "min_movies": 1,
+        "top_k": 20
+      },
+      "rows": 3,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q12",
+      "params": {
+        "min_movies": 1,
+        "top_k": 20
+      },
+      "rows": 3,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q13",
+      "params": {},
+      "rows": 2,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q14",
+      "params": {
+        "genre_id": "action",
+        "top_k": 20
+      },
+      "rows": 3,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q15",
+      "params": {
+        "genre_id": "action",
+        "top_k": 20
+      },
+      "rows": 1,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q16",
+      "params": {
+        "year_start": 2020,
+        "year_end": 2021,
+        "genre_id": "adventure",
+        "director_id": "d",
+        "actor_id": "b",
+        "min_score": 3
+      },
+      "rows": 1,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q17",
+      "params": {},
+      "rows": 1,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q18",
+      "params": {
+        "series_id": "series_demo"
+      },
+      "rows": 2,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q19",
+      "params": {
+        "series_id": "series_demo"
+      },
+      "rows": 2,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q20",
+      "params": {
+        "movie_id": "m1"
+      },
+      "rows": 3,
+      "coverage": {}
+    }
+  ]
+}
