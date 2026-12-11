@@ -1,0 +1,2489 @@
+{
+  "checked_at": "2026-12-11T09:04:32.901633+00:00",
+  "snapshot_id": "fixture-a-v1",
+  "dataset_kind": "artificial",
+  "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+  "answer_sha256": "a3a5605eb73ae6a795b2a40d9e5a12a9c873f4237aae84cdb784ef71e56fa78c",
+  "cases": [
+    {
+      "query_id": "Q01",
+      "params": {
+        "year_start": 2020,
+        "year_end": 2021
+      },
+      "limit": 1000,
+      "comparison": {
+        "status": "match",
+        "message": "3 个成功引擎的返回结果一致",
+        "details": []
+      },
+      "engines": [
+        {
+          "engine": "relational",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 4.913221000037993,
+            "row_count": 1,
+            "result_sha256": "4be5a347bf03d31a3fe3a4bd68fe6e49e064db645a67d4e0df6eec90cba0755e",
+            "error": null
+          },
+          "columns": [
+            "release_year",
+            "movie_count"
+          ],
+          "coverage": {
+            "excluded_unknown_year": 0
+          },
+          "truncated": false,
+          "sample_rows": [
+            [
+              2020,
+              2
+            ]
+          ]
+        },
+        {
+          "engine": "spark",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 4059.7797249999985,
+            "row_count": 1,
+            "result_sha256": "4be5a347bf03d31a3fe3a4bd68fe6e49e064db645a67d4e0df6eec90cba0755e",
+            "error": null
+          },
+          "columns": [
+            "release_year",
+            "movie_count"
+          ],
+          "coverage": {
+            "excluded_unknown_year": 0
+          },
+          "truncated": false,
+          "sample_rows": [
+            [
+              2020,
+              2
+            ]
+          ]
+        },
+        {
+          "engine": "graph",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 320.449,
+            "row_count": 1,
+            "result_sha256": "4be5a347bf03d31a3fe3a4bd68fe6e49e064db645a67d4e0df6eec90cba0755e",
+            "error": null
+          },
+          "columns": [
+            "release_year",
+            "movie_count"
+          ],
+          "coverage": {
+            "excluded_unknown_year": 0
+          },
+          "truncated": false,
+          "sample_rows": [
+            [
+              2020,
+              2
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "query_id": "Q02",
+      "params": {
+        "year": 2020
+      },
+      "limit": 1000,
+      "comparison": {
+        "status": "match",
+        "message": "3 个成功引擎的返回结果一致",
+        "details": []
+      },
+      "engines": [
+        {
+          "engine": "relational",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 9.107963000019481,
+            "row_count": 2,
+            "result_sha256": "42dc4fee39509d69a616b740de8d3cabb6accf6a966bbe18484751e29e6c61c5",
+            "error": null
+          },
+          "columns": [
+            "release_year",
+            "release_month",
+            "movie_count"
+          ],
+          "coverage": {
+            "excluded_insufficient_date_precision": 0
+          },
+          "truncated": false,
+          "sample_rows": [
+            [
+              2020,
+              1,
+              1
+            ],
+            [
+              2020,
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "spark",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 1673.3963960000438,
+            "row_count": 2,
+            "result_sha256": "42dc4fee39509d69a616b740de8d3cabb6accf6a966bbe18484751e29e6c61c5",
+            "error": null
+          },
+          "columns": [
+            "release_year",
+            "release_month",
+            "movie_count"
+          ],
+          "coverage": {
+            "excluded_insufficient_date_precision": 0
+          },
+          "truncated": false,
+          "sample_rows": [
+            [
+              2020,
+              1,
+              1
+            ],
+            [
+              2020,
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "graph",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 374.537,
+            "row_count": 2,
+            "result_sha256": "42dc4fee39509d69a616b740de8d3cabb6accf6a966bbe18484751e29e6c61c5",
+            "error": null
+          },
+          "columns": [
+            "release_year",
+            "release_month",
+            "movie_count"
+          ],
+          "coverage": {
+            "excluded_insufficient_date_precision": 0
+          },
+          "truncated": false,
+          "sample_rows": [
+            [
+              2020,
+              1,
+              1
+            ],
+            [
+              2020,
+              4,
+              1
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "query_id": "Q03",
+      "params": {
+        "year": 2020
+      },
+      "limit": 1000,
+      "comparison": {
+        "status": "match",
+        "message": "3 个成功引擎的返回结果一致",
+        "details": []
+      },
+      "engines": [
+        {
+          "engine": "relational",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 4.178150000029746,
+            "row_count": 2,
+            "result_sha256": "775edd129f17e3829ad3e1105717bc08e6a28d5b5db40bebc3214e449fd784ee",
+            "error": null
+          },
+          "columns": [
+            "release_year",
+            "quarter",
+            "movie_count"
+          ],
+          "coverage": {
+            "excluded_insufficient_date_precision": 0
+          },
+          "truncated": false,
+          "sample_rows": [
+            [
+              2020,
+              1,
+              1
+            ],
+            [
+              2020,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "spark",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 1199.166464999962,
+            "row_count": 2,
+            "result_sha256": "775edd129f17e3829ad3e1105717bc08e6a28d5b5db40bebc3214e449fd784ee",
+            "error": null
+          },
+          "columns": [
+            "release_year",
+            "quarter",
+            "movie_count"
+          ],
+          "coverage": {
+            "excluded_insufficient_date_precision": 0
+          },
+          "truncated": false,
+          "sample_rows": [
+            [
+              2020,
+              1,
+              1
+            ],
+            [
+              2020,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "graph",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 192.601,
+            "row_count": 2,
+            "result_sha256": "775edd129f17e3829ad3e1105717bc08e6a28d5b5db40bebc3214e449fd784ee",
+            "error": null
+          },
+          "columns": [
+            "release_year",
+            "quarter",
+            "movie_count"
+          ],
+          "coverage": {
+            "excluded_insufficient_date_precision": 0
+          },
+          "truncated": false,
+          "sample_rows": [
+            [
+              2020,
+              1,
+              1
+            ],
+            [
+              2020,
+              2,
+              1
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "query_id": "Q04",
+      "params": {
+        "start": "2026-12-01",
+        "end": "2026-12-03",
+        "weekday": 2
+      },
+      "limit": 1000,
+      "comparison": {
+        "status": "match",
+        "message": "3 个成功引擎的返回结果一致",
+        "details": []
+      },
+      "engines": [
+        {
+          "engine": "relational",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 3.270973999974558,
+            "row_count": 1,
+            "result_sha256": "a2e9c31bf71d6cff52dd4be1d7aadf7511d2f6aa8295e097adeb4a91d4d8eb2b",
+            "error": null
+          },
+          "columns": [
+            "weekday",
+            "movie_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "spark",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 1079.270594000036,
+            "row_count": 1,
+            "result_sha256": "a2e9c31bf71d6cff52dd4be1d7aadf7511d2f6aa8295e097adeb4a91d4d8eb2b",
+            "error": null
+          },
+          "columns": [
+            "weekday",
+            "movie_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "graph",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 158.461,
+            "row_count": 1,
+            "result_sha256": "a2e9c31bf71d6cff52dd4be1d7aadf7511d2f6aa8295e097adeb4a91d4d8eb2b",
+            "error": null
+          },
+          "columns": [
+            "weekday",
+            "movie_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              2,
+              1
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "query_id": "Q05",
+      "params": {
+        "title": "示例电影"
+      },
+      "limit": 1000,
+      "comparison": {
+        "status": "match",
+        "message": "3 个成功引擎的返回结果一致",
+        "details": []
+      },
+      "engines": [
+        {
+          "engine": "relational",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 4.103254000028755,
+            "row_count": 2,
+            "result_sha256": "09bb17d91a25ab7cb7e85c3c27826a7aef064dc48b4a58b05f8afa3f96e47e1d",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "title",
+            "version_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              "示例电影甲",
+              2
+            ],
+            [
+              "m2",
+              "示例电影乙",
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "spark",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 1744.0198829999645,
+            "row_count": 2,
+            "result_sha256": "09bb17d91a25ab7cb7e85c3c27826a7aef064dc48b4a58b05f8afa3f96e47e1d",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "title",
+            "version_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              "示例电影甲",
+              2
+            ],
+            [
+              "m2",
+              "示例电影乙",
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "graph",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 231.575,
+            "row_count": 2,
+            "result_sha256": "09bb17d91a25ab7cb7e85c3c27826a7aef064dc48b4a58b05f8afa3f96e47e1d",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "title",
+            "version_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              "示例电影甲",
+              2
+            ],
+            [
+              "m2",
+              "示例电影乙",
+              1
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "query_id": "Q06",
+      "params": {
+        "director_id": "d"
+      },
+      "limit": 1000,
+      "comparison": {
+        "status": "match",
+        "message": "3 个成功引擎的返回结果一致",
+        "details": []
+      },
+      "engines": [
+        {
+          "engine": "relational",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 1.491128999987268,
+            "row_count": 1,
+            "result_sha256": "2c8c03201c0b7316fdcabd0ee181026134e48d7b9b3476deeb1191eeb5891c13",
+            "error": null
+          },
+          "columns": [
+            "person_id",
+            "movie_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "d",
+              2
+            ]
+          ]
+        },
+        {
+          "engine": "spark",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 454.7575169999618,
+            "row_count": 1,
+            "result_sha256": "2c8c03201c0b7316fdcabd0ee181026134e48d7b9b3476deeb1191eeb5891c13",
+            "error": null
+          },
+          "columns": [
+            "person_id",
+            "movie_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "d",
+              2
+            ]
+          ]
+        },
+        {
+          "engine": "graph",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 129.768,
+            "row_count": 1,
+            "result_sha256": "2c8c03201c0b7316fdcabd0ee181026134e48d7b9b3476deeb1191eeb5891c13",
+            "error": null
+          },
+          "columns": [
+            "person_id",
+            "movie_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "d",
+              2
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "query_id": "Q07",
+      "params": {
+        "actor_id": "a"
+      },
+      "limit": 1000,
+      "comparison": {
+        "status": "match",
+        "message": "3 个成功引擎的返回结果一致",
+        "details": []
+      },
+      "engines": [
+        {
+          "engine": "relational",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 3.6955199999511024,
+            "row_count": 1,
+            "result_sha256": "955c441b96fbcf1426d62c3c5affd4a564a1ab3291199c4163d79491492660fb",
+            "error": null
+          },
+          "columns": [
+            "person_id",
+            "lead_movie_count"
+          ],
+          "coverage": {
+            "unknown_lead_status": 1
+          },
+          "truncated": false,
+          "sample_rows": [
+            [
+              "a",
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "spark",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 865.0794919999498,
+            "row_count": 1,
+            "result_sha256": "955c441b96fbcf1426d62c3c5affd4a564a1ab3291199c4163d79491492660fb",
+            "error": null
+          },
+          "columns": [
+            "person_id",
+            "lead_movie_count"
+          ],
+          "coverage": {
+            "unknown_lead_status": 1
+          },
+          "truncated": false,
+          "sample_rows": [
+            [
+              "a",
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "graph",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 254.35,
+            "row_count": 1,
+            "result_sha256": "955c441b96fbcf1426d62c3c5affd4a564a1ab3291199c4163d79491492660fb",
+            "error": null
+          },
+          "columns": [
+            "person_id",
+            "lead_movie_count"
+          ],
+          "coverage": {
+            "unknown_lead_status": 1
+          },
+          "truncated": false,
+          "sample_rows": [
+            [
+              "a",
+              1
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "query_id": "Q08",
+      "params": {
+        "actor_id": "a"
+      },
+      "limit": 1000,
+      "comparison": {
+        "status": "match",
+        "message": "3 个成功引擎的返回结果一致",
+        "details": []
+      },
+      "engines": [
+        {
+          "engine": "relational",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 1.633641000012176,
+            "row_count": 1,
+            "result_sha256": "2b60ae607eb56b953a1ce6a531b909738674df60f843c205936c7bac58b5325e",
+            "error": null
+          },
+          "columns": [
+            "person_id",
+            "movie_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "a",
+              2
+            ]
+          ]
+        },
+        {
+          "engine": "spark",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 374.8527089999243,
+            "row_count": 1,
+            "result_sha256": "2b60ae607eb56b953a1ce6a531b909738674df60f843c205936c7bac58b5325e",
+            "error": null
+          },
+          "columns": [
+            "person_id",
+            "movie_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "a",
+              2
+            ]
+          ]
+        },
+        {
+          "engine": "graph",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 94.414,
+            "row_count": 1,
+            "result_sha256": "2b60ae607eb56b953a1ce6a531b909738674df60f843c205936c7bac58b5325e",
+            "error": null
+          },
+          "columns": [
+            "person_id",
+            "movie_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "a",
+              2
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "query_id": "Q09",
+      "params": {
+        "min_score": 3
+      },
+      "limit": 1000,
+      "comparison": {
+        "status": "match",
+        "message": "3 个成功引擎的返回结果一致",
+        "details": []
+      },
+      "engines": [
+        {
+          "engine": "relational",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 12.163650999923448,
+            "row_count": 2,
+            "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "average_score",
+            "review_count"
+          ],
+          "coverage": {
+            "excluded_movies_without_reviews": 0
+          },
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              4.0,
+              2
+            ],
+            [
+              "m2",
+              4.0,
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "spark",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 2617.9987439999195,
+            "row_count": 2,
+            "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "average_score",
+            "review_count"
+          ],
+          "coverage": {
+            "excluded_movies_without_reviews": 0
+          },
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              4.0,
+              2
+            ],
+            [
+              "m2",
+              4.0,
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "graph",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 799.19,
+            "row_count": 2,
+            "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "average_score",
+            "review_count"
+          ],
+          "coverage": {
+            "excluded_movies_without_reviews": 0
+          },
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              4.0,
+              2
+            ],
+            [
+              "m2",
+              4.0,
+              1
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "query_id": "Q10",
+      "params": {},
+      "limit": 1000,
+      "comparison": {
+        "status": "match",
+        "message": "3 个成功引擎的返回结果一致",
+        "details": []
+      },
+      "engines": [
+        {
+          "engine": "relational",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 4.607999000086238,
+            "row_count": 2,
+            "result_sha256": "804e08fbb8dd1081375c6b88506e0775f6b68ddc8e213488959bf022558d0cc3",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "positive_review_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              1
+            ],
+            [
+              "m2",
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "spark",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 1026.0563099999445,
+            "row_count": 2,
+            "result_sha256": "804e08fbb8dd1081375c6b88506e0775f6b68ddc8e213488959bf022558d0cc3",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "positive_review_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              1
+            ],
+            [
+              "m2",
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "graph",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 464.933,
+            "row_count": 2,
+            "result_sha256": "804e08fbb8dd1081375c6b88506e0775f6b68ddc8e213488959bf022558d0cc3",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "positive_review_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              1
+            ],
+            [
+              "m2",
+              1
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "query_id": "Q11",
+      "params": {
+        "min_movies": 1,
+        "top_k": 20
+      },
+      "limit": 1000,
+      "comparison": {
+        "status": "match",
+        "message": "3 个成功引擎的返回结果一致",
+        "details": []
+      },
+      "engines": [
+        {
+          "engine": "relational",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 5.317259999969792,
+            "row_count": 3,
+            "result_sha256": "b7774c82db095ac249e42838b8fb011d2d172d3fb220fc39a1328e2f58c723ee",
+            "error": null
+          },
+          "columns": [
+            "actor_a",
+            "actor_b",
+            "movie_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "a",
+              "b",
+              2
+            ],
+            [
+              "a",
+              "c",
+              1
+            ],
+            [
+              "b",
+              "c",
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "spark",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 976.4590060000273,
+            "row_count": 3,
+            "result_sha256": "b7774c82db095ac249e42838b8fb011d2d172d3fb220fc39a1328e2f58c723ee",
+            "error": null
+          },
+          "columns": [
+            "actor_a",
+            "actor_b",
+            "movie_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "a",
+              "b",
+              2
+            ],
+            [
+              "a",
+              "c",
+              1
+            ],
+            [
+              "b",
+              "c",
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "graph",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 261.723,
+            "row_count": 3,
+            "result_sha256": "b7774c82db095ac249e42838b8fb011d2d172d3fb220fc39a1328e2f58c723ee",
+            "error": null
+          },
+          "columns": [
+            "actor_a",
+            "actor_b",
+            "movie_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "a",
+              "b",
+              2
+            ],
+            [
+              "a",
+              "c",
+              1
+            ],
+            [
+              "b",
+              "c",
+              1
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "query_id": "Q12",
+      "params": {
+        "min_movies": 1,
+        "top_k": 20
+      },
+      "limit": 1000,
+      "comparison": {
+        "status": "match",
+        "message": "3 个成功引擎的返回结果一致",
+        "details": []
+      },
+      "engines": [
+        {
+          "engine": "relational",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 5.249557000070126,
+            "row_count": 3,
+            "result_sha256": "4a8f8c3a0a64ce57860bea8dc2dca5acfd654411fb3418400f72761fc0f50422",
+            "error": null
+          },
+          "columns": [
+            "director_id",
+            "actor_id",
+            "movie_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "d",
+              "a",
+              2
+            ],
+            [
+              "d",
+              "b",
+              2
+            ],
+            [
+              "d",
+              "c",
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "spark",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 695.2235439999868,
+            "row_count": 3,
+            "result_sha256": "4a8f8c3a0a64ce57860bea8dc2dca5acfd654411fb3418400f72761fc0f50422",
+            "error": null
+          },
+          "columns": [
+            "director_id",
+            "actor_id",
+            "movie_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "d",
+              "a",
+              2
+            ],
+            [
+              "d",
+              "b",
+              2
+            ],
+            [
+              "d",
+              "c",
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "graph",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 144.939,
+            "row_count": 3,
+            "result_sha256": "4a8f8c3a0a64ce57860bea8dc2dca5acfd654411fb3418400f72761fc0f50422",
+            "error": null
+          },
+          "columns": [
+            "director_id",
+            "actor_id",
+            "movie_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "d",
+              "a",
+              2
+            ],
+            [
+              "d",
+              "b",
+              2
+            ],
+            [
+              "d",
+              "c",
+              1
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "query_id": "Q13",
+      "params": {},
+      "limit": 1000,
+      "comparison": {
+        "status": "match",
+        "message": "3 个成功引擎的返回结果一致",
+        "details": []
+      },
+      "engines": [
+        {
+          "engine": "relational",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 2.213392999919961,
+            "row_count": 2,
+            "result_sha256": "8656d8292564177aa16b62dc1efabe345054e4ecd8210d1d81b7ec81ee27ac4b",
+            "error": null
+          },
+          "columns": [
+            "genre_id",
+            "movie_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "action",
+              2
+            ],
+            [
+              "adventure",
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "spark",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 482.7714419999438,
+            "row_count": 2,
+            "result_sha256": "8656d8292564177aa16b62dc1efabe345054e4ecd8210d1d81b7ec81ee27ac4b",
+            "error": null
+          },
+          "columns": [
+            "genre_id",
+            "movie_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "action",
+              2
+            ],
+            [
+              "adventure",
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "graph",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 94.428,
+            "row_count": 2,
+            "result_sha256": "8656d8292564177aa16b62dc1efabe345054e4ecd8210d1d81b7ec81ee27ac4b",
+            "error": null
+          },
+          "columns": [
+            "genre_id",
+            "movie_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "action",
+              2
+            ],
+            [
+              "adventure",
+              1
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "query_id": "Q14",
+      "params": {
+        "genre_id": "action",
+        "top_k": 20
+      },
+      "limit": 1000,
+      "comparison": {
+        "status": "match",
+        "message": "3 个成功引擎的返回结果一致",
+        "details": []
+      },
+      "engines": [
+        {
+          "engine": "relational",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 9.95316700004878,
+            "row_count": 3,
+            "result_sha256": "6d86e4338b61a09b6efe5eaafaf44cf754332a37d3a86ea61cea96a01d0366a9",
+            "error": null
+          },
+          "columns": [
+            "actor_a",
+            "actor_b",
+            "review_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "a",
+              "b",
+              3
+            ],
+            [
+              "a",
+              "c",
+              2
+            ],
+            [
+              "b",
+              "c",
+              2
+            ]
+          ]
+        },
+        {
+          "engine": "spark",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 1764.2382400000542,
+            "row_count": 3,
+            "result_sha256": "6d86e4338b61a09b6efe5eaafaf44cf754332a37d3a86ea61cea96a01d0366a9",
+            "error": null
+          },
+          "columns": [
+            "actor_a",
+            "actor_b",
+            "review_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "a",
+              "b",
+              3
+            ],
+            [
+              "a",
+              "c",
+              2
+            ],
+            [
+              "b",
+              "c",
+              2
+            ]
+          ]
+        },
+        {
+          "engine": "graph",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 547.31,
+            "row_count": 3,
+            "result_sha256": "6d86e4338b61a09b6efe5eaafaf44cf754332a37d3a86ea61cea96a01d0366a9",
+            "error": null
+          },
+          "columns": [
+            "actor_a",
+            "actor_b",
+            "review_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "a",
+              "b",
+              3
+            ],
+            [
+              "a",
+              "c",
+              2
+            ],
+            [
+              "b",
+              "c",
+              2
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "query_id": "Q15",
+      "params": {
+        "genre_id": "action",
+        "top_k": 20
+      },
+      "limit": 1000,
+      "comparison": {
+        "status": "match",
+        "message": "3 个成功引擎的返回结果一致",
+        "details": []
+      },
+      "engines": [
+        {
+          "engine": "relational",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 10.167384999931528,
+            "row_count": 1,
+            "result_sha256": "7fcc68ca6499f70138f4dc3e849d3caca1c947d56387dcd84175a9da404b14af",
+            "error": null
+          },
+          "columns": [
+            "actor_a",
+            "actor_b",
+            "actor_c",
+            "review_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "a",
+              "b",
+              "c",
+              2
+            ]
+          ]
+        },
+        {
+          "engine": "spark",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 1732.5259780000124,
+            "row_count": 1,
+            "result_sha256": "7fcc68ca6499f70138f4dc3e849d3caca1c947d56387dcd84175a9da404b14af",
+            "error": null
+          },
+          "columns": [
+            "actor_a",
+            "actor_b",
+            "actor_c",
+            "review_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "a",
+              "b",
+              "c",
+              2
+            ]
+          ]
+        },
+        {
+          "engine": "graph",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 719.112,
+            "row_count": 1,
+            "result_sha256": "7fcc68ca6499f70138f4dc3e849d3caca1c947d56387dcd84175a9da404b14af",
+            "error": null
+          },
+          "columns": [
+            "actor_a",
+            "actor_b",
+            "actor_c",
+            "review_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "a",
+              "b",
+              "c",
+              2
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "query_id": "Q16",
+      "params": {
+        "year_start": 2020,
+        "year_end": 2021,
+        "genre_id": "adventure",
+        "director_id": "d",
+        "actor_id": "b",
+        "min_score": 3
+      },
+      "limit": 1000,
+      "comparison": {
+        "status": "match",
+        "message": "3 个成功引擎的返回结果一致",
+        "details": []
+      },
+      "engines": [
+        {
+          "engine": "relational",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 5.114445000003798,
+            "row_count": 1,
+            "result_sha256": "501859f9b35bb3ee51788e66f8ee078d4934f504ae624be3899f071769951748",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "title",
+            "average_score",
+            "review_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              "示例电影甲",
+              4.0,
+              2
+            ]
+          ]
+        },
+        {
+          "engine": "spark",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 1814.2888979999725,
+            "row_count": 1,
+            "result_sha256": "501859f9b35bb3ee51788e66f8ee078d4934f504ae624be3899f071769951748",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "title",
+            "average_score",
+            "review_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              "示例电影甲",
+              4.0,
+              2
+            ]
+          ]
+        },
+        {
+          "engine": "graph",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 669.3,
+            "row_count": 1,
+            "result_sha256": "501859f9b35bb3ee51788e66f8ee078d4934f504ae624be3899f071769951748",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "title",
+            "average_score",
+            "review_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              "示例电影甲",
+              4.0,
+              2
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "query_id": "Q17",
+      "params": {},
+      "limit": 1000,
+      "comparison": {
+        "status": "match",
+        "message": "3 个成功引擎的返回结果一致",
+        "details": []
+      },
+      "engines": [
+        {
+          "engine": "relational",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 3.922942000031071,
+            "row_count": 1,
+            "result_sha256": "b7c668eca4b0367a52bfcf30cf5340e5ee528c2c2d4d31994cc2113efa4829a7",
+            "error": null
+          },
+          "columns": [
+            "non_movie_source_count",
+            "non_movie_record_count",
+            "unknown_source_count",
+            "unknown_record_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "spark",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 1000.7111479999367,
+            "row_count": 1,
+            "result_sha256": "b7c668eca4b0367a52bfcf30cf5340e5ee528c2c2d4d31994cc2113efa4829a7",
+            "error": null
+          },
+          "columns": [
+            "non_movie_source_count",
+            "non_movie_record_count",
+            "unknown_source_count",
+            "unknown_record_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "graph",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 129.044,
+            "row_count": 1,
+            "result_sha256": "b7c668eca4b0367a52bfcf30cf5340e5ee528c2c2d4d31994cc2113efa4829a7",
+            "error": null
+          },
+          "columns": [
+            "non_movie_source_count",
+            "non_movie_record_count",
+            "unknown_source_count",
+            "unknown_record_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "query_id": "Q18",
+      "params": {
+        "series_id": "series_demo"
+      },
+      "limit": 1000,
+      "comparison": {
+        "status": "match",
+        "message": "3 个成功引擎的返回结果一致",
+        "details": []
+      },
+      "engines": [
+        {
+          "engine": "relational",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 2.30360099999416,
+            "row_count": 2,
+            "result_sha256": "dc8c646cc7d8a6e8e0fe7332526aabe7da2e939cb607515c4afccf953b1f2d22",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "title",
+            "evidence_ref"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              "示例电影甲",
+              "Artificial integration fixture"
+            ],
+            [
+              "m2",
+              "示例电影乙",
+              "Artificial integration fixture"
+            ]
+          ]
+        },
+        {
+          "engine": "spark",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 328.5088799999585,
+            "row_count": 2,
+            "result_sha256": "dc8c646cc7d8a6e8e0fe7332526aabe7da2e939cb607515c4afccf953b1f2d22",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "title",
+            "evidence_ref"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              "示例电影甲",
+              "Artificial integration fixture"
+            ],
+            [
+              "m2",
+              "示例电影乙",
+              "Artificial integration fixture"
+            ]
+          ]
+        },
+        {
+          "engine": "graph",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 94.817,
+            "row_count": 2,
+            "result_sha256": "dc8c646cc7d8a6e8e0fe7332526aabe7da2e939cb607515c4afccf953b1f2d22",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "title",
+            "evidence_ref"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              "示例电影甲",
+              "Artificial integration fixture"
+            ],
+            [
+              "m2",
+              "示例电影乙",
+              "Artificial integration fixture"
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "query_id": "Q19",
+      "params": {
+        "series_id": "series_demo"
+      },
+      "limit": 1000,
+      "comparison": {
+        "status": "match",
+        "message": "3 个成功引擎的返回结果一致",
+        "details": []
+      },
+      "engines": [
+        {
+          "engine": "relational",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 12.079374999984793,
+            "row_count": 2,
+            "result_sha256": "f1dcee20e009572be0c25580e6575c654fd4fbd65647f0e07265e2e268c16896",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "version_count",
+            "source_page_count",
+            "fetched_page_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              2,
+              3,
+              2
+            ],
+            [
+              "m2",
+              1,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "spark",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 1733.2438980000688,
+            "row_count": 2,
+            "result_sha256": "f1dcee20e009572be0c25580e6575c654fd4fbd65647f0e07265e2e268c16896",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "version_count",
+            "source_page_count",
+            "fetched_page_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              2,
+              3,
+              2
+            ],
+            [
+              "m2",
+              1,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "graph",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 332.025,
+            "row_count": 2,
+            "result_sha256": "f1dcee20e009572be0c25580e6575c654fd4fbd65647f0e07265e2e268c16896",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "version_count",
+            "source_page_count",
+            "fetched_page_count"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              2,
+              3,
+              2
+            ],
+            [
+              "m2",
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "query_id": "Q20",
+      "params": {
+        "movie_id": "m1"
+      },
+      "limit": 1000,
+      "comparison": {
+        "status": "match",
+        "message": "3 个成功引擎的返回结果一致",
+        "details": []
+      },
+      "engines": [
+        {
+          "engine": "relational",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 33.43562100008057,
+            "row_count": 3,
+            "result_sha256": "fd19c16a9aafce01681d912c8a313b37bd96290d8c408726c899eb60619c1903",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "version_id",
+            "source_item_id",
+            "source_url",
+            "event_id",
+            "rule_version",
+            "reason"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              "v1",
+              "snap:B000000001",
+              "https://example.test/product/B000000001",
+              "event:031a923c62cfee95313a373b",
+              "snap-imdb-v3",
+              "Artificial integration fixture"
+            ],
+            [
+              "m1",
+              "v1",
+              "snap:B000000002",
+              "https://example.test/product/B000000002",
+              "event:98fce3dbf4f8520c9d3b3173",
+              "snap-imdb-v3",
+              "Artificial integration fixture"
+            ],
+            [
+              "m1",
+              "v2",
+              "snap:B000000003",
+              "https://example.test/product/B000000003",
+              "event:b8c03c3a17f0b9ca53b1e8dc",
+              "snap-imdb-v3",
+              "Artificial integration fixture"
+            ]
+          ]
+        },
+        {
+          "engine": "spark",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 1023.0269749999934,
+            "row_count": 3,
+            "result_sha256": "fd19c16a9aafce01681d912c8a313b37bd96290d8c408726c899eb60619c1903",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "version_id",
+            "source_item_id",
+            "source_url",
+            "event_id",
+            "rule_version",
+            "reason"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              "v1",
+              "snap:B000000001",
+              "https://example.test/product/B000000001",
+              "event:031a923c62cfee95313a373b",
+              "snap-imdb-v3",
+              "Artificial integration fixture"
+            ],
+            [
+              "m1",
+              "v1",
+              "snap:B000000002",
+              "https://example.test/product/B000000002",
+              "event:98fce3dbf4f8520c9d3b3173",
+              "snap-imdb-v3",
+              "Artificial integration fixture"
+            ],
+            [
+              "m1",
+              "v2",
+              "snap:B000000003",
+              "https://example.test/product/B000000003",
+              "event:b8c03c3a17f0b9ca53b1e8dc",
+              "snap-imdb-v3",
+              "Artificial integration fixture"
+            ]
+          ]
+        },
+        {
+          "engine": "graph",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 439.208,
+            "row_count": 3,
+            "result_sha256": "fd19c16a9aafce01681d912c8a313b37bd96290d8c408726c899eb60619c1903",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "version_id",
+            "source_item_id",
+            "source_url",
+            "event_id",
+            "rule_version",
+            "reason"
+          ],
+          "coverage": {},
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              "v1",
+              "snap:B000000001",
+              "https://example.test/product/B000000001",
+              "event:031a923c62cfee95313a373b",
+              "snap-imdb-v3",
+              "Artificial integration fixture"
+            ],
+            [
+              "m1",
+              "v1",
+              "snap:B000000002",
+              "https://example.test/product/B000000002",
+              "event:98fce3dbf4f8520c9d3b3173",
+              "snap-imdb-v3",
+              "Artificial integration fixture"
+            ],
+            [
+              "m1",
+              "v2",
+              "snap:B000000003",
+              "https://example.test/product/B000000003",
+              "event:b8c03c3a17f0b9ca53b1e8dc",
+              "snap-imdb-v3",
+              "Artificial integration fixture"
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "probes": [
+    {
+      "name": "truncated_prefix",
+      "query_id": "Q02",
+      "params": {
+        "year": 2020
+      },
+      "limit": 1,
+      "comparison": {
+        "status": "prefix_match",
+        "message": "3 个成功引擎的返回前缀一致，完整结果尚未验证",
+        "details": []
+      },
+      "engines": [
+        {
+          "engine": "relational",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 8.068584000056944,
+            "row_count": 1,
+            "result_sha256": "2dd281130c5e9657c4de2e60f12cac0c23c7404da7a8bd993fedaf67ccbcdd27",
+            "error": null
+          },
+          "columns": [
+            "release_year",
+            "release_month",
+            "movie_count"
+          ],
+          "coverage": {
+            "excluded_insufficient_date_precision": 0
+          },
+          "truncated": true,
+          "sample_rows": [
+            [
+              2020,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "spark",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 1113.087096000072,
+            "row_count": 1,
+            "result_sha256": "2dd281130c5e9657c4de2e60f12cac0c23c7404da7a8bd993fedaf67ccbcdd27",
+            "error": null
+          },
+          "columns": [
+            "release_year",
+            "release_month",
+            "movie_count"
+          ],
+          "coverage": {
+            "excluded_insufficient_date_precision": 0
+          },
+          "truncated": true,
+          "sample_rows": [
+            [
+              2020,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "graph",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 38.273,
+            "row_count": 1,
+            "result_sha256": "2dd281130c5e9657c4de2e60f12cac0c23c7404da7a8bd993fedaf67ccbcdd27",
+            "error": null
+          },
+          "columns": [
+            "release_year",
+            "release_month",
+            "movie_count"
+          ],
+          "coverage": {
+            "excluded_insufficient_date_precision": 0
+          },
+          "truncated": true,
+          "sample_rows": [
+            [
+              2020,
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "empty_score_result",
+      "query_id": "Q09",
+      "params": {
+        "min_score": 5
+      },
+      "limit": 1000,
+      "comparison": {
+        "status": "match",
+        "message": "3 个成功引擎的返回结果一致",
+        "details": []
+      },
+      "engines": [
+        {
+          "engine": "relational",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 29.860862999953497,
+            "row_count": 0,
+            "result_sha256": "f303e1a7d9ba76c30a5df6ec0ddb9148eb99b829c6aa9b6c04cb6f9fc3969a6b",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "average_score",
+            "review_count"
+          ],
+          "coverage": {
+            "excluded_movies_without_reviews": 0
+          },
+          "truncated": false,
+          "sample_rows": []
+        },
+        {
+          "engine": "spark",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 1631.7494500000294,
+            "row_count": 0,
+            "result_sha256": "f303e1a7d9ba76c30a5df6ec0ddb9148eb99b829c6aa9b6c04cb6f9fc3969a6b",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "average_score",
+            "review_count"
+          ],
+          "coverage": {
+            "excluded_movies_without_reviews": 0
+          },
+          "truncated": false,
+          "sample_rows": []
+        },
+        {
+          "engine": "graph",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 49.392,
+            "row_count": 0,
+            "result_sha256": "f303e1a7d9ba76c30a5df6ec0ddb9148eb99b829c6aa9b6c04cb6f9fc3969a6b",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "average_score",
+            "review_count"
+          ],
+          "coverage": {
+            "excluded_movies_without_reviews": 0
+          },
+          "truncated": false,
+          "sample_rows": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "invalid_parameters",
+      "passed": true
+    },
+    {
+      "name": "wrong_snapshot",
+      "passed": true
+    },
+    {
+      "name": "graph_offline_isolated",
+      "passed": true
+    },
+    {
+      "name": "graph_recovers",
+      "query_id": "Q09",
+      "params": {
+        "min_score": 3
+      },
+      "limit": 1000,
+      "comparison": {
+        "status": "match",
+        "message": "3 个成功引擎的返回结果一致",
+        "details": []
+      },
+      "engines": [
+        {
+          "engine": "relational",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 8.850241000004644,
+            "row_count": 2,
+            "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "average_score",
+            "review_count"
+          ],
+          "coverage": {
+            "excluded_movies_without_reviews": 0
+          },
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              4.0,
+              2
+            ],
+            [
+              "m2",
+              4.0,
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "spark",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 1214.8324720000119,
+            "row_count": 2,
+            "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "average_score",
+            "review_count"
+          ],
+          "coverage": {
+            "excluded_movies_without_reviews": 0
+          },
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              4.0,
+              2
+            ],
+            [
+              "m2",
+              4.0,
+              1
+            ]
+          ]
+        },
+        {
+          "engine": "graph",
+          "passed": true,
+          "check": {
+            "status": "ok",
+            "execution_ms": 38.41,
+            "row_count": 2,
+            "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+            "error": null
+          },
+          "columns": [
+            "movie_id",
+            "average_score",
+            "review_count"
+          ],
+          "coverage": {
+            "excluded_movies_without_reviews": 0
+          },
+          "truncated": false,
+          "sample_rows": [
+            [
+              "m1",
+              4.0,
+              2
+            ],
+            [
+              "m2",
+              4.0,
+              1
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "code_sha256": {
+    "app/__init__.py": "dc0d76e08bf1bf3b06191a13407ab9fe0cea1149b695a081c894ffcccb3a1b2c",
+    "app/engines.py": "9dc3437422fc18fa7114c8f5143cf507ccad79b3c63dc5e9e7db7d2a059954b2",
+    "app/history.py": "595966a472f69b13b0d53c49ec8ca7a533811eb65984886d357a95162d3c9544",
+    "app/people.py": "bc347c120bf1168b572453246596eafcab539898f30ff97409a37e76003a406a",
+    "app/service.py": "519e49e8711e3130da5f231b81b554db6704ef2adbe1ba96c4d238de9a0410fa",
+    "app/server.py": "3182352500624e5ac85880fd9c5984a07163d237867252f42e79178517626ad2",
+    "app/static/app.css": "084f7a0bbfcea698b41924933035ac6bca8418580d47a3b12f4cf1552d5f955d",
+    "app/static/docs.html": "f87e0ee3f6faa9cbfd7489eaeb425a0d2fa1906075cdafc7ce42fd91bc2d5f3f",
+    "app/static/docs.js": "2a5ec6eb200de88f1046d64e40bfa71e3ce4ff4602dad11873c4a09633863e9c",
+    "app/static/app.js": "4cbdb595756be9a5a21b819688c4c6189014c838ad15e708a2ba3c790e4e3227",
+    "app/static/index.html": "bab3fc14a1eb5e1f27bc7f87dfa68ea1ce34675186cfa01c4a3199a152a732e2",
+    "scripts/check_full_query_ui.py": "3118a05cd4fe30118fbf6cd239b98cd33d52cfc0603f27b9cf7453e0e28ccf16",
+    "scripts/check_live_adapters.py": "c1fdbd60f9ea20b459a624f9f285a465688cc3245730683d53776bd6123dd358",
+    "scripts/check_query_ui.py": "f3283e72ea093dfd8ebf8152bf087891087c145b45a6a348813f36527bdc0b24",
+    "scripts/ci_tests.py": "716538ca794506eb562c7531fe1304774126f0dcb54bad8645daa07c0309b11c",
+    "scripts/plot_relational_benchmark.py": "46c078cb2d428fc33949f399280d7773c8700597e734481ed7f20c66575e90d0",
+    "scripts/run_local_regression.py": "2cf19b43c68d8a9d093ad2353d8a1d184d16f997ee51b2342616fa2546530774",
+    "scripts/check_graph_ui.py": "24822294b3196ac47f0f681b0f54a4c3920f6a94351cc69f8d75c41c4f511b8c",
+    "scripts/check_three_engines.py": "21819ce0922ae8e60ba80ba24720f2f02510d4069c797a13b2450bfe65822f23",
+    "scripts/check_three_engine_ui.py": "efb5390d4c320c6047a041b107584264b3b2ce04efcd0333416636de7aac3156",
+    "contracts/entities.json": "a74408b026561451ab3c42839004a7e60a159a7cef225f7d14c725dc2fcae732",
+    "contracts/harry_potter.json": "20f2862a1b34cad471c8bc3293e8f2b63fc189fbdac06faf1ff0d8e092c7b38b",
+    "contracts/verified_enrichment.json": "777a03800d83d38cb28ae6cba1af72244e7a670b424f7c0832af666416632957",
+    "contracts/__init__.py": "50d9eecbc7b023a0353dccfaafaf035cc62feb6abdc7e2f09bde5cb69b08e31c",
+    "contracts/dates.py": "d9212b2b8ba8ee6741496668af2de6b9bd72fdd3c8910092d1a4afe47e02f4c1",
+    "contracts/queries.json": "46c40e9be3592eaf438e17fcf57feb29de72f7fdfe6fdd33cca69559b2c413af",
+    "contracts/queries.py": "434dbc4a41dedd8c97627845e13489c044561ff53ca5daa0b7bec95694e5e958",
+    "contracts/query-result.schema.json": "4149ef940c0bca66f1cd3f6f6811bbbab476219128a1d76d291e86c36a5e5ce8",
+    "graph/__init__.py": "30a975e8359a283ed9e9d30afe98b382bac513260835cda4a29a4e3aee9e7ed7",
+    "graph/__main__.py": "105efe3bda40a724c6146b2907c69d0e3188e0e1e3348541004c70f3a3339575",
+    "graph/benchmark.py": "503ade75b305fb508317bfe4f924d0631af5191cd934825c89dbe59b0f591e53",
+    "graph/coverage.py": "7c25530f2a1dd0c35e7996f9c03e75def3eab83f935b8095425ffe06255ba98c",
+    "graph/exporter.py": "dbd86cb3dd13bf3403466159bbcfc9baf5bdc28267f7cb4fecd75761099c7ce9",
+    "graph/importer.py": "1a71c8438a1e079122c176fd2f74050275689075abf2ba06c17ead13b3c4a8bb",
+    "graph/progress.py": "a7e7b2dc7895c8d94876cf4521acbaf4b337d45b2ef617cb1f1230433851bb7d",
+    "graph/queries.py": "879e4227a04c9bc0857a6c76c3f806b0aeb442e6a87c0e6663b075ba02e07749",
+    "graph/snapshot.py": "5d0a0433d4f70edb3b980822916b19d154adf455a8cada21d8124f8139c340cf",
+    "graph/acceptance.py": "4c440b527b15c39cd21b6839bea0e4110f8f3068fad78fc929317fb372a71df9",
+    "graph/adapter.py": "0ceb3cec639e0d4528dd2d00869fffa8d5ecc70d110c7fda39d536fbd394a065",
+    "graph/browser.py": "c61e1ec115f58b79f6bb1a84df062ccc9bc67732067271fc362119a16175713c",
+    "graph/client.py": "e672ac0acb75268e19e0d958ce887f325e2881c34aa723a7093eee9d3979bcb1",
+    "graph/optimization.py": "2bebbec358280b4fe9c5acce321436731fe105d85019f024ad69587fe86d4f3d",
+    "graph/query.py": "2f430c17d20cd133d79ebf1c52b85799fdfc79f8f43321e03cd66157023d7615",
+    "spark/__init__.py": "e99e375dc0d8591571282f832528d62a7548eae993eb0b44eed6263f76002720",
+    "spark/compare_layouts.py": "9e366294eeb416507c1062aaff7e89681b35d960148e1fcda155f6fe2676a526",
+    "spark/environment.py": "f6ea1f70028fbf2903614815abfb9d32b2d3f15bfb72eba165a8a5b40982e5c5",
+    "spark/load.py": "a2482867ad006486cf91baee2f3776b3411a85464c58069a2ed54d719165f4a1",
+    "spark/optimize.py": "6d399e814c80ede7f7532ff9f9b8817f6f8090f322d80117637eafdf75118a59",
+    "spark/query.py": "07d7b782a520f092503335a528c9e19035cfbf6a8dc775b82058a25efb06fe31",
+    "spark/query_sql.py": "19325ddf510ae3250b36d3a5d8145d4611c7884ee456e04f9ccece4b4f5135c0",
+    "spark/runtime.py": "884eb592338d03d37a4a892f5bbef1dd9e88dda6fc2cbd020d9a5c98f2720d8e",
+    "spark/snapshot_schema.py": "e350b0ff3b5b03b855a8dabf19b82141a2fd648415161d9592279fafdb6f789b",
+    "spark/summary.py": "5c624eefeb8a6b5cb75a2484318b9268db524c40d711892edbfe9074ea67f75b",
+    "relational/__init__.py": "636cc380f5b97689ed7e3e6d95c4739a3301085c1d368049fee04c3fc2f9c49c",
+    "relational/acceptance.py": "ea360881af6ebb720049aa49640f821953c0736eeb57af02e07caf57214ac303",
+    "relational/benchmark.py": "e17d0f64a55f13851e5ebe733902b3bf9a9f1aec2bdd19dd9712a8fbdc20c11f",
+    "relational/environment.py": "63ef243bd6d768d35b2e46585d6914623112a65a501856116902167c9ecbeb41",
+    "relational/init.sql": "8a43b6a37a56780080e80bdb0211846edf095a01416d55c40c58e5d130598235",
+    "relational/load.py": "de0b857ffc11f5d03ca558f2f5a27580c03d7624d549bf0c3bcd014b0b8dcf11",
+    "relational/optimize.py": "1022803ba5eff350b25db188705b2a1f625dedabcd267636db1702aec02150ea",
+    "relational/params.py": "036903d5b8f9f1757decbd3b2ead204e3226efffff08b976bc437772179833b4",
+    "relational/query.py": "db4e4e41795ccd68b4b15a9da4eba155415432f236f62960a875a98ae8d10f3b",
+    "relational/query_sql.py": "6465fd0d3d0f05b5e2f706de613ca649c64f5d5a7a4240e31a154c6549bd71c2",
+    "relational/runtime.py": "8bb927864019f2f18fb2704798f6fee1165160e19793ebe9f9a2a848e7eccc22",
+    "relational/schema.sql": "17d9799b8f463cc60a107c72741ae4e91709293f14148b62e0e92f03b6158a12",
+    "relational/source.py": "03a9c36b61d1c34b4e71f6c38a0709eaa342d55e3a605ec462add674cc51223b",
+    "relational/verify.py": "6b6d6d82052eef100365ffbfd244c724d936adf5b79a34982b1467b2fbef2fc7"
+  },
+  "notes": [
+    "Real configured adapters through FastAPI; no simulated engines or HTTP interception.",
+    "Live query timings only; this is not a repeated cross-engine performance experiment.",
+    "Truncated checks establish prefix agreement, not complete-result equality."
+  ]
+}

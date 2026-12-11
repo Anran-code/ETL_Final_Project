@@ -1,0 +1,154 @@
+{
+  "checked_at": "2026-12-11T09:05:50.712390+00:00",
+  "passed": true,
+  "snapshot_id": "fixture-a-v1",
+  "dataset_kind": "artificial",
+  "source_manifest_sha256": "bf0e4423d630f8b2e8502e8858ecff43285db476de72333c423d919475c6fa34",
+  "browser": "158.0.4370.61",
+  "cases": [
+    {
+      "query_id": "Q01",
+      "passed": true,
+      "comparison": "match",
+      "rows": 1
+    },
+    {
+      "query_id": "Q02",
+      "passed": true,
+      "comparison": "match",
+      "rows": 2
+    },
+    {
+      "query_id": "Q03",
+      "passed": true,
+      "comparison": "match",
+      "rows": 2
+    },
+    {
+      "query_id": "Q04",
+      "passed": true,
+      "comparison": "match",
+      "rows": 1
+    },
+    {
+      "query_id": "Q05",
+      "passed": true,
+      "comparison": "match",
+      "rows": 2
+    },
+    {
+      "query_id": "Q06",
+      "passed": true,
+      "comparison": "match",
+      "rows": 1
+    },
+    {
+      "query_id": "Q07",
+      "passed": true,
+      "comparison": "match",
+      "rows": 1
+    },
+    {
+      "query_id": "Q08",
+      "passed": true,
+      "comparison": "match",
+      "rows": 1
+    },
+    {
+      "query_id": "Q09",
+      "passed": true,
+      "comparison": "match",
+      "rows": 2
+    },
+    {
+      "query_id": "Q10",
+      "passed": true,
+      "comparison": "match",
+      "rows": 2
+    },
+    {
+      "query_id": "Q11",
+      "passed": true,
+      "comparison": "match",
+      "rows": 3
+    },
+    {
+      "query_id": "Q12",
+      "passed": true,
+      "comparison": "match",
+      "rows": 3
+    },
+    {
+      "query_id": "Q13",
+      "passed": true,
+      "comparison": "match",
+      "rows": 2
+    },
+    {
+      "query_id": "Q14",
+      "passed": true,
+      "comparison": "match",
+      "rows": 3
+    },
+    {
+      "query_id": "Q15",
+      "passed": true,
+      "comparison": "match",
+      "rows": 1
+    },
+    {
+      "query_id": "Q16",
+      "passed": true,
+      "comparison": "match",
+      "rows": 1
+    },
+    {
+      "query_id": "Q17",
+      "passed": true,
+      "comparison": "match",
+      "rows": 1
+    },
+    {
+      "query_id": "Q18",
+      "passed": true,
+      "comparison": "match",
+      "rows": 2
+    },
+    {
+      "query_id": "Q19",
+      "passed": true,
+      "comparison": "match",
+      "rows": 2
+    },
+    {
+      "query_id": "Q20",
+      "passed": true,
+      "comparison": "match",
+      "rows": 3
+    },
+    {
+      "query_id": "Q09",
+      "passed": true,
+      "comparison": "match",
+      "rows": 0
+    },
+    {
+      "query_id": "Q20",
+      "passed": true,
+      "comparison": "match",
+      "rows": 3
+    }
+  ],
+  "browser_errors": [],
+  "lineage_sources": 3,
+  "screenshots": [
+    "a10-three-engine-browser-desktop.png",
+    "a10-three-engine-browser-mobile.png",
+    "a10-three-engine-browser-lineage.png"
+  ],
+  "notes": [
+    "Real HTTP queries, three engine tabs, timing cards and three chart bars.",
+    "Empty results, default score reset, lineage raw locators and snapshot rejection checked.",
+    "No HTTP interception; sample results do not establish formal three-engine acceptance."
+  ]
+}

@@ -7,6 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 REQUIRED = {
+    'test_three_engine_acceptance.ThreeEngineAcceptanceTests.test_incomplete_workloads_and_mismatched_receipts_are_rejected',
+    'test_three_engine_acceptance.ThreeEngineAcceptanceTests.test_three_engine_gate_checks_answers_order_and_provenance',
     'test_acceptance.AcceptanceTests.test_incomplete_or_empty_answers_cannot_pass_full_acceptance',
     'test_manifest.ManifestTests.test_missing_or_invalid_checksum_produces_rejected_receipt',
     'test_reference.ReferenceTests.test_calendar_answers_accept_basic_and_extended_iso_dates',
