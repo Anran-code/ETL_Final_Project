@@ -47,6 +47,9 @@ class SparkQueryTests(unittest.TestCase):
 
     def test_limits_threshold_and_failures(self):
         execute = self.adapter.execute
+        nullable = execute("Q17", {"snapshot_id": None}, "fixture-v1", 1)
+        self.assertEqual(nullable["status"], "ok", nullable["error"])
+        self.assertEqual(nullable["rows"], execute("Q17", {}, "fixture-v1", 1)["rows"])
         first = execute("Q05", {"title": "示例电影"}, "fixture-v1", 1)
         self.assertTrue(first["truncated"])
         self.assertEqual(first["row_count"], 1)

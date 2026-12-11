@@ -5,6 +5,39 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import median
 
+from benchmarks.summarize import summarize_group
+
+
+def measured_samples(report):
+    repeats = report['repeats']
+    if type(repeats) is not int or repeats < 5:
+        raise ValueError('At least five repetitions are required')
+    cases = report['cases']
+    target, = report['targets']
+    runs = report['runs']
+    # Early in-memory callers supplied just phases and timings. Runner receipts carry
+    # target, repeat and per-call evidence; missing evidence in those receipts is an error.
+    legacy = 'run_id' not in report and not any('target' in row or 'result_sha256' in row for row in runs)
+    numbered = any('repeat' in row for row in runs)
+    grouped = defaultdict(list)
+    for row in runs:
+        index = row['case_index']
+        if (type(index) is not int or not 0 <= index < len(cases)
+                or row.get('target', target if legacy else None) != target
+                or row.get('query_id', cases[index]['query_id'] if legacy else None) != cases[index]['query_id']):
+            raise ValueError('Measured row differs from its target or case')
+        if legacy and not numbered:
+            row = dict(row, repeat=len(grouped[index]) if row['phase'] == 'measurement' else 0)
+        grouped[index].append(row)
+    samples = []
+    for index in range(len(cases)):
+        result = summarize_group(grouped[index], repeats, report['limit'], report['source_manifest_sha256'],
+                                 False, legacy_samples=legacy)
+        if not result['complete']:
+            raise ValueError(f"Incomplete benchmark case {index}: {result['issues']} {result['failures']}")
+        samples.append([row['execution_ms'] for row in result['measurements']])
+    return samples
+
 
 def compare(baseline, optimized):
     for key in ('snapshot_id', 'source_manifest_sha256', 'schema_version', 'limit', 'repeats', 'cases', 'code_version', 'cache_state'):
@@ -18,15 +51,7 @@ def compare(baseline, optimized):
     if targets[0][0]['resources'] != targets[1][0]['resources']:
         raise ValueError('Resource configurations differ')
     summaries = []
-    groups = []
-    for report in (baseline, optimized):
-        samples = defaultdict(list)
-        for r in report['runs']:
-            if r['phase'] == 'measurement' and r['status'] == 'ok':
-                samples[r['case_index']].append(r['execution_ms'])
-        if any(len(samples[i]) != report['repeats'] for i in range(len(report['cases']))):
-            raise ValueError('Missing successful measured repetitions')
-        groups.append(samples)
+    groups = [measured_samples(report) for report in (baseline, optimized)]
     for i, case in enumerate(baseline['cases']):
         before, after = median(groups[0][i]), median(groups[1][i])
         summaries.append(dict(query_id=case['query_id'], params=case['params'], baseline_median_ms=before,

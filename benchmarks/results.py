@@ -11,7 +11,7 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
 
 
-def normalized_rows(query_id, columns, rows):
+def normalized_rows(query_id, columns, rows, *, ordered=False):
     result = []
     for row in rows:
         if not isinstance(row, (list, tuple)) or len(row) != len(columns):
@@ -25,13 +25,13 @@ def normalized_rows(query_id, columns, rows):
                     raise ValueError("Invalid average_score")
                 cells[index] = float(score)
         result.append(cells)
-    if query_id not in RANKED:
+    if not ordered and query_id not in RANKED:
         # Identity columns precede aggregates in the shared query definitions.
         result.sort(key=canonical)
     return result
 
 
-def assess(response, case, snapshot_id, engine, schema_version, limit):
+def assess(response, case, snapshot_id, engine, schema_version, limit, *, ordered=False):
     result = {"status": "error", "execution_ms": None, "row_count": None,
               "result_sha256": None, "error": None}
     if (response["query_id"], response["snapshot_id"], response["engine"]) != (
@@ -53,14 +53,14 @@ def assess(response, case, snapshot_id, engine, schema_version, limit):
     if type(elapsed) not in (float, int) or not math.isfinite(elapsed) or elapsed < 0:
         raise ValueError("Invalid adapter execution time")
     columns = response["columns"]
-    rows = normalized_rows(case["query_id"], columns, response["rows"])
+    rows = normalized_rows(case["query_id"], columns, response["rows"], ordered=ordered)
     if type(response["row_count"]) is not int or response["row_count"] != len(rows) or len(rows) > limit:
         raise ValueError("Invalid returned row count")
     if type(response["truncated"]) is not bool or not isinstance(response["coverage"], dict):
         raise ValueError("Invalid coverage or truncation flag")
     fingerprint = canonical([columns, rows, response["coverage"], response["truncated"]])
     result.update(row_count=len(rows), result_sha256=hashlib.sha256(fingerprint.encode()).hexdigest())
-    expected = normalized_rows(case["query_id"], case["columns"], case["rows"][:limit])
+    expected = normalized_rows(case["query_id"], case["columns"], case["rows"][:limit], ordered=ordered)
     for field, wanted in (("columns", case["columns"]), ("coverage", case["coverage"]),
                           ("truncated", len(case["rows"]) > limit), ("row_count", len(expected))):
         if canonical(response[field]) != canonical(wanted):

@@ -91,7 +91,30 @@ python -m benchmarks.run --warehouse data/spark --snapshot-id fixture-v1 --query
 
 回执的 `execution_ms` 来自适配器；框架另记录调用的墙钟时间 `elapsed_ms`。超过墙钟时限时，框架停止整个运行并请求取消当前 Spark 作业组。已提交作业的清理由引擎执行。查询失败、超时及答案不符时，成功耗时字段均为空。单机实测中，Q09 预热 1 次、测量 5 次，六次均返回预期的两行，保存了每轮耗时、哈希、环境和代码指纹。[B05 逐次回执](evidence/b05-spark-fixture-benchmark.json)
 
-跨引擎接入通过 `benchmarks.runner.run_suite` 完成。每个 `Target` 提供引擎及版本、优化布局、资源配置、装载回执中的源 manifest 哈希和约定的 `execute(query_id, params, snapshot_id, limit)`，可附取消回调。所有目标须绑定同一快照和源 manifest。新快照使用 `--cases` 指定对应的独立完整答案，字段和示例见[固定查询用例](../tests/fixtures/integration/query_cases.json)。本次接入 Spark，其他引擎的实际联调待小组同步。
+### B06 三引擎串行测量
+
+以下命令接续 B02 生成的 `data/fixture-json` 和 `data/spark`。先连接专用于人工样本的关系库与 Neo4j，设置 `RELATIONAL_DSN`、`GRAPH_HTTP_URL`、`GRAPH_USER`、`GRAPH_PASSWORD`。将同一个目录导入三套引擎，再从原始 JSONL 生成独立答案。输入文件、查询参数、结果上限和答案哈希共同确定这次实验。[关系库运行说明](14-关系型仓库与查询应用运行说明.md) · [图仓库运行说明](../graph/README.md)
+
+```shell
+python -m relational.load --source data/fixture-json --receipt data/reports/relational-fixture.json
+python -m graph import data/fixture-json
+python -m benchmarks.reference --source data/fixture-json --requests tests/fixtures/integration/query_cases.json --output data/reports/answers.json --receipt data/reports/reference.json
+python -m spark.compare_layouts --warehouse data/spark --snapshot-id fixture-v1 --master "local[2]" --cases data/reports/answers.json --reference-receipt data/reports/reference.json --limit 1 --output data/reports/b04-layouts.json
+python -m benchmarks.three_engines --warehouse data/spark --snapshot-id fixture-v1 --master "local[2]" --dataset-kind artificial --cases data/reports/answers.json --reference-receipt data/reports/reference.json --query-id Q09 --limit 1 --output data/reports/b06-baseline.json
+python -m benchmarks.three_engines --warehouse data/spark --snapshot-id fixture-v1 --master "local[2]" --dataset-kind artificial --cases data/reports/answers.json --reference-receipt data/reports/reference.json --query-id Q09 --limit 1 --spark-layout materialized --output data/reports/b06-materialized.json
+```
+
+B04 先用完整答案核对 Q09、Q10、Q14、Q15、Q16 的两种布局，再按指定上限预热并交错测量 Q09、Q14。示例中 Q09 有两行，`--limit 1` 会检验第一行和截断标记。计划取自相同上限的执行前阶段。物化回执中的初次构建成本和本次准备耗时分别记录。
+
+B06 通过三个真实适配器串行提交查询。每个参数用例先在三个引擎各预热一次，再测五轮，每轮轮换起始引擎。按本次规定的返回量核对列、顺序、覆盖信息和实际来源，成功时保留适配器耗时和外层墙钟时间。超时后停止派发，并记录取消与清理状态。两次示例命令只改变 Spark 布局。省略 `--query-id Q09` 可测完整 Q01–Q20。人工样本标为 `artificial`。[联合测量入口](../benchmarks/three_engines.py)
+
+### B07 从逐次记录导出汇总
+
+```shell
+python -m benchmarks.summarize --report data/reports/b06-baseline.json --compare-report data/reports/b06-materialized.json --output data/reports/b07-summary.json --chart data/reports/b07-latency.svg
+```
+
+单份回执可省略 `--compare-report`。汇总按目标、查询和参数用例验证预热及测量轮号，导出样本数和最小、中位、最大毫秒数。两次实验的快照、独立答案、代码、参数、返回上限、缓存与资源口径都相符，才计算同引擎布局的加速倍数和耗时下降百分比。失败信息随诊断汇总保留。页面的 `APP_BENCHMARK_REPORT` 仍指向 B06 原始 JSON。正式三库验收待小组共享冻结快照、集群及各库连接后执行。[汇总入口](../benchmarks/summarize.py)
 
 ## 3. 任务拆解
 

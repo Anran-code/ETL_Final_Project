@@ -40,7 +40,7 @@ def validate_params(query_id, params, snapshot_id):
     for key in allowed:
         value = params.get(key, defaults.get(key))
         if key == "snapshot_id":
-            if params.get(key, snapshot_id) != snapshot_id:
+            if value is not None and value != snapshot_id:
                 raise ValueError("Conflicting snapshot_id")
             continue
         if value is None and key in optional:
