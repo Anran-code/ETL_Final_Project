@@ -5,6 +5,7 @@ import json
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
+from urllib.parse import urlsplit, urlencode
 
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse
@@ -69,7 +70,16 @@ def create_app(service=None):
 
     @api.get('/api/config')
     async def configuration():
+        browser_url = None
+        try:
+            parsed = urlsplit(os.getenv('APP_GRAPH_BROWSER_URL', ''))
+            if (parsed.scheme in ('http', 'https') and parsed.hostname and not parsed.username
+                    and not parsed.password and parsed.path in ('', '/') and not parsed.query and not parsed.fragment):
+                browser_url = f'{parsed.scheme}://{parsed.netloc}/?' + urlencode({'snapshot_id':service.snapshot_id})
+        except ValueError:
+            pass
         return dict(snapshot_id=service.snapshot_id, dataset_kind=service.dataset_kind,
+                    graph_browser_url=browser_url,
                     max_limit=service.max_limit, timeout_s=service.timeout_s,
                     engines=[dict(engine=name, configured=name in service.engines) for name in ENGINES])
 

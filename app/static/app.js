@@ -242,6 +242,10 @@ async function boot() {
   try {
     [state.catalog, state.config] = await Promise.all([getJSON("/api/catalog"), getJSON("/api/config")]);
     $("snapshot-id").value = state.config.snapshot_id;
+    if (state.config.graph_browser_url) {
+      $("graph-browser-link").href = state.config.graph_browser_url;
+      $("graph-browser-link").hidden = false;
+    }
     $("dataset-badge").textContent = {artificial: "人工样本 · 演示验证", snapshot: "正式快照", unverified: "数据来源待确认"}[state.config.dataset_kind];
     $("fill-example").hidden = state.config.dataset_kind !== "artificial";
     $("query-search").addEventListener("input", nav); $("query-form").addEventListener("submit", execute);
