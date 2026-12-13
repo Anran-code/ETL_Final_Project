@@ -116,6 +116,31 @@ python -m benchmarks.summarize --report data/reports/b06-baseline.json --compare
 
 单份回执可省略 `--compare-report`。汇总按目标、查询和参数用例验证预热及测量轮号，导出样本数和最小、中位、最大毫秒数。两次实验的快照、独立答案、代码、参数、返回上限、缓存与资源口径都相符，才计算同引擎布局的加速倍数和耗时下降百分比。失败信息随诊断汇总保留。页面的 `APP_BENCHMARK_REPORT` 仍指向 B06 原始 JSON。正式三库验收待小组共享冻结快照、集群及各库连接后执行。[汇总入口](../benchmarks/summarize.py)
 
+### 在一台机器上复现两个 Spark worker 的完整验收
+
+从仓库根目录使用 Docker Compose v2 和 Linux 容器。以下命令创建一套专用的 Spark Standalone、PostgreSQL 和 Neo4j 服务。数据库使用临时存储，网络仅供容器内部使用，无需配置本机数据库或映射端口。
+
+```shell
+docker compose -p etl-b-standalone -f spark/standalone/compose.yaml build master
+docker compose -p etl-b-standalone -f spark/standalone/compose.yaml up -d --wait master worker1 worker2 relational graphdb
+docker compose -p etl-b-standalone -f spark/standalone/compose.yaml run --rm --no-deps driver
+```
+
+一个 master 调度两个独立的 worker 容器。每个 worker 提供 1 核、1 GiB，executor 使用 1 核和 768 MiB 堆。driver 和 worker 将同一 Docker 卷挂载到 `/shared`，以相同绝对路径读取 Parquet。三种引擎共享这台机器的物理资源。学校集群的网络、共享文件系统和多机性能仍需单独验证。
+
+[运行脚本](../spark/standalone/run_fixture.sh) 每次创建独立快照和日志目录。可以单独重跑第三条命令。输出中的 `/out/fixture.<随机后缀>` 对应宿主机的 `data/b-standalone/fixture.<随机后缀>/`，快照名和来源哈希以该次 `manifest.json` 为准。
+
+1. `reference.json` 和 `answers.json` 记录独立答案来源和内容。Q01–Q20 各有一个固定参数用例，任何答案超过 100 行都会中止本次完整结果验收。
+2. `layouts.json` 保留五项受影响查询的双布局核对、构建成本和物理计划。`baseline.json` 与 `materialized.json` 各含 60 次预热和 300 次测量。两次实验只切换 Spark 布局。
+3. [worker 校验器](../scripts/verify_spark_workers.py) 按 Spark 应用汇总成功任务，核对两份测量回执中各自的应用 ID。只有每个应用都有至少两个不同主机上的 executor 完成任务才通过。`workers.json` 只保留应用与任务统计。原始事件日志可能含运行参数，留在临时卷内。
+4. `summary.json` 和 `latency.svg` 分别给出各引擎的耗时统计与图表。网页使用原始的 `baseline.json` 或 `materialized.json`。出现失败时，按 `query_id`、`case_index`、目标和轮次查逐次记录。
+
+确认已取得回执后，以下命令清理本次专用服务、临时仓库和原始事件日志。宿主机的结果目录会保留。
+
+```shell
+docker compose -p etl-b-standalone -f spark/standalone/compose.yaml down --volumes
+```
+
 ## 3. 任务拆解
 
 | 编号 | 任务 | 具体动作 | 完成证据 |
