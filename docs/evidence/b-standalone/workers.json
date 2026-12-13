@@ -1,0 +1,103 @@
+{
+  "format": "spark-worker-verification-v1",
+  "passed": true,
+  "applications": [
+    {
+      "app_id": "app-20261213114029-0004",
+      "app_name": "movie-snapshot-load",
+      "attempt_id": null,
+      "spark_version": "3.5.5",
+      "application_ended": true,
+      "executors": [
+        {
+          "executor_id": "0",
+          "host": "172.22.0.6",
+          "successful_tasks": 53
+        },
+        {
+          "executor_id": "1",
+          "host": "172.22.0.5",
+          "successful_tasks": 49
+        }
+      ],
+      "successful_executor_count": 2,
+      "successful_host_count": 2,
+      "passed": true,
+      "errors": [],
+      "event_file": "app-20261213114029-0004"
+    },
+    {
+      "app_id": "app-20261213114047-0005",
+      "app_name": "compare-movie-review-layouts",
+      "attempt_id": null,
+      "spark_version": "3.5.5",
+      "application_ended": true,
+      "executors": [
+        {
+          "executor_id": "0",
+          "host": "172.22.0.6",
+          "successful_tasks": 132
+        },
+        {
+          "executor_id": "1",
+          "host": "172.22.0.5",
+          "successful_tasks": 126
+        }
+      ],
+      "successful_executor_count": 2,
+      "successful_host_count": 2,
+      "passed": true,
+      "errors": [],
+      "event_file": "app-20261213114047-0005"
+    },
+    {
+      "app_id": "app-20261213114116-0006",
+      "app_name": "three-engine-benchmark",
+      "attempt_id": null,
+      "spark_version": "3.5.5",
+      "application_ended": true,
+      "executors": [
+        {
+          "executor_id": "0",
+          "host": "172.22.0.6",
+          "successful_tasks": 293
+        },
+        {
+          "executor_id": "1",
+          "host": "172.22.0.5",
+          "successful_tasks": 252
+        }
+      ],
+      "successful_executor_count": 2,
+      "successful_host_count": 2,
+      "passed": true,
+      "errors": [],
+      "event_file": "app-20261213114116-0006"
+    },
+    {
+      "app_id": "app-20261213114202-0007",
+      "app_name": "three-engine-benchmark",
+      "attempt_id": null,
+      "spark_version": "3.5.5",
+      "application_ended": true,
+      "executors": [
+        {
+          "executor_id": "0",
+          "host": "172.22.0.6",
+          "successful_tasks": 206
+        },
+        {
+          "executor_id": "1",
+          "host": "172.22.0.5",
+          "successful_tasks": 215
+        }
+      ],
+      "successful_executor_count": 2,
+      "successful_host_count": 2,
+      "passed": true,
+      "errors": [],
+      "event_file": "app-20261213114202-0007"
+    }
+  ],
+  "errors": []
+}
