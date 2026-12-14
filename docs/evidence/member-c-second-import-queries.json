@@ -1,0 +1,1967 @@
+{
+  "run_id": "a341ccfd05094382af0d529a47941c7f",
+  "started_at": "2026-12-13T17:39:09.722914+00:00",
+  "snapshot_id": "snap-full-v4",
+  "schema_version": "v1.1",
+  "code_version": "7977fd7411f1f63e25b0f6b374d2174aa5824b20928ae3190af266f2530d72ec",
+  "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+  "cache_state": "warm: complete verification precedes one warmup and measurements",
+  "limit": 1000,
+  "repeats": 5,
+  "timeout_s": 180,
+  "passed": true,
+  "aborted": false,
+  "targets": {
+    "graph-current": {
+      "engine": "graph",
+      "version": "5.26.0",
+      "layout": "current",
+      "resources": {
+        "client_platform": "Windows-11-10.0.26300-SP0",
+        "client_python": "3.14.0",
+        "deployment": "local Docker; see graph/docker-compose.yml",
+        "measurement": "includes coverage, excludes connection/receipt setup"
+      }
+    }
+  },
+  "cases": [
+    {
+      "query_id": "Q01",
+      "params": {
+        "year_start": 1800,
+        "year_end": 2100
+      },
+      "answer_sha256": "d829a6fdd234821a03c8cfb9ac956767d5d89e31cd1cbf81bc61ea2b0bbfde6b"
+    },
+    {
+      "query_id": "Q02",
+      "params": {
+        "year": 2001
+      },
+      "answer_sha256": "aed045ae65b2d6bff1e2266bfa13d45f9deb4436e06b9bb60aefdbefd332d569"
+    },
+    {
+      "query_id": "Q03",
+      "params": {
+        "year": 2001
+      },
+      "answer_sha256": "f74d08b990450b9addc887fda01582c419c3e01bce215fa26fb865f99ccb5c3a"
+    },
+    {
+      "query_id": "Q04",
+      "params": {
+        "start": "1990-01-01T00:00:00Z",
+        "end": "2027-01-01T00:00:00Z",
+        "weekday": 1
+      },
+      "answer_sha256": "d5c87cedb70236549431b3ecf426f977cf77b2cbb06b1059f221ac0b665d1e9c"
+    },
+    {
+      "query_id": "Q05",
+      "params": {
+        "title": "Harry Potter"
+      },
+      "answer_sha256": "0b970448e2ae5ef4858dde649b3b885dccc2ca2be78d23f2e717449f4ba5b656"
+    },
+    {
+      "query_id": "Q06",
+      "params": {
+        "director_id": "nm0001060"
+      },
+      "answer_sha256": "0dd1d575db285c484540acc6be504b6086009d11ce424fabd4b40b0217a46249"
+    },
+    {
+      "query_id": "Q07",
+      "params": {
+        "actor_id": "nm0705356"
+      },
+      "answer_sha256": "68ccff86e37319cea7895e44d4ea473cde259234ba0462b6292f2f08b95054e3"
+    },
+    {
+      "query_id": "Q08",
+      "params": {
+        "actor_id": "nm0705356"
+      },
+      "answer_sha256": "eed7c47063efe90a1f3af2f233732321260ef2712a574c06f69df0bca9b17148"
+    },
+    {
+      "query_id": "Q09",
+      "params": {},
+      "answer_sha256": "c3c1fa498a7ca996489a098efb613904a3c553a33ffa483cbe204e6df2b609a5"
+    },
+    {
+      "query_id": "Q10",
+      "params": {},
+      "answer_sha256": "bfcfeec16fee160b452a4dee9a3dffbb3d9875a69796cdc0b044b60e7869c30e"
+    },
+    {
+      "query_id": "Q11",
+      "params": {
+        "min_movies": 2
+      },
+      "answer_sha256": "b7d9caeb20842bc0d82324654b384b837f123549c49e6d07a098555bbef1dfa3"
+    },
+    {
+      "query_id": "Q12",
+      "params": {
+        "min_movies": 2
+      },
+      "answer_sha256": "793a965f0e2c445814653ef39e6b78fd74d40d1f53a77a330f148b9ef7cfd849"
+    },
+    {
+      "query_id": "Q13",
+      "params": {},
+      "answer_sha256": "3c5eeb63add450635d0d197a6dbe25c0e31b1cfd0bee25affecfbec56f493b7b"
+    },
+    {
+      "query_id": "Q14",
+      "params": {
+        "genre_id": "adventure"
+      },
+      "answer_sha256": "f719b042b5a5c22242f0af9d640cab12e6a5d511bae5c6681b4567e9bb0ab30a"
+    },
+    {
+      "query_id": "Q15",
+      "params": {
+        "genre_id": "adventure"
+      },
+      "answer_sha256": "2dda506741ed5ec8dd13cefca9d54b456afb8c607306a64b6462df62fc2c5a00"
+    },
+    {
+      "query_id": "Q16",
+      "params": {
+        "year_start": 2001,
+        "year_end": 2011,
+        "actor_id": "nm0705356"
+      },
+      "answer_sha256": "a3b0675c7ebad6dd96ebe1374f345fb53c2fca97013be7c35881bd44feaf713d"
+    },
+    {
+      "query_id": "Q17",
+      "params": {},
+      "answer_sha256": "b4000a4cf27a03f27d83bda9c17637f1d57e23c803f4c225c4eac0350d9305ea"
+    },
+    {
+      "query_id": "Q18",
+      "params": {
+        "series_id": "harry_potter"
+      },
+      "answer_sha256": "124c62bf5df706973437a8fc9a381b54f5b806a05974e38ab6698f4730a39807"
+    },
+    {
+      "query_id": "Q19",
+      "params": {
+        "series_id": "harry_potter"
+      },
+      "answer_sha256": "a11c0cf1032499f4706876d72766013265616486ce895ae7a1d6623701e2f7c1"
+    },
+    {
+      "query_id": "Q20",
+      "params": {
+        "movie_id": "tt0241527"
+      },
+      "answer_sha256": "5cafecc3f2929f035e440517aae07c779ccc7f34221121557c5a0ac8ecb2b2fa"
+    }
+  ],
+  "runs": [
+    {
+      "target": "graph-current",
+      "case_index": 0,
+      "query_id": "Q01",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 182.226,
+      "row_count": 100,
+      "result_sha256": "314d8a491806b6ef12123bd10145260e1a9a8c58318d37857b9b1b99ba6429c7",
+      "error": null,
+      "elapsed_ms": 593.6130000009143
+    },
+    {
+      "target": "graph-current",
+      "case_index": 1,
+      "query_id": "Q02",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 162.496,
+      "row_count": 1,
+      "result_sha256": "7e5a3b5c091409674988dd0fd0376604fd34df96e56b71c062a0102ffa7f8b90",
+      "error": null,
+      "elapsed_ms": 535.4014999975334
+    },
+    {
+      "target": "graph-current",
+      "case_index": 2,
+      "query_id": "Q03",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 162.028,
+      "row_count": 1,
+      "result_sha256": "d142473b9bee683bc01aa8211f624119a26bea569efbec270b2607970e00016f",
+      "error": null,
+      "elapsed_ms": 455.44130000052974
+    },
+    {
+      "target": "graph-current",
+      "case_index": 3,
+      "query_id": "Q04",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 134.796,
+      "row_count": 0,
+      "result_sha256": "3cc567fd32ffc246895aa22e183487d6b126ef8d84993ad8d92f9c71944ec172",
+      "error": null,
+      "elapsed_ms": 462.54860000044573
+    },
+    {
+      "target": "graph-current",
+      "case_index": 4,
+      "query_id": "Q05",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 108.908,
+      "row_count": 8,
+      "result_sha256": "1a5e2abff557aeba8fa617b30f613dde3786d5ac19a047befa60a945bcf432f2",
+      "error": null,
+      "elapsed_ms": 414.8129000022891
+    },
+    {
+      "target": "graph-current",
+      "case_index": 5,
+      "query_id": "Q06",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 124.293,
+      "row_count": 1,
+      "result_sha256": "f495a2f2ca769bc1fde553f192019308e702c8bfeb280d85978c241efa689164",
+      "error": null,
+      "elapsed_ms": 459.2510000002221
+    },
+    {
+      "target": "graph-current",
+      "case_index": 6,
+      "query_id": "Q07",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 201.085,
+      "row_count": 1,
+      "result_sha256": "c12d9e99f262047d35a03c3eb7e976f5010719f23172a88e940aedeba9ba5454",
+      "error": null,
+      "elapsed_ms": 523.2738000013342
+    },
+    {
+      "target": "graph-current",
+      "case_index": 7,
+      "query_id": "Q08",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 127.764,
+      "row_count": 1,
+      "result_sha256": "16dc67952747e412c7a66792163ef0fac75476688429c72ac9269da40a956304",
+      "error": null,
+      "elapsed_ms": 415.92039999886765
+    },
+    {
+      "target": "graph-current",
+      "case_index": 8,
+      "query_id": "Q09",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 1111.781,
+      "row_count": 1000,
+      "result_sha256": "de4fcdd4cf0b1a111a02bd4bd98207e0a7873095022c2642066a830c1e219b90",
+      "error": null,
+      "elapsed_ms": 1429.6013999992283
+    },
+    {
+      "target": "graph-current",
+      "case_index": 9,
+      "query_id": "Q10",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 692.982,
+      "row_count": 1000,
+      "result_sha256": "47bdc16968ae8a8ec3479da6007deb3326e99aba7f226d2aaa05e2bdd08e4b47",
+      "error": null,
+      "elapsed_ms": 987.1095000016794
+    },
+    {
+      "target": "graph-current",
+      "case_index": 10,
+      "query_id": "Q11",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 1002.055,
+      "row_count": 100,
+      "result_sha256": "82aac39e3eb36eef883f0cb52b200efdb33442f7bc394cf9a5ca85d0efc089b6",
+      "error": null,
+      "elapsed_ms": 1346.5677999993204
+    },
+    {
+      "target": "graph-current",
+      "case_index": 11,
+      "query_id": "Q12",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 461.841,
+      "row_count": 100,
+      "result_sha256": "249b765c54c11d000d5002d8c1617b6313e43b2d2df3a774c9c10aab7e94ddf0",
+      "error": null,
+      "elapsed_ms": 771.4936999982456
+    },
+    {
+      "target": "graph-current",
+      "case_index": 12,
+      "query_id": "Q13",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 117.527,
+      "row_count": 25,
+      "result_sha256": "f011ea41a23df495a1f37101c776ad7416669895db318894770c19cd6da5124c",
+      "error": null,
+      "elapsed_ms": 446.7989000004309
+    },
+    {
+      "target": "graph-current",
+      "case_index": 13,
+      "query_id": "Q14",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 2571.346,
+      "row_count": 100,
+      "result_sha256": "39fa31a70ed38b9d92893f208fcece19baf0f3ff78f805af1af8a38537622570",
+      "error": null,
+      "elapsed_ms": 2894.52810000148
+    },
+    {
+      "target": "graph-current",
+      "case_index": 14,
+      "query_id": "Q15",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 6405.101,
+      "row_count": 100,
+      "result_sha256": "8000ff452d6841e9b0c8e7c55189b930685817ba1d0bde9b1ee1ee5b45429117",
+      "error": null,
+      "elapsed_ms": 6750.887900001544
+    },
+    {
+      "target": "graph-current",
+      "case_index": 15,
+      "query_id": "Q16",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 130.802,
+      "row_count": 9,
+      "result_sha256": "f65f62bcf7379d886056ba6a07684687632b1130d1b6bb4fa66a66c8882b0fe5",
+      "error": null,
+      "elapsed_ms": 476.70559999824036
+    },
+    {
+      "target": "graph-current",
+      "case_index": 16,
+      "query_id": "Q17",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 6095.386,
+      "row_count": 1,
+      "result_sha256": "06b45190dcc73b45e45014644657cbf477e7b52ab9f60429db605b527b4cffa1",
+      "error": null,
+      "elapsed_ms": 6419.709599998896
+    },
+    {
+      "target": "graph-current",
+      "case_index": 17,
+      "query_id": "Q18",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 102.747,
+      "row_count": 8,
+      "result_sha256": "d69cff8ab974eea8dcd46a56b95006a9fd9e5f1e04f3183a3158d2fb55d3c59a",
+      "error": null,
+      "elapsed_ms": 387.0056999985536
+    },
+    {
+      "target": "graph-current",
+      "case_index": 18,
+      "query_id": "Q19",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 86.87,
+      "row_count": 8,
+      "result_sha256": "00969134231e33819fba1df5a621a0798b06e48105d6f37f28c74fc9a9063400",
+      "error": null,
+      "elapsed_ms": 456.4700000009907
+    },
+    {
+      "target": "graph-current",
+      "case_index": 19,
+      "query_id": "Q20",
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 93.521,
+      "row_count": 2,
+      "result_sha256": "c15312953470e3f6b4eeae8a6dd4ed669eb19201589b53bebd1254fb6d93f294",
+      "error": null,
+      "elapsed_ms": 431.75890000202344
+    },
+    {
+      "target": "graph-current",
+      "case_index": 0,
+      "query_id": "Q01",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 172.11,
+      "row_count": 100,
+      "result_sha256": "314d8a491806b6ef12123bd10145260e1a9a8c58318d37857b9b1b99ba6429c7",
+      "error": null,
+      "elapsed_ms": 511.8925999995554
+    },
+    {
+      "target": "graph-current",
+      "case_index": 1,
+      "query_id": "Q02",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 169.63,
+      "row_count": 1,
+      "result_sha256": "7e5a3b5c091409674988dd0fd0376604fd34df96e56b71c062a0102ffa7f8b90",
+      "error": null,
+      "elapsed_ms": 509.96959999974933
+    },
+    {
+      "target": "graph-current",
+      "case_index": 2,
+      "query_id": "Q03",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 187.41,
+      "row_count": 1,
+      "result_sha256": "d142473b9bee683bc01aa8211f624119a26bea569efbec270b2607970e00016f",
+      "error": null,
+      "elapsed_ms": 568.1503000014345
+    },
+    {
+      "target": "graph-current",
+      "case_index": 3,
+      "query_id": "Q04",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 119.81,
+      "row_count": 0,
+      "result_sha256": "3cc567fd32ffc246895aa22e183487d6b126ef8d84993ad8d92f9c71944ec172",
+      "error": null,
+      "elapsed_ms": 445.35929999983637
+    },
+    {
+      "target": "graph-current",
+      "case_index": 4,
+      "query_id": "Q05",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 97.373,
+      "row_count": 8,
+      "result_sha256": "1a5e2abff557aeba8fa617b30f613dde3786d5ac19a047befa60a945bcf432f2",
+      "error": null,
+      "elapsed_ms": 423.2332999999926
+    },
+    {
+      "target": "graph-current",
+      "case_index": 5,
+      "query_id": "Q06",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 111.557,
+      "row_count": 1,
+      "result_sha256": "f495a2f2ca769bc1fde553f192019308e702c8bfeb280d85978c241efa689164",
+      "error": null,
+      "elapsed_ms": 423.6772000003839
+    },
+    {
+      "target": "graph-current",
+      "case_index": 6,
+      "query_id": "Q07",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 206.101,
+      "row_count": 1,
+      "result_sha256": "c12d9e99f262047d35a03c3eb7e976f5010719f23172a88e940aedeba9ba5454",
+      "error": null,
+      "elapsed_ms": 530.3762000003189
+    },
+    {
+      "target": "graph-current",
+      "case_index": 7,
+      "query_id": "Q08",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 109.437,
+      "row_count": 1,
+      "result_sha256": "16dc67952747e412c7a66792163ef0fac75476688429c72ac9269da40a956304",
+      "error": null,
+      "elapsed_ms": 455.786899998202
+    },
+    {
+      "target": "graph-current",
+      "case_index": 8,
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 966.644,
+      "row_count": 1000,
+      "result_sha256": "de4fcdd4cf0b1a111a02bd4bd98207e0a7873095022c2642066a830c1e219b90",
+      "error": null,
+      "elapsed_ms": 1390.8135000019684
+    },
+    {
+      "target": "graph-current",
+      "case_index": 9,
+      "query_id": "Q10",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 580.672,
+      "row_count": 1000,
+      "result_sha256": "47bdc16968ae8a8ec3479da6007deb3326e99aba7f226d2aaa05e2bdd08e4b47",
+      "error": null,
+      "elapsed_ms": 907.5632999993104
+    },
+    {
+      "target": "graph-current",
+      "case_index": 10,
+      "query_id": "Q11",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 1279.311,
+      "row_count": 100,
+      "result_sha256": "82aac39e3eb36eef883f0cb52b200efdb33442f7bc394cf9a5ca85d0efc089b6",
+      "error": null,
+      "elapsed_ms": 1643.495399999665
+    },
+    {
+      "target": "graph-current",
+      "case_index": 11,
+      "query_id": "Q12",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 336.15,
+      "row_count": 100,
+      "result_sha256": "249b765c54c11d000d5002d8c1617b6313e43b2d2df3a774c9c10aab7e94ddf0",
+      "error": null,
+      "elapsed_ms": 631.8696000016644
+    },
+    {
+      "target": "graph-current",
+      "case_index": 12,
+      "query_id": "Q13",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 78.292,
+      "row_count": 25,
+      "result_sha256": "f011ea41a23df495a1f37101c776ad7416669895db318894770c19cd6da5124c",
+      "error": null,
+      "elapsed_ms": 417.5171999995655
+    },
+    {
+      "target": "graph-current",
+      "case_index": 13,
+      "query_id": "Q14",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 2316.16,
+      "row_count": 100,
+      "result_sha256": "39fa31a70ed38b9d92893f208fcece19baf0f3ff78f805af1af8a38537622570",
+      "error": null,
+      "elapsed_ms": 2617.2606000000087
+    },
+    {
+      "target": "graph-current",
+      "case_index": 14,
+      "query_id": "Q15",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 6508.163,
+      "row_count": 100,
+      "result_sha256": "8000ff452d6841e9b0c8e7c55189b930685817ba1d0bde9b1ee1ee5b45429117",
+      "error": null,
+      "elapsed_ms": 6812.613900001452
+    },
+    {
+      "target": "graph-current",
+      "case_index": 15,
+      "query_id": "Q16",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 146.717,
+      "row_count": 9,
+      "result_sha256": "f65f62bcf7379d886056ba6a07684687632b1130d1b6bb4fa66a66c8882b0fe5",
+      "error": null,
+      "elapsed_ms": 452.18439999734983
+    },
+    {
+      "target": "graph-current",
+      "case_index": 16,
+      "query_id": "Q17",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 6117.676,
+      "row_count": 1,
+      "result_sha256": "06b45190dcc73b45e45014644657cbf477e7b52ab9f60429db605b527b4cffa1",
+      "error": null,
+      "elapsed_ms": 6438.2831000002625
+    },
+    {
+      "target": "graph-current",
+      "case_index": 17,
+      "query_id": "Q18",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 65.928,
+      "row_count": 8,
+      "result_sha256": "d69cff8ab974eea8dcd46a56b95006a9fd9e5f1e04f3183a3158d2fb55d3c59a",
+      "error": null,
+      "elapsed_ms": 340.212099999917
+    },
+    {
+      "target": "graph-current",
+      "case_index": 18,
+      "query_id": "Q19",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 70.023,
+      "row_count": 8,
+      "result_sha256": "00969134231e33819fba1df5a621a0798b06e48105d6f37f28c74fc9a9063400",
+      "error": null,
+      "elapsed_ms": 340.45210000113
+    },
+    {
+      "target": "graph-current",
+      "case_index": 19,
+      "query_id": "Q20",
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 73.975,
+      "row_count": 2,
+      "result_sha256": "c15312953470e3f6b4eeae8a6dd4ed669eb19201589b53bebd1254fb6d93f294",
+      "error": null,
+      "elapsed_ms": 395.3604999987874
+    },
+    {
+      "target": "graph-current",
+      "case_index": 0,
+      "query_id": "Q01",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 198.934,
+      "row_count": 100,
+      "result_sha256": "314d8a491806b6ef12123bd10145260e1a9a8c58318d37857b9b1b99ba6429c7",
+      "error": null,
+      "elapsed_ms": 493.3592999987013
+    },
+    {
+      "target": "graph-current",
+      "case_index": 1,
+      "query_id": "Q02",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 166.017,
+      "row_count": 1,
+      "result_sha256": "7e5a3b5c091409674988dd0fd0376604fd34df96e56b71c062a0102ffa7f8b90",
+      "error": null,
+      "elapsed_ms": 471.80410000146367
+    },
+    {
+      "target": "graph-current",
+      "case_index": 2,
+      "query_id": "Q03",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 180.768,
+      "row_count": 1,
+      "result_sha256": "d142473b9bee683bc01aa8211f624119a26bea569efbec270b2607970e00016f",
+      "error": null,
+      "elapsed_ms": 472.00769999835757
+    },
+    {
+      "target": "graph-current",
+      "case_index": 3,
+      "query_id": "Q04",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 163.154,
+      "row_count": 0,
+      "result_sha256": "3cc567fd32ffc246895aa22e183487d6b126ef8d84993ad8d92f9c71944ec172",
+      "error": null,
+      "elapsed_ms": 483.4889999983716
+    },
+    {
+      "target": "graph-current",
+      "case_index": 4,
+      "query_id": "Q05",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 91.0,
+      "row_count": 8,
+      "result_sha256": "1a5e2abff557aeba8fa617b30f613dde3786d5ac19a047befa60a945bcf432f2",
+      "error": null,
+      "elapsed_ms": 354.6438000012131
+    },
+    {
+      "target": "graph-current",
+      "case_index": 5,
+      "query_id": "Q06",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 88.656,
+      "row_count": 1,
+      "result_sha256": "f495a2f2ca769bc1fde553f192019308e702c8bfeb280d85978c241efa689164",
+      "error": null,
+      "elapsed_ms": 356.5928999996686
+    },
+    {
+      "target": "graph-current",
+      "case_index": 6,
+      "query_id": "Q07",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 220.368,
+      "row_count": 1,
+      "result_sha256": "c12d9e99f262047d35a03c3eb7e976f5010719f23172a88e940aedeba9ba5454",
+      "error": null,
+      "elapsed_ms": 505.09779999993043
+    },
+    {
+      "target": "graph-current",
+      "case_index": 7,
+      "query_id": "Q08",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 96.507,
+      "row_count": 1,
+      "result_sha256": "16dc67952747e412c7a66792163ef0fac75476688429c72ac9269da40a956304",
+      "error": null,
+      "elapsed_ms": 420.11210000055144
+    },
+    {
+      "target": "graph-current",
+      "case_index": 8,
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 928.921,
+      "row_count": 1000,
+      "result_sha256": "de4fcdd4cf0b1a111a02bd4bd98207e0a7873095022c2642066a830c1e219b90",
+      "error": null,
+      "elapsed_ms": 1302.316499997687
+    },
+    {
+      "target": "graph-current",
+      "case_index": 9,
+      "query_id": "Q10",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 661.629,
+      "row_count": 1000,
+      "result_sha256": "47bdc16968ae8a8ec3479da6007deb3326e99aba7f226d2aaa05e2bdd08e4b47",
+      "error": null,
+      "elapsed_ms": 1009.1486999990593
+    },
+    {
+      "target": "graph-current",
+      "case_index": 10,
+      "query_id": "Q11",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 946.694,
+      "row_count": 100,
+      "result_sha256": "82aac39e3eb36eef883f0cb52b200efdb33442f7bc394cf9a5ca85d0efc089b6",
+      "error": null,
+      "elapsed_ms": 1340.5502999994496
+    },
+    {
+      "target": "graph-current",
+      "case_index": 11,
+      "query_id": "Q12",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 444.676,
+      "row_count": 100,
+      "result_sha256": "249b765c54c11d000d5002d8c1617b6313e43b2d2df3a774c9c10aab7e94ddf0",
+      "error": null,
+      "elapsed_ms": 742.2435000007681
+    },
+    {
+      "target": "graph-current",
+      "case_index": 12,
+      "query_id": "Q13",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 94.485,
+      "row_count": 25,
+      "result_sha256": "f011ea41a23df495a1f37101c776ad7416669895db318894770c19cd6da5124c",
+      "error": null,
+      "elapsed_ms": 391.3872999983141
+    },
+    {
+      "target": "graph-current",
+      "case_index": 13,
+      "query_id": "Q14",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 2206.492,
+      "row_count": 100,
+      "result_sha256": "39fa31a70ed38b9d92893f208fcece19baf0f3ff78f805af1af8a38537622570",
+      "error": null,
+      "elapsed_ms": 2507.0396999981313
+    },
+    {
+      "target": "graph-current",
+      "case_index": 14,
+      "query_id": "Q15",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 6724.06,
+      "row_count": 100,
+      "result_sha256": "8000ff452d6841e9b0c8e7c55189b930685817ba1d0bde9b1ee1ee5b45429117",
+      "error": null,
+      "elapsed_ms": 7031.36970000196
+    },
+    {
+      "target": "graph-current",
+      "case_index": 15,
+      "query_id": "Q16",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 100.9,
+      "row_count": 9,
+      "result_sha256": "f65f62bcf7379d886056ba6a07684687632b1130d1b6bb4fa66a66c8882b0fe5",
+      "error": null,
+      "elapsed_ms": 386.576500000956
+    },
+    {
+      "target": "graph-current",
+      "case_index": 16,
+      "query_id": "Q17",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 5781.541,
+      "row_count": 1,
+      "result_sha256": "06b45190dcc73b45e45014644657cbf477e7b52ab9f60429db605b527b4cffa1",
+      "error": null,
+      "elapsed_ms": 6081.951500000287
+    },
+    {
+      "target": "graph-current",
+      "case_index": 17,
+      "query_id": "Q18",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 102.347,
+      "row_count": 8,
+      "result_sha256": "d69cff8ab974eea8dcd46a56b95006a9fd9e5f1e04f3183a3158d2fb55d3c59a",
+      "error": null,
+      "elapsed_ms": 424.5102999993833
+    },
+    {
+      "target": "graph-current",
+      "case_index": 18,
+      "query_id": "Q19",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 80.971,
+      "row_count": 8,
+      "result_sha256": "00969134231e33819fba1df5a621a0798b06e48105d6f37f28c74fc9a9063400",
+      "error": null,
+      "elapsed_ms": 419.05709999991814
+    },
+    {
+      "target": "graph-current",
+      "case_index": 19,
+      "query_id": "Q20",
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 88.737,
+      "row_count": 2,
+      "result_sha256": "c15312953470e3f6b4eeae8a6dd4ed669eb19201589b53bebd1254fb6d93f294",
+      "error": null,
+      "elapsed_ms": 451.4028999983566
+    },
+    {
+      "target": "graph-current",
+      "case_index": 0,
+      "query_id": "Q01",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 173.992,
+      "row_count": 100,
+      "result_sha256": "314d8a491806b6ef12123bd10145260e1a9a8c58318d37857b9b1b99ba6429c7",
+      "error": null,
+      "elapsed_ms": 529.7787999988941
+    },
+    {
+      "target": "graph-current",
+      "case_index": 1,
+      "query_id": "Q02",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 162.416,
+      "row_count": 1,
+      "result_sha256": "7e5a3b5c091409674988dd0fd0376604fd34df96e56b71c062a0102ffa7f8b90",
+      "error": null,
+      "elapsed_ms": 480.36190000129864
+    },
+    {
+      "target": "graph-current",
+      "case_index": 2,
+      "query_id": "Q03",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 190.122,
+      "row_count": 1,
+      "result_sha256": "d142473b9bee683bc01aa8211f624119a26bea569efbec270b2607970e00016f",
+      "error": null,
+      "elapsed_ms": 543.3324000005086
+    },
+    {
+      "target": "graph-current",
+      "case_index": 3,
+      "query_id": "Q04",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 117.165,
+      "row_count": 0,
+      "result_sha256": "3cc567fd32ffc246895aa22e183487d6b126ef8d84993ad8d92f9c71944ec172",
+      "error": null,
+      "elapsed_ms": 430.219699999725
+    },
+    {
+      "target": "graph-current",
+      "case_index": 4,
+      "query_id": "Q05",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 84.966,
+      "row_count": 8,
+      "result_sha256": "1a5e2abff557aeba8fa617b30f613dde3786d5ac19a047befa60a945bcf432f2",
+      "error": null,
+      "elapsed_ms": 359.20569999871077
+    },
+    {
+      "target": "graph-current",
+      "case_index": 5,
+      "query_id": "Q06",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 133.176,
+      "row_count": 1,
+      "result_sha256": "f495a2f2ca769bc1fde553f192019308e702c8bfeb280d85978c241efa689164",
+      "error": null,
+      "elapsed_ms": 471.85109999918495
+    },
+    {
+      "target": "graph-current",
+      "case_index": 6,
+      "query_id": "Q07",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 196.711,
+      "row_count": 1,
+      "result_sha256": "c12d9e99f262047d35a03c3eb7e976f5010719f23172a88e940aedeba9ba5454",
+      "error": null,
+      "elapsed_ms": 518.7193999990996
+    },
+    {
+      "target": "graph-current",
+      "case_index": 7,
+      "query_id": "Q08",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 83.844,
+      "row_count": 1,
+      "result_sha256": "16dc67952747e412c7a66792163ef0fac75476688429c72ac9269da40a956304",
+      "error": null,
+      "elapsed_ms": 347.9019000005792
+    },
+    {
+      "target": "graph-current",
+      "case_index": 8,
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 969.2,
+      "row_count": 1000,
+      "result_sha256": "de4fcdd4cf0b1a111a02bd4bd98207e0a7873095022c2642066a830c1e219b90",
+      "error": null,
+      "elapsed_ms": 1398.0417999991914
+    },
+    {
+      "target": "graph-current",
+      "case_index": 9,
+      "query_id": "Q10",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 720.2,
+      "row_count": 1000,
+      "result_sha256": "47bdc16968ae8a8ec3479da6007deb3326e99aba7f226d2aaa05e2bdd08e4b47",
+      "error": null,
+      "elapsed_ms": 1007.501100000809
+    },
+    {
+      "target": "graph-current",
+      "case_index": 10,
+      "query_id": "Q11",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 1067.619,
+      "row_count": 100,
+      "result_sha256": "82aac39e3eb36eef883f0cb52b200efdb33442f7bc394cf9a5ca85d0efc089b6",
+      "error": null,
+      "elapsed_ms": 1359.420599997975
+    },
+    {
+      "target": "graph-current",
+      "case_index": 11,
+      "query_id": "Q12",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 399.235,
+      "row_count": 100,
+      "result_sha256": "249b765c54c11d000d5002d8c1617b6313e43b2d2df3a774c9c10aab7e94ddf0",
+      "error": null,
+      "elapsed_ms": 730.092900001182
+    },
+    {
+      "target": "graph-current",
+      "case_index": 12,
+      "query_id": "Q13",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 66.927,
+      "row_count": 25,
+      "result_sha256": "f011ea41a23df495a1f37101c776ad7416669895db318894770c19cd6da5124c",
+      "error": null,
+      "elapsed_ms": 331.9489999994403
+    },
+    {
+      "target": "graph-current",
+      "case_index": 13,
+      "query_id": "Q14",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 2339.944,
+      "row_count": 100,
+      "result_sha256": "39fa31a70ed38b9d92893f208fcece19baf0f3ff78f805af1af8a38537622570",
+      "error": null,
+      "elapsed_ms": 2680.691999998089
+    },
+    {
+      "target": "graph-current",
+      "case_index": 14,
+      "query_id": "Q15",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 6308.186,
+      "row_count": 100,
+      "result_sha256": "8000ff452d6841e9b0c8e7c55189b930685817ba1d0bde9b1ee1ee5b45429117",
+      "error": null,
+      "elapsed_ms": 6633.3739000001515
+    },
+    {
+      "target": "graph-current",
+      "case_index": 15,
+      "query_id": "Q16",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 127.424,
+      "row_count": 9,
+      "result_sha256": "f65f62bcf7379d886056ba6a07684687632b1130d1b6bb4fa66a66c8882b0fe5",
+      "error": null,
+      "elapsed_ms": 402.2340000010445
+    },
+    {
+      "target": "graph-current",
+      "case_index": 16,
+      "query_id": "Q17",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 5579.692,
+      "row_count": 1,
+      "result_sha256": "06b45190dcc73b45e45014644657cbf477e7b52ab9f60429db605b527b4cffa1",
+      "error": null,
+      "elapsed_ms": 5865.783100001863
+    },
+    {
+      "target": "graph-current",
+      "case_index": 17,
+      "query_id": "Q18",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 72.909,
+      "row_count": 8,
+      "result_sha256": "d69cff8ab974eea8dcd46a56b95006a9fd9e5f1e04f3183a3158d2fb55d3c59a",
+      "error": null,
+      "elapsed_ms": 347.2996000018611
+    },
+    {
+      "target": "graph-current",
+      "case_index": 18,
+      "query_id": "Q19",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 75.141,
+      "row_count": 8,
+      "result_sha256": "00969134231e33819fba1df5a621a0798b06e48105d6f37f28c74fc9a9063400",
+      "error": null,
+      "elapsed_ms": 407.7106000004278
+    },
+    {
+      "target": "graph-current",
+      "case_index": 19,
+      "query_id": "Q20",
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 105.887,
+      "row_count": 2,
+      "result_sha256": "c15312953470e3f6b4eeae8a6dd4ed669eb19201589b53bebd1254fb6d93f294",
+      "error": null,
+      "elapsed_ms": 525.7422000031511
+    },
+    {
+      "target": "graph-current",
+      "case_index": 0,
+      "query_id": "Q01",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 146.608,
+      "row_count": 100,
+      "result_sha256": "314d8a491806b6ef12123bd10145260e1a9a8c58318d37857b9b1b99ba6429c7",
+      "error": null,
+      "elapsed_ms": 404.23139999984414
+    },
+    {
+      "target": "graph-current",
+      "case_index": 1,
+      "query_id": "Q02",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 139.331,
+      "row_count": 1,
+      "result_sha256": "7e5a3b5c091409674988dd0fd0376604fd34df96e56b71c062a0102ffa7f8b90",
+      "error": null,
+      "elapsed_ms": 400.82909999910044
+    },
+    {
+      "target": "graph-current",
+      "case_index": 2,
+      "query_id": "Q03",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 159.327,
+      "row_count": 1,
+      "result_sha256": "d142473b9bee683bc01aa8211f624119a26bea569efbec270b2607970e00016f",
+      "error": null,
+      "elapsed_ms": 466.8521999992663
+    },
+    {
+      "target": "graph-current",
+      "case_index": 3,
+      "query_id": "Q04",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 116.453,
+      "row_count": 0,
+      "result_sha256": "3cc567fd32ffc246895aa22e183487d6b126ef8d84993ad8d92f9c71944ec172",
+      "error": null,
+      "elapsed_ms": 421.79229999965173
+    },
+    {
+      "target": "graph-current",
+      "case_index": 4,
+      "query_id": "Q05",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 86.909,
+      "row_count": 8,
+      "result_sha256": "1a5e2abff557aeba8fa617b30f613dde3786d5ac19a047befa60a945bcf432f2",
+      "error": null,
+      "elapsed_ms": 391.7702999970061
+    },
+    {
+      "target": "graph-current",
+      "case_index": 5,
+      "query_id": "Q06",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 102.724,
+      "row_count": 1,
+      "result_sha256": "f495a2f2ca769bc1fde553f192019308e702c8bfeb280d85978c241efa689164",
+      "error": null,
+      "elapsed_ms": 380.15789999917615
+    },
+    {
+      "target": "graph-current",
+      "case_index": 6,
+      "query_id": "Q07",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 232.626,
+      "row_count": 1,
+      "result_sha256": "c12d9e99f262047d35a03c3eb7e976f5010719f23172a88e940aedeba9ba5454",
+      "error": null,
+      "elapsed_ms": 532.2797000007995
+    },
+    {
+      "target": "graph-current",
+      "case_index": 7,
+      "query_id": "Q08",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 113.708,
+      "row_count": 1,
+      "result_sha256": "16dc67952747e412c7a66792163ef0fac75476688429c72ac9269da40a956304",
+      "error": null,
+      "elapsed_ms": 407.5885999991442
+    },
+    {
+      "target": "graph-current",
+      "case_index": 8,
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 935.458,
+      "row_count": 1000,
+      "result_sha256": "de4fcdd4cf0b1a111a02bd4bd98207e0a7873095022c2642066a830c1e219b90",
+      "error": null,
+      "elapsed_ms": 1297.5910999994085
+    },
+    {
+      "target": "graph-current",
+      "case_index": 9,
+      "query_id": "Q10",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 729.886,
+      "row_count": 1000,
+      "result_sha256": "47bdc16968ae8a8ec3479da6007deb3326e99aba7f226d2aaa05e2bdd08e4b47",
+      "error": null,
+      "elapsed_ms": 1061.6212999993877
+    },
+    {
+      "target": "graph-current",
+      "case_index": 10,
+      "query_id": "Q11",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 1080.147,
+      "row_count": 100,
+      "result_sha256": "82aac39e3eb36eef883f0cb52b200efdb33442f7bc394cf9a5ca85d0efc089b6",
+      "error": null,
+      "elapsed_ms": 1383.7432000000263
+    },
+    {
+      "target": "graph-current",
+      "case_index": 11,
+      "query_id": "Q12",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 426.551,
+      "row_count": 100,
+      "result_sha256": "249b765c54c11d000d5002d8c1617b6313e43b2d2df3a774c9c10aab7e94ddf0",
+      "error": null,
+      "elapsed_ms": 739.5488000001933
+    },
+    {
+      "target": "graph-current",
+      "case_index": 12,
+      "query_id": "Q13",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 86.499,
+      "row_count": 25,
+      "result_sha256": "f011ea41a23df495a1f37101c776ad7416669895db318894770c19cd6da5124c",
+      "error": null,
+      "elapsed_ms": 385.24909999978263
+    },
+    {
+      "target": "graph-current",
+      "case_index": 13,
+      "query_id": "Q14",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 2268.841,
+      "row_count": 100,
+      "result_sha256": "39fa31a70ed38b9d92893f208fcece19baf0f3ff78f805af1af8a38537622570",
+      "error": null,
+      "elapsed_ms": 2593.7907000006817
+    },
+    {
+      "target": "graph-current",
+      "case_index": 14,
+      "query_id": "Q15",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 6092.119,
+      "row_count": 100,
+      "result_sha256": "8000ff452d6841e9b0c8e7c55189b930685817ba1d0bde9b1ee1ee5b45429117",
+      "error": null,
+      "elapsed_ms": 6379.337700000178
+    },
+    {
+      "target": "graph-current",
+      "case_index": 15,
+      "query_id": "Q16",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 105.924,
+      "row_count": 9,
+      "result_sha256": "f65f62bcf7379d886056ba6a07684687632b1130d1b6bb4fa66a66c8882b0fe5",
+      "error": null,
+      "elapsed_ms": 409.3375999982527
+    },
+    {
+      "target": "graph-current",
+      "case_index": 16,
+      "query_id": "Q17",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 5719.765,
+      "row_count": 1,
+      "result_sha256": "06b45190dcc73b45e45014644657cbf477e7b52ab9f60429db605b527b4cffa1",
+      "error": null,
+      "elapsed_ms": 6040.621299998747
+    },
+    {
+      "target": "graph-current",
+      "case_index": 17,
+      "query_id": "Q18",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 84.758,
+      "row_count": 8,
+      "result_sha256": "d69cff8ab974eea8dcd46a56b95006a9fd9e5f1e04f3183a3158d2fb55d3c59a",
+      "error": null,
+      "elapsed_ms": 327.56249999874854
+    },
+    {
+      "target": "graph-current",
+      "case_index": 18,
+      "query_id": "Q19",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 67.914,
+      "row_count": 8,
+      "result_sha256": "00969134231e33819fba1df5a621a0798b06e48105d6f37f28c74fc9a9063400",
+      "error": null,
+      "elapsed_ms": 382.73019999905955
+    },
+    {
+      "target": "graph-current",
+      "case_index": 19,
+      "query_id": "Q20",
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 67.131,
+      "row_count": 2,
+      "result_sha256": "c15312953470e3f6b4eeae8a6dd4ed669eb19201589b53bebd1254fb6d93f294",
+      "error": null,
+      "elapsed_ms": 428.97049999737646
+    },
+    {
+      "target": "graph-current",
+      "case_index": 0,
+      "query_id": "Q01",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 199.989,
+      "row_count": 100,
+      "result_sha256": "314d8a491806b6ef12123bd10145260e1a9a8c58318d37857b9b1b99ba6429c7",
+      "error": null,
+      "elapsed_ms": 487.32939999899827
+    },
+    {
+      "target": "graph-current",
+      "case_index": 1,
+      "query_id": "Q02",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 158.099,
+      "row_count": 1,
+      "result_sha256": "7e5a3b5c091409674988dd0fd0376604fd34df96e56b71c062a0102ffa7f8b90",
+      "error": null,
+      "elapsed_ms": 462.3997999988205
+    },
+    {
+      "target": "graph-current",
+      "case_index": 2,
+      "query_id": "Q03",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 170.832,
+      "row_count": 1,
+      "result_sha256": "d142473b9bee683bc01aa8211f624119a26bea569efbec270b2607970e00016f",
+      "error": null,
+      "elapsed_ms": 489.3413999998302
+    },
+    {
+      "target": "graph-current",
+      "case_index": 3,
+      "query_id": "Q04",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 92.048,
+      "row_count": 0,
+      "result_sha256": "3cc567fd32ffc246895aa22e183487d6b126ef8d84993ad8d92f9c71944ec172",
+      "error": null,
+      "elapsed_ms": 388.107000002492
+    },
+    {
+      "target": "graph-current",
+      "case_index": 4,
+      "query_id": "Q05",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 89.472,
+      "row_count": 8,
+      "result_sha256": "1a5e2abff557aeba8fa617b30f613dde3786d5ac19a047befa60a945bcf432f2",
+      "error": null,
+      "elapsed_ms": 413.44759999992675
+    },
+    {
+      "target": "graph-current",
+      "case_index": 5,
+      "query_id": "Q06",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 100.589,
+      "row_count": 1,
+      "result_sha256": "f495a2f2ca769bc1fde553f192019308e702c8bfeb280d85978c241efa689164",
+      "error": null,
+      "elapsed_ms": 406.7807999999786
+    },
+    {
+      "target": "graph-current",
+      "case_index": 6,
+      "query_id": "Q07",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 187.996,
+      "row_count": 1,
+      "result_sha256": "c12d9e99f262047d35a03c3eb7e976f5010719f23172a88e940aedeba9ba5454",
+      "error": null,
+      "elapsed_ms": 459.7199999989243
+    },
+    {
+      "target": "graph-current",
+      "case_index": 7,
+      "query_id": "Q08",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 86.182,
+      "row_count": 1,
+      "result_sha256": "16dc67952747e412c7a66792163ef0fac75476688429c72ac9269da40a956304",
+      "error": null,
+      "elapsed_ms": 342.38660000119125
+    },
+    {
+      "target": "graph-current",
+      "case_index": 8,
+      "query_id": "Q09",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 987.787,
+      "row_count": 1000,
+      "result_sha256": "de4fcdd4cf0b1a111a02bd4bd98207e0a7873095022c2642066a830c1e219b90",
+      "error": null,
+      "elapsed_ms": 1363.9370999990206
+    },
+    {
+      "target": "graph-current",
+      "case_index": 9,
+      "query_id": "Q10",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 648.965,
+      "row_count": 1000,
+      "result_sha256": "47bdc16968ae8a8ec3479da6007deb3326e99aba7f226d2aaa05e2bdd08e4b47",
+      "error": null,
+      "elapsed_ms": 919.8848999985785
+    },
+    {
+      "target": "graph-current",
+      "case_index": 10,
+      "query_id": "Q11",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 1072.193,
+      "row_count": 100,
+      "result_sha256": "82aac39e3eb36eef883f0cb52b200efdb33442f7bc394cf9a5ca85d0efc089b6",
+      "error": null,
+      "elapsed_ms": 1377.7174999995623
+    },
+    {
+      "target": "graph-current",
+      "case_index": 11,
+      "query_id": "Q12",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 343.791,
+      "row_count": 100,
+      "result_sha256": "249b765c54c11d000d5002d8c1617b6313e43b2d2df3a774c9c10aab7e94ddf0",
+      "error": null,
+      "elapsed_ms": 616.4647999976296
+    },
+    {
+      "target": "graph-current",
+      "case_index": 12,
+      "query_id": "Q13",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 92.795,
+      "row_count": 25,
+      "result_sha256": "f011ea41a23df495a1f37101c776ad7416669895db318894770c19cd6da5124c",
+      "error": null,
+      "elapsed_ms": 373.69529999705264
+    },
+    {
+      "target": "graph-current",
+      "case_index": 13,
+      "query_id": "Q14",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 2208.596,
+      "row_count": 100,
+      "result_sha256": "39fa31a70ed38b9d92893f208fcece19baf0f3ff78f805af1af8a38537622570",
+      "error": null,
+      "elapsed_ms": 2505.3090999972483
+    },
+    {
+      "target": "graph-current",
+      "case_index": 14,
+      "query_id": "Q15",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 6413.624,
+      "row_count": 100,
+      "result_sha256": "8000ff452d6841e9b0c8e7c55189b930685817ba1d0bde9b1ee1ee5b45429117",
+      "error": null,
+      "elapsed_ms": 6744.317900000169
+    },
+    {
+      "target": "graph-current",
+      "case_index": 15,
+      "query_id": "Q16",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 112.018,
+      "row_count": 9,
+      "result_sha256": "f65f62bcf7379d886056ba6a07684687632b1130d1b6bb4fa66a66c8882b0fe5",
+      "error": null,
+      "elapsed_ms": 433.0259999987902
+    },
+    {
+      "target": "graph-current",
+      "case_index": 16,
+      "query_id": "Q17",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 6071.527,
+      "row_count": 1,
+      "result_sha256": "06b45190dcc73b45e45014644657cbf477e7b52ab9f60429db605b527b4cffa1",
+      "error": null,
+      "elapsed_ms": 6367.293500003143
+    },
+    {
+      "target": "graph-current",
+      "case_index": 17,
+      "query_id": "Q18",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 76.654,
+      "row_count": 8,
+      "result_sha256": "d69cff8ab974eea8dcd46a56b95006a9fd9e5f1e04f3183a3158d2fb55d3c59a",
+      "error": null,
+      "elapsed_ms": 382.7300999982981
+    },
+    {
+      "target": "graph-current",
+      "case_index": 18,
+      "query_id": "Q19",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 85.153,
+      "row_count": 8,
+      "result_sha256": "00969134231e33819fba1df5a621a0798b06e48105d6f37f28c74fc9a9063400",
+      "error": null,
+      "elapsed_ms": 364.46069999874453
+    },
+    {
+      "target": "graph-current",
+      "case_index": 19,
+      "query_id": "Q20",
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 78.753,
+      "row_count": 2,
+      "result_sha256": "c15312953470e3f6b4eeae8a6dd4ed669eb19201589b53bebd1254fb6d93f294",
+      "error": null,
+      "elapsed_ms": 444.96760000038194
+    }
+  ],
+  "complete_answer_checks": [
+    {
+      "query_id": "Q01",
+      "params": {
+        "year_start": 1800,
+        "year_end": 2100
+      },
+      "status": "ok",
+      "execution_ms": 178.776,
+      "row_count": 100,
+      "result_sha256": "314d8a491806b6ef12123bd10145260e1a9a8c58318d37857b9b1b99ba6429c7",
+      "error": null
+    },
+    {
+      "query_id": "Q02",
+      "params": {
+        "year": 2001
+      },
+      "status": "ok",
+      "execution_ms": 135.464,
+      "row_count": 1,
+      "result_sha256": "7e5a3b5c091409674988dd0fd0376604fd34df96e56b71c062a0102ffa7f8b90",
+      "error": null
+    },
+    {
+      "query_id": "Q03",
+      "params": {
+        "year": 2001
+      },
+      "status": "ok",
+      "execution_ms": 114.685,
+      "row_count": 1,
+      "result_sha256": "d142473b9bee683bc01aa8211f624119a26bea569efbec270b2607970e00016f",
+      "error": null
+    },
+    {
+      "query_id": "Q04",
+      "params": {
+        "start": "1990-01-01T00:00:00Z",
+        "end": "2027-01-01T00:00:00Z",
+        "weekday": 1
+      },
+      "status": "ok",
+      "execution_ms": 151.617,
+      "row_count": 0,
+      "result_sha256": "3cc567fd32ffc246895aa22e183487d6b126ef8d84993ad8d92f9c71944ec172",
+      "error": null
+    },
+    {
+      "query_id": "Q05",
+      "params": {
+        "title": "Harry Potter"
+      },
+      "status": "ok",
+      "execution_ms": 317.052,
+      "row_count": 8,
+      "result_sha256": "1a5e2abff557aeba8fa617b30f613dde3786d5ac19a047befa60a945bcf432f2",
+      "error": null
+    },
+    {
+      "query_id": "Q06",
+      "params": {
+        "director_id": "nm0001060"
+      },
+      "status": "ok",
+      "execution_ms": 148.468,
+      "row_count": 1,
+      "result_sha256": "f495a2f2ca769bc1fde553f192019308e702c8bfeb280d85978c241efa689164",
+      "error": null
+    },
+    {
+      "query_id": "Q07",
+      "params": {
+        "actor_id": "nm0705356"
+      },
+      "status": "ok",
+      "execution_ms": 232.811,
+      "row_count": 1,
+      "result_sha256": "c12d9e99f262047d35a03c3eb7e976f5010719f23172a88e940aedeba9ba5454",
+      "error": null
+    },
+    {
+      "query_id": "Q08",
+      "params": {
+        "actor_id": "nm0705356"
+      },
+      "status": "ok",
+      "execution_ms": 108.155,
+      "row_count": 1,
+      "result_sha256": "16dc67952747e412c7a66792163ef0fac75476688429c72ac9269da40a956304",
+      "error": null
+    },
+    {
+      "query_id": "Q09",
+      "params": {},
+      "status": "ok",
+      "execution_ms": 1761.885,
+      "row_count": 12789,
+      "result_sha256": "b714f543f3c7475deefcf002d73b664439b5e3cc15129ef152b5153766c995e2",
+      "error": null
+    },
+    {
+      "query_id": "Q10",
+      "params": {},
+      "status": "ok",
+      "execution_ms": 809.488,
+      "row_count": 14482,
+      "result_sha256": "9d8a52fae286280767ffe866b289924d59fc6aeab6af76b1c342044430e5e1eb",
+      "error": null
+    },
+    {
+      "query_id": "Q11",
+      "params": {
+        "min_movies": 2
+      },
+      "status": "ok",
+      "execution_ms": 1673.864,
+      "row_count": 100,
+      "result_sha256": "82aac39e3eb36eef883f0cb52b200efdb33442f7bc394cf9a5ca85d0efc089b6",
+      "error": null
+    },
+    {
+      "query_id": "Q12",
+      "params": {
+        "min_movies": 2
+      },
+      "status": "ok",
+      "execution_ms": 417.282,
+      "row_count": 100,
+      "result_sha256": "249b765c54c11d000d5002d8c1617b6313e43b2d2df3a774c9c10aab7e94ddf0",
+      "error": null
+    },
+    {
+      "query_id": "Q13",
+      "params": {},
+      "status": "ok",
+      "execution_ms": 96.029,
+      "row_count": 25,
+      "result_sha256": "f011ea41a23df495a1f37101c776ad7416669895db318894770c19cd6da5124c",
+      "error": null
+    },
+    {
+      "query_id": "Q14",
+      "params": {
+        "genre_id": "adventure"
+      },
+      "status": "ok",
+      "execution_ms": 2375.445,
+      "row_count": 100,
+      "result_sha256": "39fa31a70ed38b9d92893f208fcece19baf0f3ff78f805af1af8a38537622570",
+      "error": null
+    },
+    {
+      "query_id": "Q15",
+      "params": {
+        "genre_id": "adventure"
+      },
+      "status": "ok",
+      "execution_ms": 6857.734,
+      "row_count": 100,
+      "result_sha256": "8000ff452d6841e9b0c8e7c55189b930685817ba1d0bde9b1ee1ee5b45429117",
+      "error": null
+    },
+    {
+      "query_id": "Q16",
+      "params": {
+        "year_start": 2001,
+        "year_end": 2011,
+        "actor_id": "nm0705356"
+      },
+      "status": "ok",
+      "execution_ms": 395.164,
+      "row_count": 9,
+      "result_sha256": "f65f62bcf7379d886056ba6a07684687632b1130d1b6bb4fa66a66c8882b0fe5",
+      "error": null
+    },
+    {
+      "query_id": "Q17",
+      "params": {},
+      "status": "ok",
+      "execution_ms": 8478.157,
+      "row_count": 1,
+      "result_sha256": "06b45190dcc73b45e45014644657cbf477e7b52ab9f60429db605b527b4cffa1",
+      "error": null
+    },
+    {
+      "query_id": "Q18",
+      "params": {
+        "series_id": "harry_potter"
+      },
+      "status": "ok",
+      "execution_ms": 97.042,
+      "row_count": 8,
+      "result_sha256": "d69cff8ab974eea8dcd46a56b95006a9fd9e5f1e04f3183a3158d2fb55d3c59a",
+      "error": null
+    },
+    {
+      "query_id": "Q19",
+      "params": {
+        "series_id": "harry_potter"
+      },
+      "status": "ok",
+      "execution_ms": 92.016,
+      "row_count": 8,
+      "result_sha256": "00969134231e33819fba1df5a621a0798b06e48105d6f37f28c74fc9a9063400",
+      "error": null
+    },
+    {
+      "query_id": "Q20",
+      "params": {
+        "movie_id": "tt0241527"
+      },
+      "status": "ok",
+      "execution_ms": 73.62,
+      "row_count": 2,
+      "result_sha256": "c15312953470e3f6b4eeae8a6dd4ed669eb19201589b53bebd1254fb6d93f294",
+      "error": null
+    }
+  ],
+  "code_sha256": {
+    "graph/__init__.py": "3e252a8e54c05788fa49a30d3984683b6c2c736efff06acbd61d98cfa9fbdaba",
+    "graph/__main__.py": "1857fe6d6ed3d5a4301f9ca1c718a876c6dc2b6c31d4e0065c7e810ebd475f68",
+    "graph/acceptance.py": "8927163f6ebb1ebb96597934b26f99b4e8b3cae3e0af701be1cf5d1d01b2a00d",
+    "graph/adapter.py": "0ceb3cec639e0d4528dd2d00869fffa8d5ecc70d110c7fda39d536fbd394a065",
+    "graph/benchmark.py": "503ade75b305fb508317bfe4f924d0631af5191cd934825c89dbe59b0f591e53",
+    "graph/browser.py": "c61e1ec115f58b79f6bb1a84df062ccc9bc67732067271fc362119a16175713c",
+    "graph/client.py": "51d6f9f1ef424de5c3fd68111e2d01361c8e4123d0251c16d7c575bd41d6763a",
+    "graph/coverage.py": "7c25530f2a1dd0c35e7996f9c03e75def3eab83f935b8095425ffe06255ba98c",
+    "graph/exporter.py": "dbd86cb3dd13bf3403466159bbcfc9baf5bdc28267f7cb4fecd75761099c7ce9",
+    "graph/importer.py": "30dd5c1b7dc83cb3f8e0772a65c752a77de8200f8b5167a2ec5d705b29adfb28",
+    "graph/optimization.py": "36c5ff82ac24105d36b39b7bdf5bc6346f76cd36b62eb6ab638069c1dab61a74",
+    "graph/progress.py": "2018aec4aa22ac6a245db8fb6d9f57f6508897cb47908e51f6b8a188aaec6f66",
+    "graph/queries.py": "879e4227a04c9bc0857a6c76c3f806b0aeb442e6a87c0e6663b075ba02e07749",
+    "graph/query.py": "03a67271049c5bb129a1ad4dd1c3b675418231fdf1f42d4ca20d96dd3f395ba7",
+    "graph/reimport.py": "3fd0a507bd0d889c1e7f7e65da2ee902d819f579c5509b5b36106317333fc706",
+    "graph/snapshot.py": "c45eed85d98c04226cd1f2f993c28b9b9e87980ecc46a23ec58ec920f99410a6"
+  },
+  "reference_answer_sha256": "c8890dd244c94d918235ae07dfe0d86cae4e605fd6a84e7c49529974559dcb8f",
+  "note": "Graph-only actual measurements through the shared B runner; not a three-engine comparison."
+}

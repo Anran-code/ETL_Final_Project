@@ -31,6 +31,8 @@ Thumbs.db
 /docs/evidence/member-c-full-import-error.txt
 /docs/evidence/member-c-full-validation.json
 /docs/evidence/member-c-full-progress.json
+/docs/evidence/member-c-second-import*.progress.json
+/docs/evidence/member-c-second-import-fixture.json
 /docs/evidence/member-c-import-error-*.txt
 /docs/evidence/member-c-live-tests.txt
 /docs/evidence/member-c-retry-tests.txt
