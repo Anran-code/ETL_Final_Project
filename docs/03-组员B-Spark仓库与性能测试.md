@@ -48,6 +48,21 @@ python -m spark.load --source data/fixture-json --warehouse data/spark --master 
 
 本地模式的 [人工样本装载回执](evidence/b02-spark-fixture-load.json) 记录 2 部作品、3 个版本、6 个来源、3 条有效评论，以及各 Parquet 文件的大小与 SHA-256。正式数据交接后，用相同入口生成正式装载回执。
 
+### 正式交接前核对
+
+在仓库根目录执行 `python -m benchmarks.handoff`，仅使用 Python 标准库读取 A、C 已提交的回执。它会核对来源、Schema、13 项计数以及 20 个完整答案的有效参数、行数和指纹。输出中的 `different_parameters` 列出需要协商的参数，`needs_row_comparison` 列出应逐行复核的项目。命令正常退出表示回执可读且来源检查通过。正式三库验收仍需实测。[归档结果](evidence/b-handoff-review.json) · [组内待协调事项](交接记录.md)
+
+拿到[正式冻结目录](10-组长交接与验收清单.md)并配置好集群默认 master 后，在 driver 与 executor 均可访问的共享工作目录中执行以下命令。
+
+```shell
+python -m spark.environment --output data/reports/formal-environment.json
+python -m spark.load --source data/snapshots/snap-full-v4 --expected-manifest docs/evidence/snap-full-v4-manifest.json --warehouse data/spark
+```
+
+先检查环境回执里的 master 和资源是否符合组内约定。装载参数 `--expected-manifest` 指向独立归档的冻结清单。首次发布和复跑都在读取实体之前比较两份清单的字节 SHA-256，随后逐文件校验 JSONL。清单的原始换行也计入哈希，Git 已保留该文件的原始字节。若不一致，核对交接版本和传输方式，保留原件用于追查。
+
+布局对照、Spark 基准及三引擎基准的 `--output` 应设在仓库之外，例如 `data/reports/`。指向仓库、独立答案或回执的输出路径会在启动引擎前被拒绝。
+
 ### B03 查询与页面接入
 
 在 B02 已发布的人工快照上，可直接运行评分查询或整套查询验收。

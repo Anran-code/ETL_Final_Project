@@ -1,0 +1,93 @@
+{
+  "snapshot_id": "fixture-v1",
+  "schema_version": "v1.1",
+  "rule_version": "snap-imdb-v3",
+  "source_manifest_sha256": "92ff2106eeeb25e983af147dfffb0e8e0836e1bb510e20720f0c30f1c167f15c",
+  "loaded_at": "2026-12-15T14:55:51.081695+00:00",
+  "spark_version": "3.5.5",
+  "format": "parquet",
+  "compression": "snappy",
+  "counts": {
+    "movie": 2,
+    "version": 3,
+    "source_item": 6,
+    "person": 4,
+    "credit": 7,
+    "genre": 2,
+    "movie_genre": 3,
+    "user": 3,
+    "review": 3,
+    "source_record": 7,
+    "lineage_event": 23,
+    "lineage_link": 33,
+    "batch": 1
+  },
+  "rejected_rows": 0,
+  "files": [
+    {
+      "path": "batch/part-00000-4ce07cd6-6d81-4236-8b9e-4713fc2bd6de-c000.snappy.parquet",
+      "bytes": 2286,
+      "sha256": "bfd38265431b331dcd3bfaf020035098589cb94c4aecea5c54ea229bcf77b376"
+    },
+    {
+      "path": "credit/part-00000-1056ce30-e8f4-42bc-af70-9288c957d00f-c000.snappy.parquet",
+      "bytes": 1267,
+      "sha256": "bcbc651e4827cdd70f274d0bf7cfd45dfae115ce525df90e7894d64120839087"
+    },
+    {
+      "path": "genre/part-00000-a7026856-5131-4675-a88d-836d5271694f-c000.snappy.parquet",
+      "bytes": 766,
+      "sha256": "d00c18229365e584589c7a25e104520d3f91ad93cd41098a4b7944a1d23d5f8b"
+    },
+    {
+      "path": "lineage_event/part-00000-07cd34dd-64e2-4d47-9a9a-4b383d79e008-c000.snappy.parquet",
+      "bytes": 3084,
+      "sha256": "97771a22488adc78248ef87070bfd67585f9177102c0379c8caaa897e7988aef"
+    },
+    {
+      "path": "lineage_link/part-00000-b9671372-7709-43b9-b812-d797bd4fe881-c000.snappy.parquet",
+      "bytes": 2465,
+      "sha256": "62308469be8ebed07f5ebf4f0fabd454ec97982b57cb0761e725970ddf04578c"
+    },
+    {
+      "path": "movie/part-00000-4398a9e8-f675-4654-b6d7-aa2b076abe61-c000.snappy.parquet",
+      "bytes": 2700,
+      "sha256": "e17ff11a5124ee2a116b019338abe48904b45e23f8c55f7fc51e5a75b1fb1b9e"
+    },
+    {
+      "path": "movie_genre/part-00000-3fc0c3dc-896f-476a-83c0-1c6e94ebc94b-c000.snappy.parquet",
+      "bytes": 800,
+      "sha256": "cd35ac604a765b6f597f155b186f3c82ecc0f9ee1c501a6872b084ad15f4012a"
+    },
+    {
+      "path": "person/part-00000-77e11ff5-385c-4254-84b5-527c83fc7997-c000.snappy.parquet",
+      "bytes": 723,
+      "sha256": "575cbf16c625e6f61756f186f787775becad7860a661f5ecf9a5e215602ae0b1"
+    },
+    {
+      "path": "review/part-00000-494455c0-423a-45f1-a9f9-3a4cef417437-c000.snappy.parquet",
+      "bytes": 3899,
+      "sha256": "61d705708c92c8b27f6e1417e022e8ffd95bd6a757ce60fe3963d416eb6b4830"
+    },
+    {
+      "path": "source_item/part-00000-1431f15d-4558-4e3a-9a22-a07123e94607-c000.snappy.parquet",
+      "bytes": 2924,
+      "sha256": "2e2699ff986e0e6350ce54fab5cfdc1a83f0c10a7d1d950a650783226b872883"
+    },
+    {
+      "path": "source_record/part-00000-38a04304-dcbd-4f7d-b549-6c5361c628aa-c000.snappy.parquet",
+      "bytes": 4292,
+      "sha256": "6f73f1243f9f58cc4a17714936da3ad660cf982d586881dd14c02e60e08e4f9d"
+    },
+    {
+      "path": "user/part-00000-ab3ed255-45d8-42df-adbe-cdc952905e9d-c000.snappy.parquet",
+      "bytes": 713,
+      "sha256": "92bc7b84b4fe79a7a3f7bfdece61a9bddd7009ffa233408a618a025bccb52cda"
+    },
+    {
+      "path": "version/part-00000-e397fa1a-6095-4e1b-b9f9-325d146f2648-c000.snappy.parquet",
+      "bytes": 1790,
+      "sha256": "4dfe6d983327d9a368507614855ebc2fe8689e070de509de2b98eb8485d28fa5"
+    }
+  ]
+}
