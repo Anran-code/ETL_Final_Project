@@ -8,6 +8,7 @@ from time import perf_counter
 from uuid import uuid4
 
 from benchmarks.answers import FIXTURE, dataset_kind, load_answers
+from benchmarks.output import validate_report_output
 from benchmarks.runner import Target, run_suite
 from etl.pipeline import file_hash
 
@@ -32,7 +33,7 @@ def spark_target(adapter, environment):
                   adapter.receipt["source_manifest_sha256"], execute, lambda: context.cancelJobGroup(group))
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--warehouse", required=True, type=Path)
     parser.add_argument("--snapshot-id", required=True)
@@ -46,14 +47,17 @@ def main():
     parser.add_argument("--repeats", type=int, default=5)
     parser.add_argument("--timeout-s", type=float, default=120)
     parser.add_argument("--output", required=True, type=Path)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    try:
+        validate_report_output(args.output, args.warehouse, args.cases or FIXTURE, args.reference_receipt)
+    except ValueError as error:
+        parser.error(str(error))
+
     from spark.environment import inspect_environment
     from spark.load import read_receipt
     from spark.query import SparkAdapter
     from spark.runtime import open_session
 
-    if args.output.resolve() in {p.resolve() for p in (args.cases or FIXTURE, args.reference_receipt) if p}:
-        parser.error("Output would overwrite the independent answers or their receipt")
     kind = dataset_kind(args.snapshot_id, args.dataset_kind)
     receipt = read_receipt(args.warehouse, args.snapshot_id)
     manifest = receipt["source_manifest_sha256"]

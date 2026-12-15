@@ -9,8 +9,11 @@ from io import StringIO
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
+from benchmarks.output import validate_report_output
+from benchmarks.run import main as spark_benchmark
 from benchmarks.runner import Target
 from benchmarks.three_engines import ENGINES, main, release_when_idle
+from spark.compare_layouts import main as compare_layouts
 
 
 class ThreeEngineBenchmarkTests(unittest.TestCase):
@@ -91,13 +94,47 @@ class ThreeEngineBenchmarkTests(unittest.TestCase):
         self.assertIsNone(report["runs"][-1]["execution_ms"])
 
     def test_output_inside_warehouse_is_rejected_before_dispatch(self):
-        receipt = self.root / "warehouse" / "fixture-v1" / "receipt.json"
+        warehouse = self.root / "warehouse"
+        receipt = warehouse / "fixture-v1" / "receipt.json"
         receipt.parent.mkdir(parents=True)
         receipt.write_bytes(b"published")
-        with self.assertRaises(SystemExit), redirect_stderr(StringIO()):
-            self.run_cli("--output", str(receipt))
+        scratch = self.root / "reports"
+        scratch.mkdir()
+        alias = scratch / "published.json"
+        alias.hardlink_to(receipt)
+        outputs = [warehouse, receipt, scratch / ".." / "warehouse" / "results.json", alias]
+        try:
+            linked = scratch / "warehouse-link"
+            linked.symlink_to(warehouse, target_is_directory=True)
+            outputs.append(linked / "new.json")
+        except OSError as error:
+            if getattr(error, "winerror", None) != 1314:  # Windows symlink privilege
+                raise
+        for cli in (main, spark_benchmark, compare_layouts):
+            for output in outputs:
+                with self.subTest(cli=cli.__module__, output=output):
+                    args = ["--warehouse", str(warehouse), "--snapshot-id", "fixture-v1",
+                            "--cases", str(self.cases), "--reference-receipt", str(self.reference),
+                            "--dataset-kind", "artificial", "--output", str(output)]
+                    errors = StringIO()
+                    with self.assertRaises(SystemExit) as raised, redirect_stderr(errors):
+                        cli(args)
+                    self.assertEqual(raised.exception.code, 2)
+                    self.assertIn("outside the Spark warehouse", errors.getvalue())
         self.assertEqual(receipt.read_bytes(), b"published")
-        self.assertFalse(self.calls)
+
+    def test_report_directory_with_common_prefix_is_allowed_and_inputs_are_protected(self):
+        warehouse = self.root / "warehouse"
+        warehouse.mkdir()
+        output = self.root / "warehouse-reports" / "result.json"
+        validate_report_output(output, warehouse, self.cases, self.reference)
+        self.assertEqual(self.run_cli("--output", str(output)), 0)
+        self.assertTrue(json.loads(output.read_bytes())["passed"])
+        alias = self.root / "linked-input.json"
+        alias.hardlink_to(self.cases)
+        for path in (alias, self.cases, self.reference):
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "input files"):
+                validate_report_output(path, warehouse, self.cases, self.reference)
 
     @unittest.skipUnless(importlib.util.find_spec("psycopg2"), "requires relational driver")
     def test_layout_switch_is_rejected_in_the_query_transaction(self):

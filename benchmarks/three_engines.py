@@ -11,6 +11,7 @@ from threading import Thread
 from time import perf_counter
 
 from benchmarks.answers import dataset_kind, load_answers
+from benchmarks.output import validate_report_output
 from benchmarks.runner import Target, run_suite
 from contracts.queries import QUERIES, check_snapshot_id
 
@@ -124,8 +125,7 @@ def write_report(path, report):
 def benchmark(args):
     check_snapshot_id(args.snapshot_id)
     kind = dataset_kind(args.snapshot_id, args.dataset_kind)
-    if args.output.resolve().is_relative_to(args.warehouse.resolve()):
-        raise ValueError("Write benchmark reports outside the Spark warehouse")
+    validate_report_output(args.output, args.warehouse, args.cases, args.reference_receipt, args.resources)
     if (args.repeats < 5 or not 1 <= args.limit < 2**31 - 1
             or not math.isfinite(args.timeout_s) or not 0 < args.timeout_s <= (2**31 - 1) / 1000):
         raise ValueError("Invalid limit, timeout or repeat count (minimum five)")
@@ -174,8 +174,6 @@ def main(argv=None):
     parser.add_argument("--timeout-s", type=float, default=120)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
-    if args.output.resolve() in {p.resolve() for p in (args.cases, args.reference_receipt, args.resources) if p}:
-        parser.error("Use a different output path from the input files")
     try:
         report = benchmark(args)
     except (OSError, ValueError, ImportError) as exc:
