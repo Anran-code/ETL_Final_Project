@@ -8,3 +8,5 @@ docs/evidence/a04-full-latency.svg -text whitespace=cr-at-eol
 docs/evidence/b06-fixture-*.json -text
 spark/standalone/*.sh text eol=lf
 docs/evidence/b-standalone/*.json -text
+# Keep the exact manifest bytes received by both the relational and graph loaders.
+docs/evidence/snap-full-v4-manifest.json -text whitespace=cr-at-eol

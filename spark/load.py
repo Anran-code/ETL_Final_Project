@@ -60,9 +60,9 @@ def validate_relations(tables, definitions, manifest):
         raise ValueError("Batch and source manifest identities differ")
 
 
-def load_snapshot(session, source, warehouse):
+def load_snapshot(session, source, warehouse, *, expected_manifest=None):
     source, warehouse = Path(source).resolve(), Path(warehouse).resolve()
-    manifest, manifest_hash, definitions = inspect_source(source)
+    manifest, manifest_hash, definitions = inspect_source(source, expected_manifest=expected_manifest)
     snapshot_id = manifest["snapshot_id"]
     published = warehouse / snapshot_id
     if published.exists():
@@ -105,10 +105,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", required=True, type=Path)
     parser.add_argument("--warehouse", required=True, type=Path)
+    parser.add_argument("--expected-manifest", type=Path,
+                        help="verify the source manifest against this frozen copy before reading any JSONL")
     parser.add_argument("--master")
     args = parser.parse_args()
     with open_session(args.master, "movie-snapshot-load") as session:
-        receipt = load_snapshot(session, args.source, args.warehouse)
+        receipt = load_snapshot(session, args.source, args.warehouse, expected_manifest=args.expected_manifest)
     print(json.dumps(receipt, indent=2))
 
 

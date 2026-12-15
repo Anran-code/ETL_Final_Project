@@ -65,8 +65,13 @@ def verify_input(path, info, definition):
         raise ValueError(f"{path.name}: source hash or row count mismatch")
 
 
-def inspect_source(root):
+def inspect_source(root, *, expected_manifest=None):
     raw_manifest = (root / "manifest.json").read_bytes()
+    manifest_hash = hashlib.sha256(raw_manifest).hexdigest()
+    if expected_manifest is not None:
+        expected_hash = hashlib.sha256(Path(expected_manifest).read_bytes()).hexdigest()
+        if manifest_hash != expected_hash:
+            raise ValueError(f"Source manifest SHA-256 mismatch: expected {expected_hash}, got {manifest_hash}")
     manifest = json.loads(raw_manifest)
     check_snapshot_id(manifest["snapshot_id"])
     contract = json.loads(CONTRACT_PATH.read_text(encoding="utf-8"))
@@ -80,4 +85,4 @@ def inspect_source(root):
         if info["path"] != f"{name}.jsonl" or manifest["counts"].get(name, 0) != info["rows"]:
             raise ValueError(f"{name}: inconsistent source manifest")
         verify_input(root / info["path"], info, definition)
-    return manifest, hashlib.sha256(raw_manifest).hexdigest(), definitions
+    return manifest, manifest_hash, definitions
