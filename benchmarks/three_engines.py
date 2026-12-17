@@ -13,6 +13,7 @@ from time import perf_counter
 from benchmarks.answers import dataset_kind, load_answers
 from benchmarks.output import validate_report_output
 from benchmarks.runner import Target, run_suite
+from benchmarks.verification import verify_full
 from contracts.queries import QUERIES, check_snapshot_id
 
 
@@ -144,10 +145,13 @@ def benchmark(args):
         for engine, target in targets.items():
             if engine in allocation:
                 target.resources["allocation"] = allocation[engine]
-        report = run_suite(targets, cases, snapshot_id=args.snapshot_id, schema_version=schema,
-                           version=version, manifest_sha256=reference["source_manifest_sha256"],
-                           cache_state=CACHE_STATE, limit=args.limit, repeats=args.repeats,
-                           timeout_s=args.timeout_s, ordered=True)
+        common = dict(snapshot_id=args.snapshot_id, schema_version=schema, version=version,
+                      manifest_sha256=reference["source_manifest_sha256"], timeout_s=args.timeout_s)
+        if args.verify_full:
+            report = verify_full(targets, cases, **common)
+        else:
+            report = run_suite(targets, cases, **common, cache_state=CACHE_STATE,
+                               limit=args.limit, repeats=args.repeats, ordered=True)
         report.update(dataset_kind=kind, reference_receipt=reference,
                       answer_sha256=reference["answer_sha256"], spark_environment=environment,
                       client_python=platform.python_version(), client_platform=platform.platform(), code_sha256=code)
@@ -169,17 +173,25 @@ def main(argv=None):
     parser.add_argument("--spark-layout", default="baseline", choices=("baseline", "materialized"))
     parser.add_argument("--query-id", choices=sorted(QUERIES), action="append")
     parser.add_argument("--resources", type=Path, help="JSON with measured deployment allocations by engine name")
-    parser.add_argument("--limit", type=int, default=1000)
-    parser.add_argument("--repeats", type=int, default=5)
+    parser.add_argument("--verify-full", action="store_true",
+                        help="verify all rows once per engine without running a timing suite")
+    parser.add_argument("--limit", type=int, help="timing suite return limit (default 1000)")
+    parser.add_argument("--repeats", type=int, help="timed repetitions (default 5)")
     parser.add_argument("--timeout-s", type=float, default=120)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
+    if args.verify_full and (args.limit is not None or args.repeats is not None):
+        parser.error("--verify-full cannot be combined with --limit or --repeats")
+    args.limit = 1000 if args.limit is None else args.limit
+    args.repeats = 5 if args.repeats is None else args.repeats
     try:
         report = benchmark(args)
     except (OSError, ValueError, ImportError) as exc:
         parser.exit(2, f"{parser.prog}: {exc}\n")
+    counts = ({"checks": sum(len(case["checks"]) for case in report["cases"])}
+              if args.verify_full else {"runs": len(report["runs"])})
     print(json.dumps(dict(passed=report["passed"], aborted=report["aborted"],
-                          runs=len(report["runs"]), output=str(args.output))))
+                          **counts, output=str(args.output))))
     return 0 if report["passed"] else 1
 
 

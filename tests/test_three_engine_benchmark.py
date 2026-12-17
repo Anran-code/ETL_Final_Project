@@ -43,6 +43,7 @@ class ThreeEngineBenchmarkTests(unittest.TestCase):
         self.finished = threading.Event()
         self.take_action = lambda engine: None
         self.reverse_engine = None
+        self.score_offsets = {}
 
     def open_targets(self, stack, args):
         def target(engine):
@@ -52,6 +53,8 @@ class ThreeEngineBenchmarkTests(unittest.TestCase):
                 rows = self.case["rows"][:limit]
                 if engine == self.reverse_engine:
                     rows = list(reversed(rows))
+                if engine in self.score_offsets:
+                    rows = [[mid, score + self.score_offsets[engine], count] for mid, score, count in rows]
                 return dict(self.case, snapshot_id=sid, schema_version="v1.1", engine=engine,
                             status="ok", query_id=qid, execution_ms=7.0, rows=rows, row_count=len(rows),
                             truncated=len(self.case["rows"]) > limit, error=None)
@@ -78,6 +81,67 @@ class ThreeEngineBenchmarkTests(unittest.TestCase):
         self.assertEqual(report["dataset_kind"], "artificial")
         self.assertEqual(report["answer_sha256"], report["reference_receipt"]["answer_sha256"])
         self.assertTrue(all(run["source_manifest_sha256"] == self.digest for run in report["runs"]))
+
+    def use_score_case(self):
+        self.case = dict(query_id="Q09", params={}, columns=["movie_id", "average_score", "review_count"],
+                         rows=[[f"m{i:04}", 4.0, 2] for i in range(1001)], coverage={})
+        self.cases.write_text(json.dumps([self.case]), encoding="utf-8")
+        receipt = json.loads(self.reference.read_bytes())
+        receipt["answer_sha256"] = hashlib.sha256(self.cases.read_bytes()).hexdigest()
+        self.reference.write_text(json.dumps(receipt), encoding="utf-8")
+        self.options[-1] = "Q09"
+
+    def test_full_check_uses_all_rows_once_and_reports_only_score_statistics(self):
+        self.use_score_case()
+        self.score_offsets["graph"] = 1e-8
+        self.assertEqual(self.run_cli("--verify-full"), 0)
+        report = json.loads(self.output.read_bytes())
+        self.assertEqual(report["mode"], "full_verification")
+        self.assertEqual(self.calls, list(ENGINES))
+        self.assertNotIn("runs", report)
+        self.assertNotIn("m0000", self.output.read_text(encoding="utf-8"))
+        case, = report["cases"]
+        self.assertTrue(all(r["row_count"] == 1001 for r in case["checks"].values()))
+        pair = next(p for p in case["score_comparisons"] if p["right"] == "graph")
+        self.assertEqual(pair["different_scores"], 1001)
+        self.assertEqual(pair["outside_tolerance"], 0)
+        self.assertAlmostEqual(pair["max_abs_difference"], 1e-8, places=12)
+
+    def test_reference_agreement_does_not_mask_a_pairwise_score_mismatch(self):
+        self.use_score_case()
+        self.score_offsets.update(relational=-7e-7, graph=7e-7)
+        self.assertEqual(self.run_cli("--verify-full"), 1)
+        report = json.loads(self.output.read_bytes())
+        case, = report["cases"]
+        self.assertFalse(report["passed"])
+        self.assertFalse(case["passed"])
+        self.assertTrue(all(r["status"] == "ok" for r in case["checks"].values()))
+        mismatch, = [p for p in case["score_comparisons"] if p["outside_tolerance"]]
+        self.assertEqual((mismatch["left"], mismatch["right"]), ("relational", "graph"))
+        self.assertEqual(mismatch["outside_tolerance"], 1001)
+
+    def test_unverified_rows_do_not_enter_pairwise_statistics(self):
+        self.use_score_case()
+        self.receipts["spark"]["source_manifest_sha256"] = "b" * 64
+        self.assertEqual(self.run_cli("--verify-full"), 1)
+        case, = json.loads(self.output.read_bytes())["cases"]
+        self.assertNotIn("score_comparisons", case)
+        self.assertEqual(case["checks"]["spark"]["error"]["code"], "SOURCE_MISMATCH")
+
+    def test_full_check_aborts_on_deadline_and_keeps_the_partial_receipt(self):
+        self.take_action = lambda engine: self.cancel.wait(2)
+        self.assertEqual(self.run_cli("--verify-full", "--timeout-s", "0.02"), 1)
+        report = json.loads(self.output.read_bytes())
+        self.assertTrue(report["aborted"])
+        self.assertFalse(report["passed"])
+        self.assertEqual(self.calls, ["relational"])
+        self.assertEqual(report["cases"][0]["checks"]["relational"]["status"], "timeout")
+
+    def test_full_verification_refuses_timing_options_before_opening_targets(self):
+        for option in ("--limit", "--repeats"):
+            with self.assertRaises(SystemExit), redirect_stderr(StringIO()):
+                self.run_cli("--verify-full", option, "5")
+        self.assertFalse(self.calls)
 
     def test_reordered_truncated_prefix_fails_before_measurement(self):
         self.case["rows"] = [[2020, 2], [2021, 3], [2022, 1]]

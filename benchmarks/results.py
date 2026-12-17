@@ -5,6 +5,7 @@ import math
 
 
 RANKED = {"Q11", "Q12", "Q14", "Q15"}
+SCORE_TOLERANCE = 1e-6
 
 
 def canonical(value):
@@ -69,7 +70,7 @@ def assess(response, case, snapshot_id, engine, schema_version, limit, *, ordere
     for row_number, (actual, wanted) in enumerate(zip(rows, expected)):
         for column, left, right in zip(columns, actual, wanted):
             if column == "average_score" and left is not None and right is not None:
-                equal = math.isclose(left, right, rel_tol=0, abs_tol=1e-6)
+                equal = math.isclose(left, right, rel_tol=0, abs_tol=SCORE_TOLERANCE)
             else:
                 equal = canonical(left) == canonical(right)
             if not equal:
