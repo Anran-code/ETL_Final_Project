@@ -1,0 +1,181 @@
+[
+  {
+    "query_id": "Q01",
+    "params": {}
+  },
+  {
+    "query_id": "Q02",
+    "params": {}
+  },
+  {
+    "query_id": "Q03",
+    "params": {}
+  },
+  {
+    "query_id": "Q04",
+    "params": {}
+  },
+  {
+    "query_id": "Q05",
+    "params": {
+      "title": "Harry Potter"
+    }
+  },
+  {
+    "query_id": "Q06",
+    "params": {
+      "director_id": "nm0001060"
+    }
+  },
+  {
+    "query_id": "Q07",
+    "params": {
+      "actor_id": "nm0705356"
+    }
+  },
+  {
+    "query_id": "Q08",
+    "params": {
+      "actor_id": "nm0705356"
+    }
+  },
+  {
+    "query_id": "Q09",
+    "params": {}
+  },
+  {
+    "query_id": "Q10",
+    "params": {}
+  },
+  {
+    "query_id": "Q11",
+    "params": {
+      "min_movies": 2,
+      "top_k": 20
+    }
+  },
+  {
+    "query_id": "Q12",
+    "params": {
+      "min_movies": 2,
+      "top_k": 20
+    }
+  },
+  {
+    "query_id": "Q13",
+    "params": {}
+  },
+  {
+    "query_id": "Q14",
+    "params": {
+      "genre_id": "adventure",
+      "top_k": 20
+    }
+  },
+  {
+    "query_id": "Q15",
+    "params": {
+      "genre_id": "adventure",
+      "top_k": 20
+    }
+  },
+  {
+    "query_id": "Q16",
+    "params": {
+      "year_start": 2000,
+      "year_end": 2012,
+      "genre_id": "adventure",
+      "director_id": "nm0001060",
+      "actor_id": "nm0705356",
+      "min_score": 3
+    }
+  },
+  {
+    "query_id": "Q17",
+    "params": {}
+  },
+  {
+    "query_id": "Q18",
+    "params": {
+      "series_id": "harry_potter"
+    }
+  },
+  {
+    "query_id": "Q19",
+    "params": {
+      "series_id": "harry_potter"
+    }
+  },
+  {
+    "query_id": "Q20",
+    "params": {
+      "movie_id": "tt0241527"
+    }
+  },
+  {
+    "query_id": "Q01",
+    "params": {
+      "year_start": 1800,
+      "year_end": 2100
+    }
+  },
+  {
+    "query_id": "Q02",
+    "params": {
+      "year": 2001
+    }
+  },
+  {
+    "query_id": "Q03",
+    "params": {
+      "year": 2001
+    }
+  },
+  {
+    "query_id": "Q04",
+    "params": {
+      "start": "1990-01-01T00:00:00+00:00",
+      "end": "2027-01-01T00:00:00+00:00",
+      "weekday": 1
+    }
+  },
+  {
+    "query_id": "Q11",
+    "params": {
+      "min_movies": 2,
+      "top_k": 100
+    }
+  },
+  {
+    "query_id": "Q12",
+    "params": {
+      "min_movies": 2,
+      "top_k": 100
+    }
+  },
+  {
+    "query_id": "Q14",
+    "params": {
+      "genre_id": "adventure",
+      "top_k": 100
+    }
+  },
+  {
+    "query_id": "Q15",
+    "params": {
+      "genre_id": "adventure",
+      "top_k": 100
+    }
+  },
+  {
+    "query_id": "Q16",
+    "params": {
+      "year_start": 2001,
+      "year_end": 2011,
+      "genre_id": null,
+      "director_id": null,
+      "actor_id": "nm0705356",
+      "min_score": null
+    }
+  }
+]

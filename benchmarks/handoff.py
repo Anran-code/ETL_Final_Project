@@ -3,6 +3,7 @@
 This is an offline comparison of receipts. It never opens a database, reads the
 private JSONL files, or promotes two independent runs to a three-engine result.
 """
+import argparse
 import hashlib
 import json
 import re
@@ -52,7 +53,7 @@ def compare_cases(relational, graph, snapshot):
                 needs_row_comparison=review)
 
 
-def review_handoff(root=EVIDENCE):
+def _validated_handoff(root):
     def read(name):
         return json.loads((root / name).read_bytes())
 
@@ -89,10 +90,29 @@ def review_handoff(root=EVIDENCE):
             case = expected[row["query_id"]]
             if row["params"] != case["params"] or row["row_count"] != case["rows"]:
                 raise ValueError(f"{row['query_id']}: full answer differs from its reference receipt")
-    return dict(scope="archived_full_answer_checks_only", snapshot_id=snapshot,
-                source_manifest_sha256=digest, schema_version=manifest["schema_version"],
-                verified_entity_counts=counts, **compare_cases(a, c, snapshot))
+    review = dict(scope="archived_full_answer_checks_only", snapshot_id=snapshot,
+                  source_manifest_sha256=digest, schema_version=manifest["schema_version"],
+                  verified_entity_counts=counts, **compare_cases(a, c, snapshot))
+    return review, a, c
+
+
+def review_handoff(root=EVIDENCE):
+    return _validated_handoff(root)[0]
+
+
+def candidate_requests(root=EVIDENCE):
+    """Keep A/B's request order and append C's distinct effective parameter cases."""
+    review, relational, graph = _validated_handoff(root)
+    requests = [{"query_id": row["query_id"], "params": row["params"]} for row in relational]
+    for row in graph:
+        qid = row["query_id"]
+        if qid in review["different_parameters"]:
+            requests.append({"query_id": qid, "params": validate_params(qid, row["params"], review["snapshot_id"])})
+    return requests
 
 
 if __name__ == "__main__":
-    print(json.dumps(review_handoff(), ensure_ascii=False, indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--requests", action="store_true", help="print the candidate request list for benchmarks.reference")
+    args = parser.parse_args()
+    print(json.dumps(candidate_requests() if args.requests else review_handoff(), ensure_ascii=False, indent=2))
