@@ -74,14 +74,16 @@ A 归档的前 20 行中，按整数评分和评论数反推参考均分，有 7
 
 00:28:43 导出[候选请求](evidence/b-handoff-requests.json)，前 20 组沿用 A/B 的请求，后 9 组保留 C 的其他参数。00:35:26 提交的 `ae1cdd3` 增加 `--verify-full`。该模式与计时分开，每个引擎按独立答案行数加一请求，检查来源、列、行序、行数、覆盖信息和截断标志。对带均分的答案，另按行计算三对引擎间的差值，超出容差则判失败。
 
-快照 [fixture-Rs1w83fe](evidence/b-full-check/manifest.json) 使用 Schema `v1.1`。[评分样本](../spark/standalone/score_fixture.py)使 m1 的均分为 33/7，m2 为 21/7。14 条有效评论中，Q09 仅返回 m1，验证了均分严格大于 3 的边界。运行环境为单机 Docker、Spark 3.5.5 双 worker、PostgreSQL 16.15 和 Neo4j 5.26.0。
+[首轮验收](https://github.com/Anran-code/ETL_Final_Project/tree/1752fe8722fe02aeaaade92e9f10f23c4545dad5/docs/evidence/b-full-check)于 00:36:38 通过。随后发现某端分数相对独立答案超差时只报告第一处差异。00:53:33 提交修复 `a446758`。[新增回归测试](../tests/test_three_engine_benchmark.py)模拟图库 1,001 行均分各偏高 `2e-6`，两组涉及图库的配对均记录 1,001 行超差，用例仍判失败。若最后一行评论数也不同，整项拒绝配对。
+
+下表为修复版复跑结果。快照 [fixture-KICXZhGP](evidence/b-full-check/manifest.json) 使用 Schema `v1.1`。[评分样本](../spark/standalone/score_fixture.py)使 m1 的均分为 33/7，m2 为 21/7。14 条有效评论中，Q09 仅返回 m1，验证了均分严格大于 3 的边界。运行环境为单机 Docker、Spark 3.5.5 双 worker、PostgreSQL 16.15 和 Neo4j 5.26.0。
 
 | 北京时间 | 核对内容 | 结果 |
 | --- | --- | --- |
-| 00:35:48、00:35:58 | [关系库](evidence/b-full-check/relational-load.json)、[图库](evidence/b-full-check/graph-load.json)、[Spark](evidence/b-full-check/spark-load.json) 和[物化汇总](evidence/b-full-check/aggregate.json) | 三库清单哈希相同，13 项装载计数正确，物化汇总校验通过 |
-| 00:36:18、00:36:37 | [基线](evidence/b-full-check/baseline.json)和[物化](evidence/b-full-check/materialized.json)逐项对照[独立答案](evidence/b-full-check/answers.json)与[来源回执](evidence/b-full-check/reference.json) | 各 87 次，合计 174 次有序结果指纹均相符。Q09 任意两端均分最大绝对差为 0 |
-| 00:36:38 | [双 worker 事件记录](evidence/b-full-check/workers.json) | 依次为装载、物化、基线、物化后核对。两个 worker 的成功任务数分别为 56/46、9/8、62/70、48/57 |
-| 00:40:21、00:42:06 | 默认计时流程和[严格回归](evidence/b-full-check/regression.json) | 另一人工快照的 720 次执行成功，140 项测试通过，无跳过。原始计时文件位置见[交接记录](交接记录.md) |
+| 00:53:29、00:53:40 | [关系库](evidence/b-full-check/relational-load.json)、[图库](evidence/b-full-check/graph-load.json)、[Spark](evidence/b-full-check/spark-load.json) 和[物化汇总](evidence/b-full-check/aggregate.json) | 三库清单哈希相同，13 项装载计数正确，物化汇总校验通过 |
+| 00:54:04、00:54:31 | [基线](evidence/b-full-check/baseline.json)和[物化](evidence/b-full-check/materialized.json)逐项对照[独立答案](evidence/b-full-check/answers.json)与[来源回执](evidence/b-full-check/reference.json) | 各 87 次，合计 174 次有序结果指纹均相符。Q09 任意两端均分最大绝对差为 0 |
+| 00:54:31 | [双 worker 事件记录](evidence/b-full-check/workers.json) | 依次为装载、物化、基线、物化后核对。两个 worker 的成功任务数分别为 52/50、12/5、68/65、55/50 |
+| 00:55:40 | [严格回归](evidence/b-full-check/regression.json) | 142 项测试通过，无跳过。另见[交接记录](交接记录.md)中 00:40:21 完成的首轮默认计时回归，共 720 次执行 |
 
 每套布局共 29 组请求、31 行独立答案。A/B 的 Q05、Q16、Q18–Q20 和追加的 Q02–Q04、Q16 共 9 组预期为空。这些用例检查了空结果契约，Q16 没有可配对的均分行。正式查询参数、哈利波特相关结果和多机性能均待组内联调。
 

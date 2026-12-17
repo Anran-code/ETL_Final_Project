@@ -1,11 +1,11 @@
 {
-  "snapshot_id": "fixture-Rs1w83fe",
+  "snapshot_id": "fixture-KICXZhGP",
   "schema_version": "v1.1",
   "rule_version": "snap-imdb-v3",
-  "batch_id": "batch:fixture-Rs1w83fe",
-  "source_manifest_sha256": "d7bf0bb0737ad852e7e7e9fefbccb990c19c014c940c8c50479aa74b12a8d9d9",
-  "schema": "rel_5de6ff5fc3d34c0d4e3ebcea09e24ffb",
-  "loaded_at": "2026-12-17T16:35:28.320515+00:00",
+  "batch_id": "batch:fixture-KICXZhGP",
+  "source_manifest_sha256": "421e01a6426faa32343348abedee82eb4be92c625a8961f50d6a63b70dd916cf",
+  "schema": "rel_459d92914ed9f937387f24b17b5bdf8b",
+  "loaded_at": "2026-12-17T16:53:06.942407+00:00",
   "database_version": "PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
   "counts": {
     "batch": 1,
@@ -38,8 +38,8 @@
     "batch": 0.001,
     "movie": 0.001,
     "person": 0.001,
-    "genre": 0.001,
-    "user": 0.001,
+    "genre": 0.0,
+    "user": 0.0,
     "version": 0.001,
     "source_item": 0.001,
     "credit": 0.001,
@@ -47,7 +47,7 @@
     "source_record": 0.001,
     "review": 0.002,
     "lineage_event": 0.002,
-    "lineage_link": 0.002
+    "lineage_link": 0.003
   },
-  "load_seconds_before_commit": 0.068
+  "load_seconds_before_commit": 0.073
 }

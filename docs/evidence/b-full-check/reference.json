@@ -1,6 +1,6 @@
 {
-  "snapshot_id": "fixture-Rs1w83fe",
-  "source_manifest_sha256": "d7bf0bb0737ad852e7e7e9fefbccb990c19c014c940c8c50479aa74b12a8d9d9",
+  "snapshot_id": "fixture-KICXZhGP",
+  "source_manifest_sha256": "421e01a6426faa32343348abedee82eb4be92c625a8961f50d6a63b70dd916cf",
   "generator_sha256": "53b27aef51a862b40b616c79c6bfd993a667827a96ce83633490b8f753405f95",
   "answer_sha256": "1ac87034ce12537d2b66c9c3fd465fb35c93d349e307bb0b4ee4993e9a086840",
   "verified_files": {
@@ -34,7 +34,7 @@
     },
     "lineage_event": {
       "rows": 45,
-      "sha256": "f72e5499953ce4eb406db5f9b28882f639544c433af3dc0e3463f81dfd2a171e"
+      "sha256": "02aee196e916484b1c915d6297c612b18663bf1acd75c01ae1590f89caeb0b26"
     },
     "lineage_link": {
       "rows": 66,
@@ -42,8 +42,8 @@
     }
   },
   "method": "Independent Python JSONL aggregation; no SQL or query adapter",
-  "generated_at": "2026-12-17T16:35:27.911020+00:00",
-  "elapsed_s": 0.011298982999960572,
+  "generated_at": "2026-12-17T16:53:06.534857+00:00",
+  "elapsed_s": 0.010657855000090422,
   "cases": [
     {
       "query_id": "Q01",

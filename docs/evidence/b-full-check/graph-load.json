@@ -1,8 +1,8 @@
 {
-  "snapshot_id": "fixture-Rs1w83fe",
+  "snapshot_id": "fixture-KICXZhGP",
   "schema_version": "v1.1",
   "validation_mode": "full",
-  "manifest_sha256": "d7bf0bb0737ad852e7e7e9fefbccb990c19c014c940c8c50479aa74b12a8d9d9",
+  "manifest_sha256": "421e01a6426faa32343348abedee82eb4be92c625a8961f50d6a63b70dd916cf",
   "counts": {
     "source_item": 6,
     "lineage_event": 45,

@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "tests_run": 140,
+  "tests_run": 142,
   "discovered": [
     "test_acceptance.AcceptanceTests.test_incomplete_or_empty_answers_cannot_pass_full_acceptance",
     "test_app.AppTests.test_api_docs_are_local_and_keep_strict_csp",
@@ -133,7 +133,9 @@
     "test_three_engine_benchmark.ThreeEngineBenchmarkTests.test_full_check_uses_all_rows_once_and_reports_only_score_statistics",
     "test_three_engine_benchmark.ThreeEngineBenchmarkTests.test_full_verification_refuses_timing_options_before_opening_targets",
     "test_three_engine_benchmark.ThreeEngineBenchmarkTests.test_graph_receipt_changes_after_warmup",
+    "test_three_engine_benchmark.ThreeEngineBenchmarkTests.test_later_count_mismatch_invalidates_alignment_after_bad_score",
     "test_three_engine_benchmark.ThreeEngineBenchmarkTests.test_layout_switch_is_rejected_in_the_query_transaction",
+    "test_three_engine_benchmark.ThreeEngineBenchmarkTests.test_out_of_tolerance_reference_still_reports_all_aligned_scores",
     "test_three_engine_benchmark.ThreeEngineBenchmarkTests.test_output_inside_warehouse_is_rejected_before_dispatch",
     "test_three_engine_benchmark.ThreeEngineBenchmarkTests.test_reference_agreement_does_not_mask_a_pairwise_score_mismatch",
     "test_three_engine_benchmark.ThreeEngineBenchmarkTests.test_reordered_truncated_prefix_fails_before_measurement",

@@ -1,11 +1,11 @@
 {
-  "snapshot_id": "fixture-Rs1w83fe",
+  "snapshot_id": "fixture-KICXZhGP",
   "schema_version": "v1.1",
   "rule_version": "snap-imdb-v3",
-  "batch_id": "batch:fixture-Rs1w83fe",
-  "created_at": "2026-12-17T16:35:27.691963Z",
+  "batch_id": "batch:fixture-KICXZhGP",
+  "created_at": "2026-12-17T16:53:06.328118Z",
   "inputs": {
-    "/shared/fixture.Rs1w83fe/snap.txt": "f173c7b92c29329451e8b26f0c9fe9eac159373f522953cb4c35b0b48e7a1749",
+    "/shared/fixture.KICXZhGP/snap.txt": "f173c7b92c29329451e8b26f0c9fe9eac159373f522953cb4c35b0b48e7a1749",
     "tests/fixtures/integration/catalog.json": "f9fa8952d51c5de0fbfabf1af3d1d82c78de5e779761a608eadba6ada2cb5cc0"
   },
   "counts": {
@@ -91,7 +91,7 @@
     "lineage_event": {
       "path": "lineage_event.jsonl",
       "rows": 45,
-      "sha256": "f72e5499953ce4eb406db5f9b28882f639544c433af3dc0e3463f81dfd2a171e"
+      "sha256": "02aee196e916484b1c915d6297c612b18663bf1acd75c01ae1590f89caeb0b26"
     },
     "lineage_link": {
       "path": "lineage_link.jsonl",
@@ -101,7 +101,7 @@
     "batch": {
       "path": "batch.jsonl",
       "rows": 1,
-      "sha256": "e0ef63f6ce501bf0f6f46ca5c55e2f0b375740930e3fc273f631a2f21fee801b"
+      "sha256": "5ca1fa9cb36ee2d3617201c06614c1ed94241e23c7822d8ac07f12b4885e10ef"
     }
   }
 }
