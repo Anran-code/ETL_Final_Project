@@ -1,0 +1,107 @@
+{
+  "snapshot_id": "fixture-Rs1w83fe",
+  "schema_version": "v1.1",
+  "rule_version": "snap-imdb-v3",
+  "batch_id": "batch:fixture-Rs1w83fe",
+  "created_at": "2026-12-17T16:35:27.691963Z",
+  "inputs": {
+    "/shared/fixture.Rs1w83fe/snap.txt": "f173c7b92c29329451e8b26f0c9fe9eac159373f522953cb4c35b0b48e7a1749",
+    "tests/fixtures/integration/catalog.json": "f9fa8952d51c5de0fbfabf1af3d1d82c78de5e779761a608eadba6ada2cb5cc0"
+  },
+  "counts": {
+    "source_item": 6,
+    "lineage_event": 45,
+    "lineage_link": 66,
+    "movie": 2,
+    "version": 3,
+    "person": 4,
+    "credit": 7,
+    "genre": 2,
+    "movie_genre": 3,
+    "source_record": 18,
+    "review": 14,
+    "user": 14,
+    "batch": 1
+  },
+  "final_status_counts": {
+    "retained": 14,
+    "non_movie": 1,
+    "unknown": 1,
+    "duplicate": 1,
+    "invalid": 1
+  },
+  "coverage": {
+    "release_year_known_sources": 4,
+    "release_date_known_sources": 4,
+    "credits_known_sources": 4,
+    "genres_known_sources": 4
+  },
+  "input_inventory": null,
+  "files": {
+    "movie": {
+      "path": "movie.jsonl",
+      "rows": 2,
+      "sha256": "416bfdc5d03d256a9861bcf71b6e21604da1057a80631fdfdedf3518c63611bf"
+    },
+    "version": {
+      "path": "version.jsonl",
+      "rows": 3,
+      "sha256": "b94836d79f70fdd9a307f80911bfe0bcb2325ceaecc05455364d5b583736898a"
+    },
+    "source_item": {
+      "path": "source_item.jsonl",
+      "rows": 6,
+      "sha256": "29a5b1cdd5fc300b5f3425bd933607aa6889fdfa2029cf0e6ac55064108dffd6"
+    },
+    "person": {
+      "path": "person.jsonl",
+      "rows": 4,
+      "sha256": "cb0c8e3952ae3f14e5862de098ce61eb6079d14d0c38776c14d3d46a41d29291"
+    },
+    "credit": {
+      "path": "credit.jsonl",
+      "rows": 7,
+      "sha256": "0bf60a92bdecd5072aea2283eeacfacc3cc260eb92c5155f04f22ea0ce1e58f8"
+    },
+    "genre": {
+      "path": "genre.jsonl",
+      "rows": 2,
+      "sha256": "234efa9ce733c2e6fe8c7deaea89f074a4afd9966a1c893204f06d5a0f8f0db5"
+    },
+    "movie_genre": {
+      "path": "movie_genre.jsonl",
+      "rows": 3,
+      "sha256": "54be0e5890dd838f3f318664ceb8624f3ecba644c2d838b4d3893c39dd7b2f42"
+    },
+    "user": {
+      "path": "user.jsonl",
+      "rows": 14,
+      "sha256": "71946e8e25bf088677bdd34d811445e49b1fc5720d0394d6ae8a1e789335c010"
+    },
+    "review": {
+      "path": "review.jsonl",
+      "rows": 14,
+      "sha256": "37c1a25417e46224caab58c096c1e9cbbab704d639a34ad187a290dc4af89ed2"
+    },
+    "source_record": {
+      "path": "source_record.jsonl",
+      "rows": 18,
+      "sha256": "42e60cfd8ead99d61471567a4be741df314c9eeabf63aacb79671abdfb84618f"
+    },
+    "lineage_event": {
+      "path": "lineage_event.jsonl",
+      "rows": 45,
+      "sha256": "f72e5499953ce4eb406db5f9b28882f639544c433af3dc0e3463f81dfd2a171e"
+    },
+    "lineage_link": {
+      "path": "lineage_link.jsonl",
+      "rows": 66,
+      "sha256": "4641c37c11d99278a5d266c0d640243c1a3391aeb6ab0abb77788102a7980986"
+    },
+    "batch": {
+      "path": "batch.jsonl",
+      "rows": 1,
+      "sha256": "e0ef63f6ce501bf0f6f46ca5c55e2f0b375740930e3fc273f631a2f21fee801b"
+    }
+  }
+}

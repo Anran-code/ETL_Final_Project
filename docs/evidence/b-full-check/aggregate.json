@@ -1,0 +1,15 @@
+{
+  "snapshot_id": "fixture-Rs1w83fe",
+  "source_manifest_sha256": "d7bf0bb0737ad852e7e7e9fefbccb990c19c014c940c8c50479aa74b12a8d9d9",
+  "definition_sha256": "59eabc21f1857d992073ab15dc472d9f597b32199c5e0db88b64a66e0e8e4776",
+  "movie_rows": 2,
+  "reviews": 14,
+  "files": [
+    {
+      "path": "movie_reviews/part-00000-b95f3c38-6f85-43e6-a304-f608a9be3422-c000.snappy.parquet",
+      "bytes": 1341,
+      "sha256": "bfc4cf1e6b6f0e9fe02611399338de9a813761fcf967e14e3d9331cc279ac230"
+    }
+  ],
+  "build_and_check_ms": 2747.564293000039
+}

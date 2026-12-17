@@ -1,0 +1,22 @@
+{
+  "snapshot_id": "fixture-Rs1w83fe",
+  "schema_version": "v1.1",
+  "validation_mode": "full",
+  "manifest_sha256": "d7bf0bb0737ad852e7e7e9fefbccb990c19c014c940c8c50479aa74b12a8d9d9",
+  "counts": {
+    "source_item": 6,
+    "lineage_event": 45,
+    "lineage_link": 66,
+    "movie": 2,
+    "version": 3,
+    "person": 4,
+    "credit": 7,
+    "genre": 2,
+    "movie_genre": 3,
+    "source_record": 18,
+    "review": 14,
+    "user": 14,
+    "batch": 1
+  },
+  "status": "ready"
+}

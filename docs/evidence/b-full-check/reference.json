@@ -1,0 +1,302 @@
+{
+  "snapshot_id": "fixture-Rs1w83fe",
+  "source_manifest_sha256": "d7bf0bb0737ad852e7e7e9fefbccb990c19c014c940c8c50479aa74b12a8d9d9",
+  "generator_sha256": "53b27aef51a862b40b616c79c6bfd993a667827a96ce83633490b8f753405f95",
+  "answer_sha256": "1ac87034ce12537d2b66c9c3fd465fb35c93d349e307bb0b4ee4993e9a086840",
+  "verified_files": {
+    "movie": {
+      "rows": 2,
+      "sha256": "416bfdc5d03d256a9861bcf71b6e21604da1057a80631fdfdedf3518c63611bf"
+    },
+    "version": {
+      "rows": 3,
+      "sha256": "b94836d79f70fdd9a307f80911bfe0bcb2325ceaecc05455364d5b583736898a"
+    },
+    "source_item": {
+      "rows": 6,
+      "sha256": "29a5b1cdd5fc300b5f3425bd933607aa6889fdfa2029cf0e6ac55064108dffd6"
+    },
+    "credit": {
+      "rows": 7,
+      "sha256": "0bf60a92bdecd5072aea2283eeacfacc3cc260eb92c5155f04f22ea0ce1e58f8"
+    },
+    "movie_genre": {
+      "rows": 3,
+      "sha256": "54be0e5890dd838f3f318664ceb8624f3ecba644c2d838b4d3893c39dd7b2f42"
+    },
+    "review": {
+      "rows": 14,
+      "sha256": "37c1a25417e46224caab58c096c1e9cbbab704d639a34ad187a290dc4af89ed2"
+    },
+    "source_record": {
+      "rows": 18,
+      "sha256": "42e60cfd8ead99d61471567a4be741df314c9eeabf63aacb79671abdfb84618f"
+    },
+    "lineage_event": {
+      "rows": 45,
+      "sha256": "f72e5499953ce4eb406db5f9b28882f639544c433af3dc0e3463f81dfd2a171e"
+    },
+    "lineage_link": {
+      "rows": 66,
+      "sha256": "4641c37c11d99278a5d266c0d640243c1a3391aeb6ab0abb77788102a7980986"
+    }
+  },
+  "method": "Independent Python JSONL aggregation; no SQL or query adapter",
+  "generated_at": "2026-12-17T16:35:27.911020+00:00",
+  "elapsed_s": 0.011298982999960572,
+  "cases": [
+    {
+      "query_id": "Q01",
+      "params": {},
+      "rows": 1,
+      "coverage": {
+        "excluded_unknown_year": 0
+      }
+    },
+    {
+      "query_id": "Q02",
+      "params": {},
+      "rows": 2,
+      "coverage": {
+        "excluded_insufficient_date_precision": 0
+      }
+    },
+    {
+      "query_id": "Q03",
+      "params": {},
+      "rows": 2,
+      "coverage": {
+        "excluded_insufficient_date_precision": 0
+      }
+    },
+    {
+      "query_id": "Q04",
+      "params": {},
+      "rows": 2,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q05",
+      "params": {
+        "title": "Harry Potter"
+      },
+      "rows": 0,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q06",
+      "params": {
+        "director_id": "nm0001060"
+      },
+      "rows": 1,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q07",
+      "params": {
+        "actor_id": "nm0705356"
+      },
+      "rows": 1,
+      "coverage": {
+        "unknown_lead_status": 0
+      }
+    },
+    {
+      "query_id": "Q08",
+      "params": {
+        "actor_id": "nm0705356"
+      },
+      "rows": 1,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q09",
+      "params": {},
+      "rows": 1,
+      "coverage": {
+        "excluded_movies_without_reviews": 0
+      }
+    },
+    {
+      "query_id": "Q10",
+      "params": {},
+      "rows": 2,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q11",
+      "params": {
+        "min_movies": 2,
+        "top_k": 20
+      },
+      "rows": 1,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q12",
+      "params": {
+        "min_movies": 2,
+        "top_k": 20
+      },
+      "rows": 2,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q13",
+      "params": {},
+      "rows": 2,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q14",
+      "params": {
+        "genre_id": "adventure",
+        "top_k": 20
+      },
+      "rows": 3,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q15",
+      "params": {
+        "genre_id": "adventure",
+        "top_k": 20
+      },
+      "rows": 1,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q16",
+      "params": {
+        "year_start": 2000,
+        "year_end": 2012,
+        "genre_id": "adventure",
+        "director_id": "nm0001060",
+        "actor_id": "nm0705356",
+        "min_score": 3
+      },
+      "rows": 0,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q17",
+      "params": {},
+      "rows": 1,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q18",
+      "params": {
+        "series_id": "harry_potter"
+      },
+      "rows": 0,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q19",
+      "params": {
+        "series_id": "harry_potter"
+      },
+      "rows": 0,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q20",
+      "params": {
+        "movie_id": "tt0241527"
+      },
+      "rows": 0,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q01",
+      "params": {
+        "year_start": 1800,
+        "year_end": 2100
+      },
+      "rows": 1,
+      "coverage": {
+        "excluded_unknown_year": 0
+      }
+    },
+    {
+      "query_id": "Q02",
+      "params": {
+        "year": 2001
+      },
+      "rows": 0,
+      "coverage": {
+        "excluded_insufficient_date_precision": 0
+      }
+    },
+    {
+      "query_id": "Q03",
+      "params": {
+        "year": 2001
+      },
+      "rows": 0,
+      "coverage": {
+        "excluded_insufficient_date_precision": 0
+      }
+    },
+    {
+      "query_id": "Q04",
+      "params": {
+        "start": "1990-01-01T00:00:00+00:00",
+        "end": "2027-01-01T00:00:00+00:00",
+        "weekday": 1
+      },
+      "rows": 0,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q11",
+      "params": {
+        "min_movies": 2,
+        "top_k": 100
+      },
+      "rows": 1,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q12",
+      "params": {
+        "min_movies": 2,
+        "top_k": 100
+      },
+      "rows": 2,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q14",
+      "params": {
+        "genre_id": "adventure",
+        "top_k": 100
+      },
+      "rows": 3,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q15",
+      "params": {
+        "genre_id": "adventure",
+        "top_k": 100
+      },
+      "rows": 1,
+      "coverage": {}
+    },
+    {
+      "query_id": "Q16",
+      "params": {
+        "year_start": 2001,
+        "year_end": 2011,
+        "genre_id": null,
+        "director_id": null,
+        "actor_id": "nm0705356",
+        "min_score": null
+      },
+      "rows": 0,
+      "coverage": {}
+    }
+  ]
+}

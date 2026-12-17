@@ -52,6 +52,10 @@ python -m spark.load --source data/fixture-json --warehouse data/spark --master 
 
 在仓库根目录执行 `python -m benchmarks.handoff`，仅使用 Python 标准库读取 A、C 已提交的回执。它会核对来源、Schema、13 项计数以及 20 个完整答案的有效参数、行数和指纹。输出中的 `different_parameters` 列出需要协商的参数，`needs_row_comparison` 列出应逐行复核的项目。命令正常退出表示回执可读且来源检查通过。正式三库验收仍需实测。[归档结果](evidence/b-handoff-review.json) · [组内待协调事项](交接记录.md)
 
+运行 `python -m benchmarks.score_review` 可复核 Q09 的历史差异。脚本会检查 A03 与 A04 关联的答案文件、A04 与 C 端关联的 Q09 用例、完整结果回执，以及 C 端修复后的复查记录。[Q09 专项结果](evidence/b-handoff-score-review.json)
+
+运行 `python -m benchmarks.handoff --requests` 会输出[29 组候选请求](evidence/b-handoff-requests.json)。前 20 组保留 A/B 参数，后 9 组追加 C 的不同有效参数。两套排名范围分别保留 `top_k=20` 和 `top_k=100`。该清单供交接演练使用，正式实验参数仍待小组确认。
+
 拿到[正式冻结目录](10-组长交接与验收清单.md)并配置好集群默认 master 后，在 driver 与 executor 均可访问的共享工作目录中执行以下命令。
 
 ```shell
@@ -62,6 +66,19 @@ python -m spark.load --source data/snapshots/snap-full-v4 --expected-manifest do
 先检查环境回执里的 master 和资源是否符合组内约定。装载参数 `--expected-manifest` 指向独立归档的冻结清单。首次发布和复跑都在读取实体之前比较两份清单的字节 SHA-256，随后逐文件校验 JSONL。清单的原始换行也计入哈希，Git 已保留该文件的原始字节。若不一致，核对交接版本和传输方式，保留原件用于追查。
 
 布局对照、Spark 基准及三引擎基准的 `--output` 应设在仓库之外，例如 `data/reports/`。指向仓库、独立答案或回执的输出路径会在启动引擎前被拒绝。
+
+### 在计时前完整核对各引擎
+
+三库均装载同一正式快照、配置数据库连接后，可用以下命令复核 Q09。将 `--requests` 路径换成小组确认的版本后，去掉 `--query-id Q09` 即可检查整套用例。默认使用 Spark 基线布局。若已执行 B04 物化构建，追加 `--spark-layout materialized` 并指定另一份输出文件再核对。
+
+```shell
+python -m benchmarks.reference --source data/snapshots/snap-full-v4 --requests docs/evidence/b-handoff-requests.json --output data/reports/handoff-answers.json --receipt data/reports/handoff-reference.json
+python -m benchmarks.three_engines --verify-full --warehouse data/spark --snapshot-id snap-full-v4 --dataset-kind snapshot --cases data/reports/handoff-answers.json --reference-receipt data/reports/handoff-reference.json --query-id Q09 --output data/reports/full-q09.json
+```
+
+`--verify-full` 会完整取回每组答案，每个引擎调用一次。按独立答案行数加一请求，可发现多出的行。核对来源、列、业务顺序、行数、覆盖信息和截断状态后，对带有均分的 Q09、Q16 再逐行比较三个引擎对。两端即使都在参考均分的容差范围内，彼此的差仍可能超过 `1e-6`。超差时该用例失败，`score_comparisons` 给出超差数量、最大绝对差和对应行号（从 1 开始）。回执不保存引擎返回的原始行。
+
+此模式不接受 `--limit`、`--repeats`。回执只用于正确性核对。若需统计耗时，另按 B06 运行计时实验，使用其输出生成 B07 汇总。
 
 ### B03 查询与页面接入
 
@@ -149,6 +166,14 @@ docker compose -p etl-b-standalone -f spark/standalone/compose.yaml run --rm --n
 2. `layouts.json` 保留五项受影响查询的双布局核对、构建成本和物理计划。`baseline.json` 与 `materialized.json` 各含 60 次预热和 300 次测量。两次实验只切换 Spark 布局。
 3. [worker 校验器](../scripts/verify_spark_workers.py) 按 Spark 应用汇总成功任务，核对两份测量回执中各自的应用 ID。只有每个应用都有至少两个不同主机上的 executor 完成任务才通过。`workers.json` 只保留应用与任务统计。原始事件日志可能含运行参数，留在临时卷内。
 4. `summary.json` 和 `latency.svg` 分别给出各引擎的耗时统计与图表。网页使用原始的 `baseline.json` 或 `materialized.json`。出现失败时，按 `query_id`、`case_index`、目标和轮次查逐次记录。
+
+若要复现 12 月 18 日的非计时演练，先运行上面的构建和启动服务命令，随后执行下列命令。
+
+```shell
+docker compose -p etl-b-standalone -f spark/standalone/compose.yaml run --rm --no-deps driver bash spark/standalone/run_fixture.sh --handoff
+```
+
+此模式用[人工评分样本](../spark/standalone/score_fixture.py)和 29 组候选请求，自动生成独立答案、装载三库、构建物化汇总、分别核对两套布局并检查两个 worker 的成功任务。`baseline.json` 与 `materialized.json` 的 `mode` 为 `full_verification`，每份含 87 次核对。该模式不生成延迟图，也不作为网页历史计时记录。[完整核对证据](evidence/b-full-check/)
 
 确认已取得回执后，以下命令清理本次专用服务、临时仓库和原始事件日志。宿主机的结果目录会保留。
 

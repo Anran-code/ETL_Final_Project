@@ -60,6 +60,31 @@ Spark 使用 `spark.query.SparkAdapter` 接入。A 已在独立的人工快照�
 
 22:55:51 用[冻结的人工样本](evidence/b-handoff-manifest.json)验证[装载](evidence/b-handoff-load.json)。22:56:42 完成[严格回归](evidence/b-handoff-regression.json)，129 项通过，无跳过。覆盖清单字节不一致时拒绝装载、仓库回执保护和离线核对。运行方式见[文档 03](03-组员B-Spark仓库与性能测试.md)。
 
+## 2026-12-18　Q09 复核与三引擎完整答案演练
+
+### 正式回执能证明什么
+
+00:33:36 完成 [Q09 专项复核](evidence/b-handoff-score-review.json)。[A03](evidence/a03-full-baseline.json) 与 [A04](evidence/a04-full-baseline.json) 关联的独立答案文件相同。A04 和 [C 的完整核对](evidence/member-c-integration-benchmark.json)关联的 **Q09 单项答案** SHA-256 均为 `c3c1fa498a7ca996489a098efb613904a3c553a33ffa483cbe204e6df2b609a5`。其余查询含不同参数，不能直接比较整个答案文件的哈希。
+
+两端各 12,789 行均通过同一项参考答案检查。[当时的比较器](https://github.com/Anran-code/ETL_Final_Project/blob/441feab/benchmarks/results.py)会对 Q09 排序，精确比较列、作品 ID、评论数、覆盖信息和截断标志，只有 `average_score` 允许绝对误差 `1e-6`。因此历史指纹差异可定位到均分。两端各自通过只能推出两端误差至多为 `2e-6`，仍需逐行实测能否满足 `1e-6`。
+
+A 归档的前 20 行中，按整数评分和评论数反推参考均分，有 7 行末位不同，最大绝对差为 `4.44e-15`。例如 `tt0003740` 的归档均分为 4.71428571428571，按 33 除以 7 得 4.714285714285714。这个样本无法确定具体驱动设置、全量差异行数或 A 与 C 之间的最大误差。[C 修复后的单独复查](evidence/member-c-score-review-results.json)也只反映当次结果。
+
+### 人工样本实测
+
+00:28:43 导出[候选请求](evidence/b-handoff-requests.json)，前 20 组沿用 A/B 的请求，后 9 组保留 C 的其他参数。00:35:26 提交的 `ae1cdd3` 增加 `--verify-full`。该模式与计时分开，每个引擎按独立答案行数加一请求，检查来源、列、行序、行数、覆盖信息和截断标志。对带均分的答案，另按行计算三对引擎间的差值，超出容差则判失败。
+
+快照 [fixture-Rs1w83fe](evidence/b-full-check/manifest.json) 使用 Schema `v1.1`。[评分样本](../spark/standalone/score_fixture.py)使 m1 的均分为 33/7，m2 为 21/7。14 条有效评论中，Q09 仅返回 m1，验证了均分严格大于 3 的边界。运行环境为单机 Docker、Spark 3.5.5 双 worker、PostgreSQL 16.15 和 Neo4j 5.26.0。
+
+| 北京时间 | 核对内容 | 结果 |
+| --- | --- | --- |
+| 00:35:48、00:35:58 | [关系库](evidence/b-full-check/relational-load.json)、[图库](evidence/b-full-check/graph-load.json)、[Spark](evidence/b-full-check/spark-load.json) 和[物化汇总](evidence/b-full-check/aggregate.json) | 三库清单哈希相同，13 项装载计数正确，物化汇总校验通过 |
+| 00:36:18、00:36:37 | [基线](evidence/b-full-check/baseline.json)和[物化](evidence/b-full-check/materialized.json)逐项对照[独立答案](evidence/b-full-check/answers.json)与[来源回执](evidence/b-full-check/reference.json) | 各 87 次，合计 174 次有序结果指纹均相符。Q09 任意两端均分最大绝对差为 0 |
+| 00:36:38 | [双 worker 事件记录](evidence/b-full-check/workers.json) | 依次为装载、物化、基线、物化后核对。两个 worker 的成功任务数分别为 56/46、9/8、62/70、48/57 |
+| 00:40:21、00:42:06 | 默认计时流程和[严格回归](evidence/b-full-check/regression.json) | 另一人工快照的 720 次执行成功，140 项测试通过，无跳过。原始计时文件位置见[交接记录](交接记录.md) |
+
+每套布局共 29 组请求、31 行独立答案。A/B 的 Q05、Q16、Q18–Q20 和追加的 Q02–Q04、Q16 共 9 组预期为空。这些用例检查了空结果契约，Q16 没有可配对的均分行。正式查询参数、哈利波特相关结果和多机性能均待组内联调。
+
 ## 等小组同步后继续
 
 [正式清单](evidence/snap-full-v4-manifest.json)的 SHA-256 为 `b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3`。本机缺少 `snap-full-v4` 的 13 个 JSONL。收到冻结目录后先验证字节哈希、行数和正式集群的共享挂载，再发布 Spark 快照。待 A/C 同步正式连接、布局、参数及资源配置后，核对 Q01–Q20、哈利波特溯源与三库性能，更新页面和最终报告。正式数据按[组长交接要求](10-组长交接与验收清单.md)在组内传递。
