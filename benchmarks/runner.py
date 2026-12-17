@@ -41,7 +41,7 @@ def failure(status, code, message):
 
 
 def invoke(target, case, snapshot_id, schema_version, limit, timeout_s, *, ordered=False,
-           verified_rows=None):
+           aligned_rows=None):
     """An unfinished adapter stops the suite, including subsequent engines."""
     outcome = []
     started = perf_counter()
@@ -75,8 +75,9 @@ def invoke(target, case, snapshot_id, schema_version, limit, timeout_s, *, order
             result = failure("error", "ADAPTER_ERROR", type(error).__name__)
         else:
             try:
+                candidate = [] if aligned_rows is not None else None
                 result = assess(response, case, snapshot_id, target.engine, schema_version, limit,
-                                ordered=ordered)
+                                ordered=ordered, aligned_rows=candidate)
                 if target.get_receipt is not None and response["status"] == "ok":
                     identity = receipt if isinstance(receipt, dict) else {}
                     if (identity.get("snapshot_id"), identity.get("schema_version"),
@@ -84,8 +85,8 @@ def invoke(target, case, snapshot_id, schema_version, limit, timeout_s, *, order
                             snapshot_id, schema_version, target.manifest_sha256):
                         result = failure("error", "SOURCE_MISMATCH", "Query receipt differs from benchmark source")
                     result["source_manifest_sha256"] = identity.get("source_manifest_sha256")
-                if verified_rows is not None and result["status"] == "ok":
-                    verified_rows.extend(response["rows"])
+                if aligned_rows is not None and result["status"] in ("ok", "mismatch"):
+                    aligned_rows.extend(candidate)
             except (KeyError, ValueError, OverflowError, TypeError, AttributeError) as exc:
                 result = failure("error", "INVALID_RESPONSE", type(exc).__name__)
     result["elapsed_ms"] = elapsed * 1000

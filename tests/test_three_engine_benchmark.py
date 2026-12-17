@@ -120,6 +120,37 @@ class ThreeEngineBenchmarkTests(unittest.TestCase):
         self.assertEqual((mismatch["left"], mismatch["right"]), ("relational", "graph"))
         self.assertEqual(mismatch["outside_tolerance"], 1001)
 
+    def test_out_of_tolerance_reference_still_reports_all_aligned_scores(self):
+        self.use_score_case()
+        self.score_offsets["graph"] = 2e-6
+        self.assertEqual(self.run_cli("--verify-full"), 1)
+        report = json.loads(self.output.read_bytes())
+        case, = report["cases"]
+        self.assertFalse(report["passed"])
+        self.assertFalse(case["passed"])
+        self.assertEqual(case["checks"]["graph"]["status"], "mismatch")
+        self.assertEqual(case["checks"]["graph"]["error"]["message"], "row 1, column average_score")
+        self.assertNotIn("m0000", self.output.read_text(encoding="utf-8"))
+        pairs = case["score_comparisons"]
+        self.assertEqual(sorted(p["outside_tolerance"] for p in pairs), [0, 1001, 1001])
+        for pair in pairs:
+            if "graph" in (pair["left"], pair["right"]):
+                self.assertAlmostEqual(pair["max_abs_difference"], 2e-6, places=12)
+
+    def test_later_count_mismatch_invalidates_alignment_after_bad_score(self):
+        self.use_score_case()
+        self.score_offsets["graph"] = 2e-6
+
+        def change_last_row(engine):
+            if engine == "graph":
+                self.case["rows"][-1][2] += 1
+
+        self.take_action = change_last_row
+        self.assertEqual(self.run_cli("--verify-full"), 1)
+        case, = json.loads(self.output.read_bytes())["cases"]
+        self.assertNotIn("score_comparisons", case)
+        self.assertEqual(case["checks"]["graph"]["error"]["message"], "row 1001, column review_count")
+
     def test_unverified_rows_do_not_enter_pairwise_statistics(self):
         self.use_score_case()
         self.receipts["spark"]["source_manifest_sha256"] = "b" * 64

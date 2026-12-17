@@ -32,7 +32,8 @@ def normalized_rows(query_id, columns, rows, *, ordered=False):
     return result
 
 
-def assess(response, case, snapshot_id, engine, schema_version, limit, *, ordered=False):
+def assess(response, case, snapshot_id, engine, schema_version, limit, *, ordered=False,
+           aligned_rows=None):
     result = {"status": "error", "execution_ms": None, "row_count": None,
               "result_sha256": None, "error": None}
     if (response["query_id"], response["snapshot_id"], response["engine"]) != (
@@ -67,15 +68,25 @@ def assess(response, case, snapshot_id, engine, schema_version, limit, *, ordere
         if canonical(response[field]) != canonical(wanted):
             result.update(status="mismatch", error={"code": "ANSWER_MISMATCH", "message": field})
             return result
+    first_score_error = None
     for row_number, (actual, wanted) in enumerate(zip(rows, expected)):
         for column, left, right in zip(columns, actual, wanted):
             if column == "average_score" and left is not None and right is not None:
                 equal = math.isclose(left, right, rel_tol=0, abs_tol=SCORE_TOLERANCE)
+                if not equal and aligned_rows is not None:
+                    # Verify every remaining ID, count and null before pairing scores.
+                    first_score_error = first_score_error or f"row {row_number + 1}, column {column}"
+                    continue
             else:
                 equal = canonical(left) == canonical(right)
             if not equal:
                 result.update(status="mismatch", error={
                     "code": "ANSWER_MISMATCH", "message": f"row {row_number + 1}, column {column}"})
                 return result
-    result.update(status="ok", execution_ms=elapsed)
+    if aligned_rows is not None:
+        aligned_rows.extend(rows)
+    if first_score_error:
+        result.update(status="mismatch", error={"code": "ANSWER_MISMATCH", "message": first_score_error})
+    else:
+        result.update(status="ok", execution_ms=elapsed)
     return result

@@ -40,14 +40,16 @@ def verify_full(targets, cases, *, snapshot_id, schema_version, version, manifes
         for label, target in targets.items():
             capture = rows.setdefault(label, []) if "average_score" in case["columns"] else None
             result, expired = invoke(target, case, snapshot_id, schema_version, limit, timeout_s,
-                                     ordered=True, verified_rows=capture)
+                                     ordered=True, aligned_rows=capture)
             entry["checks"][label] = result
             if result["status"] != "ok":
                 report["passed"] = entry["passed"] = False
             if expired:
                 report["aborted"] = True
                 return report
-        if rows and entry["passed"]:
+        # A score-only failure still supplies aligned rows from every engine.
+        # Empty expected results are comparable only if all checks passed.
+        if rows and (entry["passed"] or all(rows.values())):
             # Two values can each be within tolerance of the reference yet be
             # more than one tolerance apart. Check all engine pairs directly.
             column = case["columns"].index("average_score")
