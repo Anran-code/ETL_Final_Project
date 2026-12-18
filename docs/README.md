@@ -50,9 +50,12 @@ data/                  原始与处理后数据，默认不提交 Git
 
 ## 本次交付
 
+- [交接记录与待协调事项](交接记录.md)
 - [组长模块实测结果](09-组长模块实测结果.md)
 - [组长交接与验收清单](10-组长交接与验收清单.md)
 - [Spark 仓库与数据治理报告](11-Spark仓库与数据治理报告.md)
 - [关系型仓库与查询应用报告](13-关系型仓库与查询应用报告.md)
 - [关系型仓库与查询应用运行说明](14-关系型仓库与查询应用运行说明.md)
 - [组员 A 接收与三引擎联调记录](验收-组员A.md)：实际接收 B/C、人工三引擎 HTTP 与浏览器验证、A08 数据和正式交接边界。
+- [组员 B 验收记录](验收-组员B.md) · [答辩页与讲稿](组员B-答辩.pptx) · [双 worker 人工样本耗时图](evidence/b-standalone/latency.svg)
+- [Q09 历史均分复核](evidence/b-handoff-score-review.json) · [29 组候选请求](evidence/b-handoff-requests.json) · [三引擎完整答案演练](evidence/b-full-check/)

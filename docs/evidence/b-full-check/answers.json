@@ -1,0 +1,568 @@
+[
+  {
+    "query_id": "Q01",
+    "params": {},
+    "columns": [
+      "release_year",
+      "movie_count"
+    ],
+    "rows": [
+      [
+        2020,
+        2
+      ]
+    ],
+    "coverage": {
+      "excluded_unknown_year": 0
+    }
+  },
+  {
+    "query_id": "Q02",
+    "params": {},
+    "columns": [
+      "release_year",
+      "release_month",
+      "movie_count"
+    ],
+    "rows": [
+      [
+        2020,
+        1,
+        1
+      ],
+      [
+        2020,
+        4,
+        1
+      ]
+    ],
+    "coverage": {
+      "excluded_insufficient_date_precision": 0
+    }
+  },
+  {
+    "query_id": "Q03",
+    "params": {},
+    "columns": [
+      "release_year",
+      "quarter",
+      "movie_count"
+    ],
+    "rows": [
+      [
+        2020,
+        1,
+        1
+      ],
+      [
+        2020,
+        2,
+        1
+      ]
+    ],
+    "coverage": {
+      "excluded_insufficient_date_precision": 0
+    }
+  },
+  {
+    "query_id": "Q04",
+    "params": {},
+    "columns": [
+      "weekday",
+      "movie_count"
+    ],
+    "rows": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q05",
+    "params": {
+      "title": "Harry Potter"
+    },
+    "columns": [
+      "movie_id",
+      "title",
+      "version_count"
+    ],
+    "rows": [],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q06",
+    "params": {
+      "director_id": "nm0001060"
+    },
+    "columns": [
+      "person_id",
+      "movie_count"
+    ],
+    "rows": [
+      [
+        "nm0001060",
+        0
+      ]
+    ],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q07",
+    "params": {
+      "actor_id": "nm0705356"
+    },
+    "columns": [
+      "person_id",
+      "lead_movie_count"
+    ],
+    "rows": [
+      [
+        "nm0705356",
+        0
+      ]
+    ],
+    "coverage": {
+      "unknown_lead_status": 0
+    }
+  },
+  {
+    "query_id": "Q08",
+    "params": {
+      "actor_id": "nm0705356"
+    },
+    "columns": [
+      "person_id",
+      "movie_count"
+    ],
+    "rows": [
+      [
+        "nm0705356",
+        0
+      ]
+    ],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q09",
+    "params": {},
+    "columns": [
+      "movie_id",
+      "average_score",
+      "review_count"
+    ],
+    "rows": [
+      [
+        "m1",
+        4.714285714285714,
+        7
+      ]
+    ],
+    "coverage": {
+      "excluded_movies_without_reviews": 0
+    }
+  },
+  {
+    "query_id": "Q10",
+    "params": {},
+    "columns": [
+      "movie_id",
+      "positive_review_count"
+    ],
+    "rows": [
+      [
+        "m1",
+        6
+      ],
+      [
+        "m2",
+        1
+      ]
+    ],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q11",
+    "params": {
+      "min_movies": 2,
+      "top_k": 20
+    },
+    "columns": [
+      "actor_a",
+      "actor_b",
+      "movie_count"
+    ],
+    "rows": [
+      [
+        "a",
+        "b",
+        2
+      ]
+    ],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q12",
+    "params": {
+      "min_movies": 2,
+      "top_k": 20
+    },
+    "columns": [
+      "director_id",
+      "actor_id",
+      "movie_count"
+    ],
+    "rows": [
+      [
+        "d",
+        "a",
+        2
+      ],
+      [
+        "d",
+        "b",
+        2
+      ]
+    ],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q13",
+    "params": {},
+    "columns": [
+      "genre_id",
+      "movie_count"
+    ],
+    "rows": [
+      [
+        "action",
+        2
+      ],
+      [
+        "adventure",
+        1
+      ]
+    ],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q14",
+    "params": {
+      "genre_id": "adventure",
+      "top_k": 20
+    },
+    "columns": [
+      "actor_a",
+      "actor_b",
+      "review_count"
+    ],
+    "rows": [
+      [
+        "a",
+        "b",
+        7
+      ],
+      [
+        "a",
+        "c",
+        7
+      ],
+      [
+        "b",
+        "c",
+        7
+      ]
+    ],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q15",
+    "params": {
+      "genre_id": "adventure",
+      "top_k": 20
+    },
+    "columns": [
+      "actor_a",
+      "actor_b",
+      "actor_c",
+      "review_count"
+    ],
+    "rows": [
+      [
+        "a",
+        "b",
+        "c",
+        7
+      ]
+    ],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q16",
+    "params": {
+      "year_start": 2000,
+      "year_end": 2012,
+      "genre_id": "adventure",
+      "director_id": "nm0001060",
+      "actor_id": "nm0705356",
+      "min_score": 3
+    },
+    "columns": [
+      "movie_id",
+      "title",
+      "average_score",
+      "review_count"
+    ],
+    "rows": [],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q17",
+    "params": {},
+    "columns": [
+      "non_movie_source_count",
+      "non_movie_record_count",
+      "unknown_source_count",
+      "unknown_record_count"
+    ],
+    "rows": [
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q18",
+    "params": {
+      "series_id": "harry_potter"
+    },
+    "columns": [
+      "movie_id",
+      "title",
+      "evidence_ref"
+    ],
+    "rows": [],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q19",
+    "params": {
+      "series_id": "harry_potter"
+    },
+    "columns": [
+      "movie_id",
+      "version_count",
+      "source_page_count",
+      "fetched_page_count"
+    ],
+    "rows": [],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q20",
+    "params": {
+      "movie_id": "tt0241527"
+    },
+    "columns": [
+      "movie_id",
+      "version_id",
+      "source_item_id",
+      "source_url",
+      "event_id",
+      "rule_version",
+      "reason"
+    ],
+    "rows": [],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q01",
+    "params": {
+      "year_start": 1800,
+      "year_end": 2100
+    },
+    "columns": [
+      "release_year",
+      "movie_count"
+    ],
+    "rows": [
+      [
+        2020,
+        2
+      ]
+    ],
+    "coverage": {
+      "excluded_unknown_year": 0
+    }
+  },
+  {
+    "query_id": "Q02",
+    "params": {
+      "year": 2001
+    },
+    "columns": [
+      "release_year",
+      "release_month",
+      "movie_count"
+    ],
+    "rows": [],
+    "coverage": {
+      "excluded_insufficient_date_precision": 0
+    }
+  },
+  {
+    "query_id": "Q03",
+    "params": {
+      "year": 2001
+    },
+    "columns": [
+      "release_year",
+      "quarter",
+      "movie_count"
+    ],
+    "rows": [],
+    "coverage": {
+      "excluded_insufficient_date_precision": 0
+    }
+  },
+  {
+    "query_id": "Q04",
+    "params": {
+      "start": "1990-01-01T00:00:00+00:00",
+      "end": "2027-01-01T00:00:00+00:00",
+      "weekday": 1
+    },
+    "columns": [
+      "weekday",
+      "movie_count"
+    ],
+    "rows": [],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q11",
+    "params": {
+      "min_movies": 2,
+      "top_k": 100
+    },
+    "columns": [
+      "actor_a",
+      "actor_b",
+      "movie_count"
+    ],
+    "rows": [
+      [
+        "a",
+        "b",
+        2
+      ]
+    ],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q12",
+    "params": {
+      "min_movies": 2,
+      "top_k": 100
+    },
+    "columns": [
+      "director_id",
+      "actor_id",
+      "movie_count"
+    ],
+    "rows": [
+      [
+        "d",
+        "a",
+        2
+      ],
+      [
+        "d",
+        "b",
+        2
+      ]
+    ],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q14",
+    "params": {
+      "genre_id": "adventure",
+      "top_k": 100
+    },
+    "columns": [
+      "actor_a",
+      "actor_b",
+      "review_count"
+    ],
+    "rows": [
+      [
+        "a",
+        "b",
+        7
+      ],
+      [
+        "a",
+        "c",
+        7
+      ],
+      [
+        "b",
+        "c",
+        7
+      ]
+    ],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q15",
+    "params": {
+      "genre_id": "adventure",
+      "top_k": 100
+    },
+    "columns": [
+      "actor_a",
+      "actor_b",
+      "actor_c",
+      "review_count"
+    ],
+    "rows": [
+      [
+        "a",
+        "b",
+        "c",
+        7
+      ]
+    ],
+    "coverage": {}
+  },
+  {
+    "query_id": "Q16",
+    "params": {
+      "year_start": 2001,
+      "year_end": 2011,
+      "genre_id": null,
+      "director_id": null,
+      "actor_id": "nm0705356",
+      "min_score": null
+    },
+    "columns": [
+      "movie_id",
+      "title",
+      "average_score",
+      "review_count"
+    ],
+    "rows": [],
+    "coverage": {}
+  }
+]

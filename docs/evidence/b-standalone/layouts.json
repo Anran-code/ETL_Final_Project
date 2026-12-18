@@ -1,0 +1,980 @@
+{
+  "run_id": "ed7ef10c28ae4df8a1dfdcab862e2dc7",
+  "started_at": "2026-12-13T11:40:49.644374+00:00",
+  "code_sha256": {
+    "spark/query.py": "3c62fcdc6c7babbe389dcaec5fc5dfbff3b570484b5c62a617a6d0fc0b002159",
+    "spark/query_sql.py": "e0cc6d3ca38aad08b69c6ab74c18aa6d950ce75a5904aa97c6a9d9450f7a6ed0",
+    "spark/summary.py": "bd249c5476660275318419f3351ca27aa0eb05caebc6f3b9d13a9fa683aef804",
+    "spark/load.py": "0ff95d2fdfb9b975fdb94b99b9fa7c76db3dd447073606b63690940321b122ca",
+    "spark/runtime.py": "4138c8de0ac1ffbed406c4c1ff2c9093621a989dee1301b4cac176aff07aa318",
+    "spark/compare_layouts.py": "a92860e25a817ff3379fe6b38866f9506ed847c880786e22fc1630b2e940977c",
+    "benchmarks/answers.py": "d05b490739ee2994293510bff543dfc21bd2c01ea89e35370deaeb4295739c40",
+    "benchmarks/results.py": "e14f8f53755b8a018a2e79f10ff2e584dbff8d84a861ebd444087bb5ee212c5a",
+    "contracts/queries.py": "434dbc4a41dedd8c97627845e13489c044561ff53ca5daa0b7bec95694e5e958",
+    "contracts/queries.json": "46c40e9be3592eaf438e17fcf57feb29de72f7fdfe6fdd33cca69559b2c413af"
+  },
+  "schema_version": "v1.1",
+  "snapshot_id": "fixture-MqVsZc2Z",
+  "source_manifest_sha256": "e21c184f6038d3547bccd95c56928e12e62b6715bfe32bc2b0d479806c764cab",
+  "definition_sha256": "59eabc21f1857d992073ab15dc472d9f597b32199c5e0db88b64a66e0e8e4776",
+  "spark_version": "3.5.5",
+  "master": "spark://master:7077",
+  "limit": 100,
+  "answer_sha256": "a3a5605eb73ae6a795b2a40d9e5a12a9c873f4237aae84cdb784ef71e56fa78c",
+  "reference_receipt": {
+    "snapshot_id": "fixture-MqVsZc2Z",
+    "source_manifest_sha256": "e21c184f6038d3547bccd95c56928e12e62b6715bfe32bc2b0d479806c764cab",
+    "generator_sha256": "53b27aef51a862b40b616c79c6bfd993a667827a96ce83633490b8f753405f95",
+    "answer_sha256": "a3a5605eb73ae6a795b2a40d9e5a12a9c873f4237aae84cdb784ef71e56fa78c",
+    "verified_files": {
+      "movie": {
+        "rows": 2,
+        "sha256": "416bfdc5d03d256a9861bcf71b6e21604da1057a80631fdfdedf3518c63611bf"
+      },
+      "version": {
+        "rows": 3,
+        "sha256": "b94836d79f70fdd9a307f80911bfe0bcb2325ceaecc05455364d5b583736898a"
+      },
+      "source_item": {
+        "rows": 6,
+        "sha256": "29a5b1cdd5fc300b5f3425bd933607aa6889fdfa2029cf0e6ac55064108dffd6"
+      },
+      "credit": {
+        "rows": 7,
+        "sha256": "0bf60a92bdecd5072aea2283eeacfacc3cc260eb92c5155f04f22ea0ce1e58f8"
+      },
+      "movie_genre": {
+        "rows": 3,
+        "sha256": "54be0e5890dd838f3f318664ceb8624f3ecba644c2d838b4d3893c39dd7b2f42"
+      },
+      "review": {
+        "rows": 3,
+        "sha256": "5f9d2efd8bc6c186ab2eb025e6cedb43697830d6db21c1021776153eaf7c64ac"
+      },
+      "source_record": {
+        "rows": 7,
+        "sha256": "cf261dd46c181d44ffcd4fc04f16962b32f1d6b739b88b9692f3896798f87e29"
+      },
+      "lineage_event": {
+        "rows": 23,
+        "sha256": "167fc6a176f7e41affeef3f57bb8e2da2ece0de79896e725c1d69f88abe2683a"
+      },
+      "lineage_link": {
+        "rows": 33,
+        "sha256": "34b02adda7cb8962a597f051c89490e23c438ee8e63706ee469779bcfada2c5b"
+      }
+    },
+    "method": "Independent Python JSONL aggregation; no SQL or query adapter",
+    "generated_at": "2026-12-13T11:40:25.120678+00:00",
+    "elapsed_s": 0.014206736000005549,
+    "cases": [
+      {
+        "query_id": "Q01",
+        "params": {
+          "year_start": 2020,
+          "year_end": 2021
+        },
+        "rows": 1,
+        "coverage": {
+          "excluded_unknown_year": 0
+        }
+      },
+      {
+        "query_id": "Q02",
+        "params": {
+          "year": 2020
+        },
+        "rows": 2,
+        "coverage": {
+          "excluded_insufficient_date_precision": 0
+        }
+      },
+      {
+        "query_id": "Q03",
+        "params": {
+          "year": 2020
+        },
+        "rows": 2,
+        "coverage": {
+          "excluded_insufficient_date_precision": 0
+        }
+      },
+      {
+        "query_id": "Q04",
+        "params": {
+          "start": "2026-12-01",
+          "end": "2026-12-03",
+          "weekday": 2
+        },
+        "rows": 1,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q05",
+        "params": {
+          "title": "\u793a\u4f8b\u7535\u5f71"
+        },
+        "rows": 2,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q06",
+        "params": {
+          "director_id": "d"
+        },
+        "rows": 1,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q07",
+        "params": {
+          "actor_id": "a"
+        },
+        "rows": 1,
+        "coverage": {
+          "unknown_lead_status": 1
+        }
+      },
+      {
+        "query_id": "Q08",
+        "params": {
+          "actor_id": "a"
+        },
+        "rows": 1,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q09",
+        "params": {
+          "min_score": 3
+        },
+        "rows": 2,
+        "coverage": {
+          "excluded_movies_without_reviews": 0
+        }
+      },
+      {
+        "query_id": "Q10",
+        "params": {},
+        "rows": 2,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q11",
+        "params": {
+          "min_movies": 1,
+          "top_k": 20
+        },
+        "rows": 3,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q12",
+        "params": {
+          "min_movies": 1,
+          "top_k": 20
+        },
+        "rows": 3,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q13",
+        "params": {},
+        "rows": 2,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q14",
+        "params": {
+          "genre_id": "action",
+          "top_k": 20
+        },
+        "rows": 3,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q15",
+        "params": {
+          "genre_id": "action",
+          "top_k": 20
+        },
+        "rows": 1,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q16",
+        "params": {
+          "year_start": 2020,
+          "year_end": 2021,
+          "genre_id": "adventure",
+          "director_id": "d",
+          "actor_id": "b",
+          "min_score": 3
+        },
+        "rows": 1,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q17",
+        "params": {},
+        "rows": 1,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q18",
+        "params": {
+          "series_id": "series_demo"
+        },
+        "rows": 2,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q19",
+        "params": {
+          "series_id": "series_demo"
+        },
+        "rows": 2,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q20",
+        "params": {
+          "movie_id": "m1"
+        },
+        "rows": 3,
+        "coverage": {}
+      }
+    ]
+  },
+  "dataset_kind": "artificial",
+  "passed": true,
+  "shuffle_partitions": "2",
+  "cache_state": "warmed session; no explicit Spark cache; OS cache not cleared",
+  "correctness_queries": [
+    "Q09",
+    "Q10",
+    "Q14",
+    "Q15",
+    "Q16"
+  ],
+  "measured_queries": [
+    "Q09",
+    "Q14"
+  ],
+  "baseline_parquet_bytes": 27835,
+  "baseline_parquet_files": 13,
+  "aggregate_parquet_bytes": 1341,
+  "aggregate_parquet_files": 1,
+  "aggregate_rows": 2,
+  "build_and_check_ms": 2889.313783000034,
+  "build_time_source": "Original build recorded in the immutable aggregate receipt",
+  "summary_prepare_ms": 2891.1186190000535,
+  "plan_stage": "Pre-action physical plan for the measured limit",
+  "runs": [
+    {
+      "layout": "baseline",
+      "query_id": "Q09",
+      "case_index": 0,
+      "phase": "full_validation",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 1215.6991950000702,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "limit": 2,
+      "truncated": false
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q10",
+      "case_index": 1,
+      "phase": "full_validation",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 400.5644690000736,
+      "row_count": 2,
+      "result_sha256": "804e08fbb8dd1081375c6b88506e0775f6b68ddc8e213488959bf022558d0cc3",
+      "error": null,
+      "limit": 2,
+      "truncated": false
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q14",
+      "case_index": 2,
+      "phase": "full_validation",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 843.1924290000552,
+      "row_count": 3,
+      "result_sha256": "6d86e4338b61a09b6efe5eaafaf44cf754332a37d3a86ea61cea96a01d0366a9",
+      "error": null,
+      "limit": 3,
+      "truncated": false
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q15",
+      "case_index": 3,
+      "phase": "full_validation",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 786.9798039998841,
+      "row_count": 1,
+      "result_sha256": "7fcc68ca6499f70138f4dc3e849d3caca1c947d56387dcd84175a9da404b14af",
+      "error": null,
+      "limit": 1,
+      "truncated": false
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q16",
+      "case_index": 4,
+      "phase": "full_validation",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 695.5932570001551,
+      "row_count": 1,
+      "result_sha256": "501859f9b35bb3ee51788e66f8ee078d4934f504ae624be3899f071769951748",
+      "error": null,
+      "limit": 1,
+      "truncated": false
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q09",
+      "case_index": 0,
+      "phase": "full_validation",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 325.5127550000907,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "limit": 2,
+      "truncated": false
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q10",
+      "case_index": 1,
+      "phase": "full_validation",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 88.02291500001047,
+      "row_count": 2,
+      "result_sha256": "804e08fbb8dd1081375c6b88506e0775f6b68ddc8e213488959bf022558d0cc3",
+      "error": null,
+      "limit": 2,
+      "truncated": false
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q14",
+      "case_index": 2,
+      "phase": "full_validation",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 542.4500459998853,
+      "row_count": 3,
+      "result_sha256": "6d86e4338b61a09b6efe5eaafaf44cf754332a37d3a86ea61cea96a01d0366a9",
+      "error": null,
+      "limit": 3,
+      "truncated": false
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q15",
+      "case_index": 3,
+      "phase": "full_validation",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 441.90201000014895,
+      "row_count": 1,
+      "result_sha256": "7fcc68ca6499f70138f4dc3e849d3caca1c947d56387dcd84175a9da404b14af",
+      "error": null,
+      "limit": 1,
+      "truncated": false
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q16",
+      "case_index": 4,
+      "phase": "full_validation",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 426.4879550000842,
+      "row_count": 1,
+      "result_sha256": "501859f9b35bb3ee51788e66f8ee078d4934f504ae624be3899f071769951748",
+      "error": null,
+      "limit": 1,
+      "truncated": false
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q09",
+      "case_index": 0,
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 797.4567419998948,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q14",
+      "case_index": 2,
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 617.6238209998246,
+      "row_count": 3,
+      "result_sha256": "6d86e4338b61a09b6efe5eaafaf44cf754332a37d3a86ea61cea96a01d0366a9",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q09",
+      "case_index": 0,
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 261.1304070001097,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q14",
+      "case_index": 2,
+      "phase": "warmup",
+      "repeat": 0,
+      "status": "ok",
+      "execution_ms": 349.62805899999694,
+      "row_count": 3,
+      "result_sha256": "6d86e4338b61a09b6efe5eaafaf44cf754332a37d3a86ea61cea96a01d0366a9",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q09",
+      "case_index": 0,
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 679.0570839998509,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q09",
+      "case_index": 0,
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 264.195313999835,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q14",
+      "case_index": 2,
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 640.1713669999936,
+      "row_count": 3,
+      "result_sha256": "6d86e4338b61a09b6efe5eaafaf44cf754332a37d3a86ea61cea96a01d0366a9",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q14",
+      "case_index": 2,
+      "phase": "measurement",
+      "repeat": 1,
+      "status": "ok",
+      "execution_ms": 340.14570299996194,
+      "row_count": 3,
+      "result_sha256": "6d86e4338b61a09b6efe5eaafaf44cf754332a37d3a86ea61cea96a01d0366a9",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q09",
+      "case_index": 0,
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 250.49823199992716,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q09",
+      "case_index": 0,
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 671.4317650000794,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q14",
+      "case_index": 2,
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 347.2778960001506,
+      "row_count": 3,
+      "result_sha256": "6d86e4338b61a09b6efe5eaafaf44cf754332a37d3a86ea61cea96a01d0366a9",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q14",
+      "case_index": 2,
+      "phase": "measurement",
+      "repeat": 2,
+      "status": "ok",
+      "execution_ms": 396.8878499999846,
+      "row_count": 3,
+      "result_sha256": "6d86e4338b61a09b6efe5eaafaf44cf754332a37d3a86ea61cea96a01d0366a9",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q09",
+      "case_index": 0,
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 523.5288809999474,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q09",
+      "case_index": 0,
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 233.80955499987977,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q14",
+      "case_index": 2,
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 436.72689999993963,
+      "row_count": 3,
+      "result_sha256": "6d86e4338b61a09b6efe5eaafaf44cf754332a37d3a86ea61cea96a01d0366a9",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q14",
+      "case_index": 2,
+      "phase": "measurement",
+      "repeat": 3,
+      "status": "ok",
+      "execution_ms": 494.28649300011784,
+      "row_count": 3,
+      "result_sha256": "6d86e4338b61a09b6efe5eaafaf44cf754332a37d3a86ea61cea96a01d0366a9",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q09",
+      "case_index": 0,
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 360.9909480001079,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q09",
+      "case_index": 0,
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 694.6787090000726,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q14",
+      "case_index": 2,
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 384.73926999995456,
+      "row_count": 3,
+      "result_sha256": "6d86e4338b61a09b6efe5eaafaf44cf754332a37d3a86ea61cea96a01d0366a9",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q14",
+      "case_index": 2,
+      "phase": "measurement",
+      "repeat": 4,
+      "status": "ok",
+      "execution_ms": 437.40278999985094,
+      "row_count": 3,
+      "result_sha256": "6d86e4338b61a09b6efe5eaafaf44cf754332a37d3a86ea61cea96a01d0366a9",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q09",
+      "case_index": 0,
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 550.7114259999071,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q09",
+      "case_index": 0,
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 191.00895399992623,
+      "row_count": 2,
+      "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    },
+    {
+      "layout": "baseline",
+      "query_id": "Q14",
+      "case_index": 2,
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 407.7783839998119,
+      "row_count": 3,
+      "result_sha256": "6d86e4338b61a09b6efe5eaafaf44cf754332a37d3a86ea61cea96a01d0366a9",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    },
+    {
+      "layout": "materialized",
+      "query_id": "Q14",
+      "case_index": 2,
+      "phase": "measurement",
+      "repeat": 5,
+      "status": "ok",
+      "execution_ms": 278.94691300002705,
+      "row_count": 3,
+      "result_sha256": "6d86e4338b61a09b6efe5eaafaf44cf754332a37d3a86ea61cea96a01d0366a9",
+      "error": null,
+      "limit": 100,
+      "truncated": false
+    }
+  ],
+  "plans": [
+    {
+      "layout": "baseline",
+      "case_index": 0,
+      "query_id": "Q09",
+      "limit": 100,
+      "plans": {
+        "rows": [
+          "AdaptiveSparkPlan isFinalPlan=false",
+          "+- TakeOrderedAndProject(limit=101, orderBy=[movie_id#17 ASC NULLS FIRST], output=[movie_id#17,average_score#578,review_count#117L])",
+          "   +- Project [movie_id#17, (score_sum#116 / cast(review_count#117L as double)) AS average_score#578, review_count#117L]",
+          "      +- Filter (isnotnull(score_sum#116) AND ((score_sum#116 / cast(review_count#117L as double)) > 3.0))",
+          "         +- HashAggregate(keys=[movie_id#17], functions=[sum(score#53), count(1)], output=[movie_id#17, score_sum#116, review_count#117L])",
+          "            +- Exchange hashpartitioning(movie_id#17, 2), ENSURE_REQUIREMENTS, [plan_id=6999]",
+          "               +- HashAggregate(keys=[movie_id#17], functions=[partial_sum(score#53), partial_count(1)], output=[movie_id#17, sum#321, count#322L])",
+          "                  +- Project [score#53, movie_id#17]",
+          "                     +- BroadcastHashJoin [version_id#37], [version_id#16], Inner, BuildRight, false",
+          "                        :- Project [score#53, version_id#37]",
+          "                        :  +- BroadcastHashJoin [source_item_id#48], [source_item_id#30], Inner, BuildLeft, false",
+          "                        :     :- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=6990]",
+          "                        :     :  +- Filter isnotnull(source_item_id#48)",
+          "                        :     :     +- FileScan parquet [source_item_id#48,score#53] Batched: true, DataFilters: [isnotnull(source_item_id#48)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/shared/fixture.MqVsZc2Z/warehouse/fixture-MqVsZc2Z/review], PartitionFilters: [], PushedFilters: [IsNotNull(source_item_id)], ReadSchema: struct<source_item_id:string,score:double>",
+          "                        :     +- Filter (isnotnull(source_item_id#30) AND isnotnull(version_id#37))",
+          "                        :        +- FileScan parquet [source_item_id#30,version_id#37] Batched: true, DataFilters: [isnotnull(source_item_id#30), isnotnull(version_id#37)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/shared/fixture.MqVsZc2Z/warehouse/fixture-MqVsZc2Z/source_item], PartitionFilters: [], PushedFilters: [IsNotNull(source_item_id), IsNotNull(version_id)], ReadSchema: struct<source_item_id:string,version_id:string>",
+          "                        +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=6994]",
+          "                           +- Filter isnotnull(version_id#16)",
+          "                              +- FileScan parquet [version_id#16,movie_id#17] Batched: true, DataFilters: [isnotnull(version_id#16)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/shared/fixture.MqVsZc2Z/warehouse/fixture-MqVsZc2Z/version], PartitionFilters: [], PushedFilters: [IsNotNull(version_id)], ReadSchema: struct<version_id:string,movie_id:string>"
+        ],
+        "coverage": [
+          "AdaptiveSparkPlan isFinalPlan=false",
+          "+- HashAggregate(keys=[], functions=[count(1)], output=[excluded_movies_without_reviews#582L])",
+          "   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=7100]",
+          "      +- HashAggregate(keys=[], functions=[partial_count(1)], output=[count#586L])",
+          "         +- Project",
+          "            +- SortMergeJoin [movie_id#0], [movie_id#17], LeftAnti",
+          "               :- Sort [movie_id#0 ASC NULLS FIRST], false, 0",
+          "               :  +- Exchange hashpartitioning(movie_id#0, 2), ENSURE_REQUIREMENTS, [plan_id=7093]",
+          "               :     +- FileScan parquet [movie_id#0] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/shared/fixture.MqVsZc2Z/warehouse/fixture-MqVsZc2Z/movie], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<movie_id:string>",
+          "               +- Sort [movie_id#17 ASC NULLS FIRST], false, 0",
+          "                  +- HashAggregate(keys=[movie_id#17], functions=[], output=[movie_id#17])",
+          "                     +- Exchange hashpartitioning(movie_id#17, 2), ENSURE_REQUIREMENTS, [plan_id=7089]",
+          "                        +- HashAggregate(keys=[movie_id#17], functions=[], output=[movie_id#17])",
+          "                           +- Project [movie_id#17]",
+          "                              +- BroadcastHashJoin [version_id#37], [version_id#16], Inner, BuildRight, false",
+          "                                 :- Project [version_id#37]",
+          "                                 :  +- BroadcastHashJoin [source_item_id#48], [source_item_id#30], Inner, BuildLeft, false",
+          "                                 :     :- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=7080]",
+          "                                 :     :  +- Filter isnotnull(source_item_id#48)",
+          "                                 :     :     +- FileScan parquet [source_item_id#48] Batched: true, DataFilters: [isnotnull(source_item_id#48)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/shared/fixture.MqVsZc2Z/warehouse/fixture-MqVsZc2Z/review], PartitionFilters: [], PushedFilters: [IsNotNull(source_item_id)], ReadSchema: struct<source_item_id:string>",
+          "                                 :     +- Filter (isnotnull(source_item_id#30) AND isnotnull(version_id#37))",
+          "                                 :        +- FileScan parquet [source_item_id#30,version_id#37] Batched: true, DataFilters: [isnotnull(source_item_id#30), isnotnull(version_id#37)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/shared/fixture.MqVsZc2Z/warehouse/fixture-MqVsZc2Z/source_item], PartitionFilters: [], PushedFilters: [IsNotNull(source_item_id), IsNotNull(version_id)], ReadSchema: struct<source_item_id:string,version_id:string>",
+          "                                 +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=7084]",
+          "                                    +- Filter (isnotnull(version_id#16) AND isnotnull(movie_id#17))",
+          "                                       +- FileScan parquet [version_id#16,movie_id#17] Batched: true, DataFilters: [isnotnull(version_id#16), isnotnull(movie_id#17)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/shared/fixture.MqVsZc2Z/warehouse/fixture-MqVsZc2Z/version], PartitionFilters: [], PushedFilters: [IsNotNull(version_id), IsNotNull(movie_id)], ReadSchema: struct<version_id:string,movie_id:string>"
+        ]
+      }
+    },
+    {
+      "layout": "baseline",
+      "case_index": 2,
+      "query_id": "Q14",
+      "limit": 100,
+      "plans": {
+        "rows": [
+          "AdaptiveSparkPlan isFinalPlan=false",
+          "+- TakeOrderedAndProject(limit=20, orderBy=[review_count#625L DESC NULLS LAST,actor_a#623 ASC NULLS FIRST,actor_b#624 ASC NULLS FIRST], output=[actor_a#623,actor_b#624,review_count#625L])",
+          "   +- HashAggregate(keys=[person_id#69, person_id#645], functions=[sum(coalesce(review_count#117L, 0))], output=[actor_a#623, actor_b#624, review_count#625L])",
+          "      +- Exchange hashpartitioning(person_id#69, person_id#645, 2), ENSURE_REQUIREMENTS, [plan_id=8262]",
+          "         +- HashAggregate(keys=[person_id#69, person_id#645], functions=[partial_sum(coalesce(review_count#117L, 0))], output=[person_id#69, person_id#645, sum#651L])",
+          "            +- Project [person_id#69, person_id#645, review_count#117L]",
+          "               +- SortMergeJoin [movie_id#68], [movie_id#17], LeftOuter",
+          "                  :- Sort [movie_id#68 ASC NULLS FIRST], false, 0",
+          "                  :  +- Exchange hashpartitioning(movie_id#68, 2), ENSURE_REQUIREMENTS, [plan_id=8255]",
+          "                  :     +- Project [movie_id#68, person_id#69, person_id#645]",
+          "                  :        +- BroadcastHashJoin [movie_id#68], [movie_id#644], Inner, BuildRight, (person_id#69 < person_id#645), false",
+          "                  :           :- Project [movie_id#68, person_id#69]",
+          "                  :           :  +- BroadcastHashJoin [movie_id#68], [movie_id#76], Inner, BuildRight, false",
+          "                  :           :     :- Project [movie_id#68, person_id#69]",
+          "                  :           :     :  +- Filter (((isnotnull(role#70) AND (role#70 = actor)) AND isnotnull(movie_id#68)) AND isnotnull(person_id#69))",
+          "                  :           :     :     +- FileScan parquet [movie_id#68,person_id#69,role#70] Batched: true, DataFilters: [isnotnull(role#70), (role#70 = actor), isnotnull(movie_id#68), isnotnull(person_id#69)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/shared/fixture.MqVsZc2Z/warehouse/fixture-MqVsZc2Z/credit], PartitionFilters: [], PushedFilters: [IsNotNull(role), EqualTo(role,actor), IsNotNull(movie_id), IsNotNull(person_id)], ReadSchema: struct<movie_id:string,person_id:string,role:string>",
+          "                  :           :     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=8232]",
+          "                  :           :        +- Project [movie_id#76]",
+          "                  :           :           +- Filter ((isnotnull(genre_id#77) AND (genre_id#77 = action)) AND isnotnull(movie_id#76))",
+          "                  :           :              +- FileScan parquet [movie_id#76,genre_id#77] Batched: true, DataFilters: [isnotnull(genre_id#77), (genre_id#77 = action), isnotnull(movie_id#76)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/shared/fixture.MqVsZc2Z/warehouse/fixture-MqVsZc2Z/movie_genre], PartitionFilters: [], PushedFilters: [IsNotNull(genre_id), EqualTo(genre_id,action), IsNotNull(movie_id)], ReadSchema: struct<movie_id:string,genre_id:string>",
+          "                  :           +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=8239]",
+          "                  :              +- Project [movie_id#644, person_id#645]",
+          "                  :                 +- BroadcastHashJoin [movie_id#644], [movie_id#648], Inner, BuildRight, false",
+          "                  :                    :- Project [movie_id#644, person_id#645]",
+          "                  :                    :  +- Filter (((isnotnull(role#646) AND (role#646 = actor)) AND isnotnull(movie_id#644)) AND isnotnull(person_id#645))",
+          "                  :                    :     +- FileScan parquet [movie_id#644,person_id#645,role#646] Batched: true, DataFilters: [isnotnull(role#646), (role#646 = actor), isnotnull(movie_id#644), isnotnull(person_id#645)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/shared/fixture.MqVsZc2Z/warehouse/fixture-MqVsZc2Z/credit], PartitionFilters: [], PushedFilters: [IsNotNull(role), EqualTo(role,actor), IsNotNull(movie_id), IsNotNull(person_id)], ReadSchema: struct<movie_id:string,person_id:string,role:string>",
+          "                  :                    +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=8235]",
+          "                  :                       +- Project [movie_id#648]",
+          "                  :                          +- Filter ((isnotnull(genre_id#649) AND (genre_id#649 = action)) AND isnotnull(movie_id#648))",
+          "                  :                             +- FileScan parquet [movie_id#648,genre_id#649] Batched: true, DataFilters: [isnotnull(genre_id#649), (genre_id#649 = action), isnotnull(movie_id#648)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/shared/fixture.MqVsZc2Z/warehouse/fixture-MqVsZc2Z/movie_genre], PartitionFilters: [], PushedFilters: [IsNotNull(genre_id), EqualTo(genre_id,action), IsNotNull(movie_id)], ReadSchema: struct<movie_id:string,genre_id:string>",
+          "                  +- Sort [movie_id#17 ASC NULLS FIRST], false, 0",
+          "                     +- HashAggregate(keys=[movie_id#17], functions=[count(1)], output=[movie_id#17, review_count#117L])",
+          "                        +- Exchange hashpartitioning(movie_id#17, 2), ENSURE_REQUIREMENTS, [plan_id=8251]",
+          "                           +- HashAggregate(keys=[movie_id#17], functions=[partial_count(1)], output=[movie_id#17, count#322L])",
+          "                              +- Project [movie_id#17]",
+          "                                 +- BroadcastHashJoin [version_id#37], [version_id#16], Inner, BuildRight, false",
+          "                                    :- Project [version_id#37]",
+          "                                    :  +- BroadcastHashJoin [source_item_id#48], [source_item_id#30], Inner, BuildLeft, false",
+          "                                    :     :- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=8242]",
+          "                                    :     :  +- Filter isnotnull(source_item_id#48)",
+          "                                    :     :     +- FileScan parquet [source_item_id#48] Batched: true, DataFilters: [isnotnull(source_item_id#48)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/shared/fixture.MqVsZc2Z/warehouse/fixture-MqVsZc2Z/review], PartitionFilters: [], PushedFilters: [IsNotNull(source_item_id)], ReadSchema: struct<source_item_id:string>",
+          "                                    :     +- Filter (isnotnull(source_item_id#30) AND isnotnull(version_id#37))",
+          "                                    :        +- FileScan parquet [source_item_id#30,version_id#37] Batched: true, DataFilters: [isnotnull(source_item_id#30), isnotnull(version_id#37)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/shared/fixture.MqVsZc2Z/warehouse/fixture-MqVsZc2Z/source_item], PartitionFilters: [], PushedFilters: [IsNotNull(source_item_id), IsNotNull(version_id)], ReadSchema: struct<source_item_id:string,version_id:string>",
+          "                                    +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=8246]",
+          "                                       +- Filter (isnotnull(version_id#16) AND isnotnull(movie_id#17))",
+          "                                          +- FileScan parquet [version_id#16,movie_id#17] Batched: true, DataFilters: [isnotnull(version_id#16), isnotnull(movie_id#17)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/shared/fixture.MqVsZc2Z/warehouse/fixture-MqVsZc2Z/version], PartitionFilters: [], PushedFilters: [IsNotNull(version_id), IsNotNull(movie_id)], ReadSchema: struct<version_id:string,movie_id:string>"
+        ]
+      }
+    },
+    {
+      "layout": "materialized",
+      "case_index": 0,
+      "query_id": "Q09",
+      "limit": 100,
+      "plans": {
+        "rows": [
+          "TakeOrderedAndProject(limit=101, orderBy=[movie_id#307 ASC NULLS FIRST], output=[movie_id#307,average_score#661,review_count#309L])",
+          "+- *(1) Project [movie_id#307, (score_sum#308 / cast(review_count#309L as double)) AS average_score#661, review_count#309L]",
+          "   +- *(1) Filter ((isnotnull(score_sum#308) AND isnotnull(review_count#309L)) AND ((score_sum#308 / cast(review_count#309L as double)) > 3.0))",
+          "      +- *(1) ColumnarToRow",
+          "         +- FileScan parquet [movie_id#307,score_sum#308,review_count#309L] Batched: true, DataFilters: [isnotnull(score_sum#308), isnotnull(review_count#309L), ((score_sum#308 / cast(review_count#309L..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/shared/fixture.MqVsZc2Z/warehouse/.aggregates/fixture-MqVsZc2Z/e..., PartitionFilters: [], PushedFilters: [IsNotNull(score_sum), IsNotNull(review_count)], ReadSchema: struct<movie_id:string,score_sum:double,review_count:bigint>"
+        ],
+        "coverage": [
+          "AdaptiveSparkPlan isFinalPlan=false",
+          "+- HashAggregate(keys=[], functions=[count(1)], output=[excluded_movies_without_reviews#665L])",
+          "   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=8462]",
+          "      +- HashAggregate(keys=[], functions=[partial_count(1)], output=[count#669L])",
+          "         +- Project",
+          "            +- BroadcastHashJoin [movie_id#191], [movie_id#307], LeftAnti, BuildRight, false",
+          "               :- FileScan parquet [movie_id#191] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/shared/fixture.MqVsZc2Z/warehouse/fixture-MqVsZc2Z/movie], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<movie_id:string>",
+          "               +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=8457]",
+          "                  +- Filter isnotnull(movie_id#307)",
+          "                     +- FileScan parquet [movie_id#307] Batched: true, DataFilters: [isnotnull(movie_id#307)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/shared/fixture.MqVsZc2Z/warehouse/.aggregates/fixture-MqVsZc2Z/e..., PartitionFilters: [], PushedFilters: [IsNotNull(movie_id)], ReadSchema: struct<movie_id:string>"
+        ]
+      }
+    },
+    {
+      "layout": "materialized",
+      "case_index": 2,
+      "query_id": "Q14",
+      "limit": 100,
+      "plans": {
+        "rows": [
+          "AdaptiveSparkPlan isFinalPlan=false",
+          "+- TakeOrderedAndProject(limit=20, orderBy=[review_count#705L DESC NULLS LAST,actor_a#703 ASC NULLS FIRST,actor_b#704 ASC NULLS FIRST], output=[actor_a#703,actor_b#704,review_count#705L])",
+          "   +- HashAggregate(keys=[person_id#260, person_id#725], functions=[sum(coalesce(review_count#309L, 0))], output=[actor_a#703, actor_b#704, review_count#705L])",
+          "      +- Exchange hashpartitioning(person_id#260, person_id#725, 2), ENSURE_REQUIREMENTS, [plan_id=9081]",
+          "         +- HashAggregate(keys=[person_id#260, person_id#725], functions=[partial_sum(coalesce(review_count#309L, 0))], output=[person_id#260, person_id#725, sum#731L])",
+          "            +- Project [person_id#260, person_id#725, review_count#309L]",
+          "               +- BroadcastHashJoin [movie_id#259], [movie_id#307], LeftOuter, BuildRight, false",
+          "                  :- Project [movie_id#259, person_id#260, person_id#725]",
+          "                  :  +- BroadcastHashJoin [movie_id#259], [movie_id#724], Inner, BuildRight, (person_id#260 < person_id#725), false",
+          "                  :     :- Project [movie_id#259, person_id#260]",
+          "                  :     :  +- BroadcastHashJoin [movie_id#259], [movie_id#267], Inner, BuildRight, false",
+          "                  :     :     :- Project [movie_id#259, person_id#260]",
+          "                  :     :     :  +- Filter (((isnotnull(role#261) AND (role#261 = actor)) AND isnotnull(movie_id#259)) AND isnotnull(person_id#260))",
+          "                  :     :     :     +- FileScan parquet [movie_id#259,person_id#260,role#261] Batched: true, DataFilters: [isnotnull(role#261), (role#261 = actor), isnotnull(movie_id#259), isnotnull(person_id#260)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/shared/fixture.MqVsZc2Z/warehouse/fixture-MqVsZc2Z/credit], PartitionFilters: [], PushedFilters: [IsNotNull(role), EqualTo(role,actor), IsNotNull(movie_id), IsNotNull(person_id)], ReadSchema: struct<movie_id:string,person_id:string,role:string>",
+          "                  :     :     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=9065]",
+          "                  :     :        +- Project [movie_id#267]",
+          "                  :     :           +- Filter ((isnotnull(genre_id#268) AND (genre_id#268 = action)) AND isnotnull(movie_id#267))",
+          "                  :     :              +- FileScan parquet [movie_id#267,genre_id#268] Batched: true, DataFilters: [isnotnull(genre_id#268), (genre_id#268 = action), isnotnull(movie_id#267)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/shared/fixture.MqVsZc2Z/warehouse/fixture-MqVsZc2Z/movie_genre], PartitionFilters: [], PushedFilters: [IsNotNull(genre_id), EqualTo(genre_id,action), IsNotNull(movie_id)], ReadSchema: struct<movie_id:string,genre_id:string>",
+          "                  :     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=9072]",
+          "                  :        +- Project [movie_id#724, person_id#725]",
+          "                  :           +- BroadcastHashJoin [movie_id#724], [movie_id#728], Inner, BuildRight, false",
+          "                  :              :- Project [movie_id#724, person_id#725]",
+          "                  :              :  +- Filter (((isnotnull(role#726) AND (role#726 = actor)) AND isnotnull(movie_id#724)) AND isnotnull(person_id#725))",
+          "                  :              :     +- FileScan parquet [movie_id#724,person_id#725,role#726] Batched: true, DataFilters: [isnotnull(role#726), (role#726 = actor), isnotnull(movie_id#724), isnotnull(person_id#725)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/shared/fixture.MqVsZc2Z/warehouse/fixture-MqVsZc2Z/credit], PartitionFilters: [], PushedFilters: [IsNotNull(role), EqualTo(role,actor), IsNotNull(movie_id), IsNotNull(person_id)], ReadSchema: struct<movie_id:string,person_id:string,role:string>",
+          "                  :              +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=9068]",
+          "                  :                 +- Project [movie_id#728]",
+          "                  :                    +- Filter ((isnotnull(genre_id#729) AND (genre_id#729 = action)) AND isnotnull(movie_id#728))",
+          "                  :                       +- FileScan parquet [movie_id#728,genre_id#729] Batched: true, DataFilters: [isnotnull(genre_id#729), (genre_id#729 = action), isnotnull(movie_id#728)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/shared/fixture.MqVsZc2Z/warehouse/fixture-MqVsZc2Z/movie_genre], PartitionFilters: [], PushedFilters: [IsNotNull(genre_id), EqualTo(genre_id,action), IsNotNull(movie_id)], ReadSchema: struct<movie_id:string,genre_id:string>",
+          "                  +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=9076]",
+          "                     +- Filter isnotnull(movie_id#307)",
+          "                        +- FileScan parquet [movie_id#307,review_count#309L] Batched: true, DataFilters: [isnotnull(movie_id#307)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/shared/fixture.MqVsZc2Z/warehouse/.aggregates/fixture-MqVsZc2Z/e..., PartitionFilters: [], PushedFilters: [IsNotNull(movie_id)], ReadSchema: struct<movie_id:string,review_count:bigint>"
+        ]
+      }
+    }
+  ],
+  "cases": [
+    {
+      "case_index": 0,
+      "query_id": "Q09",
+      "params": {
+        "min_score": 3
+      },
+      "expected_rows": 2
+    },
+    {
+      "case_index": 1,
+      "query_id": "Q10",
+      "params": {},
+      "expected_rows": 2
+    },
+    {
+      "case_index": 2,
+      "query_id": "Q14",
+      "params": {
+        "genre_id": "action",
+        "top_k": 20
+      },
+      "expected_rows": 3
+    },
+    {
+      "case_index": 3,
+      "query_id": "Q15",
+      "params": {
+        "genre_id": "action",
+        "top_k": 20
+      },
+      "expected_rows": 1
+    },
+    {
+      "case_index": 4,
+      "query_id": "Q16",
+      "params": {
+        "year_start": 2020,
+        "year_end": 2021,
+        "genre_id": "adventure",
+        "director_id": "d",
+        "actor_id": "b",
+        "min_score": 3
+      },
+      "expected_rows": 1
+    }
+  ]
+}

@@ -21,12 +21,18 @@ class ParquetLoadTests(unittest.TestCase):
             catalog = root / "catalog.json"
             catalog.write_text('{"sources": []}', encoding="utf-8")
             manifest = build_snapshot(fixtures / "snap_sample.txt", catalog, source, "empty-films")
-            receipt = load_snapshot(session, source, warehouse)
+            frozen = root / "frozen-manifest.json"
+            frozen.write_bytes((source / "manifest.json").read_bytes())
+            receipt = load_snapshot(session, source, warehouse, expected_manifest=frozen)
+            self.assertEqual(receipt["source_manifest_sha256"], hashlib.sha256(frozen.read_bytes()).hexdigest())
             self.assertEqual(len(receipt["counts"]), 13)
             self.assertEqual(receipt["counts"]["movie"], 0)
             movies = session.read.parquet((warehouse / "empty-films" / "movie").as_uri())
             self.assertEqual(movies.schema["release_date"].dataType.simpleString(), "date")
             self.assertEqual(receipt, load_snapshot(session, source, warehouse))
+            frozen.write_bytes(frozen.read_bytes() + b"\n")
+            with self.assertRaisesRegex(ValueError, "manifest SHA-256 mismatch"):
+                load_snapshot(session, source, warehouse, expected_manifest=frozen)
 
             part = warehouse / "empty-films" / receipt["files"][0]["path"]
             with part.open("ab") as stream:

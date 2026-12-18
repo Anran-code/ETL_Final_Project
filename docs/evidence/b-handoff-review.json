@@ -1,0 +1,129 @@
+{
+  "scope": "archived_full_answer_checks_only",
+  "snapshot_id": "snap-full-v4",
+  "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+  "schema_version": "v1.1",
+  "verified_entity_counts": {
+    "movie": 15961,
+    "version": 17752,
+    "source_item": 253059,
+    "person": 85137,
+    "credit": 155568,
+    "genre": 25,
+    "movie_genre": 34388,
+    "user": 197898,
+    "review": 466228,
+    "source_record": 7911684,
+    "lineage_event": 8666475,
+    "lineage_link": 9168207,
+    "batch": 1
+  },
+  "matching_fingerprints": [
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q08",
+    "Q10",
+    "Q13",
+    "Q17",
+    "Q18",
+    "Q19",
+    "Q20"
+  ],
+  "different_parameters": {
+    "Q01": {
+      "year_start": {
+        "A_B": null,
+        "C": 1800
+      },
+      "year_end": {
+        "A_B": null,
+        "C": 2100
+      }
+    },
+    "Q02": {
+      "year": {
+        "A_B": null,
+        "C": 2001
+      }
+    },
+    "Q03": {
+      "year": {
+        "A_B": null,
+        "C": 2001
+      }
+    },
+    "Q04": {
+      "start": {
+        "A_B": null,
+        "C": "1990-01-01T00:00:00+00:00"
+      },
+      "end": {
+        "A_B": null,
+        "C": "2027-01-01T00:00:00+00:00"
+      },
+      "weekday": {
+        "A_B": null,
+        "C": 1
+      }
+    },
+    "Q11": {
+      "top_k": {
+        "A_B": 20,
+        "C": 100
+      }
+    },
+    "Q12": {
+      "top_k": {
+        "A_B": 20,
+        "C": 100
+      }
+    },
+    "Q14": {
+      "top_k": {
+        "A_B": 20,
+        "C": 100
+      }
+    },
+    "Q15": {
+      "top_k": {
+        "A_B": 20,
+        "C": 100
+      }
+    },
+    "Q16": {
+      "year_start": {
+        "A_B": 2000,
+        "C": 2001
+      },
+      "year_end": {
+        "A_B": 2012,
+        "C": 2011
+      },
+      "genre_id": {
+        "A_B": "adventure",
+        "C": null
+      },
+      "director_id": {
+        "A_B": "nm0001060",
+        "C": null
+      },
+      "min_score": {
+        "A_B": 3.0,
+        "C": null
+      }
+    }
+  },
+  "needs_row_comparison": {
+    "Q09": {
+      "A": {
+        "row_count": 12789,
+        "result_sha256": "43a589d94b6fee7c07cc53628b20dea51945810164fb41af86d5dce0c3419137"
+      },
+      "C": {
+        "row_count": 12789,
+        "result_sha256": "b714f543f3c7475deefcf002d73b664439b5e3cc15129ef152b5153766c995e2"
+      }
+    }
+  }
+}
