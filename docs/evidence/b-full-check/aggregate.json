@@ -1,0 +1,15 @@
+{
+  "snapshot_id": "fixture-KICXZhGP",
+  "source_manifest_sha256": "421e01a6426faa32343348abedee82eb4be92c625a8961f50d6a63b70dd916cf",
+  "definition_sha256": "59eabc21f1857d992073ab15dc472d9f597b32199c5e0db88b64a66e0e8e4776",
+  "movie_rows": 2,
+  "reviews": 14,
+  "files": [
+    {
+      "path": "movie_reviews/part-00000-257012cb-24f3-4e7c-9cd6-35cd6a05e722-c000.snappy.parquet",
+      "bytes": 1341,
+      "sha256": "337b05549566c8691b32b746548d6681ea8bf1bc239791133408181a91e59c89"
+    }
+  ],
+  "build_and_check_ms": 2579.372558000159
+}

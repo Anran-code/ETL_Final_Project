@@ -6,3 +6,9 @@ docs/evidence/a09-*.json -text whitespace=cr-at-eol
 docs/evidence/a04-full-latency.svg -text whitespace=cr-at-eol
 # Keep the answer and raw-run hashes in the B06 and B07 receipts reproducible.
 docs/evidence/b06-fixture-*.json -text
+spark/standalone/*.sh text eol=lf
+docs/evidence/b-standalone/*.json -text
+docs/evidence/b-handoff-*.json -text
+docs/evidence/b-full-check/*.json -text
+# Keep the exact manifest bytes received by both the relational and graph loaders.
+docs/evidence/snap-full-v4-manifest.json -text whitespace=cr-at-eol

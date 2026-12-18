@@ -1,0 +1,77 @@
+# Single-host fixture only. All services communicate on the private Compose network.
+x-spark: &spark
+  image: etl-spark-fixture:3.5.5
+  pull_policy: never
+  init: true
+  environment:
+    SPARK_DAEMON_MEMORY: 384m
+    JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2
+  volumes:
+    - shared:/shared
+
+x-worker: &worker
+  <<: *spark
+  depends_on:
+    master:
+      condition: service_healthy
+  command: [/opt/spark/bin/spark-class, org.apache.spark.deploy.worker.Worker,
+            --cores, "1", --memory, 1g, "spark://master:7077"]
+
+services:
+  master:
+    <<: *spark
+    build: .
+    command: [/opt/spark/bin/spark-class, org.apache.spark.deploy.master.Master, --host, master]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('master',7077),2).close()"]
+      interval: 3s
+      retries: 30
+  worker1:
+    <<: *worker
+  worker2:
+    <<: *worker
+  relational:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: fixture_only
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 3s
+      retries: 30
+  graphdb:
+    image: neo4j:5.26.0-community
+    environment:
+      NEO4J_AUTH: neo4j/fixture_only
+      NEO4J_server_memory_heap_initial__size: 256M
+      NEO4J_server_memory_heap_max__size: 512M
+      NEO4J_server_memory_pagecache_size: 256M
+    tmpfs: [/data]
+    healthcheck:
+      test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "fixture_only", "RETURN 1"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+  driver:
+    <<: *spark
+    depends_on:
+      worker1: {condition: service_started}
+      worker2: {condition: service_started}
+      relational: {condition: service_healthy}
+      graphdb: {condition: service_healthy}
+    volumes:
+      - shared:/shared
+      - ../..:/repo:ro
+      - ../../data/b-standalone:/out
+    environment:
+      JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2
+      GRAPH_HTTP_URL: http://graphdb:7474
+      GRAPH_PASSWORD: fixture_only
+      RELATIONAL_DSN: host=relational port=5432 dbname=postgres user=postgres password=fixture_only
+    command: ["bash", "spark/standalone/run_fixture.sh"]
+
+networks:
+  default:
+    internal: true
+volumes:
+  shared:

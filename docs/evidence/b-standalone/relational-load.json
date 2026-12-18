@@ -1,0 +1,53 @@
+{
+  "snapshot_id": "fixture-MqVsZc2Z",
+  "schema_version": "v1.1",
+  "rule_version": "snap-imdb-v3",
+  "batch_id": "batch:fixture-MqVsZc2Z",
+  "source_manifest_sha256": "e21c184f6038d3547bccd95c56928e12e62b6715bfe32bc2b0d479806c764cab",
+  "schema": "rel_8992777d89913e9aa760320751cbf38c",
+  "loaded_at": "2026-12-13T11:40:25.498313+00:00",
+  "database_version": "PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "counts": {
+    "batch": 1,
+    "movie": 2,
+    "person": 4,
+    "genre": 2,
+    "user": 3,
+    "version": 3,
+    "source_item": 6,
+    "credit": 7,
+    "movie_genre": 3,
+    "source_record": 7,
+    "review": 3,
+    "lineage_event": 23,
+    "lineage_link": 33
+  },
+  "rejected_rows": 0,
+  "primary_foreign_keys": "passed",
+  "lineage_references": "passed",
+  "final_status_counts": {
+    "retained": 3,
+    "non_movie": 1,
+    "unknown": 1,
+    "duplicate": 1,
+    "invalid": 1
+  },
+  "publication": "atomic; reject entire snapshot on any error",
+  "load_method": "copy",
+  "entity_load_seconds": {
+    "batch": 0.001,
+    "movie": 0.001,
+    "person": 0.001,
+    "genre": 0.0,
+    "user": 0.0,
+    "version": 0.001,
+    "source_item": 0.001,
+    "credit": 0.001,
+    "movie_genre": 0.001,
+    "source_record": 0.001,
+    "review": 0.001,
+    "lineage_event": 0.001,
+    "lineage_link": 0.001
+  },
+  "load_seconds_before_commit": 0.06
+}

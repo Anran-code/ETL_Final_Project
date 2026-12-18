@@ -1,0 +1,99 @@
+{
+  "scope": "archived_full_Q09_checks",
+  "snapshot_id": "snap-full-v4",
+  "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+  "inputs": [
+    "a03-full-baseline.json",
+    "a04-full-baseline.json",
+    "member-c-integration-benchmark.json",
+    "member-c-integration-reference.json",
+    "member-c-score-review-results.json"
+  ],
+  "full_result_rows": 12789,
+  "coverage": {
+    "excluded_movies_without_reviews": 0
+  },
+  "reference_file_sha256": {
+    "A": "e541dd5e1e1f7ccd8b2b9c6d63da3d5515328edd1a5eb9ecb5e6270e9a708221",
+    "C": "c8890dd244c94d918235ae07dfe0d86cae4e605fd6a84e7c49529974559dcb8f"
+  },
+  "shared_case_sha256": "c3c1fa498a7ca996489a098efb613904a3c553a33ffa483cbe204e6df2b609a5",
+  "full_check_sha256": {
+    "A": "43a589d94b6fee7c07cc53628b20dea51945810164fb41af86d5dce0c3419137",
+    "C": "b714f543f3c7475deefcf002d73b664439b5e3cc15129ef152b5153766c995e2"
+  },
+  "historical_results_git_blob": "2edf8ac69796cd65544e87ea0bfb81f3f7d906be",
+  "classification": "exact_average_score_values_differ",
+  "basis": "Both full checks passed against the same case. The archived checker sorts Q09 rows and compares IDs, counts, columns, coverage and truncation exactly. Only average_score has tolerance.",
+  "tolerance_to_reference": 1e-06,
+  "derived_pairwise_upper_bound": 2e-06,
+  "post_fix_graph_check": {
+    "exact_rows_match_reference": true,
+    "rows_only_sha256": "c7d02a67a935f185c4dde39ecb1774f37e00a31f9ff6b97d804a508176d6189f"
+  },
+  "relational_sample": {
+    "sample_rows": 20,
+    "differing_means": 7,
+    "matching_15_significant_digits": 20,
+    "max_sample_absolute_difference": 4.440892098500626e-15,
+    "differences": [
+      {
+        "movie_id": "tt0003740",
+        "review_count": 7,
+        "inferred_score_sum": 33,
+        "archived_A_mean": 4.71428571428571,
+        "inferred_reference_mean": 4.714285714285714,
+        "absolute_difference": 4.440892098500626e-15
+      },
+      {
+        "movie_id": "tt0004099",
+        "review_count": 6,
+        "inferred_score_sum": 25,
+        "archived_A_mean": 4.16666666666667,
+        "inferred_reference_mean": 4.166666666666667,
+        "absolute_difference": 2.6645352591003757e-15
+      },
+      {
+        "movie_id": "tt0006206",
+        "review_count": 21,
+        "inferred_score_sum": 101,
+        "archived_A_mean": 4.80952380952381,
+        "inferred_reference_mean": 4.809523809523809,
+        "absolute_difference": 8.881784197001252e-16
+      },
+      {
+        "movie_id": "tt0008150",
+        "review_count": 3,
+        "inferred_score_sum": 11,
+        "archived_A_mean": 3.66666666666667,
+        "inferred_reference_mean": 3.6666666666666665,
+        "absolute_difference": 3.552713678800501e-15
+      },
+      {
+        "movie_id": "tt0008879",
+        "review_count": 7,
+        "inferred_score_sum": 27,
+        "archived_A_mean": 3.85714285714286,
+        "inferred_reference_mean": 3.857142857142857,
+        "absolute_difference": 2.6645352591003757e-15
+      },
+      {
+        "movie_id": "tt0009878",
+        "review_count": 11,
+        "inferred_score_sum": 46,
+        "archived_A_mean": 4.18181818181818,
+        "inferred_reference_mean": 4.181818181818182,
+        "absolute_difference": 1.7763568394002505e-15
+      },
+      {
+        "movie_id": "tt0011848",
+        "review_count": 3,
+        "inferred_score_sum": 13,
+        "archived_A_mean": 4.33333333333333,
+        "inferred_reference_mean": 4.333333333333333,
+        "absolute_difference": 2.6645352591003757e-15
+      }
+    ]
+  },
+  "limits": "The full paired rows, count of differing means and observed maximum pairwise difference are unavailable. Sample differences compare A with the inferred reference. A 15-significant-digit fit does not identify a database or driver setting."
+}

@@ -7,6 +7,7 @@ from time import perf_counter
 from uuid import uuid4
 
 from benchmarks.answers import FIXTURE, dataset_kind, load_answers
+from benchmarks.output import validate_report_output
 from benchmarks.results import assess
 from spark.query_sql import COVERAGE, QUERIES
 from etl.pipeline import file_hash
@@ -62,7 +63,7 @@ def compare_layouts(session, warehouse, snapshot_id, *, cases_path=None, receipt
     code = {name: file_hash(root / name) for name in (
         "spark/query.py", "spark/query_sql.py", "spark/summary.py", "spark/load.py",
         "spark/runtime.py", "spark/compare_layouts.py", "benchmarks/answers.py",
-        "benchmarks/results.py", "contracts/queries.py", "contracts/queries.json")}
+        "benchmarks/results.py", "benchmarks/output.py", "contracts/queries.py", "contracts/queries.json")}
     report = {
         "run_id": uuid4().hex, "started_at": started_at, "code_sha256": code,
         "schema_version": baseline.receipt["schema_version"],
@@ -124,7 +125,7 @@ def run_comparison(report, layouts, cases, limit):
 compare_fixture = compare_layouts
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--warehouse", required=True)
     parser.add_argument("--snapshot-id", required=True)
@@ -134,11 +135,14 @@ def main():
     parser.add_argument("--dataset-kind", choices=("artificial", "snapshot", "unverified"), default="unverified")
     parser.add_argument("--limit", type=int, default=LIMIT, help="rows returned in each timed measurement")
     parser.add_argument("--output", required=True, type=Path)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    try:
+        validate_report_output(args.output, args.warehouse, args.cases or FIXTURE, args.reference_receipt)
+    except ValueError as error:
+        parser.error(str(error))
+
     from spark.runtime import open_session
 
-    if args.output.resolve() in {p.resolve() for p in (args.cases or FIXTURE, args.reference_receipt) if p}:
-        parser.error("Output would overwrite the independent answers or their receipt")
     with open_session(args.master, "compare-movie-review-layouts") as session:
         report = compare_layouts(session, args.warehouse, args.snapshot_id, cases_path=args.cases,
                                  receipt_path=args.reference_receipt, limit=args.limit, kind=args.dataset_kind)

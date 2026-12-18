@@ -40,7 +40,8 @@ def failure(status, code, message):
             "error": {"code": code, "message": message}}
 
 
-def invoke(target, case, snapshot_id, schema_version, limit, timeout_s, *, ordered=False):
+def invoke(target, case, snapshot_id, schema_version, limit, timeout_s, *, ordered=False,
+           aligned_rows=None):
     """An unfinished adapter stops the suite, including subsequent engines."""
     outcome = []
     started = perf_counter()
@@ -74,8 +75,9 @@ def invoke(target, case, snapshot_id, schema_version, limit, timeout_s, *, order
             result = failure("error", "ADAPTER_ERROR", type(error).__name__)
         else:
             try:
+                candidate = [] if aligned_rows is not None else None
                 result = assess(response, case, snapshot_id, target.engine, schema_version, limit,
-                                ordered=ordered)
+                                ordered=ordered, aligned_rows=candidate)
                 if target.get_receipt is not None and response["status"] == "ok":
                     identity = receipt if isinstance(receipt, dict) else {}
                     if (identity.get("snapshot_id"), identity.get("schema_version"),
@@ -83,10 +85,17 @@ def invoke(target, case, snapshot_id, schema_version, limit, timeout_s, *, order
                             snapshot_id, schema_version, target.manifest_sha256):
                         result = failure("error", "SOURCE_MISMATCH", "Query receipt differs from benchmark source")
                     result["source_manifest_sha256"] = identity.get("source_manifest_sha256")
+                if aligned_rows is not None and result["status"] in ("ok", "mismatch"):
+                    aligned_rows.extend(candidate)
             except (KeyError, ValueError, OverflowError, TypeError, AttributeError) as exc:
                 result = failure("error", "INVALID_RESPONSE", type(exc).__name__)
     result["elapsed_ms"] = elapsed * 1000
     return result, over_deadline
+
+
+def describe_targets(targets):
+    return {label: {"engine": t.engine, "version": t.version, "layout": t.layout,
+                    "resources": t.resources} for label, t in targets.items()}
 
 
 def run_suite(targets, cases, *, snapshot_id, schema_version, version, manifest_sha256,
@@ -105,8 +114,7 @@ def run_suite(targets, cases, *, snapshot_id, schema_version, version, manifest_
         "source_manifest_sha256": manifest_sha256, "cache_state": cache_state, "limit": limit,
         "row_order": "ordered" if ordered else "ordered_rankings",
         "repeats": repeats, "timeout_s": timeout_s, "passed": True, "aborted": False,
-        "targets": {label: {"engine": t.engine, "version": t.version, "layout": t.layout,
-                            "resources": t.resources} for label, t in targets.items()},
+        "targets": describe_targets(targets),
         "cases": [{"query_id": c["query_id"], "params": deepcopy(c["params"]),
                    "answer_sha256": hashlib.sha256(canonical(c).encode()).hexdigest()} for c in cases],
         "runs": [],

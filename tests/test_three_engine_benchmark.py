@@ -9,8 +9,11 @@ from io import StringIO
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
+from benchmarks.output import validate_report_output
+from benchmarks.run import main as spark_benchmark
 from benchmarks.runner import Target
 from benchmarks.three_engines import ENGINES, main, release_when_idle
+from spark.compare_layouts import main as compare_layouts
 
 
 class ThreeEngineBenchmarkTests(unittest.TestCase):
@@ -40,6 +43,7 @@ class ThreeEngineBenchmarkTests(unittest.TestCase):
         self.finished = threading.Event()
         self.take_action = lambda engine: None
         self.reverse_engine = None
+        self.score_offsets = {}
 
     def open_targets(self, stack, args):
         def target(engine):
@@ -49,6 +53,8 @@ class ThreeEngineBenchmarkTests(unittest.TestCase):
                 rows = self.case["rows"][:limit]
                 if engine == self.reverse_engine:
                     rows = list(reversed(rows))
+                if engine in self.score_offsets:
+                    rows = [[mid, score + self.score_offsets[engine], count] for mid, score, count in rows]
                 return dict(self.case, snapshot_id=sid, schema_version="v1.1", engine=engine,
                             status="ok", query_id=qid, execution_ms=7.0, rows=rows, row_count=len(rows),
                             truncated=len(self.case["rows"]) > limit, error=None)
@@ -76,6 +82,98 @@ class ThreeEngineBenchmarkTests(unittest.TestCase):
         self.assertEqual(report["answer_sha256"], report["reference_receipt"]["answer_sha256"])
         self.assertTrue(all(run["source_manifest_sha256"] == self.digest for run in report["runs"]))
 
+    def use_score_case(self):
+        self.case = dict(query_id="Q09", params={}, columns=["movie_id", "average_score", "review_count"],
+                         rows=[[f"m{i:04}", 4.0, 2] for i in range(1001)], coverage={})
+        self.cases.write_text(json.dumps([self.case]), encoding="utf-8")
+        receipt = json.loads(self.reference.read_bytes())
+        receipt["answer_sha256"] = hashlib.sha256(self.cases.read_bytes()).hexdigest()
+        self.reference.write_text(json.dumps(receipt), encoding="utf-8")
+        self.options[-1] = "Q09"
+
+    def test_full_check_uses_all_rows_once_and_reports_only_score_statistics(self):
+        self.use_score_case()
+        self.score_offsets["graph"] = 1e-8
+        self.assertEqual(self.run_cli("--verify-full"), 0)
+        report = json.loads(self.output.read_bytes())
+        self.assertEqual(report["mode"], "full_verification")
+        self.assertEqual(self.calls, list(ENGINES))
+        self.assertNotIn("runs", report)
+        self.assertNotIn("m0000", self.output.read_text(encoding="utf-8"))
+        case, = report["cases"]
+        self.assertTrue(all(r["row_count"] == 1001 for r in case["checks"].values()))
+        pair = next(p for p in case["score_comparisons"] if p["right"] == "graph")
+        self.assertEqual(pair["different_scores"], 1001)
+        self.assertEqual(pair["outside_tolerance"], 0)
+        self.assertAlmostEqual(pair["max_abs_difference"], 1e-8, places=12)
+
+    def test_reference_agreement_does_not_mask_a_pairwise_score_mismatch(self):
+        self.use_score_case()
+        self.score_offsets.update(relational=-7e-7, graph=7e-7)
+        self.assertEqual(self.run_cli("--verify-full"), 1)
+        report = json.loads(self.output.read_bytes())
+        case, = report["cases"]
+        self.assertFalse(report["passed"])
+        self.assertFalse(case["passed"])
+        self.assertTrue(all(r["status"] == "ok" for r in case["checks"].values()))
+        mismatch, = [p for p in case["score_comparisons"] if p["outside_tolerance"]]
+        self.assertEqual((mismatch["left"], mismatch["right"]), ("relational", "graph"))
+        self.assertEqual(mismatch["outside_tolerance"], 1001)
+
+    def test_out_of_tolerance_reference_still_reports_all_aligned_scores(self):
+        self.use_score_case()
+        self.score_offsets["graph"] = 2e-6
+        self.assertEqual(self.run_cli("--verify-full"), 1)
+        report = json.loads(self.output.read_bytes())
+        case, = report["cases"]
+        self.assertFalse(report["passed"])
+        self.assertFalse(case["passed"])
+        self.assertEqual(case["checks"]["graph"]["status"], "mismatch")
+        self.assertEqual(case["checks"]["graph"]["error"]["message"], "row 1, column average_score")
+        self.assertNotIn("m0000", self.output.read_text(encoding="utf-8"))
+        pairs = case["score_comparisons"]
+        self.assertEqual(sorted(p["outside_tolerance"] for p in pairs), [0, 1001, 1001])
+        for pair in pairs:
+            if "graph" in (pair["left"], pair["right"]):
+                self.assertAlmostEqual(pair["max_abs_difference"], 2e-6, places=12)
+
+    def test_later_count_mismatch_invalidates_alignment_after_bad_score(self):
+        self.use_score_case()
+        self.score_offsets["graph"] = 2e-6
+
+        def change_last_row(engine):
+            if engine == "graph":
+                self.case["rows"][-1][2] += 1
+
+        self.take_action = change_last_row
+        self.assertEqual(self.run_cli("--verify-full"), 1)
+        case, = json.loads(self.output.read_bytes())["cases"]
+        self.assertNotIn("score_comparisons", case)
+        self.assertEqual(case["checks"]["graph"]["error"]["message"], "row 1001, column review_count")
+
+    def test_unverified_rows_do_not_enter_pairwise_statistics(self):
+        self.use_score_case()
+        self.receipts["spark"]["source_manifest_sha256"] = "b" * 64
+        self.assertEqual(self.run_cli("--verify-full"), 1)
+        case, = json.loads(self.output.read_bytes())["cases"]
+        self.assertNotIn("score_comparisons", case)
+        self.assertEqual(case["checks"]["spark"]["error"]["code"], "SOURCE_MISMATCH")
+
+    def test_full_check_aborts_on_deadline_and_keeps_the_partial_receipt(self):
+        self.take_action = lambda engine: self.cancel.wait(2)
+        self.assertEqual(self.run_cli("--verify-full", "--timeout-s", "0.02"), 1)
+        report = json.loads(self.output.read_bytes())
+        self.assertTrue(report["aborted"])
+        self.assertFalse(report["passed"])
+        self.assertEqual(self.calls, ["relational"])
+        self.assertEqual(report["cases"][0]["checks"]["relational"]["status"], "timeout")
+
+    def test_full_verification_refuses_timing_options_before_opening_targets(self):
+        for option in ("--limit", "--repeats"):
+            with self.assertRaises(SystemExit), redirect_stderr(StringIO()):
+                self.run_cli("--verify-full", option, "5")
+        self.assertFalse(self.calls)
+
     def test_reordered_truncated_prefix_fails_before_measurement(self):
         self.case["rows"] = [[2020, 2], [2021, 3], [2022, 1]]
         self.cases.write_text(json.dumps([self.case]), encoding="utf-8")
@@ -91,13 +189,47 @@ class ThreeEngineBenchmarkTests(unittest.TestCase):
         self.assertIsNone(report["runs"][-1]["execution_ms"])
 
     def test_output_inside_warehouse_is_rejected_before_dispatch(self):
-        receipt = self.root / "warehouse" / "fixture-v1" / "receipt.json"
+        warehouse = self.root / "warehouse"
+        receipt = warehouse / "fixture-v1" / "receipt.json"
         receipt.parent.mkdir(parents=True)
         receipt.write_bytes(b"published")
-        with self.assertRaises(SystemExit), redirect_stderr(StringIO()):
-            self.run_cli("--output", str(receipt))
+        scratch = self.root / "reports"
+        scratch.mkdir()
+        alias = scratch / "published.json"
+        alias.hardlink_to(receipt)
+        outputs = [warehouse, receipt, scratch / ".." / "warehouse" / "results.json", alias]
+        try:
+            linked = scratch / "warehouse-link"
+            linked.symlink_to(warehouse, target_is_directory=True)
+            outputs.append(linked / "new.json")
+        except OSError as error:
+            if getattr(error, "winerror", None) != 1314:  # Windows symlink privilege
+                raise
+        for cli in (main, spark_benchmark, compare_layouts):
+            for output in outputs:
+                with self.subTest(cli=cli.__module__, output=output):
+                    args = ["--warehouse", str(warehouse), "--snapshot-id", "fixture-v1",
+                            "--cases", str(self.cases), "--reference-receipt", str(self.reference),
+                            "--dataset-kind", "artificial", "--output", str(output)]
+                    errors = StringIO()
+                    with self.assertRaises(SystemExit) as raised, redirect_stderr(errors):
+                        cli(args)
+                    self.assertEqual(raised.exception.code, 2)
+                    self.assertIn("outside the Spark warehouse", errors.getvalue())
         self.assertEqual(receipt.read_bytes(), b"published")
-        self.assertFalse(self.calls)
+
+    def test_report_directory_with_common_prefix_is_allowed_and_inputs_are_protected(self):
+        warehouse = self.root / "warehouse"
+        warehouse.mkdir()
+        output = self.root / "warehouse-reports" / "result.json"
+        validate_report_output(output, warehouse, self.cases, self.reference)
+        self.assertEqual(self.run_cli("--output", str(output)), 0)
+        self.assertTrue(json.loads(output.read_bytes())["passed"])
+        alias = self.root / "linked-input.json"
+        alias.hardlink_to(self.cases)
+        for path in (alias, self.cases, self.reference):
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "input files"):
+                validate_report_output(path, warehouse, self.cases, self.reference)
 
     @unittest.skipUnless(importlib.util.find_spec("psycopg2"), "requires relational driver")
     def test_layout_switch_is_rejected_in_the_query_transaction(self):
