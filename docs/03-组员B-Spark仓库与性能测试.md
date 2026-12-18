@@ -98,6 +98,58 @@ python -m benchmarks.run --master "local[2]" --warehouse data/spark --snapshot-i
 python -m benchmarks.summarize --report data/reports/timing.json --output data/reports/summary.json --chart data/reports/latency.svg
 ```
 
+### 复跑已发布快照与答辩演示
+
+用同一份冻结输入、同一个 `--expected-manifest` 和已发布的 `--warehouse` 再次运行上面的 `spark.load`。本轮将输入和仓库都挂载为只读。入口仍会检查全部输入和既有 Parquet 清单，返回首次发布的回执。核对返回内容与 `data/spark/snap-full-v4/receipt.json`，保留原有 `loaded_at`。[重复装载结果](evidence/b-acceptance/replay.json)
+
+[答辩第 3 页](组员B-答辩.pptx)使用已发布的基线和物化布局。先运行 `spark.optimize` 确认汇总，再分别查询前两行。两次均应返回 2 行且 `truncated=true`。随后对 Q09 的全部 12,789 行做完整核对。
+
+```shell
+python -m spark.query --warehouse data/spark --snapshot-id snap-full-v4 --query-id Q09 --master "local[2]" --limit 2 --layout baseline
+python -m spark.query --warehouse data/spark --snapshot-id snap-full-v4 --query-id Q09 --master "local[2]" --limit 2 --layout materialized
+python -m benchmarks.run --verify-full --warehouse data/spark --snapshot-id snap-full-v4 --dataset-kind snapshot --cases data/reports/b-local-answers-29.json --reference-receipt data/reports/b-local-reference-29.json --layout baseline --layout materialized --query-id Q09 --master "local[2]" --timeout-s 600 --output data/reports/q09-demo-full.json
+```
+
+若要复核首次调用开销，按以下命令分两次启动独立进程。两次都使用 4 GiB driver 堆和 64 个 shuffle 分区。每个进程只测一个布局的 Q09。首个 `warmup` 记录单独报告，随后 5 个 `measurement` 用来计算范围与中位数。
+
+```shell
+python -m benchmarks.run --master "local[2]" --warehouse data/spark --snapshot-id snap-full-v4 --dataset-kind snapshot --cases data/reports/b-local-answers-29.json --reference-receipt data/reports/b-local-reference-29.json --layout baseline --query-id Q09 --limit 100 --repeats 5 --timeout-s 600 --output data/reports/first-baseline.json
+python -m benchmarks.run --master "local[2]" --warehouse data/spark --snapshot-id snap-full-v4 --dataset-kind snapshot --cases data/reports/b-local-answers-29.json --reference-receipt data/reports/b-local-reference-29.json --layout materialized --query-id Q09 --limit 100 --repeats 5 --timeout-s 600 --output data/reports/first-materialized.json
+```
+
+### B 端验收 A 的 HTTP 接口与历史统计
+
+安装 `app/requirements.txt` 和 `spark/requirements.txt`，在仓库根目录打开 PowerShell。以下命令在当前脚本进程中使用真实 Spark 适配器和 FastAPI TestClient。关系库和图库保持未配置。无需开放端口或访问 A/C 的数据库。
+
+```powershell
+$env:APP_SPARK_WAREHOUSE = 'data/spark'
+$env:APP_SPARK_MASTER = 'local[2]'
+$env:APP_TIMEOUT_S = '240'
+foreach ($layout in 'baseline', 'materialized') {
+    $env:APP_SPARK_LAYOUT = $layout
+    python scripts/check_b_page.py --cases data/reports/b-local-answers-29.json --reference-receipt docs/evidence/b-snap-full-v4/reference.json --report docs/evidence/b-snap-full-v4/timing.json --summary docs/evidence/b-snap-full-v4/summary.json --output "data/reports/http-$layout.json"
+    if ($LASTEXITCODE -ne 0) { throw "HTTP acceptance failed for $layout" }
+}
+```
+
+脚本通过 `/api/config` 核对配置，向 `/api/query` 提交 29 组正式请求和非法参数，再从 `/api/benchmark` 读取 58 组历史统计。HTTP 上限为 100，Q09、Q10 应截断。网页展示时请将 `APP_BENCHMARK_REPORT` 指向 [timing.json](evidence/b-snap-full-v4/timing.json)。其中 `baseline` 和 `materialized` 均为 Spark 布局，历史中位数来自各自的五轮有效测量。独立答案只在本地校验时读取。
+
+### 正式快照的单机双 worker 核对
+
+以下流程使用已装载的正式仓库和前述 29 组独立答案。只读挂载路径必须同时包含 `snap-full-v4/` 和 `.aggregates/`。PowerShell 示例优先解析本机目录联接，以便 Docker 使用实际存储路径。
+
+```powershell
+$warehouse = Get-Item -LiteralPath 'data/spark'
+if ($warehouse.LinkType) { $warehouse = $warehouse.ResolveLinkTarget($true) }
+$env:SPARK_WAREHOUSE_HOST = $warehouse.FullName
+$compose = @('-p', 'etl-b-snapshot', '-f', 'spark/standalone/compose.yaml', '-f', 'spark/standalone/compose.snapshot.yaml')
+docker compose @compose build master
+docker compose @compose up -d --wait master worker1 worker2
+docker compose @compose run --rm --no-deps snapshot
+```
+
+运行入口 [run_snapshot.sh](../spark/standalone/run_snapshot.sh) 创建独立输出目录 `data/b-standalone/snap-full-v4.*/`。核对 `spark-full.json` 和 `workers.json` 均通过。事件日志的应用 ID 必须对应本次报告的 `environment.application_id`。校验器按 `benchmark-*` 作业组关联阶段与成功任务，要求两个不同的 executor 主机均实际执行了查询。原始事件日志随运行容器退出而清理。取到回执后用 `docker compose @compose down --volumes` 清理该专用项目，外部只读仓库和本机输出保留。
+
 ### 在计时前完整核对各引擎
 
 三库均装载同一正式快照、配置数据库连接后，可用以下命令复核 Q09。将 `--requests` 路径换成小组确认的版本后，去掉 `--query-id Q09` 即可检查整套用例。默认使用 Spark 基线布局。若已执行 B04 物化构建，追加 `--spark-layout materialized` 并指定另一份输出文件再核对。

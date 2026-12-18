@@ -1,0 +1,19 @@
+{
+  "scope": "Read-only replay of an existing Spark warehouse",
+  "snapshot_id": "snap-full-v4",
+  "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+  "spark_version": "3.5.5",
+  "started_at": "2026-12-19T01:27:04+08:00",
+  "replayed_at": "2026-12-19T01:37:35+08:00",
+  "original_loaded_at": "2026-12-18T16:32:15.505453+00:00",
+  "published_receipt_sha256": "708b4a1565e2e6d6bb86ee3385bf477e5de6c1b2a1f7d54e52ebc207aa6a498b",
+  "replayed_receipt_sha256": "708b4a1565e2e6d6bb86ee3385bf477e5de6c1b2a1f7d54e52ebc207aa6a498b",
+  "identical_bytes": true,
+  "base_parquet_files_verified": 74,
+  "base_parquet_bytes": 1802277773,
+  "counts_match": true,
+  "aggregate_receipt_unchanged": true,
+  "source_mount": "read-only",
+  "warehouse_mount": "read-only",
+  "passed": true
+}

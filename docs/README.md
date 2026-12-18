@@ -60,3 +60,4 @@ data/                  原始与处理后数据，默认不提交 Git
 - [组员 B 验收记录](验收-组员B.md) · [答辩页与讲稿](组员B-答辩.pptx) · [双 worker 人工样本耗时图](evidence/b-standalone/latency.svg)
 - [Q09 历史均分复核](evidence/b-handoff-score-review.json) · [29 组候选请求](evidence/b-handoff-requests.json) · [三引擎完整答案演练](evidence/b-full-check/)
 - [B 正式快照单机装载](evidence/b-snap-full-v4/spark-load.json) · [双布局完整核对](evidence/b-snap-full-v4/spark-full.json) · [A/C 历史结果和溯源复核](evidence/b-snap-full-v4/archived-checks.json)
+- [B 正式快照单机双 worker](evidence/b-acceptance/workers.json) · [HTTP 接口与复跑证据](evidence/b-acceptance/) · [Q09 答辩演示](evidence/b-acceptance/demo.json)

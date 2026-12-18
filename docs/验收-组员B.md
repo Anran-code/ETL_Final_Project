@@ -46,7 +46,7 @@ Spark 使用 `spark.query.SparkAdapter` 接入。A 已在独立的人工快照�
 ## H4　汇总与答辩
 
 - A 可将 `APP_BENCHMARK_REPORT` 指向以上任一份三引擎原始记录。已用页面的 `app.history.read_history` 分别读入两份记录，120 组各有 5 个样本，所有中位数与 B07 汇总相符。组长可引用[技术报告](11-Spark仓库与数据治理报告.md)、[逐项统计](evidence/b-standalone/summary.json)及[耗时图](evidence/b-standalone/latency.svg)。
-- [B 的三页答辩稿及逐页备注](组员B-答辩.pptx)包含现场演示命令。演示按文档 03 的 B02、B04 在 `local[2]` 准备 `fixture-v1`。Q09 默认筛选均分严格大于 3 的作品，两种布局都应依次返回 `m1, 4, 2` 和 `m2, 4, 1`。追加 `--limit 1` 后只保留 m1 且 `truncated=true`。现场耗时与双 worker 实验分开说明。
+- 12 月 13 日的人工演示使用 `fixture-v1`。Q09 默认筛选均分严格大于 3 的作品，依次返回 `m1, 4, 2` 和 `m2, 4, 1`。12 月 19 日的[新版答辩稿](组员B-答辩.pptx)改用正式快照，演示步骤与实测结果见文末。
 
 ## 2026-12-15　正式回执离线核对
 
@@ -132,6 +132,21 @@ A 归档的前 20 行中，按整数评分和评论数反推参考均分，有 7
 00:35:17 完成[专项核对和物理计划](evidence/b-snap-full-v4/layouts.json)。五类受影响查询共有 8 组参数，16 次完整核对通过。Q09 和两组 Q14 分别在每种布局预热 1 次后交替测量 5 轮，计时返回上限 100。中位耗时和开销分析见[报告 11](11-Spark仓库与数据治理报告.md)。Q09 的计时只包括前 100 行，完整性结论取自计时前的单独检查。
 
 00:40:31 另一个独立会话完成[29 组轮换测量](evidence/b-snap-full-v4/timing.json)。每种布局、每组用例取得 5 个有效样本，合计 290 次测量和 58 次预热。[汇总](evidence/b-snap-full-v4/summary.json)绑定原始记录的 SHA-256。[图表](evidence/b-snap-full-v4/latency.svg)标注中位数和范围。00:43:05 [最终回归](evidence/b-snap-full-v4/regression.json)通过 147 项，零跳过。
+
+### 2026-12-19　B 端独立补验
+
+| 范围 | 完成时间（北京时间） | 结果及证据 |
+| --- | --- | --- |
+| B02 重复装载 | 01:37:35 | [复跑记录](evidence/b-acceptance/replay.json)显示两次装载返回的回执逐字节相同。保留原装载时间，重新核实 74 个基线文件的长度与哈希。重复使用现有物化汇总也通过校验 |
+| B01/B03 双 worker | 01:35:00 | [完整核对](evidence/b-acceptance/spark-full.json)覆盖同一 29 组候选请求，两套布局均通过。两个容器合计完成 413 个查询任务。[任务证据](evidence/b-acceptance/workers.json)中的容器地址已替换为别名 |
+| H2/H4 接口交接 | 01:32:50、01:33:23 | [基线](evidence/b-acceptance/http-baseline.json)和[物化](evidence/b-acceptance/http-materialized.json)分别通过 29 次有效请求及非法参数检查，历史统计的 58 组中位数与 5 次采样数均相符 |
+| B05 首次调用 | 01:39:18、01:39:29 | 分别启动[基线](evidence/b-acceptance/first-baseline.json)与[物化](evidence/b-acceptance/first-materialized.json)会话，记录首次调用及其后 5 轮。启动时间、计时边界和数据见[报告 11](11-Spark仓库与数据治理报告.md) |
+| B08 答辩 | 01:30:31、01:36:08 | [三页答辩稿及讲稿](组员B-答辩.pptx)使用正式快照实测。汇总复用、两次查询、完整核对共 4 条命令已实跑。[演示记录](evidence/b-acceptance/demo.json) |
+| 严格回归 | 01:41:36 | [本地回归](evidence/b-acceptance/regression.json)通过 151 项，0 跳过 |
+
+**交给 A 的使用说明**　[原始计时文件](evidence/b-snap-full-v4/timing.json)可供 `APP_BENCHMARK_REPORT` 读取。两种目标均为 Spark，返回上限为 100。通过 FastAPI TestClient 验证了配置、业务查询和历史统计三个 HTTP 接口。Q09、Q10 正确返回前 100 行并标记截断，C 参数的 Q04 成功返回空集。关系库和图库未配置，均返回明确错误且没有成功耗时，比较状态为 `insufficient`。该结果供 B 端交接，A 的实际部署与三库签收仍待联测。
+
+**现场演示**　按[文档 03](03-组员B-Spark仓库与性能测试.md)执行 Q09，临时设置 `--limit 2`。两种布局均显示前两部作品，`row_count=2` 且 `truncated=true`。第二部作品均分为 33/7，投影片显示六位小数。[完整检查](evidence/b-acceptance/q09-demo-full.json)另取回全部 12,789 行，均分最大绝对差及超差行数均为 0。
 
 ### 等小组同步后继续
 

@@ -1,0 +1,26 @@
+{
+  "snapshot_id": "snap-full-v4",
+  "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+  "presentation_sha256": "28c468a03b9ff7cca06dd3a301c368314b33265cec2b2da922d0841297b9df56",
+  "verified_aggregate_at": "2026-12-19T01:35:38+08:00",
+  "query_id": "Q09",
+  "limit": 2,
+  "checks": {
+    "baseline": {
+      "finished_at": "2026-12-19T01:35:48+08:00",
+      "row_count": 2,
+      "truncated": true,
+      "matched_slide_values": true,
+      "ordered_rows_sha256": "991bdb9e0c115646a3d5418c94bcf9293c43a1be3dd7c5fe3c3be0d5acb1d257"
+    },
+    "materialized": {
+      "finished_at": "2026-12-19T01:35:56+08:00",
+      "row_count": 2,
+      "truncated": true,
+      "matched_slide_values": true,
+      "ordered_rows_sha256": "991bdb9e0c115646a3d5418c94bcf9293c43a1be3dd7c5fe3c3be0d5acb1d257"
+    }
+  },
+  "full_check_at": "2026-12-19T01:36:08+08:00",
+  "full_check_sha256": "ec615018f2b547b140a06c38b821e2115dff47fa9d4ca602bc7a7a1e272468d1"
+}
