@@ -1,0 +1,40 @@
+{
+  "scope": "offline reconstruction of archived relational and graph checks",
+  "passed": true,
+  "snapshot_id": "snap-full-v4",
+  "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+  "local_answer_sha256": "fef88d21f254e8e8c1cb409abe5e9f9da79bf1a54e6552fa1218829db370152f",
+  "distinct_requests": 29,
+  "reconstructed_reference_files_match": true,
+  "rebuilt_reference_sha256": {
+    "relational": "e541dd5e1e1f7ccd8b2b9c6d63da3d5515328edd1a5eb9ecb5e6270e9a708221",
+    "graph": "c8890dd244c94d918235ae07dfe0d86cae4e605fd6a84e7c49529974559dcb8f"
+  },
+  "relational_exact_matches": 18,
+  "relational_15_digit_matches": [
+    "Q09",
+    "Q16"
+  ],
+  "relational_unmatched": [],
+  "graph_exact_matches": 20,
+  "graph_unmatched": [],
+  "q09": {
+    "rows": 12789,
+    "graph_ordered_rows_match": true,
+    "relational_15_digit_rows_match": true,
+    "differing_mean_count": 6018,
+    "max_absolute_difference": 5.329070518200751e-15,
+    "tolerance": 1e-06,
+    "over_tolerance_count": 0
+  },
+  "lineage": {
+    "classification_counts_match": true,
+    "series_films": 8,
+    "versions": 14,
+    "source_pages": 14,
+    "fetched_pages": 0,
+    "retained_reviews": 5693,
+    "first_film_events": 2,
+    "first_film_record_locators_verified": 4
+  }
+}
