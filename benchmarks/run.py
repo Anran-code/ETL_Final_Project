@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from time import perf_counter
@@ -10,6 +11,7 @@ from uuid import uuid4
 from benchmarks.answers import FIXTURE, dataset_kind, load_answers
 from benchmarks.output import validate_report_output
 from benchmarks.runner import Target, run_suite
+from benchmarks.verification import verify_full
 from etl.pipeline import file_hash
 
 
@@ -30,7 +32,8 @@ def spark_target(adapter, environment):
         "master", "deploy_mode", "process_resources", "observed_host_count_including_driver",
         "driver_heap_max_bytes", "session_time_zone", "default_filesystem", "shuffle_partitions")}
     return Target("spark", adapter.session.version, adapter.layout, resources,
-                  adapter.receipt["source_manifest_sha256"], execute, lambda: context.cancelJobGroup(group))
+                  adapter.receipt["source_manifest_sha256"], execute, lambda: context.cancelJobGroup(group),
+                  get_receipt=lambda: adapter.receipt)
 
 
 def main(argv=None):
@@ -43,11 +46,17 @@ def main(argv=None):
     parser.add_argument("--query-id", action="append", help="select one or more registered cases")
     parser.add_argument("--layout", choices=("baseline", "materialized"), action="append")
     parser.add_argument("--master")
-    parser.add_argument("--limit", type=int, default=100)
-    parser.add_argument("--repeats", type=int, default=5)
+    parser.add_argument("--verify-full", action="store_true",
+                        help="verify every ordered row once per Spark layout without timing repetitions")
+    parser.add_argument("--limit", type=int, help="timing suite return limit (default 100)")
+    parser.add_argument("--repeats", type=int, help="timed repetitions (default 5)")
     parser.add_argument("--timeout-s", type=float, default=120)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args(argv)
+    if args.verify_full and (args.limit is not None or args.repeats is not None):
+        parser.error("--verify-full cannot be combined with --limit or --repeats")
+    if not math.isfinite(args.timeout_s) or not 0 < args.timeout_s <= (2**31 - 1) / 1000:
+        parser.error("invalid timeout")
     try:
         validate_report_output(args.output, args.warehouse, args.cases or FIXTURE, args.reference_receipt)
     except ValueError as error:
@@ -78,10 +87,15 @@ def main(argv=None):
         for layout in dict.fromkeys(args.layout or ["baseline"]):
             adapter = SparkAdapter(session, args.warehouse, args.snapshot_id, layout=layout)
             targets[layout] = spark_target(adapter, env)
-        report = run_suite(targets, cases, snapshot_id=args.snapshot_id,
-                           schema_version=receipt["schema_version"], manifest_sha256=receipt["source_manifest_sha256"],
-                           version=revision, cache_state="persistent session, no explicit cache; OS cache retained",
-                           repeats=args.repeats, limit=args.limit, timeout_s=args.timeout_s)
+        common = dict(snapshot_id=args.snapshot_id, schema_version=receipt["schema_version"],
+                      manifest_sha256=manifest, version=revision, timeout_s=args.timeout_s)
+        if args.verify_full:
+            report = verify_full(targets, cases, **common)
+        else:
+            report = run_suite(targets, cases, **common,
+                               cache_state="persistent session, no explicit cache; OS cache retained",
+                               repeats=5 if args.repeats is None else args.repeats,
+                               limit=100 if args.limit is None else args.limit)
         report.update(environment=env, code_sha256=code_files, dataset_kind=kind,
                       reference_receipt=reference, answer_sha256=reference["answer_sha256"])
     args.output.parent.mkdir(parents=True, exist_ok=True)

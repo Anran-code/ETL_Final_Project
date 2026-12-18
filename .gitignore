@@ -1,5 +1,7 @@
 # Local datasets and database state
 /data/
+/snap-full-v4.zip
+/接收说明.txt
 /ETL正式数据交接-snap-full-v4/
 /ETL正式数据交接-snap-full-v4.zip
 /neo4j-data/

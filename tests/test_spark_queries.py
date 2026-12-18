@@ -4,7 +4,9 @@ import json
 import os
 import tempfile
 import unittest
+from contextlib import nullcontext
 from pathlib import Path
+from unittest.mock import patch
 
 from etl.pipeline import build_snapshot
 
@@ -31,6 +33,26 @@ class SparkQueryTests(unittest.TestCase):
             build_snapshot(cls.fixture / "snap.txt", cls.fixture / "catalog.json", source, "fixture-v1")
             load_snapshot(session, source, warehouse)
         cls.adapter = SparkAdapter(session, warehouse, "fixture-v1")
+        cls.session = session
+
+    def test_full_spark_check_binds_receipt_and_returns_only_fingerprints(self):
+        from benchmarks.run import main
+
+        with tempfile.TemporaryDirectory() as tmp, patch(
+                "spark.runtime.open_session", return_value=nullcontext(self.session)):
+            output = Path(tmp) / "full.json"
+            args = ["--verify-full", "--warehouse", str(self.adapter.warehouse),
+                    "--snapshot-id", "fixture-v1", "--query-id", "Q09", "--output", str(output)]
+            self.assertEqual(main(args), 0)
+            report = json.loads(output.read_bytes())
+            self.assertEqual(report["mode"], "full_verification")
+            self.assertNotIn("runs", report)
+            case, = report["cases"]
+            check = case["checks"]["baseline"]
+            self.assertEqual((case["limit"], check["row_count"]), (3, 2))
+            self.assertEqual(check["source_manifest_sha256"], report["source_manifest_sha256"])
+            self.assertNotIn("rows", check)
+            self.assertEqual(len(check["result_sha256"]), 64)
 
     def test_query_contract(self):
         cases = json.loads((self.fixture / "query_cases.json").read_text(encoding="utf-8"))
