@@ -79,6 +79,38 @@ class SparkWorkerTests(unittest.TestCase):
         report.write_text("{}", encoding="utf-8")
         self.assertEqual(self.check(*args)[0], 1)
 
+    def test_spark_only_report_must_match_its_own_application_type_and_id(self):
+        self.publish("app-1", application("app-1", "movie-benchmark", [("0", "a"), ("1", "b")], ["0", "1"]))
+        report = self.output.parent / "spark-full.json"
+        args = ["--benchmark-report", str(report)]
+        env = {"application_id": "app-1"}
+        report.write_text(json.dumps({"environment": env}), encoding="utf-8")
+        self.assertEqual(self.check(*args)[0], 0)
+        self.assertEqual(self.check(*args, *args)[0], 1)
+        for invalid in ({"spark_environment": env}, {"spark_environment": env, "environment": env},
+                        {"environment": {"application_id": "app-2"}}):
+            report.write_text(json.dumps(invalid), encoding="utf-8")
+            self.assertEqual(self.check(*args)[0], 1)
+
+    def test_probe_or_failed_task_cannot_stand_in_for_query_work(self):
+        events = application("app-1", "movie-benchmark", [("0", "a"), ("1", "b")], [])
+        events[-1:-1] = [
+            {"Event": "SparkListenerJobStart", "Stage IDs": [1], "Properties": {}},
+            {**task("1", "Success"), "Stage ID": 1},
+            {"Event": "SparkListenerJobStart", "Stage IDs": [2, 3],
+             "Properties": {"spark.jobGroup.id": "benchmark-123"}},
+            {**task("0", "Success"), "Stage ID": 2},
+            {**task("1", "ExceptionFailure"), "Stage ID": 3},
+        ]
+        self.publish("app-1", events)
+        self.assertEqual(self.check()[0], 0)
+        self.assertEqual(self.check("--require-query-workers")[0], 1)
+        events.insert(-1, {**task("1", "Success"), "Stage ID": 3})
+        self.publish("app-1", events)
+        result, report = self.check("--require-query-workers")
+        self.assertEqual(result, 0)
+        self.assertEqual([e["successful_query_tasks"] for e in report["applications"][0]["executors"]], [1, 1])
+
     def test_incomplete_rolling_and_truncated_logs_fail(self):
         events = application("app-1", "load", [("0", "a"), ("1", "b")], ["0", "1"])
         self.publish("app-1", events[:-1])

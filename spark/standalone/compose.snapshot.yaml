@@ -1,0 +1,31 @@
+# Overlay for the read-only, single-host Spark acceptance run. No database services required.
+x-warehouse: &warehouse
+  type: bind
+  source: ${SPARK_WAREHOUSE_HOST:?Set SPARK_WAREHOUSE_HOST to the published warehouse directory}
+  target: /warehouse
+  read_only: true
+  bind:
+    create_host_path: false
+
+services:
+  worker1:
+    volumes: [*warehouse]
+  worker2:
+    volumes: [*warehouse]
+  snapshot:
+    image: etl-spark-fixture:3.5.5
+    pull_policy: never
+    init: true
+    working_dir: /repo
+    environment:
+      JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2
+    volumes:
+      - *warehouse
+      - ../../benchmarks:/repo/benchmarks:ro
+      - ../../contracts:/repo/contracts:ro
+      - ../../etl:/repo/etl:ro
+      - ../../spark:/repo/spark:ro
+      - ../../scripts:/repo/scripts:ro
+      - ../../data/reports:/reports:ro
+      - ../../data/b-standalone:/out
+    command: ["bash", "spark/standalone/run_snapshot.sh"]
