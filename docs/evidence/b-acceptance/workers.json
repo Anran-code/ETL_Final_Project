@@ -1,0 +1,34 @@
+{
+  "format": "spark-worker-verification-v1",
+  "passed": true,
+  "applications": [
+    {
+      "app_id": "app-20261218173357-0001",
+      "app_name": "movie-benchmark",
+      "attempt_id": null,
+      "spark_version": "3.5.5",
+      "application_ended": true,
+      "executors": [
+        {
+          "executor_id": "0",
+          "host": "worker-1",
+          "successful_tasks": 224,
+          "successful_query_tasks": 213
+        },
+        {
+          "executor_id": "1",
+          "host": "worker-2",
+          "successful_tasks": 211,
+          "successful_query_tasks": 200
+        }
+      ],
+      "successful_executor_count": 2,
+      "successful_host_count": 2,
+      "passed": true,
+      "errors": [],
+      "event_file": "app-20261218173357-0001"
+    }
+  ],
+  "errors": [],
+  "host_labels": "Distinct ephemeral container addresses replaced by aliases in this copy"
+}

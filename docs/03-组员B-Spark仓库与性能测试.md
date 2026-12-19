@@ -46,7 +46,7 @@ python -m spark.load --source data/fixture-json --warehouse data/spark --master 
 
 装载使用冻结输入。driver 逐行核对字段、类型、文件 SHA-256 和行数；Spark 显式读取并写入临时目录，回读各表核对行数、唯一主键、主要外键和批次身份。整批通过后发布。再次装载同一输入时复核已发布文件的 SHA-256 与清单；同名快照若来源不同会报错。读取时先用 `spark.load.read_receipt(warehouse, snapshot_id)` 检查快照标识，再读对应实体目录。
 
-本地模式的 [人工样本装载回执](evidence/b02-spark-fixture-load.json) 记录 2 部作品、3 个版本、6 个来源、3 条有效评论，以及各 Parquet 文件的大小与 SHA-256。正式数据交接后，用相同入口生成正式装载回执。
+本地模式的 [人工样本装载回执](evidence/b02-spark-fixture-load.json) 记录 2 部作品、3 个版本、6 个来源、3 条有效评论，以及各 Parquet 文件的大小与 SHA-256。2026-12-19 用相同入口生成了[正式快照单机装载回执](evidence/b-snap-full-v4/spark-load.json)。
 
 ### 正式交接前核对
 
@@ -66,6 +66,89 @@ python -m spark.load --source data/snapshots/snap-full-v4 --expected-manifest do
 先检查环境回执里的 master 和资源是否符合组内约定。装载参数 `--expected-manifest` 指向独立归档的冻结清单。首次发布和复跑都在读取实体之前比较两份清单的字节 SHA-256，随后逐文件校验 JSONL。清单的原始换行也计入哈希，Git 已保留该文件的原始字节。若不一致，核对交接版本和传输方式，保留原件用于追查。
 
 布局对照、Spark 基准及三引擎基准的 `--output` 应设在仓库之外，例如 `data/reports/`。指向仓库、独立答案或回执的输出路径会在启动引擎前被拒绝。
+
+### 在正式快照上独立验收 Spark
+
+2026-12-19 已收到 `snap-full-v4`。本机使用 Spark 3.5.5、`local[2]`、4 GiB driver 堆、64 个 shuffle 分区、UTC。以下命令以仓库根目录和本机路径为例。Linux 容器中把已解压的快照只读挂载到 `/source`，把仓库和报告分别挂载到 `/warehouse`、`/reports`，按挂载点替换路径。运行前核对[接收回执](evidence/b-snap-full-v4/received.json)中的 ZIP 和 manifest 哈希。使用空目录接收，保留原包，避免覆盖已有快照。
+
+```shell
+python -m etl.audit data/snapshots/snap-full-v4 --output data/reports/received-snap-full-v4.json
+python -m spark.environment --master "local[2]" --output data/reports/environment.json
+python -m spark.load --source data/snapshots/snap-full-v4 --expected-manifest docs/evidence/snap-full-v4-manifest.json --warehouse data/spark --master "local[2]"
+python -m benchmarks.reference --source data/snapshots/snap-full-v4 --requests docs/evidence/b-handoff-requests.json --output data/reports/b-local-answers-29.json --receipt data/reports/b-local-reference-29.json
+python scripts/check_b_handoff.py --cases data/reports/b-local-answers-29.json --reference-receipt data/reports/b-local-reference-29.json --source data/snapshots/snap-full-v4
+python -m spark.optimize --warehouse data/spark --snapshot-id snap-full-v4 --master "local[2]"
+python -m benchmarks.run --verify-full --master "local[2]" --warehouse data/spark --snapshot-id snap-full-v4 --dataset-kind snapshot --cases data/reports/b-local-answers-29.json --reference-receipt data/reports/b-local-reference-29.json --layout baseline --layout materialized --timeout-s 600 --output data/reports/spark-full.json
+```
+
+审计通过后，装载和独立答案生成可以并行。装载回执在 `data/spark/snap-full-v4/receipt.json`。全量答案、含来源明细的本地审计报告和数据库文件留在组内。只归档脱敏回执。若要核对首部作品的原始记录定位，保留 `--source`，该选项会逐行读取并校验 `source_record.jsonl`。
+
+`check_b_handoff.py` 按有效参数匹配请求，恢复 A/C 各自的参数写法及顺序，核对两个独立答案文件的完整 SHA-256。只有重建结果同时命中历史指纹，才统计 Q09 的均分差异。这个步骤无需数据库连接。
+
+`benchmarks.run --verify-full` 使用与三引擎相同的完整核对逻辑，按独立答案行数加一请求，校验行序与快照来源。报告中的两个目标分别是 Spark 的基线和物化布局。若要另测 B04 的 Q09、Q14，先确认 `passed=true` 且 `aborted=false`，再执行以下命令。100 是本轮本机计时上限，正式三库实验由小组另定。
+
+```shell
+python -m spark.compare_layouts --master "local[2]" --warehouse data/spark --snapshot-id snap-full-v4 --dataset-kind snapshot --cases data/reports/b-local-answers-29.json --reference-receipt data/reports/b-local-reference-29.json --limit 100 --output data/reports/layouts.json
+```
+
+若要复跑 29 组请求的单机轮换实验，使用独立会话，各布局每组预热一次、测量五次。
+
+```shell
+python -m benchmarks.run --master "local[2]" --warehouse data/spark --snapshot-id snap-full-v4 --dataset-kind snapshot --cases data/reports/b-local-answers-29.json --reference-receipt data/reports/b-local-reference-29.json --layout baseline --layout materialized --limit 100 --repeats 5 --timeout-s 600 --output data/reports/timing.json
+python -m benchmarks.summarize --report data/reports/timing.json --output data/reports/summary.json --chart data/reports/latency.svg
+```
+
+### 复跑已发布快照与答辩演示
+
+用同一份冻结输入、同一个 `--expected-manifest` 和已发布的 `--warehouse` 再次运行上面的 `spark.load`。本轮将输入和仓库都挂载为只读。入口仍会检查全部输入和既有 Parquet 清单，返回首次发布的回执。核对返回内容与 `data/spark/snap-full-v4/receipt.json`，保留原有 `loaded_at`。[重复装载结果](evidence/b-acceptance/replay.json)
+
+[答辩第 3 页](组员B-答辩.pptx)使用已发布的基线和物化布局。先运行 `spark.optimize` 确认汇总，再分别查询前两行。两次均应返回 2 行且 `truncated=true`。随后对 Q09 的全部 12,789 行做完整核对。
+
+```shell
+python -m spark.query --warehouse data/spark --snapshot-id snap-full-v4 --query-id Q09 --master "local[2]" --limit 2 --layout baseline
+python -m spark.query --warehouse data/spark --snapshot-id snap-full-v4 --query-id Q09 --master "local[2]" --limit 2 --layout materialized
+python -m benchmarks.run --verify-full --warehouse data/spark --snapshot-id snap-full-v4 --dataset-kind snapshot --cases data/reports/b-local-answers-29.json --reference-receipt data/reports/b-local-reference-29.json --layout baseline --layout materialized --query-id Q09 --master "local[2]" --timeout-s 600 --output data/reports/q09-demo-full.json
+```
+
+若要复核首次调用开销，按以下命令分两次启动独立进程。两次都使用 4 GiB driver 堆和 64 个 shuffle 分区。每个进程只测一个布局的 Q09。首个 `warmup` 记录单独报告，随后 5 个 `measurement` 用来计算范围与中位数。
+
+```shell
+python -m benchmarks.run --master "local[2]" --warehouse data/spark --snapshot-id snap-full-v4 --dataset-kind snapshot --cases data/reports/b-local-answers-29.json --reference-receipt data/reports/b-local-reference-29.json --layout baseline --query-id Q09 --limit 100 --repeats 5 --timeout-s 600 --output data/reports/first-baseline.json
+python -m benchmarks.run --master "local[2]" --warehouse data/spark --snapshot-id snap-full-v4 --dataset-kind snapshot --cases data/reports/b-local-answers-29.json --reference-receipt data/reports/b-local-reference-29.json --layout materialized --query-id Q09 --limit 100 --repeats 5 --timeout-s 600 --output data/reports/first-materialized.json
+```
+
+### B 端验收 A 的 HTTP 接口与历史统计
+
+安装 `app/requirements.txt` 和 `spark/requirements.txt`，在仓库根目录打开 PowerShell。以下命令在当前脚本进程中使用真实 Spark 适配器和 FastAPI TestClient。关系库和图库保持未配置。无需开放端口或访问 A/C 的数据库。
+
+```powershell
+$env:APP_SPARK_WAREHOUSE = 'data/spark'
+$env:APP_SPARK_MASTER = 'local[2]'
+$env:APP_TIMEOUT_S = '240'
+foreach ($layout in 'baseline', 'materialized') {
+    $env:APP_SPARK_LAYOUT = $layout
+    python scripts/check_b_page.py --cases data/reports/b-local-answers-29.json --reference-receipt docs/evidence/b-snap-full-v4/reference.json --report docs/evidence/b-snap-full-v4/timing.json --summary docs/evidence/b-snap-full-v4/summary.json --output "data/reports/http-$layout.json"
+    if ($LASTEXITCODE -ne 0) { throw "HTTP acceptance failed for $layout" }
+}
+```
+
+脚本通过 `/api/config` 核对配置，向 `/api/query` 提交 29 组正式请求和非法参数，再从 `/api/benchmark` 读取 58 组历史统计。HTTP 上限为 100，Q09、Q10 应截断。网页展示时请将 `APP_BENCHMARK_REPORT` 指向 [timing.json](evidence/b-snap-full-v4/timing.json)。其中 `baseline` 和 `materialized` 均为 Spark 布局，历史中位数来自各自的五轮有效测量。独立答案只在本地校验时读取。
+
+### 正式快照的单机双 worker 核对
+
+以下流程使用已装载的正式仓库和前述 29 组独立答案。只读挂载路径必须同时包含 `snap-full-v4/` 和 `.aggregates/`。PowerShell 示例优先解析本机目录联接，以便 Docker 使用实际存储路径。
+
+```powershell
+$warehouse = Get-Item -LiteralPath 'data/spark'
+if ($warehouse.LinkType) { $warehouse = $warehouse.ResolveLinkTarget($true) }
+$env:SPARK_WAREHOUSE_HOST = $warehouse.FullName
+$compose = @('-p', 'etl-b-snapshot', '-f', 'spark/standalone/compose.yaml', '-f', 'spark/standalone/compose.snapshot.yaml')
+docker compose @compose build master
+docker compose @compose up -d --wait master worker1 worker2
+docker compose @compose run --rm --no-deps snapshot
+```
+
+运行入口 [run_snapshot.sh](../spark/standalone/run_snapshot.sh) 创建独立输出目录 `data/b-standalone/snap-full-v4.*/`。核对 `spark-full.json` 和 `workers.json` 均通过。事件日志的应用 ID 必须对应本次报告的 `environment.application_id`。校验器按 `benchmark-*` 作业组关联阶段与成功任务，要求两个不同的 executor 主机均实际执行了查询。原始事件日志随运行容器退出而清理。取到回执后用 `docker compose @compose down --volumes` 清理该专用项目，外部只读仓库和本机输出保留。
 
 ### 在计时前完整核对各引擎
 
@@ -148,7 +231,7 @@ B06 通过三个真实适配器串行提交查询。每个参数用例先在三�
 python -m benchmarks.summarize --report data/reports/b06-baseline.json --compare-report data/reports/b06-materialized.json --output data/reports/b07-summary.json --chart data/reports/b07-latency.svg
 ```
 
-单份回执可省略 `--compare-report`。汇总按目标、查询和参数用例验证预热及测量轮号，导出样本数和最小、中位、最大毫秒数。两次实验的快照、独立答案、代码、参数、返回上限、缓存与资源口径都相符，才计算同引擎布局的加速倍数和耗时下降百分比。失败信息随诊断汇总保留。页面的 `APP_BENCHMARK_REPORT` 仍指向 B06 原始 JSON。正式三库验收待小组共享冻结快照、集群及各库连接后执行。[汇总入口](../benchmarks/summarize.py)
+单份回执可省略 `--compare-report`。汇总按目标、查询和参数用例验证预热及测量轮号，导出样本数和最小、中位、最大毫秒数。两次实验的快照、独立答案、代码、参数、返回上限、缓存与资源口径都相符，才计算同引擎布局的加速倍数和耗时下降百分比。失败信息随诊断汇总保留。页面的 `APP_BENCHMARK_REPORT` 仍指向 B06 原始 JSON。正式三库验收待小组确认集群、各库连接和统一参数后执行。[汇总入口](../benchmarks/summarize.py)
 
 ### 在一台机器上复现两个 Spark worker 的完整验收
 

@@ -2,7 +2,9 @@
 
 [交接记录](交接记录.md)按北京时间列出 H1–H4 的交付人、接收方、证据路径、实际完成时间和未解除的阻塞点。[PR #9](https://github.com/Anran-code/ETL_Final_Project/pull/9) 已于 2026-12-13 22:35:57 创建，22:35:58 请求 owner 审阅。首轮 [CI](https://github.com/Anran-code/ETL_Final_Project/actions/runs/49122416196) 于 22:39:19 通过。
 
-唐荣炜（2452075）于 2026-12-13 完成单机双 worker 人工样本验收。**人工样本通过，正式快照与多机环境待验收。** 代码版本为 `9b4f59b`，基于 `db3a719`。本次运行的快照为 `fixture-MqVsZc2Z`，Schema 为 `v1.1`，规则为 `snap-imdb-v3`。来源 [manifest](evidence/b-standalone/manifest.json) 的 SHA-256 为 `e21c184f6038d3547bccd95c56928e12e62b6715bfe32bc2b0d479806c764cab`。
+**2026-12-19 更新**　组员 B 唐荣炜（2452075）已在单机 `local[2]` 接收并装载正式快照 [snap-full-v4](evidence/b-snap-full-v4/received.json)。[13 表回执](evidence/b-snap-full-v4/spark-load.json)与交接结论见文末。正式多机和三库联合验收尚待同步。
+
+2026-12-13 的单机双 worker 人工样本使用代码 `9b4f59b`，基于 `db3a719`。当次快照为 `fixture-MqVsZc2Z`，Schema 为 `v1.1`，规则为 `snap-imdb-v3`。来源 [manifest](evidence/b-standalone/manifest.json) 的 SHA-256 为 `e21c184f6038d3547bccd95c56928e12e62b6715bfe32bc2b0d479806c764cab`。
 
 ## H1　输入与装载
 
@@ -44,7 +46,7 @@ Spark 使用 `spark.query.SparkAdapter` 接入。A 已在独立的人工快照�
 ## H4　汇总与答辩
 
 - A 可将 `APP_BENCHMARK_REPORT` 指向以上任一份三引擎原始记录。已用页面的 `app.history.read_history` 分别读入两份记录，120 组各有 5 个样本，所有中位数与 B07 汇总相符。组长可引用[技术报告](11-Spark仓库与数据治理报告.md)、[逐项统计](evidence/b-standalone/summary.json)及[耗时图](evidence/b-standalone/latency.svg)。
-- [B 的三页答辩稿及逐页备注](组员B-答辩.pptx)包含现场演示命令。演示按文档 03 的 B02、B04 在 `local[2]` 准备 `fixture-v1`。Q09 默认筛选均分严格大于 3 的作品，两种布局都应依次返回 `m1, 4, 2` 和 `m2, 4, 1`。追加 `--limit 1` 后只保留 m1 且 `truncated=true`。现场耗时与双 worker 实验分开说明。
+- 12 月 13 日的人工演示使用 `fixture-v1`。Q09 默认筛选均分严格大于 3 的作品，依次返回 `m1, 4, 2` 和 `m2, 4, 1`。12 月 19 日的[新版答辩稿](组员B-答辩.pptx)改用正式快照，演示步骤与实测结果见文末。
 
 ## 2026-12-15　正式回执离线核对
 
@@ -87,6 +89,65 @@ A 归档的前 20 行中，按整数评分和评论数反推参考均分，有 7
 
 每套布局共 29 组请求、31 行独立答案。A/B 的 Q05、Q16、Q18–Q20 和追加的 Q02–Q04、Q16 共 9 组预期为空。这些用例检查了空结果契约，Q16 没有可配对的均分行。正式查询参数、哈利波特相关结果和多机性能均待组内联调。
 
-## 等小组同步后继续
+## 2026-12-19　正式快照接收与单机装载
 
-[正式清单](evidence/snap-full-v4-manifest.json)的 SHA-256 为 `b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3`。本机缺少 `snap-full-v4` 的 13 个 JSONL。收到冻结目录后先验证字节哈希、行数和正式集群的共享挂载，再发布 Spark 快照。待 A/C 同步正式连接、布局、参数及资源配置后，核对 Q01–Q20、哈利波特溯源与三库性能，更新页面和最终报告。正式数据按[组长交接要求](10-组长交接与验收清单.md)在组内传递。
+北京时间 00:14:57 同步到 `main` 的 `4d2beb2`。交接 ZIP 共 1,339,410,750 字节，SHA-256 为 `c97f65cc7f386e62f9a83c919f60b72c9aa63c7a41dc0fbc33f49b8864973e91`。解压后只有 13 个 JSONL 和一份 manifest，共 7,954,995,084 字节。清单与[正式冻结清单](evidence/snap-full-v4-manifest.json)逐字节相同，SHA-256 为 `b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3`。
+
+00:16:28 [接收审计](evidence/b-snap-full-v4/received.json)通过，13 份文件的 SHA-256、行数及语义检查均通过，本地审计报告与[组长归档](evidence/snap-full-v4-audit.json)的 JSON 内容相同。项目盘空间不足，快照和 Spark 仓库使用本机另一块磁盘，通过 `data/snapshots`、`data/spark` 目录联接访问。正式数据按[组长交接要求](10-组长交接与验收清单.md)仅在组内传递。
+
+00:17:09 [环境探针](evidence/b-snap-full-v4/environment.json)确认 Linux 容器、Spark 3.5.5、Java 11.0.26、Python 3.11.18、UTC、`local[2]`，4 GiB driver 堆，64 个 shuffle 分区，1 台主机。00:32:15 装载程序记下 `loaded_at`，00:32:29 写完[装载回执](evidence/b-snap-full-v4/spark-load.json)。13 张表回读行数与清单逐项相等，主键、引用关系和批次身份校验通过，拒收 0 行。
+
+| 实体 | 清单与 Spark 行数 | Parquet 文件 | 字节 |
+| --- | ---: | ---: | ---: |
+| movie | 15,961 | 2 | 1,006,467 |
+| version | 17,752 | 1 | 356,261 |
+| source_item | 253,059 | 2 | 9,678,783 |
+| person | 85,137 | 2 | 1,634,850 |
+| credit | 155,568 | 2 | 1,083,431 |
+| genre | 25 | 1 | 1,211 |
+| movie_genre | 34,388 | 1 | 179,147 |
+| user | 197,898 | 2 | 5,910,161 |
+| review | 466,228 | 5 | 335,034,809 |
+| source_record | 7,911,684 | 26 | 780,038,376 |
+| lineage_event | 8,666,475 | 18 | 236,681,521 |
+| lineage_link | 9,168,207 | 11 | 430,670,443 |
+| batch | 1 | 1 | 2,313 |
+| **跨表合计** | **26,972,383** | **74** | **1,802,277,773** |
+
+00:32:41 [物化汇总](evidence/b-snap-full-v4/aggregate.json)覆盖 15,961 部作品和 466,228 条有效评论。00:33:25 在容器外重新读取基线 74 个文件和汇总 1 个文件，它们的路径、长度和 SHA-256 均与对应回执相符。
+
+### 独立答案与历史引擎输出
+
+00:18:12 从正式 JSONL 生成[独立答案回执](evidence/b-snap-full-v4/reference.json)，29 组请求共 28,036 行。只有 C 的 Q04 候选请求预期为空。00:27:26 [跨库历史复核](evidence/b-snap-full-v4/archived-checks.json)通过。从 29 组中分别恢复 A、C 的参数与原顺序，两份各 20 项的参考答案文件均精确复现了历史文件哈希。
+
+- C 的 20 项规范化完整结果均与参考值相符。A 的 18 项直接匹配，Q09 和 Q16 将均分按 15 位有效数字表示后，有序行和规范化结果两种哈希均匹配。该检验无法确定数据库或驱动的实际设置。
+- Q09 同时核对了 A 的完整有序结果和 C 修复后的完整有序行哈希。按两份哈希验证过的数值计算，12,789 行中 6,018 行均分末位不同，最大绝对差为 `5.329070518200751e-15`，超过 `1e-6` 的有 0 行。这是离线历史复核，实时联测仍需在同一轮记录三个引擎对的结果。
+- Q17 按来源分类得到 23,574 个非电影来源、295,906 条关联原始记录、211,733 个未知来源、7,149,261 条关联原始记录。ETL 最终处置数包含进一步判断，应分开报告。
+- Q18–Q20 与系列名单、审计报告和 [C 的首部作品详情](evidence/member-c-full-harry-potter-detail.json)吻合。8 部作品有 14 个发行条目、14 个来源和 5,693 条有效评论。已抓取来源页为 0。首部作品 `tt0241527` 的 2 条来源转版本事件以及 4 条原始记录的输入文件、行定位及处置状态均核实。
+
+### Spark 完整查询与专项测量
+
+00:34:19 完成[两种布局的完整核对](evidence/b-snap-full-v4/spark-full.json)。程序 `779d641` 对每个请求按参考行数加一调用，每种布局 29 次。58 次检查的来源、列、有序行、覆盖范围、截断状态和完整结果 SHA-256 均与独立答案相符。Q09 的 12,789 行与两组 Q16 的 2 行、9 行在两种布局间均分最大绝对差均为 0。空结果仅有追加的 Q04。
+
+00:35:17 完成[专项核对和物理计划](evidence/b-snap-full-v4/layouts.json)。五类受影响查询共有 8 组参数，16 次完整核对通过。Q09 和两组 Q14 分别在每种布局预热 1 次后交替测量 5 轮，计时返回上限 100。中位耗时和开销分析见[报告 11](11-Spark仓库与数据治理报告.md)。Q09 的计时只包括前 100 行，完整性结论取自计时前的单独检查。
+
+00:40:31 另一个独立会话完成[29 组轮换测量](evidence/b-snap-full-v4/timing.json)。每种布局、每组用例取得 5 个有效样本，合计 290 次测量和 58 次预热。[汇总](evidence/b-snap-full-v4/summary.json)绑定原始记录的 SHA-256。[图表](evidence/b-snap-full-v4/latency.svg)标注中位数和范围。00:43:05 [最终回归](evidence/b-snap-full-v4/regression.json)通过 147 项，零跳过。
+
+### 2026-12-19　B 端独立补验
+
+| 范围 | 完成时间（北京时间） | 结果及证据 |
+| --- | --- | --- |
+| B02 重复装载 | 01:37:35 | [复跑记录](evidence/b-acceptance/replay.json)显示两次装载返回的回执逐字节相同。保留原装载时间，重新核实 74 个基线文件的长度与哈希。重复使用现有物化汇总也通过校验 |
+| B01/B03 双 worker | 01:35:00 | [完整核对](evidence/b-acceptance/spark-full.json)覆盖同一 29 组候选请求，两套布局均通过。两个容器合计完成 413 个查询任务。[任务证据](evidence/b-acceptance/workers.json)中的容器地址已替换为别名 |
+| H2/H4 接口交接 | 01:32:50、01:33:23 | [基线](evidence/b-acceptance/http-baseline.json)和[物化](evidence/b-acceptance/http-materialized.json)分别通过 29 次有效请求及非法参数检查，历史统计的 58 组中位数与 5 次采样数均相符 |
+| B05 首次调用 | 01:39:18、01:39:29 | 分别启动[基线](evidence/b-acceptance/first-baseline.json)与[物化](evidence/b-acceptance/first-materialized.json)会话，记录首次调用及其后 5 轮。启动时间、计时边界和数据见[报告 11](11-Spark仓库与数据治理报告.md) |
+| B08 答辩 | 01:30:31、01:36:08 | [三页答辩稿及讲稿](组员B-答辩.pptx)使用正式快照实测。汇总复用、两次查询、完整核对共 4 条命令已实跑。[演示记录](evidence/b-acceptance/demo.json) |
+| 严格回归 | 01:41:36 | [本地回归](evidence/b-acceptance/regression.json)通过 151 项，0 跳过 |
+
+**交给 A 的使用说明**　[原始计时文件](evidence/b-snap-full-v4/timing.json)可供 `APP_BENCHMARK_REPORT` 读取。两种目标均为 Spark，返回上限为 100。通过 FastAPI TestClient 验证了配置、业务查询和历史统计三个 HTTP 接口。Q09、Q10 正确返回前 100 行并标记截断，C 参数的 Q04 成功返回空集。关系库和图库未配置，均返回明确错误且没有成功耗时，比较状态为 `insufficient`。该结果供 B 端交接，A 的实际部署与三库签收仍待联测。
+
+**现场演示**　按[文档 03](03-组员B-Spark仓库与性能测试.md)执行 Q09，临时设置 `--limit 2`。两种布局均显示前两部作品，`row_count=2` 且 `truncated=true`。第二部作品均分为 33/7，投影片显示六位小数。[完整检查](evidence/b-acceptance/q09-demo-full.json)另取回全部 12,789 行，均分最大绝对差及超差行数均为 0。
+
+### 等小组同步后继续
+
+正式快照接收和单机 Spark 功能验收已经完成。多机实验仍缺 master、各节点核数与内存分配、driver 和 executor 共用的可读写绝对路径。A、C 需交接实际连接和布局，统一 Q01–Q04、Q11、Q12、Q14–Q16 的参数及返回上限。随后在同一轮核验三库、记录 Q09 的三组成对差异，再测量和更新联合报告。详见[待协调事项](交接记录.md)。

@@ -1,0 +1,1359 @@
+{
+  "mode": "full_verification",
+  "started_at": "2026-12-18T17:34:06.954250+00:00",
+  "snapshot_id": "snap-full-v4",
+  "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+  "schema_version": "v1.1",
+  "code_version": "10caf458eca28d887878e5a697ef2bf79833c7dacd979fa26efa16a4a9040ae7",
+  "timeout_s": 600.0,
+  "targets": {
+    "baseline": {
+      "engine": "spark",
+      "version": "3.5.5",
+      "layout": "baseline",
+      "resources": {
+        "master": "spark://master:7077",
+        "deploy_mode": "client",
+        "process_resources": [
+          {
+            "id": "driver",
+            "cores": 0,
+            "storage_memory_bytes": 1099746508
+          },
+          {
+            "id": "1",
+            "cores": 1,
+            "storage_memory_bytes": 374970777
+          },
+          {
+            "id": "0",
+            "cores": 1,
+            "storage_memory_bytes": 374970777
+          }
+        ],
+        "observed_host_count_including_driver": 3,
+        "driver_heap_max_bytes": 2147483648,
+        "session_time_zone": "UTC",
+        "default_filesystem": "file:///",
+        "shuffle_partitions": "64"
+      }
+    },
+    "materialized": {
+      "engine": "spark",
+      "version": "3.5.5",
+      "layout": "materialized",
+      "resources": {
+        "master": "spark://master:7077",
+        "deploy_mode": "client",
+        "process_resources": [
+          {
+            "id": "driver",
+            "cores": 0,
+            "storage_memory_bytes": 1099746508
+          },
+          {
+            "id": "1",
+            "cores": 1,
+            "storage_memory_bytes": 374970777
+          },
+          {
+            "id": "0",
+            "cores": 1,
+            "storage_memory_bytes": 374970777
+          }
+        ],
+        "observed_host_count_including_driver": 3,
+        "driver_heap_max_bytes": 2147483648,
+        "session_time_zone": "UTC",
+        "default_filesystem": "file:///",
+        "shuffle_partitions": "64"
+      }
+    }
+  },
+  "score_tolerance": 1e-06,
+  "cases": [
+    {
+      "case_index": 0,
+      "query_id": "Q01",
+      "params": {},
+      "expected_rows": 100,
+      "limit": 101,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 1260.383461994934,
+          "row_count": 100,
+          "result_sha256": "314d8a491806b6ef12123bd10145260e1a9a8c58318d37857b9b1b99ba6429c7",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 1262.3205129930284
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 410.33565800171345,
+          "row_count": 100,
+          "result_sha256": "314d8a491806b6ef12123bd10145260e1a9a8c58318d37857b9b1b99ba6429c7",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 412.93751799094025
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 1,
+      "query_id": "Q02",
+      "params": {},
+      "expected_rows": 8,
+      "limit": 9,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 573.6932449945016,
+          "row_count": 8,
+          "result_sha256": "924cf2bcf85d9aab7c3ee5e96294f79f9eb0e9ca6b6fb69366acc2fe7f9b0b57",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 575.984138995409
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 386.2373599986313,
+          "row_count": 8,
+          "result_sha256": "924cf2bcf85d9aab7c3ee5e96294f79f9eb0e9ca6b6fb69366acc2fe7f9b0b57",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 388.54968300438486
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 2,
+      "query_id": "Q03",
+      "params": {},
+      "expected_rows": 8,
+      "limit": 9,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 397.2257109999191,
+          "row_count": 8,
+          "result_sha256": "434a97b46f088f6e3247ead6510db5fec124760ae17ade08fc8dab1896b9a8b1",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 399.67897700262256
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 314.9762760003796,
+          "row_count": 8,
+          "result_sha256": "434a97b46f088f6e3247ead6510db5fec124760ae17ade08fc8dab1896b9a8b1",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 317.82699198811315
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 3,
+      "query_id": "Q04",
+      "params": {},
+      "expected_rows": 1,
+      "limit": 2,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 283.48942199954763,
+          "row_count": 1,
+          "result_sha256": "af9b988bc58dcfac3f5889b5ac29c1d34fa01e4a582e74e8f5c82a4d1989d632",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 285.8878130064113
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 202.41044400609098,
+          "row_count": 1,
+          "result_sha256": "af9b988bc58dcfac3f5889b5ac29c1d34fa01e4a582e74e8f5c82a4d1989d632",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 205.8981009904528
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 4,
+      "query_id": "Q05",
+      "params": {
+        "title": "Harry Potter"
+      },
+      "expected_rows": 8,
+      "limit": 9,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 571.3066890020855,
+          "row_count": 8,
+          "result_sha256": "1a5e2abff557aeba8fa617b30f613dde3786d5ac19a047befa60a945bcf432f2",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 573.4268109954428
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 387.8793659969233,
+          "row_count": 8,
+          "result_sha256": "1a5e2abff557aeba8fa617b30f613dde3786d5ac19a047befa60a945bcf432f2",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 389.7558459866559
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 5,
+      "query_id": "Q06",
+      "params": {
+        "director_id": "nm0001060"
+      },
+      "expected_rows": 1,
+      "limit": 2,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 240.36041300860234,
+          "row_count": 1,
+          "result_sha256": "f495a2f2ca769bc1fde553f192019308e702c8bfeb280d85978c241efa689164",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 242.62299000110943
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 175.79243499494623,
+          "row_count": 1,
+          "result_sha256": "f495a2f2ca769bc1fde553f192019308e702c8bfeb280d85978c241efa689164",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 178.26625499583315
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 6,
+      "query_id": "Q07",
+      "params": {
+        "actor_id": "nm0705356"
+      },
+      "expected_rows": 1,
+      "limit": 2,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 400.8618719963124,
+          "row_count": 1,
+          "result_sha256": "c12d9e99f262047d35a03c3eb7e976f5010719f23172a88e940aedeba9ba5454",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 403.19183698738925
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 315.5852950003464,
+          "row_count": 1,
+          "result_sha256": "c12d9e99f262047d35a03c3eb7e976f5010719f23172a88e940aedeba9ba5454",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 318.6920000007376
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 7,
+      "query_id": "Q08",
+      "params": {
+        "actor_id": "nm0705356"
+      },
+      "expected_rows": 1,
+      "limit": 2,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 178.1058659980772,
+          "row_count": 1,
+          "result_sha256": "16dc67952747e412c7a66792163ef0fac75476688429c72ac9269da40a956304",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 180.12219198863022
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 151.049537002109,
+          "row_count": 1,
+          "result_sha256": "16dc67952747e412c7a66792163ef0fac75476688429c72ac9269da40a956304",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 153.8944799976889
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 8,
+      "query_id": "Q09",
+      "params": {},
+      "expected_rows": 12789,
+      "limit": 12790,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 2012.1345819934504,
+          "row_count": 12789,
+          "result_sha256": "b714f543f3c7475deefcf002d73b664439b5e3cc15129ef152b5153766c995e2",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 2015.7623210106976
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 592.3979439976392,
+          "row_count": 12789,
+          "result_sha256": "b714f543f3c7475deefcf002d73b664439b5e3cc15129ef152b5153766c995e2",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 596.1374190083006
+        }
+      },
+      "passed": true,
+      "score_comparisons": [
+        {
+          "left": "baseline",
+          "right": "materialized",
+          "different_scores": 0,
+          "outside_tolerance": 0,
+          "max_abs_difference": 0.0,
+          "max_difference_row": null
+        }
+      ]
+    },
+    {
+      "case_index": 9,
+      "query_id": "Q10",
+      "params": {},
+      "expected_rows": 14482,
+      "limit": 14483,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 785.1384440000402,
+          "row_count": 14482,
+          "result_sha256": "9d8a52fae286280767ffe866b289924d59fc6aeab6af76b1c342044430e5e1eb",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 787.8380100009963
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 233.7947880005231,
+          "row_count": 14482,
+          "result_sha256": "9d8a52fae286280767ffe866b289924d59fc6aeab6af76b1c342044430e5e1eb",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 236.6090220020851
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 10,
+      "query_id": "Q11",
+      "params": {
+        "min_movies": 2,
+        "top_k": 20
+      },
+      "expected_rows": 20,
+      "limit": 21,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 981.0990789992502,
+          "row_count": 20,
+          "result_sha256": "04b87c79dd138fe56885d8d39fdf22bac57833b630d2d0713727d480dffdc39d",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 983.3880490041338
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 765.0197119946824,
+          "row_count": 20,
+          "result_sha256": "04b87c79dd138fe56885d8d39fdf22bac57833b630d2d0713727d480dffdc39d",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 767.0095649955329
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 11,
+      "query_id": "Q12",
+      "params": {
+        "min_movies": 2,
+        "top_k": 20
+      },
+      "expected_rows": 20,
+      "limit": 21,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 555.499656999018,
+          "row_count": 20,
+          "result_sha256": "8cdde9fe1c9ca34d59af42dcec10a695c7a65d6330bee345a91235cbae341c38",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 557.7816339937272
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 441.57587600057013,
+          "row_count": 20,
+          "result_sha256": "8cdde9fe1c9ca34d59af42dcec10a695c7a65d6330bee345a91235cbae341c38",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 443.1495909957448
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 12,
+      "query_id": "Q13",
+      "params": {},
+      "expected_rows": 25,
+      "limit": 26,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 193.60632299503777,
+          "row_count": 25,
+          "result_sha256": "f011ea41a23df495a1f37101c776ad7416669895db318894770c19cd6da5124c",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 195.46340400120243
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 177.19323800702114,
+          "row_count": 25,
+          "result_sha256": "f011ea41a23df495a1f37101c776ad7416669895db318894770c19cd6da5124c",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 179.3178439984331
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 13,
+      "query_id": "Q14",
+      "params": {
+        "genre_id": "adventure",
+        "top_k": 20
+      },
+      "expected_rows": 20,
+      "limit": 21,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 1235.9587139944779,
+          "row_count": 20,
+          "result_sha256": "1489eeb10cc6bc2baf78878001de55f9425a1367800609fc7e7359758a4d49ee",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 1237.4817520030774
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 684.0382399968803,
+          "row_count": 20,
+          "result_sha256": "1489eeb10cc6bc2baf78878001de55f9425a1367800609fc7e7359758a4d49ee",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 686.1324470082764
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 14,
+      "query_id": "Q15",
+      "params": {
+        "genre_id": "adventure",
+        "top_k": 20
+      },
+      "expected_rows": 20,
+      "limit": 21,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 1468.4367239970015,
+          "row_count": 20,
+          "result_sha256": "9a0739439d49a76d9b5fd3436798568e07da08f6975bfda3cfb11dd1b7418ac7",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 1469.925053010229
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 1048.8077310001245,
+          "row_count": 20,
+          "result_sha256": "9a0739439d49a76d9b5fd3436798568e07da08f6975bfda3cfb11dd1b7418ac7",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 1052.2645470045973
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 15,
+      "query_id": "Q16",
+      "params": {
+        "year_start": 2000,
+        "year_end": 2012,
+        "genre_id": "adventure",
+        "director_id": "nm0001060",
+        "actor_id": "nm0705356",
+        "min_score": 3
+      },
+      "expected_rows": 2,
+      "limit": 3,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 1348.0228670086944,
+          "row_count": 2,
+          "result_sha256": "7f807364593aab3d5e2030879e7f491b4f6c88465b3c6e7a16a02d5ab7bed58b",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 1350.0248019990977
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 818.6383889988065,
+          "row_count": 2,
+          "result_sha256": "7f807364593aab3d5e2030879e7f491b4f6c88465b3c6e7a16a02d5ab7bed58b",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 820.6204339949181
+        }
+      },
+      "passed": true,
+      "score_comparisons": [
+        {
+          "left": "baseline",
+          "right": "materialized",
+          "different_scores": 0,
+          "outside_tolerance": 0,
+          "max_abs_difference": 0.0,
+          "max_difference_row": null
+        }
+      ]
+    },
+    {
+      "case_index": 16,
+      "query_id": "Q17",
+      "params": {},
+      "expected_rows": 1,
+      "limit": 2,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 7492.784296002355,
+          "row_count": 1,
+          "result_sha256": "06b45190dcc73b45e45014644657cbf477e7b52ab9f60429db605b527b4cffa1",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 7494.46161200467
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 5965.448415008723,
+          "row_count": 1,
+          "result_sha256": "06b45190dcc73b45e45014644657cbf477e7b52ab9f60429db605b527b4cffa1",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 5967.448078998132
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 17,
+      "query_id": "Q18",
+      "params": {
+        "series_id": "harry_potter"
+      },
+      "expected_rows": 8,
+      "limit": 9,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 118.74550700304098,
+          "row_count": 8,
+          "result_sha256": "d69cff8ab974eea8dcd46a56b95006a9fd9e5f1e04f3183a3158d2fb55d3c59a",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 120.96904800273478
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 120.8286539913388,
+          "row_count": 8,
+          "result_sha256": "d69cff8ab974eea8dcd46a56b95006a9fd9e5f1e04f3183a3158d2fb55d3c59a",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 122.83389900403563
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 18,
+      "query_id": "Q19",
+      "params": {
+        "series_id": "harry_potter"
+      },
+      "expected_rows": 8,
+      "limit": 9,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 536.0822849906981,
+          "row_count": 8,
+          "result_sha256": "00969134231e33819fba1df5a621a0798b06e48105d6f37f28c74fc9a9063400",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 538.2665149954846
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 468.0412790039554,
+          "row_count": 8,
+          "result_sha256": "00969134231e33819fba1df5a621a0798b06e48105d6f37f28c74fc9a9063400",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 470.0707260053605
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 19,
+      "query_id": "Q20",
+      "params": {
+        "movie_id": "tt0241527"
+      },
+      "expected_rows": 2,
+      "limit": 3,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 5629.307926006732,
+          "row_count": 2,
+          "result_sha256": "c15312953470e3f6b4eeae8a6dd4ed669eb19201589b53bebd1254fb6d93f294",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 5631.339329993352
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 4428.661908998038,
+          "row_count": 2,
+          "result_sha256": "c15312953470e3f6b4eeae8a6dd4ed669eb19201589b53bebd1254fb6d93f294",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 4430.299946005107
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 20,
+      "query_id": "Q01",
+      "params": {
+        "year_start": 1800,
+        "year_end": 2100
+      },
+      "expected_rows": 100,
+      "limit": 101,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 273.97220900456887,
+          "row_count": 100,
+          "result_sha256": "314d8a491806b6ef12123bd10145260e1a9a8c58318d37857b9b1b99ba6429c7",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 275.97053300996777
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 267.85288799146656,
+          "row_count": 100,
+          "result_sha256": "314d8a491806b6ef12123bd10145260e1a9a8c58318d37857b9b1b99ba6429c7",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 269.6079599991208
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 21,
+      "query_id": "Q02",
+      "params": {
+        "year": 2001
+      },
+      "expected_rows": 1,
+      "limit": 2,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 291.151928002364,
+          "row_count": 1,
+          "result_sha256": "7e5a3b5c091409674988dd0fd0376604fd34df96e56b71c062a0102ffa7f8b90",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 292.4806789960712
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 224.72926700720564,
+          "row_count": 1,
+          "result_sha256": "7e5a3b5c091409674988dd0fd0376604fd34df96e56b71c062a0102ffa7f8b90",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 226.6939090040978
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 22,
+      "query_id": "Q03",
+      "params": {
+        "year": 2001
+      },
+      "expected_rows": 1,
+      "limit": 2,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 280.67298799578566,
+          "row_count": 1,
+          "result_sha256": "d142473b9bee683bc01aa8211f624119a26bea569efbec270b2607970e00016f",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 282.63804099697154
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 229.19122299936134,
+          "row_count": 1,
+          "result_sha256": "d142473b9bee683bc01aa8211f624119a26bea569efbec270b2607970e00016f",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 230.99460499361157
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 23,
+      "query_id": "Q04",
+      "params": {
+        "start": "1990-01-01T00:00:00+00:00",
+        "end": "2027-01-01T00:00:00+00:00",
+        "weekday": 1
+      },
+      "expected_rows": 0,
+      "limit": 1,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 175.75606801256072,
+          "row_count": 0,
+          "result_sha256": "3cc567fd32ffc246895aa22e183487d6b126ef8d84993ad8d92f9c71944ec172",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 177.41104500601068
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 92.73193299304694,
+          "row_count": 0,
+          "result_sha256": "3cc567fd32ffc246895aa22e183487d6b126ef8d84993ad8d92f9c71944ec172",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 94.68833000573795
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 24,
+      "query_id": "Q11",
+      "params": {
+        "min_movies": 2,
+        "top_k": 100
+      },
+      "expected_rows": 100,
+      "limit": 101,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 782.9614499933086,
+          "row_count": 100,
+          "result_sha256": "82aac39e3eb36eef883f0cb52b200efdb33442f7bc394cf9a5ca85d0efc089b6",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 784.6532240073429
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 636.7866189975757,
+          "row_count": 100,
+          "result_sha256": "82aac39e3eb36eef883f0cb52b200efdb33442f7bc394cf9a5ca85d0efc089b6",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 638.2407640048768
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 25,
+      "query_id": "Q12",
+      "params": {
+        "min_movies": 2,
+        "top_k": 100
+      },
+      "expected_rows": 100,
+      "limit": 101,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 419.8113800084684,
+          "row_count": 100,
+          "result_sha256": "249b765c54c11d000d5002d8c1617b6313e43b2d2df3a774c9c10aab7e94ddf0",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 421.1009739956353
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 391.4936470100656,
+          "row_count": 100,
+          "result_sha256": "249b765c54c11d000d5002d8c1617b6313e43b2d2df3a774c9c10aab7e94ddf0",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 393.49643999594264
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 26,
+      "query_id": "Q14",
+      "params": {
+        "genre_id": "adventure",
+        "top_k": 100
+      },
+      "expected_rows": 100,
+      "limit": 101,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 879.4499249925138,
+          "row_count": 100,
+          "result_sha256": "39fa31a70ed38b9d92893f208fcece19baf0f3ff78f805af1af8a38537622570",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 881.3235640118364
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 509.3747049977537,
+          "row_count": 100,
+          "result_sha256": "39fa31a70ed38b9d92893f208fcece19baf0f3ff78f805af1af8a38537622570",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 512.0605429983698
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 27,
+      "query_id": "Q15",
+      "params": {
+        "genre_id": "adventure",
+        "top_k": 100
+      },
+      "expected_rows": 100,
+      "limit": 101,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 963.1733769929269,
+          "row_count": 100,
+          "result_sha256": "8000ff452d6841e9b0c8e7c55189b930685817ba1d0bde9b1ee1ee5b45429117",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 964.6775459987111
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 694.73011601076,
+          "row_count": 100,
+          "result_sha256": "8000ff452d6841e9b0c8e7c55189b930685817ba1d0bde9b1ee1ee5b45429117",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 696.5193999931216
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 28,
+      "query_id": "Q16",
+      "params": {
+        "year_start": 2001,
+        "year_end": 2011,
+        "genre_id": null,
+        "director_id": null,
+        "actor_id": "nm0705356",
+        "min_score": null
+      },
+      "expected_rows": 9,
+      "limit": 10,
+      "checks": {
+        "baseline": {
+          "status": "ok",
+          "execution_ms": 772.461366999778,
+          "row_count": 9,
+          "result_sha256": "f65f62bcf7379d886056ba6a07684687632b1130d1b6bb4fa66a66c8882b0fe5",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 773.8052170025185
+        },
+        "materialized": {
+          "status": "ok",
+          "execution_ms": 372.8276649926556,
+          "row_count": 9,
+          "result_sha256": "f65f62bcf7379d886056ba6a07684687632b1130d1b6bb4fa66a66c8882b0fe5",
+          "error": null,
+          "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+          "elapsed_ms": 375.05270799738355
+        }
+      },
+      "passed": true,
+      "score_comparisons": [
+        {
+          "left": "baseline",
+          "right": "materialized",
+          "different_scores": 0,
+          "outside_tolerance": 0,
+          "max_abs_difference": 0.0,
+          "max_difference_row": null
+        }
+      ]
+    }
+  ],
+  "passed": true,
+  "aborted": false,
+  "environment": {
+    "observed_at": "2026-12-18T17:34:01.889584+00:00",
+    "application_id": "app-20261218173357-0001",
+    "master": "spark://master:7077",
+    "deploy_mode": "client",
+    "spark_version": "3.5.5",
+    "pyspark_version": "3.5.5",
+    "java_version": "11.0.26",
+    "driver_python_version": "3.11.18",
+    "driver_os": "Linux",
+    "hadoop_version": "3.3.4",
+    "default_filesystem": "file:///",
+    "catalog": "in-memory",
+    "session_time_zone": "UTC",
+    "observed_host_count_including_driver": 3,
+    "active_executor_count_excluding_driver": 2,
+    "process_resources": [
+      {
+        "id": "driver",
+        "cores": 0,
+        "storage_memory_bytes": 1099746508
+      },
+      {
+        "id": "1",
+        "cores": 1,
+        "storage_memory_bytes": 374970777
+      },
+      {
+        "id": "0",
+        "cores": 1,
+        "storage_memory_bytes": 374970777
+      }
+    ],
+    "driver_heap_max_bytes": 2147483648,
+    "default_parallelism": 2,
+    "shuffle_partitions": "64",
+    "session_startup_ms": 3774.480576001224,
+    "sample_action_ms": 2577.912737004226,
+    "sample": {
+      "rows": 8,
+      "checksum": 28,
+      "utc_day": "2020-12-31"
+    }
+  },
+  "code_sha256": {
+    "benchmarks/__init__.py": "b2b63e8e6a4f05bce7adbc034a9baf8bd7e501267d9116691f4fa369037b6770",
+    "benchmarks/answers.py": "980e2d0ba50f1d46954eb3f01347224dfad6aec02a9d5ec9c98b0fffa4455a6c",
+    "benchmarks/compare_relational.py": "0b8f825053729bf34bf9976dcbe24b1a51e2b8840548d69ee58c4b2c5bdc6ad6",
+    "benchmarks/handoff.py": "ce208c7373164cd91c282007bf08af89f59b5af84b147538a4014e7fc1db5fc5",
+    "benchmarks/output.py": "9b28e8c96a7c302b52568d5c5cdd1e8e85cbf2670a3f1444d2ba6c2eb898125f",
+    "benchmarks/reference.py": "53b27aef51a862b40b616c79c6bfd993a667827a96ce83633490b8f753405f95",
+    "benchmarks/results.py": "dc8a47ea1cbaf0ef42c6d6d3ae8971bcac179297ccd4e7db35835e95d1a66e6d",
+    "benchmarks/run.py": "2885fcc58f478cfbb0f5c4820ea9c8d6cd491abe2f35861ff18accecb443e824",
+    "benchmarks/runner.py": "ff2f0a8cf815e9634e5baccd3db911489f7b7eab668748d7dca1f726aa8518c2",
+    "benchmarks/score_review.py": "f48c8896de55f905a0fda6927ee0b922b8bbfe72ecf3e5ddb2329d7a9aabaee0",
+    "benchmarks/summarize.py": "e56b5477b8cc19cede2e19636baed34aac48a1742dccbc991df478ef1f29ce1b",
+    "benchmarks/summary_chart.py": "89c99f1617cff0a6c828c7f7197cb272efa8570b82dc5fa98d64c3f947c36a43",
+    "benchmarks/three_engines.py": "59ac7d47e9d2dbfa7b80ef0a4602141cbe4c208276b8cc9852871679396e51c5",
+    "benchmarks/verification.py": "44257638d99d19eca8aa5fe6511989e85094e69389bdfc2363e80030fc9956db",
+    "spark/__init__.py": "ac9e1841ae4b96e56cbdaa5cd57dd90c3cd271db97e13d4bb7dc283db6a95e71",
+    "spark/compare_layouts.py": "b8918304a6227cf12630fb37d4b26fb213703642f59485e201a6bcd4d4b2e5fc",
+    "spark/environment.py": "7578fd39171748cb2db56646db40e58f1a54a5a9f1366ecba6b3263b20df89e5",
+    "spark/load.py": "98a4f506ea58942e05ca1e0fad0bce2f2f0b59fcd314ed912294020701abea06",
+    "spark/optimize.py": "5a9f93b297179fa2096ef3645e94018f5b712b9871bf90cdc50bee1371da4303",
+    "spark/query.py": "ddd2fcb5b74dd89072333c011ab7c2c50e50d094a6fa1b1135606346e65acb09",
+    "spark/query_sql.py": "e0cc6d3ca38aad08b69c6ab74c18aa6d950ce75a5904aa97c6a9d9450f7a6ed0",
+    "spark/runtime.py": "4138c8de0ac1ffbed406c4c1ff2c9093621a989dee1301b4cac176aff07aa318",
+    "spark/snapshot_schema.py": "7463a19a8decf497dd962486ce8cd0af226dda8457c0d9a9acc8a1847b815550",
+    "spark/summary.py": "bd249c5476660275318419f3351ca27aa0eb05caebc6f3b9d13a9fa683aef804",
+    "contracts/queries.py": "434dbc4a41dedd8c97627845e13489c044561ff53ca5daa0b7bec95694e5e958",
+    "contracts/queries.json": "46c40e9be3592eaf438e17fcf57feb29de72f7fdfe6fdd33cca69559b2c413af"
+  },
+  "dataset_kind": "snapshot",
+  "reference_receipt": {
+    "snapshot_id": "snap-full-v4",
+    "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+    "generator_sha256": "53b27aef51a862b40b616c79c6bfd993a667827a96ce83633490b8f753405f95",
+    "answer_sha256": "fef88d21f254e8e8c1cb409abe5e9f9da79bf1a54e6552fa1218829db370152f",
+    "verified_files": {
+      "movie": {
+        "rows": 15961,
+        "sha256": "6e2c4d63908844d38340ebc3d4c31e5a3b7ad01b0b5b1b71f8a2e6c5ec5e81f0"
+      },
+      "version": {
+        "rows": 17752,
+        "sha256": "68b1a439e1ab7f0516b659c38d0e8e6dd93010ad805485c7994408c9a2f9794b"
+      },
+      "source_item": {
+        "rows": 253059,
+        "sha256": "a8e09631aa7494cda11b0355f6ace8c508874d77ab22bb866084d67109c60205"
+      },
+      "credit": {
+        "rows": 155568,
+        "sha256": "8138506dd0ad9e3f8e9836148426954d91718f03fa7c8969de5549611246ca20"
+      },
+      "movie_genre": {
+        "rows": 34388,
+        "sha256": "0385f503ba9d53383abc5fcdec301dafa85bc3078416c7cde31662b187901ac5"
+      },
+      "review": {
+        "rows": 466228,
+        "sha256": "74813126bdcc244ff8c2a25957a1a43fdfffcf9fc2f7c7af6172bee976fdff57"
+      },
+      "source_record": {
+        "rows": 7911684,
+        "sha256": "223b720c58bb8883d4f890b4f2f1c17e17f7b979c186316cdb95c8755f983e72"
+      },
+      "lineage_event": {
+        "rows": 8666475,
+        "sha256": "9b2f254fddd8dd4f354f3fcfd4d7bcbb37109d805e7c7efe1e363efd1b2640d5"
+      },
+      "lineage_link": {
+        "rows": 9168207,
+        "sha256": "f38b64c88e6700b08ac50a14a8c432030cf4eb2ddb308e85bfcd9b11828d3f49"
+      }
+    },
+    "method": "Independent Python JSONL aggregation; no SQL or query adapter",
+    "generated_at": "2026-12-18T16:18:12.609186+00:00",
+    "elapsed_s": 68.92209960000764,
+    "cases": [
+      {
+        "query_id": "Q01",
+        "params": {},
+        "rows": 100,
+        "coverage": {
+          "excluded_unknown_year": 0
+        }
+      },
+      {
+        "query_id": "Q02",
+        "params": {},
+        "rows": 8,
+        "coverage": {
+          "excluded_insufficient_date_precision": 15953
+        }
+      },
+      {
+        "query_id": "Q03",
+        "params": {},
+        "rows": 8,
+        "coverage": {
+          "excluded_insufficient_date_precision": 15953
+        }
+      },
+      {
+        "query_id": "Q04",
+        "params": {},
+        "rows": 1,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q05",
+        "params": {
+          "title": "Harry Potter"
+        },
+        "rows": 8,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q06",
+        "params": {
+          "director_id": "nm0001060"
+        },
+        "rows": 1,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q07",
+        "params": {
+          "actor_id": "nm0705356"
+        },
+        "rows": 1,
+        "coverage": {
+          "unknown_lead_status": 2
+        }
+      },
+      {
+        "query_id": "Q08",
+        "params": {
+          "actor_id": "nm0705356"
+        },
+        "rows": 1,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q09",
+        "params": {},
+        "rows": 12789,
+        "coverage": {
+          "excluded_movies_without_reviews": 0
+        }
+      },
+      {
+        "query_id": "Q10",
+        "params": {},
+        "rows": 14482,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q11",
+        "params": {
+          "min_movies": 2,
+          "top_k": 20
+        },
+        "rows": 20,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q12",
+        "params": {
+          "min_movies": 2,
+          "top_k": 20
+        },
+        "rows": 20,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q13",
+        "params": {},
+        "rows": 25,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q14",
+        "params": {
+          "genre_id": "adventure",
+          "top_k": 20
+        },
+        "rows": 20,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q15",
+        "params": {
+          "genre_id": "adventure",
+          "top_k": 20
+        },
+        "rows": 20,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q16",
+        "params": {
+          "year_start": 2000,
+          "year_end": 2012,
+          "genre_id": "adventure",
+          "director_id": "nm0001060",
+          "actor_id": "nm0705356",
+          "min_score": 3
+        },
+        "rows": 2,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q17",
+        "params": {},
+        "rows": 1,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q18",
+        "params": {
+          "series_id": "harry_potter"
+        },
+        "rows": 8,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q19",
+        "params": {
+          "series_id": "harry_potter"
+        },
+        "rows": 8,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q20",
+        "params": {
+          "movie_id": "tt0241527"
+        },
+        "rows": 2,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q01",
+        "params": {
+          "year_start": 1800,
+          "year_end": 2100
+        },
+        "rows": 100,
+        "coverage": {
+          "excluded_unknown_year": 0
+        }
+      },
+      {
+        "query_id": "Q02",
+        "params": {
+          "year": 2001
+        },
+        "rows": 1,
+        "coverage": {
+          "excluded_insufficient_date_precision": 495
+        }
+      },
+      {
+        "query_id": "Q03",
+        "params": {
+          "year": 2001
+        },
+        "rows": 1,
+        "coverage": {
+          "excluded_insufficient_date_precision": 495
+        }
+      },
+      {
+        "query_id": "Q04",
+        "params": {
+          "start": "1990-01-01T00:00:00+00:00",
+          "end": "2027-01-01T00:00:00+00:00",
+          "weekday": 1
+        },
+        "rows": 0,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q11",
+        "params": {
+          "min_movies": 2,
+          "top_k": 100
+        },
+        "rows": 100,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q12",
+        "params": {
+          "min_movies": 2,
+          "top_k": 100
+        },
+        "rows": 100,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q14",
+        "params": {
+          "genre_id": "adventure",
+          "top_k": 100
+        },
+        "rows": 100,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q15",
+        "params": {
+          "genre_id": "adventure",
+          "top_k": 100
+        },
+        "rows": 100,
+        "coverage": {}
+      },
+      {
+        "query_id": "Q16",
+        "params": {
+          "year_start": 2001,
+          "year_end": 2011,
+          "genre_id": null,
+          "director_id": null,
+          "actor_id": "nm0705356",
+          "min_score": null
+        },
+        "rows": 9,
+        "coverage": {}
+      }
+    ]
+  },
+  "answer_sha256": "fef88d21f254e8e8c1cb409abe5e9f9da79bf1a54e6552fa1218829db370152f"
+}

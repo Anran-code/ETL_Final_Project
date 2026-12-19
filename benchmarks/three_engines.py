@@ -96,7 +96,6 @@ def open_targets(stack, args):
     environment = inspect_environment(session, (perf_counter() - start) * 1000)
     adapter = SparkAdapter(session, args.warehouse, args.snapshot_id, layout=args.spark_layout)
     spark = spark_target(adapter, environment)
-    spark.get_receipt = lambda: adapter.receipt
     targets = {"relational": relational, "spark": spark, "graph": graph}
     for name, target in targets.items():
         stack.callback(release_when_idle, target, owners[name])

@@ -1,6 +1,9 @@
 import threading
 import unittest
+from contextlib import redirect_stderr
+from io import StringIO
 
+from benchmarks.run import main
 from benchmarks.runner import Target, run_suite
 
 
@@ -23,6 +26,15 @@ def suite(targets, **options):
 
 
 class RunnerTests(unittest.TestCase):
+    def test_spark_full_check_rejects_timing_flags_before_opening_spark(self):
+        args = ["--warehouse", "warehouse", "--snapshot-id", "fixture-v1",
+                "--output", "out.json", "--verify-full"]
+        for option in ("--limit", "--repeats"):
+            with self.subTest(option=option), redirect_stderr(StringIO()) as errors:
+                with self.assertRaises(SystemExit):
+                    main(args + [option, "5"])
+                self.assertIn("cannot be combined", errors.getvalue())
+
     def test_global_rotation_and_adapter_timing(self):
         report = suite({"A": target(), "B": target(), "C": target()})
         self.assertTrue(report["passed"])

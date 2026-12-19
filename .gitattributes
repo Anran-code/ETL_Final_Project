@@ -10,5 +10,7 @@ spark/standalone/*.sh text eol=lf
 docs/evidence/b-standalone/*.json -text
 docs/evidence/b-handoff-*.json -text
 docs/evidence/b-full-check/*.json -text
+docs/evidence/b-snap-full-v4/*.json -text whitespace=cr-at-eol
+docs/evidence/b-acceptance/*.json -text
 # Keep the exact manifest bytes received by both the relational and graph loaders.
 docs/evidence/snap-full-v4-manifest.json -text whitespace=cr-at-eol

@@ -1,0 +1,15 @@
+{
+  "snapshot_id": "snap-full-v4",
+  "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+  "definition_sha256": "59eabc21f1857d992073ab15dc472d9f597b32199c5e0db88b64a66e0e8e4776",
+  "movie_rows": 15961,
+  "reviews": 466228,
+  "files": [
+    {
+      "path": "movie_reviews/part-00000-538f9ff6-0705-49f3-afd3-ab1423f5e81d-c000.snappy.parquet",
+      "bytes": 167284,
+      "sha256": "7c7dad795d0e1ae180e1b9e14c7faeb8e45602745b5e54864089d4cf28c20dfc"
+    }
+  ],
+  "build_and_check_ms": 3589.9996859952807
+}
