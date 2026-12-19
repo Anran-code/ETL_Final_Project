@@ -1,0 +1,191 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-13T15:37:33.357683+00:00",
+  "validation_mode": "full",
+  "source": "data\\reimport-fixture-20261213",
+  "scope": "complete reimport; 13 entity counts and all relationship type counts",
+  "snapshot_id": "reimport-fixture-20261213",
+  "source_manifest_sha256": "c70997a573a6dc7fe490a067a8fc26e4f0199994213c3b8d3838239737c17a6d",
+  "code_sha256": {
+    "__init__.py": "3e252a8e54c05788fa49a30d3984683b6c2c736efff06acbd61d98cfa9fbdaba",
+    "__main__.py": "1857fe6d6ed3d5a4301f9ca1c718a876c6dc2b6c31d4e0065c7e810ebd475f68",
+    "acceptance.py": "8927163f6ebb1ebb96597934b26f99b4e8b3cae3e0af701be1cf5d1d01b2a00d",
+    "adapter.py": "0ceb3cec639e0d4528dd2d00869fffa8d5ecc70d110c7fda39d536fbd394a065",
+    "benchmark.py": "503ade75b305fb508317bfe4f924d0631af5191cd934825c89dbe59b0f591e53",
+    "browser.py": "c61e1ec115f58b79f6bb1a84df062ccc9bc67732067271fc362119a16175713c",
+    "client.py": "51d6f9f1ef424de5c3fd68111e2d01361c8e4123d0251c16d7c575bd41d6763a",
+    "coverage.py": "7c25530f2a1dd0c35e7996f9c03e75def3eab83f935b8095425ffe06255ba98c",
+    "exporter.py": "dbd86cb3dd13bf3403466159bbcfc9baf5bdc28267f7cb4fecd75761099c7ce9",
+    "importer.py": "30dd5c1b7dc83cb3f8e0772a65c752a77de8200f8b5167a2ec5d705b29adfb28",
+    "optimization.py": "36c5ff82ac24105d36b39b7bdf5bc6346f76cd36b62eb6ab638069c1dab61a74",
+    "progress.py": "2018aec4aa22ac6a245db8fb6d9f57f6508897cb47908e51f6b8a188aaec6f66",
+    "queries.py": "879e4227a04c9bc0857a6c76c3f806b0aeb442e6a87c0e6663b075ba02e07749",
+    "query.py": "03a67271049c5bb129a1ad4dd1c3b675418231fdf1f42d4ca20d96dd3f395ba7",
+    "reimport.py": "3fd0a507bd0d889c1e7f7e65da2ee902d819f579c5509b5b36106317333fc706",
+    "snapshot.py": "c45eed85d98c04226cd1f2f993c28b9b9e87980ecc46a23ec58ec920f99410a6"
+  },
+  "before": {
+    "status": "ready",
+    "manifest_sha256": "c70997a573a6dc7fe490a067a8fc26e4f0199994213c3b8d3838239737c17a6d",
+    "schema_version": "v1.1",
+    "counts": {
+      "movie": 2,
+      "version": 3,
+      "source_item": 6,
+      "person": 4,
+      "genre": 2,
+      "user": 3,
+      "review": 3,
+      "source_record": 7,
+      "lineage_event": 23,
+      "batch": 1,
+      "credit": 7,
+      "movie_genre": 3,
+      "lineage_link": 33
+    },
+    "relations": [
+      {
+        "relation": "ACTED_IN",
+        "count": 5
+      },
+      {
+        "relation": "DIRECTED",
+        "count": 2
+      },
+      {
+        "relation": "FROM_RECORD",
+        "count": 3
+      },
+      {
+        "relation": "HAS_GENRE",
+        "count": 3
+      },
+      {
+        "relation": "IN_BATCH",
+        "count": 23
+      },
+      {
+        "relation": "LINEAGE_INPUT",
+        "count": 23
+      },
+      {
+        "relation": "LINEAGE_OUTPUT",
+        "count": 10
+      },
+      {
+        "relation": "RECORD_OF",
+        "count": 7
+      },
+      {
+        "relation": "REVIEWS_SOURCE",
+        "count": 3
+      },
+      {
+        "relation": "SOURCE_OF",
+        "count": 4
+      },
+      {
+        "relation": "VERSION_OF",
+        "count": 3
+      },
+      {
+        "relation": "WROTE",
+        "count": 3
+      }
+    ]
+  },
+  "import_receipt": {
+    "snapshot_id": "reimport-fixture-20261213",
+    "schema_version": "v1.1",
+    "validation_mode": "full",
+    "manifest_sha256": "c70997a573a6dc7fe490a067a8fc26e4f0199994213c3b8d3838239737c17a6d",
+    "counts": {
+      "source_item": 6,
+      "lineage_event": 23,
+      "lineage_link": 33,
+      "movie": 2,
+      "version": 3,
+      "person": 4,
+      "credit": 7,
+      "genre": 2,
+      "movie_genre": 3,
+      "source_record": 7,
+      "review": 3,
+      "user": 3,
+      "batch": 1
+    },
+    "status": "ready"
+  },
+  "after": {
+    "status": "ready",
+    "manifest_sha256": "c70997a573a6dc7fe490a067a8fc26e4f0199994213c3b8d3838239737c17a6d",
+    "schema_version": "v1.1",
+    "counts": {
+      "movie": 2,
+      "version": 3,
+      "source_item": 6,
+      "person": 4,
+      "genre": 2,
+      "user": 3,
+      "review": 3,
+      "source_record": 7,
+      "lineage_event": 23,
+      "batch": 1,
+      "credit": 7,
+      "movie_genre": 3,
+      "lineage_link": 33
+    },
+    "relations": [
+      {
+        "relation": "ACTED_IN",
+        "count": 5
+      },
+      {
+        "relation": "DIRECTED",
+        "count": 2
+      },
+      {
+        "relation": "FROM_RECORD",
+        "count": 3
+      },
+      {
+        "relation": "HAS_GENRE",
+        "count": 3
+      },
+      {
+        "relation": "IN_BATCH",
+        "count": 23
+      },
+      {
+        "relation": "LINEAGE_INPUT",
+        "count": 23
+      },
+      {
+        "relation": "LINEAGE_OUTPUT",
+        "count": 10
+      },
+      {
+        "relation": "RECORD_OF",
+        "count": 7
+      },
+      {
+        "relation": "REVIEWS_SOURCE",
+        "count": 3
+      },
+      {
+        "relation": "SOURCE_OF",
+        "count": 4
+      },
+      {
+        "relation": "VERSION_OF",
+        "count": 3
+      },
+      {
+        "relation": "WROTE",
+        "count": 3
+      }
+    ]
+  },
+  "finished_at": "2026-12-13T15:39:07.396313+00:00",
+  "elapsed_s": 94.039
+}
