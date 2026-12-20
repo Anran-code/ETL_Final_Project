@@ -20,6 +20,7 @@ from contracts.queries import QUERIES, check_snapshot_id
 ROOT = Path(__file__).resolve().parents[1]
 ENGINES = ("relational", "spark", "graph")
 CACHE_STATE = "One warmup per case and engine; persistent clients; no explicit cache flush"
+VERIFIED_CACHE_STATE = "Full verification on the same clients before timing. " + CACHE_STATE
 CLEANUP_GRACE_S = 5
 
 
@@ -122,6 +123,22 @@ def write_report(path, report):
             temp.unlink(missing_ok=True)
 
 
+def run_experiment(args, targets, cases, **common):
+    """Keep the selected cases and open clients fixed across both phases."""
+    verification = None
+    if args.verify_full or args.verify_before_timing:
+        verification = verify_full(targets, cases, **common)
+        if args.verify_full or not verification["passed"] or verification["aborted"]:
+            return verification
+
+    report = run_suite(targets, cases, **common, ordered=True,
+                       cache_state=VERIFIED_CACHE_STATE if verification is not None else CACHE_STATE,
+                       limit=args.limit, repeats=args.repeats)
+    if verification is not None:
+        report["full_verification"] = verification
+    return report
+
+
 def benchmark(args):
     check_snapshot_id(args.snapshot_id)
     kind = dataset_kind(args.snapshot_id, args.dataset_kind)
@@ -146,11 +163,7 @@ def benchmark(args):
                 target.resources["allocation"] = allocation[engine]
         common = dict(snapshot_id=args.snapshot_id, schema_version=schema, version=version,
                       manifest_sha256=reference["source_manifest_sha256"], timeout_s=args.timeout_s)
-        if args.verify_full:
-            report = verify_full(targets, cases, **common)
-        else:
-            report = run_suite(targets, cases, **common, cache_state=CACHE_STATE,
-                               limit=args.limit, repeats=args.repeats, ordered=True)
+        report = run_experiment(args, targets, cases, **common)
         report.update(dataset_kind=kind, reference_receipt=reference,
                       answer_sha256=reference["answer_sha256"], spark_environment=environment,
                       client_python=platform.python_version(), client_platform=platform.platform(), code_sha256=code)
@@ -172,8 +185,11 @@ def main(argv=None):
     parser.add_argument("--spark-layout", default="baseline", choices=("baseline", "materialized"))
     parser.add_argument("--query-id", choices=sorted(QUERIES), action="append")
     parser.add_argument("--resources", type=Path, help="JSON with measured deployment allocations by engine name")
-    parser.add_argument("--verify-full", action="store_true",
-                        help="verify all rows once per engine without running a timing suite")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--verify-full", action="store_true",
+                      help="verify all rows once per engine without running a timing suite")
+    mode.add_argument("--verify-before-timing", action="store_true",
+                      help="verify all selected results on the same clients before any warmup or timing")
     parser.add_argument("--limit", type=int, help="timing suite return limit (default 1000)")
     parser.add_argument("--repeats", type=int, help="timed repetitions (default 5)")
     parser.add_argument("--timeout-s", type=float, default=120)
@@ -187,8 +203,12 @@ def main(argv=None):
         report = benchmark(args)
     except (OSError, ValueError, ImportError) as exc:
         parser.exit(2, f"{parser.prog}: {exc}\n")
-    counts = ({"checks": sum(len(case["checks"]) for case in report["cases"])}
-              if args.verify_full else {"runs": len(report["runs"])})
+    counts = {}
+    verification = report if report.get("mode") == "full_verification" else report.get("full_verification")
+    if verification is not None:
+        counts["checks"] = sum(len(case["checks"]) for case in verification["cases"])
+    if "runs" in report:
+        counts["runs"] = len(report["runs"])
     print(json.dumps(dict(passed=report["passed"], aborted=report["aborted"],
                           **counts, output=str(args.output))))
     return 0 if report["passed"] else 1
