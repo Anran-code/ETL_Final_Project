@@ -1,0 +1,95 @@
+{
+  "dataset_kind": "artificial",
+  "physical_hosts": 1,
+  "worker_containers": 2,
+  "master": "spark://master:7077",
+  "snapshot_id": "fixture-SKRxlfLA",
+  "source_manifest_sha256": "da7cdc30be9420f555f9e411e2108ba547b3effd18b670da755ce11e7990d845",
+  "answer_sha256": "a3a5605eb73ae6a795b2a40d9e5a12a9c873f4237aae84cdb784ef71e56fa78c",
+  "all_applications_passed": true,
+  "applications_with_two_workers": [
+    "app-20261220061726-0000",
+    "app-20261220061754-0001",
+    "app-20261220061836-0002",
+    "app-20261220062000-0003"
+  ],
+  "summary_sha256": "cb1808f7d69e7c1004eba9e4f7c86561b0983afa313e9174877dff1e92b1e306",
+  "method": "Completed benchmark job group tasks only. Worker addresses replaced with consistent aliases.",
+  "experiments": [
+    {
+      "spark_layout": "baseline",
+      "run_id": "f4beb2307dde402984b6dca361e1ea01",
+      "limit": 100,
+      "repeats": 5,
+      "code_version": "f083e17c24f876caad663ad5666db80aeeb165f87f9cd1924e53e395f54c8076",
+      "report_sha256": "d98adbc65a4c5c194787739e6d4b015482a1325841cb84156d80640cf97f7fb3",
+      "full_checks": 60,
+      "warmups": 60,
+      "measurements": 300,
+      "all_fingerprints_matched": true,
+      "application": {
+        "app_id": "app-20261220061836-0002",
+        "app_name": "three-engine-benchmark",
+        "attempt_id": null,
+        "spark_version": "3.5.5",
+        "application_ended": true,
+        "executors": [
+          {
+            "executor_id": "0",
+            "successful_tasks": 322,
+            "successful_query_tasks": 317,
+            "worker": "worker-1"
+          },
+          {
+            "executor_id": "1",
+            "successful_tasks": 313,
+            "successful_query_tasks": 306,
+            "worker": "worker-2"
+          }
+        ],
+        "successful_executor_count": 2,
+        "successful_host_count": 2,
+        "passed": true,
+        "errors": []
+      }
+    },
+    {
+      "spark_layout": "materialized",
+      "run_id": "e03ba696b1374bb7b9a69d8d06f4642b",
+      "limit": 100,
+      "repeats": 5,
+      "code_version": "f083e17c24f876caad663ad5666db80aeeb165f87f9cd1924e53e395f54c8076",
+      "report_sha256": "4dff51036e5e93ae6101340b116840ab3d4ea2b2e77e286816a007b759a5b8d1",
+      "full_checks": 60,
+      "warmups": 60,
+      "measurements": 300,
+      "all_fingerprints_matched": true,
+      "application": {
+        "app_id": "app-20261220062000-0003",
+        "app_name": "three-engine-benchmark",
+        "attempt_id": null,
+        "spark_version": "3.5.5",
+        "application_ended": true,
+        "executors": [
+          {
+            "executor_id": "0",
+            "successful_tasks": 240,
+            "successful_query_tasks": 236,
+            "worker": "worker-1"
+          },
+          {
+            "executor_id": "1",
+            "successful_tasks": 249,
+            "successful_query_tasks": 240,
+            "worker": "worker-2"
+          }
+        ],
+        "successful_executor_count": 2,
+        "successful_host_count": 2,
+        "passed": true,
+        "errors": []
+      }
+    }
+  ],
+  "passed": true
+}
