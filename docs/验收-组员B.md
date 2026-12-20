@@ -148,6 +148,14 @@ A 归档的前 20 行中，按整数评分和评论数反推参考均分，有 7
 
 **现场演示**　按[文档 03](03-组员B-Spark仓库与性能测试.md)执行 Q09，临时设置 `--limit 2`。两种布局均显示前两部作品，`row_count=2` 且 `truncated=true`。第二部作品均分为 33/7，投影片显示六位小数。[完整检查](evidence/b-acceptance/q09-demo-full.json)另取回全部 12,789 行，均分最大绝对差及超差行数均为 0。
 
+### 2026-12-20　B06/B07 计时前完整核对
+
+12 月 19 日 19:22:31，owner Anran-code 批准 [PR #11](https://github.com/Anran-code/ETL_Final_Project/pull/11)，19:22:34 合并。次日在本机三库使用人工样本验证计时流程。新增的 [6 项回归测试](../tests/test_three_engine_benchmark.py)与原有测试共 [157 项通过](evidence/b-verified-timing/regression.json)，零跳过。
+
+按[文档 03 的 B06 命令](03-组员B-Spark仓库与性能测试.md)省略 `--query-id Q09`，选中 Q01–Q20。保留 `--limit 1`。在[基线](evidence/b-verified-timing/baseline.json)与[物化](evidence/b-verified-timing/materialized.json)中，`full_verification` 各记录 60 次完整核对。Q09 在核对时每库返回 2 行，计时时只返回 1 行。两次实验共 120 次预热、600 次测量，[B07 汇总](evidence/b-verified-timing/summary.json)只使用测量轮次。每套布局都在同一批连接上先核对后测量，保留系统缓存。
+
+[反向验证](evidence/b-verified-timing/negative.json)仅替换人工答案副本中 Q09 第二行的评论数，另存并重算副本的 SHA-256。选择 Q01 和 Q09，测量上限仍为 1。即使错误落在限量结果之外，三库也都能检出。Q01 一同停止计时，输出仅有核对诊断。此项预期失败，正式快照与原始答案均未改动。
+
 ### 等小组同步后继续
 
 正式快照接收和单机 Spark 功能验收已经完成。多机实验仍缺 master、各节点核数与内存分配、driver 和 executor 共用的可读写绝对路径。A、C 需交接实际连接和布局，统一 Q01–Q04、Q11、Q12、Q14–Q16 的参数及返回上限。随后在同一轮核验三库、记录 Q09 的三组成对差异，再测量和更新联合报告。详见[待协调事项](交接记录.md)。

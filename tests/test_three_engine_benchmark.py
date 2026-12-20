@@ -12,7 +12,8 @@ from unittest.mock import MagicMock, patch
 from benchmarks.output import validate_report_output
 from benchmarks.run import main as spark_benchmark
 from benchmarks.runner import Target
-from benchmarks.three_engines import ENGINES, main, release_when_idle
+from benchmarks.summarize import layout_changes, summarize
+from benchmarks.three_engines import CACHE_STATE, ENGINES, main, release_when_idle
 from spark.compare_layouts import main as compare_layouts
 
 
@@ -37,6 +38,7 @@ class ThreeEngineBenchmarkTests(unittest.TestCase):
         self.receipts = {engine: {"snapshot_id": "fixture-v1", "schema_version": "v1.1",
                                  "source_manifest_sha256": self.digest} for engine in ENGINES}
         self.calls = []
+        self.limits = []
         self.closed = []
         self.close_events = {name: threading.Event() for name in ENGINES}
         self.cancel = threading.Event()
@@ -49,6 +51,7 @@ class ThreeEngineBenchmarkTests(unittest.TestCase):
         def target(engine):
             def execute(qid, params, sid, limit):
                 self.calls.append(engine)
+                self.limits.append(limit)
                 self.take_action(engine)
                 rows = self.case["rows"][:limit]
                 if engine == self.reverse_engine:
@@ -173,6 +176,79 @@ class ThreeEngineBenchmarkTests(unittest.TestCase):
             with self.assertRaises(SystemExit), redirect_stderr(StringIO()):
                 self.run_cli("--verify-full", option, "5")
         self.assertFalse(self.calls)
+
+    def test_verify_before_timing_reuses_clients_and_keeps_full_checks_out_of_samples(self):
+        self.use_score_case()
+        with patch.object(self, "open_targets", wraps=self.open_targets) as opened:
+            self.assertEqual(self.run_cli("--verify-before-timing", "--limit", "2", "--repeats", "6"), 0)
+        opened.assert_called_once()
+        self.assertCountEqual(self.closed, ENGINES)
+        report = json.loads(self.output.read_bytes())
+        full = report["full_verification"]
+        self.assertTrue(report["passed"] and full["passed"])
+        self.assertFalse(full["aborted"])
+        self.assertEqual(full["targets"], report["targets"])
+        self.assertNotEqual(report["cache_state"], CACHE_STATE)
+        case, = full["cases"]
+        self.assertTrue(all(r["row_count"] == 1001 for r in case["checks"].values()))
+        self.assertEqual(len(case["score_comparisons"]), 3)
+        self.assertEqual(self.calls[:3], list(ENGINES))
+        self.assertEqual(self.limits, [1002] * 3 + [2] * 21)
+        self.assertEqual([r["target"] for r in report["runs"]], self.calls[3:])
+        self.assertEqual([r["phase"] for r in report["runs"]], ["warmup"] * 3 + ["measurement"] * 18)
+        self.assertTrue(all(r["row_count"] == 2 for r in report["runs"]))
+        self.assertNotIn("m0000", self.output.read_text(encoding="utf-8"))
+
+    def test_mismatch_beyond_timing_limit_prevents_warmup(self):
+        self.use_score_case()
+        self.case["rows"][-1][2] += 1
+        self.assertEqual(self.run_cli("--verify-before-timing", "--limit", "1000"), 1)
+        report = json.loads(self.output.read_bytes())
+        self.assertEqual(report["mode"], "full_verification")
+        self.assertNotIn("runs", report)
+        self.assertEqual(self.calls, list(ENGINES))
+        self.assertEqual(report["cases"][0]["checks"]["graph"]["error"]["message"],
+                         "row 1001, column review_count")
+
+    def test_summary_excludes_full_checks_and_rejects_different_cache_conditions(self):
+        self.assertEqual(self.run_cli("--verify-before-timing"), 0)
+        verified = summarize(json.loads(self.output.read_bytes()))
+        self.assertTrue(verified["complete"])
+        self.assertEqual([len(row["measurements"]) for row in verified["rows"]], [5, 5, 5])
+        self.assertEqual(self.run_cli(), 0)
+        timing_only = summarize(json.loads(self.output.read_bytes()))
+        with self.assertRaisesRegex(ValueError, "cache_state"):
+            layout_changes(verified, timing_only)
+
+    def test_pairwise_score_failure_blocks_timing_even_when_all_engines_match_reference(self):
+        self.use_score_case()
+        self.score_offsets.update(relational=-7e-7, graph=7e-7)
+        self.assertEqual(self.run_cli("--verify-before-timing", "--limit", "1"), 1)
+        report = json.loads(self.output.read_bytes())
+        self.assertFalse(report["passed"])
+        self.assertNotIn("runs", report)
+        self.assertEqual(self.calls, list(ENGINES))
+        case, = report["cases"]
+        self.assertTrue(all(r["status"] == "ok" for r in case["checks"].values()))
+        self.assertEqual(sorted(p["outside_tolerance"] for p in case["score_comparisons"]), [0, 0, 1001])
+
+    def test_timeout_before_timing_cancels_and_closes_without_dispatching_warmup(self):
+        self.take_action = lambda engine: self.cancel.wait(2)
+        self.assertEqual(self.run_cli("--verify-before-timing", "--timeout-s", "0.05"), 1)
+        report = json.loads(self.output.read_bytes())
+        self.assertTrue(report["aborted"])
+        self.assertNotIn("runs", report)
+        self.assertEqual(report["pending_client_cleanup"], [])
+        self.assertTrue(self.cancel.is_set())
+        self.assertEqual(self.calls, ["relational"])
+        self.assertCountEqual(self.closed, ENGINES)
+
+    def test_verification_modes_are_mutually_exclusive_before_opening_clients(self):
+        with self.assertRaises(SystemExit) as raised, redirect_stderr(StringIO()):
+            self.run_cli("--verify-full", "--verify-before-timing")
+        self.assertEqual(raised.exception.code, 2)
+        self.assertFalse(self.calls)
+        self.assertFalse(self.closed)
 
     def test_reordered_truncated_prefix_fails_before_measurement(self):
         self.case["rows"] = [[2020, 2], [2021, 3], [2022, 1]]

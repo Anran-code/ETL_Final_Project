@@ -163,7 +163,7 @@ python -m benchmarks.three_engines --verify-full --warehouse data/spark --snapsh
 
 当某一端相对独立答案的均分超差，程序仍会核对剩余行。若只有均分不同，回执保留失败状态和全部引擎对的统计。若任一端的清单、作品 ID、行序、计数或空值位置有误，回执不生成配对统计，避免把不同作品的均分配到一起。
 
-此模式不接受 `--limit`、`--repeats`。回执只用于正确性核对。若需统计耗时，另按 B06 运行计时实验，使用其输出生成 B07 汇总。
+`--verify-full` 仅核对正确性，不接受 `--limit`、`--repeats`。联合计时请改用下方 B06 的 `--verify-before-timing`，由程序在同一批连接上完成核对、预热和计时。两种选项互斥。
 
 ### B03 查询与页面接入
 
@@ -217,13 +217,17 @@ python -m relational.load --source data/fixture-json --receipt data/reports/rela
 python -m graph import data/fixture-json
 python -m benchmarks.reference --source data/fixture-json --requests tests/fixtures/integration/query_cases.json --output data/reports/answers.json --receipt data/reports/reference.json
 python -m spark.compare_layouts --warehouse data/spark --snapshot-id fixture-v1 --master "local[2]" --cases data/reports/answers.json --reference-receipt data/reports/reference.json --limit 1 --output data/reports/b04-layouts.json
-python -m benchmarks.three_engines --warehouse data/spark --snapshot-id fixture-v1 --master "local[2]" --dataset-kind artificial --cases data/reports/answers.json --reference-receipt data/reports/reference.json --query-id Q09 --limit 1 --output data/reports/b06-baseline.json
-python -m benchmarks.three_engines --warehouse data/spark --snapshot-id fixture-v1 --master "local[2]" --dataset-kind artificial --cases data/reports/answers.json --reference-receipt data/reports/reference.json --query-id Q09 --limit 1 --spark-layout materialized --output data/reports/b06-materialized.json
+python -m benchmarks.three_engines --verify-before-timing --warehouse data/spark --snapshot-id fixture-v1 --master "local[2]" --dataset-kind artificial --cases data/reports/answers.json --reference-receipt data/reports/reference.json --query-id Q09 --limit 1 --output data/reports/b06-baseline.json
+python -m benchmarks.three_engines --verify-before-timing --warehouse data/spark --snapshot-id fixture-v1 --master "local[2]" --dataset-kind artificial --cases data/reports/answers.json --reference-receipt data/reports/reference.json --query-id Q09 --limit 1 --spark-layout materialized --output data/reports/b06-materialized.json
 ```
 
 B04 先用完整答案核对 Q09、Q10、Q14、Q15、Q16 的两种布局，再按指定上限预热并交错测量 Q09、Q14。示例中 Q09 有两行，`--limit 1` 会检验第一行和截断标记。计划取自相同上限的执行前阶段。物化回执中的初次构建成本和本次准备耗时分别记录。
 
-B06 通过三个真实适配器串行提交查询。每个参数用例先在三个引擎各预热一次，再测五轮，每轮轮换起始引擎。按本次规定的返回量核对列、顺序、覆盖信息和实际来源，成功时保留适配器耗时和外层墙钟时间。超时后停止派发，并记录取消与清理状态。两次示例命令只改变 Spark 布局。省略 `--query-id Q09` 可测完整 Q01–Q20。人工样本标为 `artificial`。[联合测量入口](../benchmarks/three_engines.py)
+B06 的两条命令只改变 Spark 布局。省略 `--query-id Q09` 可测完整 Q01–Q20。人工样本标为 `artificial`。使用 [`--verify-before-timing`](../benchmarks/three_engines.py) 时，三个真实适配器在同一批连接上依次执行以下步骤。
+
+1. 完整核对所有选中用例，包括 Q09、Q16 的三对均分差。此时 `--limit 1` 不生效。任一用例失败，整批不预热、不计时，进程退出码为 1。输出保留 `mode=full_verification` 和逐项诊断，没有 `runs`。超过墙钟时限时停止派发，记录取消与清理状态。
+2. 全部通过后，每个用例在三个引擎各预热一次，再串行测五轮，每轮轮换起始引擎。按约定上限核对列、顺序、覆盖信息和实际来源。成功时记录适配器耗时和外层墙钟时间。示例的 Q09 只返回第一行，并要求截断标记为真。
+3. 在同一份回执中查看 `full_verification` 的完整核对记录和 `runs` 的预热与测量记录。B07 仅统计测量轮次。`cache_state` 标明已在同一会话完整访问结果，未清空缓存。若两项选项均省略，保留原来的独立计时行为，不能与先核对再计时的回执配对计算加速比。
 
 ### B07 从逐次记录导出汇总
 
@@ -248,7 +252,7 @@ docker compose -p etl-b-standalone -f spark/standalone/compose.yaml run --rm --n
 [运行脚本](../spark/standalone/run_fixture.sh) 每次创建独立快照和日志目录。可以单独重跑第三条命令。输出中的 `/out/fixture.<随机后缀>` 对应宿主机的 `data/b-standalone/fixture.<随机后缀>/`，快照名和来源哈希以该次 `manifest.json` 为准。
 
 1. `reference.json` 和 `answers.json` 记录独立答案来源和内容。Q01–Q20 各有一个固定参数用例，任何答案超过 100 行都会中止本次完整结果验收。
-2. `layouts.json` 保留五项受影响查询的双布局核对、构建成本和物理计划。`baseline.json` 与 `materialized.json` 各含 60 次预热和 300 次测量。两次实验只切换 Spark 布局。
+2. `layouts.json` 保留五项受影响查询的双布局核对、构建成本和物理计划。`baseline.json` 与 `materialized.json` 各含 60 次完整核对、60 次预热和 300 次测量。两次实验只切换 Spark 布局。
 3. [worker 校验器](../scripts/verify_spark_workers.py) 按 Spark 应用汇总成功任务，核对两份测量回执中各自的应用 ID。只有每个应用都有至少两个不同主机上的 executor 完成任务才通过。`workers.json` 只保留应用与任务统计。原始事件日志可能含运行参数，留在临时卷内。
 4. `summary.json` 和 `latency.svg` 分别给出各引擎的耗时统计与图表。网页使用原始的 `baseline.json` 或 `materialized.json`。出现失败时，按 `query_id`、`case_index`、目标和轮次查逐次记录。
 

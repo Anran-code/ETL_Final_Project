@@ -63,6 +63,7 @@ PY
     required=compare-movie-review-layouts
     args+=(--limit 100)
     python -m spark.compare_layouts "${args[@]}" --output "$out/layouts.json"
+    args+=(--verify-before-timing)
 fi
 for layout in baseline materialized; do
     python -m benchmarks.three_engines "${args[@]}" --spark-layout "$layout" --output "$out/$layout.json"
