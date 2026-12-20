@@ -34,7 +34,7 @@ def check_response(body, case, snapshot_id, digest, limit):
         checked.append(dict(engine=result['engine'], passed=check['status'] == 'ok'
                             and result.get('source_manifest_sha256') == digest,
                             check=check, columns=result['columns'], coverage=result['coverage'],
-                            truncated=result['truncated'], sample_rows=result['rows'][:3]))
+                            truncated=result['truncated']))
     expected_status = 'prefix_match' if len(case['rows']) > limit else 'match'
     return dict(query_id=case['query_id'], params=case['params'], limit=limit,
                 comparison=body['comparison'], engines=checked,

@@ -90,19 +90,24 @@ RETURN g.genre_id AS genre_id, count(DISTINCT m) AS movie_count
 ORDER BY genre_id''', (), ('genre_id',)),
     'Q14': Query(('actor_a', 'actor_b', 'review_count'), '''
 MATCH (g:Genre {snapshot_id:$snapshot_id, genre_id:$genre_id})<-[:HAS_GENRE]-(m:Movie)
+// Each review has one source, version and movie. Count once before expanding cast pairs.
+OPTIONAL MATCH (m)<-[:VERSION_OF]-(:Version)<-[:SOURCE_OF]-(:SourceItem)<-[:REVIEWS_SOURCE]-(r:Review)
+WITH m, count(DISTINCT r) AS reviews
 MATCH (a:Person)-[:ACTED_IN]->(m)<-[:ACTED_IN]-(b:Person)
 WHERE a.person_id < b.person_id
-OPTIONAL MATCH (m)<-[:VERSION_OF]-(:Version)<-[:SOURCE_OF]-(:SourceItem)<-[:REVIEWS_SOURCE]-(r:Review)
-WITH a, b, count(DISTINCT r) AS review_count
+WITH DISTINCT m, a, b, reviews
+WITH a, b, sum(reviews) AS review_count
 RETURN a.person_id AS actor_a, b.person_id AS actor_b, review_count
 ORDER BY review_count DESC, actor_a, actor_b''', ('genre_id',), ('top_k',)),
     'Q15': Query(('actor_a', 'actor_b', 'actor_c', 'review_count'), '''
 MATCH (g:Genre {snapshot_id:$snapshot_id, genre_id:$genre_id})<-[:HAS_GENRE]-(m:Movie)
+OPTIONAL MATCH (m)<-[:VERSION_OF]-(:Version)<-[:SOURCE_OF]-(:SourceItem)<-[:REVIEWS_SOURCE]-(r:Review)
+WITH m, count(DISTINCT r) AS reviews
 MATCH (a:Person)-[:ACTED_IN]->(m)<-[:ACTED_IN]-(b:Person)
 MATCH (c:Person)-[:ACTED_IN]->(m)
 WHERE a.person_id < b.person_id AND b.person_id < c.person_id
-OPTIONAL MATCH (m)<-[:VERSION_OF]-(:Version)<-[:SOURCE_OF]-(:SourceItem)<-[:REVIEWS_SOURCE]-(r:Review)
-WITH a, b, c, count(DISTINCT r) AS review_count
+WITH DISTINCT m, a, b, c, reviews
+WITH a, b, c, sum(reviews) AS review_count
 RETURN a.person_id AS actor_a, b.person_id AS actor_b,
        c.person_id AS actor_c, review_count
 ORDER BY review_count DESC, actor_a, actor_b, actor_c''', ('genre_id',), ('top_k',)),
@@ -126,11 +131,12 @@ RETURN m.movie_id AS movie_id, m.canonical_title AS title,
                   'unknown_source_count', 'unknown_record_count'), '''
 MATCH (s:SourceItem {snapshot_id:$snapshot_id})
 WHERE s.classification IN ['non_movie','unknown']
-OPTIONAL MATCH (r:SourceRecord)-[:RECORD_OF]->(s)
-RETURN count(DISTINCT CASE WHEN s.classification='non_movie' THEN s END) AS non_movie_source_count,
-       count(DISTINCT CASE WHEN s.classification='non_movie' THEN r END) AS non_movie_record_count,
-       count(DISTINCT CASE WHEN s.classification='unknown' THEN s END) AS unknown_source_count,
-       count(DISTINCT CASE WHEN s.classification='unknown' THEN r END) AS unknown_record_count'''),
+// A record belongs to one source. Bound the distinct set to one source at a time.
+WITH s.classification AS kind, COUNT { MATCH (r:SourceRecord)-[:RECORD_OF]->(s) RETURN DISTINCT r } AS n
+RETURN count(CASE WHEN kind='non_movie' THEN 1 END) AS non_movie_source_count,
+       sum(CASE WHEN kind='non_movie' THEN n ELSE 0 END) AS non_movie_record_count,
+       count(CASE WHEN kind='unknown' THEN 1 END) AS unknown_source_count,
+       sum(CASE WHEN kind='unknown' THEN n ELSE 0 END) AS unknown_record_count'''),
     'Q18': Query(('movie_id', 'title', 'evidence_ref'), '''
 MATCH (m:Movie {snapshot_id:$snapshot_id, series_id:$series_id})
 RETURN m.movie_id AS movie_id, m.canonical_title AS title,
