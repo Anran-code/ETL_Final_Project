@@ -1,0 +1,256 @@
+{
+  "mode": "full_verification",
+  "started_at": "2026-12-20T06:10:20.013794+00:00",
+  "snapshot_id": "fixture-v1",
+  "source_manifest_sha256": "c9c553fa6c4bed7e72bb66e63a11ba47cf279f71ede21c7fa41019448a92fce8",
+  "schema_version": "v1.1",
+  "code_version": "f083e17c24f876caad663ad5666db80aeeb165f87f9cd1924e53e395f54c8076",
+  "timeout_s": 120,
+  "targets": {
+    "relational": {
+      "engine": "relational",
+      "version": "PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+      "layout": "baseline",
+      "resources": {
+        "shared_buffers": "128MB",
+        "work_mem": "4MB",
+        "statement_timeout_ms": 120000,
+        "client_driver": "2.9.9 (dt dec pq3 ext lo64)",
+        "connection": "one connection per suite"
+      }
+    },
+    "spark": {
+      "engine": "spark",
+      "version": "3.5.5",
+      "layout": "baseline",
+      "resources": {
+        "master": "local[2]",
+        "deploy_mode": "client",
+        "process_resources": [
+          {
+            "id": "driver",
+            "cores": 2,
+            "storage_memory_bytes": 455501414
+          }
+        ],
+        "observed_host_count_including_driver": 1,
+        "driver_heap_max_bytes": 1073741824,
+        "session_time_zone": "UTC",
+        "default_filesystem": "file:///",
+        "shuffle_partitions": "2"
+      }
+    },
+    "graph": {
+      "engine": "graph",
+      "version": "5.26.0",
+      "layout": "current",
+      "resources": {
+        "edition": "community",
+        "database": "neo4j",
+        "timeout_ms": 120000,
+        "connection": "Neo4j transactional HTTP; one read transaction per call"
+      }
+    }
+  },
+  "score_tolerance": 1e-06,
+  "cases": [
+    {
+      "case_index": 0,
+      "query_id": "Q01",
+      "params": {
+        "year_start": 2020,
+        "year_end": 2021
+      },
+      "expected_rows": 1,
+      "limit": 2,
+      "checks": {
+        "relational": {
+          "status": "ok",
+          "execution_ms": 2.597885000000133,
+          "row_count": 1,
+          "result_sha256": "4be5a347bf03d31a3fe3a4bd68fe6e49e064db645a67d4e0df6eec90cba0755e",
+          "error": null,
+          "source_manifest_sha256": "c9c553fa6c4bed7e72bb66e63a11ba47cf279f71ede21c7fa41019448a92fce8",
+          "elapsed_ms": 8.216645999993943
+        },
+        "spark": {
+          "status": "ok",
+          "execution_ms": 1689.7172329999535,
+          "row_count": 1,
+          "result_sha256": "4be5a347bf03d31a3fe3a4bd68fe6e49e064db645a67d4e0df6eec90cba0755e",
+          "error": null,
+          "source_manifest_sha256": "c9c553fa6c4bed7e72bb66e63a11ba47cf279f71ede21c7fa41019448a92fce8",
+          "elapsed_ms": 1693.2887809999784
+        },
+        "graph": {
+          "status": "ok",
+          "execution_ms": 75.671,
+          "row_count": 1,
+          "result_sha256": "4be5a347bf03d31a3fe3a4bd68fe6e49e064db645a67d4e0df6eec90cba0755e",
+          "error": null,
+          "source_manifest_sha256": "c9c553fa6c4bed7e72bb66e63a11ba47cf279f71ede21c7fa41019448a92fce8",
+          "elapsed_ms": 165.9061530000372
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_index": 1,
+      "query_id": "Q09",
+      "params": {
+        "min_score": 3
+      },
+      "expected_rows": 2,
+      "limit": 3,
+      "checks": {
+        "relational": {
+          "status": "mismatch",
+          "execution_ms": null,
+          "row_count": 2,
+          "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+          "error": {
+            "code": "ANSWER_MISMATCH",
+            "message": "row 2, column review_count"
+          },
+          "source_manifest_sha256": "c9c553fa6c4bed7e72bb66e63a11ba47cf279f71ede21c7fa41019448a92fce8",
+          "elapsed_ms": 9.547615999963455
+        },
+        "spark": {
+          "status": "mismatch",
+          "execution_ms": null,
+          "row_count": 2,
+          "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+          "error": {
+            "code": "ANSWER_MISMATCH",
+            "message": "row 2, column review_count"
+          },
+          "source_manifest_sha256": "c9c553fa6c4bed7e72bb66e63a11ba47cf279f71ede21c7fa41019448a92fce8",
+          "elapsed_ms": 2771.7675470000245
+        },
+        "graph": {
+          "status": "mismatch",
+          "execution_ms": null,
+          "row_count": 2,
+          "result_sha256": "16f8c4a96a8a29ef3690cb5d527c3145fde7d86f2db726996b6cf3de2f507709",
+          "error": {
+            "code": "ANSWER_MISMATCH",
+            "message": "row 2, column review_count"
+          },
+          "source_manifest_sha256": "c9c553fa6c4bed7e72bb66e63a11ba47cf279f71ede21c7fa41019448a92fce8",
+          "elapsed_ms": 205.68839300000263
+        }
+      },
+      "passed": false
+    }
+  ],
+  "passed": false,
+  "aborted": false,
+  "dataset_kind": "artificial",
+  "reference_receipt": {
+    "snapshot_id": "fixture-v1",
+    "source_manifest_sha256": "c9c553fa6c4bed7e72bb66e63a11ba47cf279f71ede21c7fa41019448a92fce8",
+    "method": "Artificial negative control only: increment second Q09 review_count by one",
+    "answer_sha256": "f0701fc1cffba343c9866a65d3ae792544910023a6b0aceab7ad3330b6db33dd",
+    "original_answer_sha256": "a3a5605eb73ae6a795b2a40d9e5a12a9c873f4237aae84cdb784ef71e56fa78c"
+  },
+  "answer_sha256": "f0701fc1cffba343c9866a65d3ae792544910023a6b0aceab7ad3330b6db33dd",
+  "spark_environment": {
+    "observed_at": "2026-12-20T06:10:17.447707+00:00",
+    "application_id": "local-1797747013487",
+    "master": "local[2]",
+    "deploy_mode": "client",
+    "spark_version": "3.5.5",
+    "pyspark_version": "3.5.5",
+    "java_version": "11.0.26",
+    "driver_python_version": "3.11.18",
+    "driver_os": "Linux",
+    "hadoop_version": "3.3.4",
+    "default_filesystem": "file:///",
+    "catalog": "in-memory",
+    "session_time_zone": "UTC",
+    "observed_host_count_including_driver": 1,
+    "active_executor_count_excluding_driver": 0,
+    "process_resources": [
+      {
+        "id": "driver",
+        "cores": 2,
+        "storage_memory_bytes": 455501414
+      }
+    ],
+    "driver_heap_max_bytes": 1073741824,
+    "default_parallelism": 2,
+    "shuffle_partitions": "2",
+    "session_startup_ms": 2910.585183999956,
+    "sample_action_ms": 3541.9492760000253,
+    "sample": {
+      "rows": 8,
+      "checksum": 28,
+      "utc_day": "2020-12-31"
+    }
+  },
+  "client_python": "3.11.18",
+  "client_platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+  "code_sha256": {
+    "benchmarks/__init__.py": "b2b63e8e6a4f05bce7adbc034a9baf8bd7e501267d9116691f4fa369037b6770",
+    "benchmarks/answers.py": "980e2d0ba50f1d46954eb3f01347224dfad6aec02a9d5ec9c98b0fffa4455a6c",
+    "benchmarks/compare_relational.py": "0b8f825053729bf34bf9976dcbe24b1a51e2b8840548d69ee58c4b2c5bdc6ad6",
+    "benchmarks/handoff.py": "ce208c7373164cd91c282007bf08af89f59b5af84b147538a4014e7fc1db5fc5",
+    "benchmarks/output.py": "9b28e8c96a7c302b52568d5c5cdd1e8e85cbf2670a3f1444d2ba6c2eb898125f",
+    "benchmarks/reference.py": "53b27aef51a862b40b616c79c6bfd993a667827a96ce83633490b8f753405f95",
+    "benchmarks/results.py": "dc8a47ea1cbaf0ef42c6d6d3ae8971bcac179297ccd4e7db35835e95d1a66e6d",
+    "benchmarks/run.py": "2885fcc58f478cfbb0f5c4820ea9c8d6cd491abe2f35861ff18accecb443e824",
+    "benchmarks/runner.py": "ff2f0a8cf815e9634e5baccd3db911489f7b7eab668748d7dca1f726aa8518c2",
+    "benchmarks/score_review.py": "f48c8896de55f905a0fda6927ee0b922b8bbfe72ecf3e5ddb2329d7a9aabaee0",
+    "benchmarks/summarize.py": "e56b5477b8cc19cede2e19636baed34aac48a1742dccbc991df478ef1f29ce1b",
+    "benchmarks/summary_chart.py": "89c99f1617cff0a6c828c7f7197cb272efa8570b82dc5fa98d64c3f947c36a43",
+    "benchmarks/three_engines.py": "79be9c584deb259af61c34b553200142e8ac8b53a46527353473dedc5eba3946",
+    "benchmarks/verification.py": "44257638d99d19eca8aa5fe6511989e85094e69389bdfc2363e80030fc9956db",
+    "contracts/__init__.py": "50d9eecbc7b023a0353dccfaafaf035cc62feb6abdc7e2f09bde5cb69b08e31c",
+    "contracts/dates.py": "d9212b2b8ba8ee6741496668af2de6b9bd72fdd3c8910092d1a4afe47e02f4c1",
+    "contracts/entities.json": "a74408b026561451ab3c42839004a7e60a159a7cef225f7d14c725dc2fcae732",
+    "contracts/harry_potter.json": "20f2862a1b34cad471c8bc3293e8f2b63fc189fbdac06faf1ff0d8e092c7b38b",
+    "contracts/queries.json": "46c40e9be3592eaf438e17fcf57feb29de72f7fdfe6fdd33cca69559b2c413af",
+    "contracts/queries.py": "434dbc4a41dedd8c97627845e13489c044561ff53ca5daa0b7bec95694e5e958",
+    "contracts/query-result.schema.json": "4149ef940c0bca66f1cd3f6f6811bbbab476219128a1d76d291e86c36a5e5ce8",
+    "contracts/verified_enrichment.json": "777a03800d83d38cb28ae6cba1af72244e7a670b424f7c0832af666416632957",
+    "graph/__init__.py": "30a975e8359a283ed9e9d30afe98b382bac513260835cda4a29a4e3aee9e7ed7",
+    "graph/__main__.py": "105efe3bda40a724c6146b2907c69d0e3188e0e1e3348541004c70f3a3339575",
+    "graph/acceptance.py": "4c440b527b15c39cd21b6839bea0e4110f8f3068fad78fc929317fb372a71df9",
+    "graph/adapter.py": "0ceb3cec639e0d4528dd2d00869fffa8d5ecc70d110c7fda39d536fbd394a065",
+    "graph/benchmark.py": "503ade75b305fb508317bfe4f924d0631af5191cd934825c89dbe59b0f591e53",
+    "graph/browser.py": "c61e1ec115f58b79f6bb1a84df062ccc9bc67732067271fc362119a16175713c",
+    "graph/client.py": "e672ac0acb75268e19e0d958ce887f325e2881c34aa723a7093eee9d3979bcb1",
+    "graph/coverage.py": "7c25530f2a1dd0c35e7996f9c03e75def3eab83f935b8095425ffe06255ba98c",
+    "graph/exporter.py": "dbd86cb3dd13bf3403466159bbcfc9baf5bdc28267f7cb4fecd75761099c7ce9",
+    "graph/importer.py": "1a71c8438a1e079122c176fd2f74050275689075abf2ba06c17ead13b3c4a8bb",
+    "graph/optimization.py": "2bebbec358280b4fe9c5acce321436731fe105d85019f024ad69587fe86d4f3d",
+    "graph/progress.py": "a7e7b2dc7895c8d94876cf4521acbaf4b337d45b2ef617cb1f1230433851bb7d",
+    "graph/queries.py": "879e4227a04c9bc0857a6c76c3f806b0aeb442e6a87c0e6663b075ba02e07749",
+    "graph/query.py": "2f430c17d20cd133d79ebf1c52b85799fdfc79f8f43321e03cd66157023d7615",
+    "graph/snapshot.py": "5d0a0433d4f70edb3b980822916b19d154adf455a8cada21d8124f8139c340cf",
+    "relational/__init__.py": "636cc380f5b97689ed7e3e6d95c4739a3301085c1d368049fee04c3fc2f9c49c",
+    "relational/acceptance.py": "ea360881af6ebb720049aa49640f821953c0736eeb57af02e07caf57214ac303",
+    "relational/benchmark.py": "e17d0f64a55f13851e5ebe733902b3bf9a9f1aec2bdd19dd9712a8fbdc20c11f",
+    "relational/environment.py": "63ef243bd6d768d35b2e46585d6914623112a65a501856116902167c9ecbeb41",
+    "relational/init.sql": "8a43b6a37a56780080e80bdb0211846edf095a01416d55c40c58e5d130598235",
+    "relational/load.py": "de0b857ffc11f5d03ca558f2f5a27580c03d7624d549bf0c3bcd014b0b8dcf11",
+    "relational/optimize.py": "1022803ba5eff350b25db188705b2a1f625dedabcd267636db1702aec02150ea",
+    "relational/params.py": "036903d5b8f9f1757decbd3b2ead204e3226efffff08b976bc437772179833b4",
+    "relational/query.py": "02e370845aabd5de7e3da7c00ac60b4e62769dd2b5d907567d2b651598e144e1",
+    "relational/query_sql.py": "6465fd0d3d0f05b5e2f706de613ca649c64f5d5a7a4240e31a154c6549bd71c2",
+    "relational/runtime.py": "8bb927864019f2f18fb2704798f6fee1165160e19793ebe9f9a2a848e7eccc22",
+    "relational/schema.sql": "17d9799b8f463cc60a107c72741ae4e91709293f14148b62e0e92f03b6158a12",
+    "relational/source.py": "03a9c36b61d1c34b4e71f6c38a0709eaa342d55e3a605ec462add674cc51223b",
+    "relational/verify.py": "6b6d6d82052eef100365ffbfd244c724d936adf5b79a34982b1467b2fbef2fc7",
+    "spark/__init__.py": "ac9e1841ae4b96e56cbdaa5cd57dd90c3cd271db97e13d4bb7dc283db6a95e71",
+    "spark/compare_layouts.py": "b8918304a6227cf12630fb37d4b26fb213703642f59485e201a6bcd4d4b2e5fc",
+    "spark/environment.py": "7578fd39171748cb2db56646db40e58f1a54a5a9f1366ecba6b3263b20df89e5",
+    "spark/load.py": "98a4f506ea58942e05ca1e0fad0bce2f2f0b59fcd314ed912294020701abea06",
+    "spark/optimize.py": "5a9f93b297179fa2096ef3645e94018f5b712b9871bf90cdc50bee1371da4303",
+    "spark/query.py": "ddd2fcb5b74dd89072333c011ab7c2c50e50d094a6fa1b1135606346e65acb09",
+    "spark/query_sql.py": "e0cc6d3ca38aad08b69c6ab74c18aa6d950ce75a5904aa97c6a9d9450f7a6ed0",
+    "spark/runtime.py": "4138c8de0ac1ffbed406c4c1ff2c9093621a989dee1301b4cac176aff07aa318",
+    "spark/snapshot_schema.py": "7463a19a8decf497dd962486ce8cd0af226dda8457c0d9a9acc8a1847b815550",
+    "spark/summary.py": "bd249c5476660275318419f3351ca27aa0eb05caebc6f3b9d13a9fa683aef804"
+  }
+}
