@@ -1,44 +1,14 @@
 # 组员 C 图模块验收回执
 
-## C 端接入与交付验收（2026-12-10）
+## 当前验收结论（2026-12-14）
 
-本轮从已合并的 main 创建 feat/member-c-integration。按用户确认，先完成 C 端交付；没有 A/B 正式环境，因此不标记三引擎联合验收通过。PPT 按最新要求暂不制作。
+正式快照完整第二次导入已通过，13 类实体和 12 种关系类型计数前后一致，最终 ready；Q01–Q20 完整独立答案核对通过，120 次预热和测量全部成功。运行链退出码为 0。正式导入与查询回执分别为 `evidence/member-c-second-import.json`、`evidence/member-c-second-import-queries.json`。
 
-| 任务 | 当前交付与验证 | 后续接收方 |
-| --- | --- | --- |
-| C01 模型与环境 | 真实 Neo4j 5.26、约束、环境回执和启动说明 | 非作者按说明复现 |
-| C02 装载 | 正式快照 ready；样本重跑和失败恢复有回归 | 正式完整二次导入未执行，不宣称完成 |
-| C03/C04 查询 | Q01–Q20 按冻结参数完整核对独立答案；排行榜完整指 top_k 定义的范围 | B 在三引擎同参数核对时接收 |
-| C05/C06 血缘 | 正式 Q17–Q20、作品来源规则及原始定位已核对；页面截图已检查 | 组长/A 人工演示确认 |
-| C07 接入 | graph.query:create_adapter 提供 execute/receipt/cancel/close；统一页面真实调用及血缘入口通过 | A 实际部署签收、B 联合测时 |
-| C07 优化 | 使用 B 的 runner 保存 120 次预热/测量；Q11 当前口径两方案交错比较 | 图端结果不能冒充三库性能比较 |
-| C08 材料 | 报告章节、优化记录、运行和验收证据已更新 | PPT 暂缓；组长最终整合 |
+连接、启动、源哈希、查询及血缘入口、完成时间和复现命令见 [正式环境联测交接](组员C-正式环境联测交接.md)。真实 Neo4j 图模块 56 项测试全部通过、零跳过，见 `evidence/member-c-20261213-tests.txt`。页面和血缘入口已在上一轮验收，见 `evidence/member-c-app-browser.json`。PPT 按此前要求暂缓；仍需 A/B 正式三引擎联测、共同性能实验及接收方签收。
 
-### 本轮证据
+以下为历史阶段记录，其中未完成项和旧结果以各自日期为准，当前完成情况以本节和新回执为准。
 
-- `evidence/member-c-integration-reference.json`：20 项独立答案回执、源文件校验及答案哈希。
-- `evidence/member-c-integration-benchmark.json`：先完整核对，再每项一次预热和五次实测，共120次；保留源 manifest、代码哈希、逐次结果与耗时。
-- `evidence/member-c-integration-optimization.json`：Q11 两种写法、当前 top_k、独立答案哈希、执行计划及各五次实测。
-- `evidence/member-c-integration-environment.json`：本机 CPU、内存、Docker 镜像及 Neo4j 内存设置白名单。
-- `evidence/member-c-app-browser.json` 及对应 desktop/mobile/lineage PNG：真实正式页面、2 行 Q20、源哈希、跳转、快照不一致拒绝及原始定位。
-- `evidence/member-c-integration-tests.txt`：99 项中83项通过，16项缺少关系型/Spark环境跳过；图模块51项通过、零跳过。新分支CI尚待提交后执行。
-
-### 接收方复现与签收
-
-A 按 `graph/README.md` 的接入命令启用工厂，保留自己的真实关系型/Spark配置；检查 Q20 的2行、源哈希、独立血缘入口与停机/超时状态。工厂未连接时不得以模拟结果替代。
-
-B 使用同一 snap-full-v4、相同源 manifest、query_id/params/limit、top_k 和计时边界；先比结果（含 coverage、truncated），再比性能。复现本轮 C 冻结请求及独立答案：
-
-```powershell
-python -c "import json,pathlib; d=json.loads(pathlib.Path('docs/evidence/member-c-query-cases.json').read_text(encoding='utf-8')); pathlib.Path('data/c-requests.json').write_text(json.dumps([{'query_id':q,'params':p} for q,p in d['cases'].items()]),encoding='utf-8')"
-python -m benchmarks.reference --source "ETL正式数据交接-snap-full-v4/data/snapshots/snap-full-v4" --requests data/c-requests.json --output data/c-answers.json --receipt data/c-reference.json
-python -m graph.acceptance --cases data/c-answers.json --reference-receipt data/c-reference.json --output data/c-benchmark.json --limit 1000 --repeats 5
-python -m graph.optimization --cases data/c-answers.json --reference-receipt data/c-reference.json --snapshot-id snap-full-v4 --output data/c-optimization.json
-```
-
-运行前确保 data 目录存在，并配置 GRAPH_*。页面复现使用 `scripts/check_graph_ui.py`，需 Playwright 与 Edge。本轮已通过本机脚本及浏览器验证；未代替他人签收。接收方完成后填写执行人、代码提交、快照哈希、实际结果与日期。
-
-以下为历史阶段记录。涉及当前行为和指标时，以本节及本轮证据为准。
+提交前已同步远端 main `db3a719`，全项目回归 125 项中 109 项通过、16 项缺少 Spark/关系型环境跳过，图模块 56 项全部通过；新版基准框架下 20 项正式答案及 120 次预热/测量全部通过。证据为 `evidence/member-c-main-sync-tests.txt` 和 `evidence/member-c-main-sync-queries.json`。
 
 ## PR #4 评分边界修正（2026-12-10）
 
@@ -66,7 +36,7 @@ python docs/evidence/member-c-score-review.py --source "ETL正式数据交接-sn
 
 下方及旧 `member-c-full-queries.json`、旧性能记录是修正前历史证据，不能作为当前Q19列定义、Q20行数、top_k默认值、truncated或coverage耗时的契约依据。图端使用B的参考实现进行验证，不等于B已签收，也不表示正式三引擎实验已经完成。完整合并CI仍需提交推送后实际运行。
 
-## 最新状态（2026-12-09）
+## 历史状态（2026-12-09）
 
 正式快照已于 2026-12-08 23:08（北京时间）导入完成，导入与自动后续验收退出码均为 0。清单 SHA-256 为 `b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3`。本次运行使用完整校验路径，后来新增的 trust 选项没有影响已启动进程。
 
