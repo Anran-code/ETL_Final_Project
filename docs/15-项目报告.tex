@@ -1,0 +1,365 @@
+\documentclass[UTF8,a4paper,zihao=-4,fontset=fandol]{ctexart}
+\usepackage[left=21mm,right=21mm,top=20mm,bottom=21mm,footskip=11mm]{geometry}
+\usepackage{booktabs,tabularx,array,enumitem,amsmath,tikz,fvextra}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{TeX Gyre Termes}
+\setmonofont{TeX Gyre Cursor}[Scale=0.9]
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2pt}
+\linespread{1.18}
+\raggedbottom
+\setlist{leftmargin=1.7em,itemsep=2pt,topsep=4pt}
+\ctexset{section={format=\Large\bfseries,beforeskip=9pt,afterskip=7pt},subsection={format=\large\bfseries,beforeskip=7pt,afterskip=4pt}}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{3em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+\begin{center}
+{\zihao{2}\bfseries Amazon 电影评论数据仓库\par}
+\vspace{3pt}
+{\zihao{3}项目报告\par}
+\vspace{5pt}
+数据存储与管理课程期末项目 \quad 快照 \code{snap-full-v4} \quad 规则 \code{snap-imdb-v3}
+\end{center}
+
+\section{从商品评论到电影作品}
+
+原始评论指向商品。一部电影可能对应多个商品，一部影片的多名演员又会在连接时重复展开同一条评论。项目先确定作品、版本和来源各自的统计单位，再让关系库、Spark 文件仓库和图数据库从同一份快照独立回答相同问题。
+
+\begin{itemize}
+\item \textbf{数据范围} 7,911,684 条输入中，466,228 条有效评论进入分析，关联 15,961 部作品。90.30\% 的输入保留为待判定，统计结果仅能代表已识别的电影子集。
+\item \textbf{专项溯源} 《哈利波特》正传识别到 8 部作品、14 个发行条目、14 个商品页面标识。第一部由 2 个来源归到同一作品。14 个页面中有成功抓取记录的为 0。
+\item \textbf{存储取舍} 按实体回查适合关系库复合索引，反复按作品聚合可复用 Spark 列式汇总，沿人物与事件展开的查询适合图遍历。正式快照的单库实验中，三种优化都有受益案例。关系库的全局过滤统计则略有变慢。\end{itemize}
+
+\subsection{团队分工}
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}l l X r@{}}\toprule
+姓名 & 学号 & 职责 & 贡献比例 \\
+\midrule
+雍致鸣 & 2452016 & 来源获取、ETL、治理与集成 & 25\% \\
+徐之涵 & 2351428 & 关系模型、统一接口与展示页面 & 25\% \\
+唐荣炜 & 2452075 & Spark 仓库、测量方法与统计 & 25\% \\
+马小云 & 2352626 & 图谱、合作查询与血缘追踪 & 25\% \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+贡献合计 100\%。完整定义、E-R 图、索引与表级测试见数据存储设计说明。
+
+\subsection{三种存储如何配合}
+
+关系库负责结构化关联与约束检查，Spark SQL 处理列式扫描、聚合和批量统计，图库保存人物、作品、来源及处理事件之间的路径。三者从同一份快照独立装载，分别执行查询。对比从核验输入和完整结果开始。各库适用的工作还取决于访问路径、数据规模和物化成本。
+
+\subsection{研究问题}
+
+同一部影片可以对应多个商品页面。直接按商品统计会多算作品，先连接多张桥表再计算评论数也会放大热度。我们用同一组查询检验三种存储能否给出一致的答案，并测量索引、预聚合和遍历顺序改变后哪些查询受益。
+
+\clearpage
+\section{原始输入与清洗规则}
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}L{.18\linewidth}L{.32\linewidth}X@{}}\toprule
+数据 & 关联方法 & 证据与限制 \\
+\midrule
+SNAP Amazon Movies and TV & 按商品头划分评论，读取 ASIN、用户 ID、显示名、有用票数、评分、时间、摘要和正文 & 下载回执记录来源与文件哈希。保留多行文本、原始定位和解码方式 \\
+Amazon 商品元数据 & 按 ASIN 查 2014、2018 商品目录，优先使用新版非空标题和分类证据 & 匹配目录保存文件哈希与行号。由 ASIN 可以构造 URL，无法据此判断页面已下载 \\
+IMDb 非商业数据 & 标准化商品标题，匹配主标题或原始标题，明确给出年份时联合匹配。作品、人物按稳定 ID 关联 & 仅纳入 2012 年及以前的候选。保留年份、类别、导演和主要演员，不承诺完整演职员表 \\
+逐项核实的补充资料 & 用系列映射核对正传，用补充记录补上映日和主演信息 & 补充日期沿用对应来源的院线上映口径，各片地区可能不同 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+解析器先尝试 UTF-8，再以 Latin-1 回退并记下编码。评分只接收 1 至 5 的整数，票数应满足 \code{0 \(\leq\) helpful\_\allowbreak{}yes \(\leq\) helpful\_\allowbreak{}total}，评论时间换算为 UTC。缺失用户 ID 保留为空。对规范化后的完整评论计算指纹，借助磁盘 SQLite 索引去重，同人同商品的不同评论仍可保留。
+
+分类规则区分电影、非电影和待判定。明确 TV 商品或唯一 TV 候选归入非电影。电影候选唯一时建立作品映射，另记录系列复核对映射的调整。缺目录、歧义、套装等保留待复核。自动匹配仍可能误合并同名作品或漏掉别名，应按规则抽样复核，优先处理高评论量且未能匹配的商品。
+
+\subsection{两种统计口径}
+
+先隔离非法记录，再去重，其余记录按商品分类处理。下表各行\textbf{互斥}，分母为全部原始记录。
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}lrrX@{}}\toprule
+最终去向 & 记录数 & 占输入 & 后续处理 \\
+\midrule
+有效电影评论 & 466,228 & 5.89\% & 写入 \code{review} \\
+非电影 & 295,816 & 3.74\% & 留存过滤依据 \\
+待判定 & 7,144,451 & 90.30\% & 不计入电影或非电影 \\
+重复 & 5,146 & 0.065\% & 留存去重事件 \\
+非法 & 43 & 0.0005\% & 隔离评分或票数异常 \\
+\textbf{合计} & \textbf{7,911,684} & \textbf{100\%} & 以原始条数核对，分项百分比四舍五入 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+Q17 按\textbf{来源商品分类}统计，关联的原始记录包括该来源下的重复与非法输入。23,574 个非电影来源对应 295,906 条原始记录，比最终按非电影过滤的条数多 90。另有 211,733 个待判定来源对应 7,149,261 条原始记录，17,752 个电影来源对应 466,517 条。三类来源合计 253,059 个，原始记录合计也为 7,911,684 条。
+
+\clearpage
+\section{覆盖率与质量保障}
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}L{.20\linewidth}L{.27\linewidth}X@{}}\toprule
+字段 & 覆盖作品数 / 15,961 & 对查询的影响 \\
+\midrule
+上映年份 & 15,961（100\%） & 可按年统计全部已识别作品 \\
+精确上映日期 & 8（0.05\%） & 月、季度统计仅覆盖有足够精度的作品，无法据此推断全年发行季节性 \\
+演员 & 14,654（91.81\%） & 合作与组合热度只覆盖有演职员记录的作品 \\
+已确认主演 & 8（0.05\%） & 主演未知时保留空值，主演计数与参演计数分开 \\
+导演 & 15,829（99.17\%） & 缺导演的作品不能用于导演筛选 \\
+类别 & 15,870（99.43\%） & 一片多类，各类数量不可相加求总片数 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+只用上述八部有精确日期的电影统计月份，会把补充资料的选择偏差当成发行规律。结果页因此同时展示覆盖信息。数据审计能发现损坏、缺行和失联引用，作品匹配是否正确还要回看证据。
+
+\subsection{如何发现错误}
+
+\begin{itemize}
+\item 获取时记录来源 URL、下载时间、字节数与 SHA-256。正式数据从 \href{https://snap.stanford.edu/data/movies.txt.gz}{SNAP 压缩文本}解析，商品和人物信息由其他目录补全。来源下载与重新执行流程见获取说明。
+\item 解析时保留文件、行号、记录指纹和编码。异常与重复单独留档，按批次核对五种最终去向是否与输入守恒。
+\item 建模时检查唯一键、引用完整性、日期精度、评分范围、票数与空值。装载后核对 13 类实体计数及清单。只有快照、规则和数据来源一致的三库结果才能比较。
+\item 测试先使用可手算样本，再将独立程序从 JSONL 得到的答案与每个引擎逐行比对。对评分均值使用绝对误差，对身份、行序和其他列进行精确检查。\end{itemize}
+
+\subsection{仍需考虑的偏差}
+
+商品标题中版本、地区和介质描述可能遮蔽片名。同名电影、缺少年份、套装以及重名人物都会增加映射歧义。2012 年的候选上限也会排除部分作品。主演标签未知并不等于没有主演。商品页可构造 URL，但没有抓取时间就不能计入已抓取页数。
+
+\clearpage
+\section{查询设计与结果展示}
+
+查询目录含 16 项业务查询和 4 项溯源查询。三种引擎独立实现关系型 SQL、Spark SQL 和 Cypher。下表给出判定结果一致所需的关键语义。
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}L{.16\linewidth}L{.27\linewidth}X@{}}\toprule
+编号 & 问题 & 比较口径 \\
+\midrule
+Q01--Q04 & 年、月、季度上映数及指定星期新增数 & 按作品计数，Q04 按项目首次发现时刻和 UTC 星期，时间区间左闭右开 \\
+Q05--Q08 & 片名与版本、导演、主演、参演作品数 & 同名作品分列，按人物 ID 区分同名人。主演必须明确为真，参演包含主演 \\
+Q09、Q10 & 作品均分、正面评论 & 跨版本汇总，默认均分严格大于 3，无评论均分为空。正面评论采用评分至少 4 的代理指标，未做文本情感识别 \\
+Q11、Q12 & 演员合作、导演与演员合作 & 前者为无序对，后者保留角色方向并排除自合作。合作次数按不同作品数计 \\
+Q13--Q15 & 类别及最受关注的二人、三人组合 & 只让所选类别的作品贡献热度，统计唯一评论。榜单并列按人物 ID 排序 \\
+Q16 & 年份、类别、导演、演员、评分组合筛选 & 已填写条件取交集，未填写项不增加限制 \\
+Q17--Q20 & 非电影过滤、系列片目、发行与来源数量、第一部来源归并 & 分开统计来源、原始输入、作品、发行条目和成功抓取页面 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+Q04 的首次发现时间取自商品目录下载记录。本批全部作品都在 2026 年 12 月 2 日（UTC 周三）首次被项目记录，周二的结果为空，无法据此推断 Amazon 实际上新时间。
+
+应用服务将请求的快照、参数和上限传给三种适配器。浏览器呈现结果表、覆盖提示、三种耗时数值和图表，历史中位数另列。\code{top\_\allowbreak{}k} 决定榜单本身的范围，\code{limit} 决定本次最多返回多少行。页面只对已返回的行分页。空结果是有效结果，超时、未连接或快照不一致会显示独立状态，失败耗时为空。
+
+\subsection{核验方法}
+
+正式快照的 29 组 HTTP 请求和 6 项边界及故障探针均通过。Edge 浏览器完成 31 次提交，核验三库结果、耗时数值与柱状图、窄屏布局和血缘跳转。Q09、Q10 超过返回上限，另从适配器核对全部结果。接口与页面回执见联合验收目录的 http.json 和 browser.json。
+
+\subsection{现场演示顺序}
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}L{.20\linewidth}L{.27\linewidth}X@{}}\toprule
+输入 & 观察点 & 核对依据 \\
+\midrule
+Q09，阈值 3 & 切换三库，观察首批结果和耗时 & 均分严格大于 3，总计 12,789 部作品 \\
+Q17，无参数 & 查看非电影与待判定来源 & 判断口径使用来源下的原始条数 \\
+Q19，harry\_potter & 比较各片的发行与来源数 & 8 行，发行条目合计 14 个 \\
+Q20，tt0241527 & 在图结果下打开血缘详情 & 两个来源均能查到输入位置与事件 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+\clearpage
+\section{从电影追溯到原始记录}
+
+\subsection{到底过滤了多少非电影数据}
+
+按 ETL 最终去向，过滤了 \textbf{295,816 条}非电影记录。按商品口径，\textbf{23,574 个}来源被识别为非电影，对应 \textbf{295,906 条}原始记录。Q17 用后者回答“这些来源曾带来多少输入”，清洗报告用前者回答“校验和去重后过滤了多少”。待判定记录单列。
+
+\subsection{哈利波特的作品、版本和网页}
+
+以 \code{series\_\allowbreak{}id=\allowbreak{}harry\_\allowbreak{}potter} 运行 Q18、Q19，按上映年和作品 ID 检查各片。当前版本键由 ASIN 生成，表示待核实发行条目。即便两个 ASIN 对应同一物理版本，也可能保留两个发行条目。
+
+\par\medskip\noindent\begingroup\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}Xrlrrrr@{}}\toprule
+作品 & 年份 & IMDb ID & 发行条目 & 页面标识 & 已抓取页面 & 有效评论 \\
+\midrule
+魔法石 & 2001 & tt0241527 & 2 & 2 & 0 & 4 \\
+密室 & 2002 & tt0295297 & 4 & 4 & 0 & 1,411 \\
+阿兹卡班的囚徒 & 2004 & tt0304141 & 1 & 1 & 0 & 10 \\
+火焰杯 & 2005 & tt0330373 & 2 & 2 & 0 & 1,116 \\
+凤凰社 & 2007 & tt0373889 & 1 & 1 & 0 & 826 \\
+混血王子 & 2009 & tt0417741 & 2 & 2 & 0 & 1,484 \\
+死亡圣器（上） & 2010 & tt0926084 & 1 & 1 & 0 & 832 \\
+死亡圣器（下） & 2011 & tt1201607 & 1 & 1 & 0 & 10 \\
+\textbf{8 部合计} &  &  & \textbf{14} & \textbf{14} & \textbf{0} & \textbf{5,693} \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+Q20 查询 \code{movie\_\allowbreak{}id=\allowbreak{}tt0241527} 能回查两条 \code{source\_\allowbreak{}to\_\allowbreak{}version} 事件。第一条来源的商品标题含 VHS 标记，最初未得到唯一候选，后经系列规则核实。第二条来源的商品标题含双碟宽屏版描述，标准化标题已能匹配。两者保留各自发行条目，归一到同一作品。
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}lrXl@{}}\toprule
+ASIN & 商品目录行 & 发行条目 ID & 原始评论起始行 \\
+\midrule
+\code{B00003CXI0} & 36,670 & \code{asin-edition:B00003CXI0} & 7,487,726、7,487,735 \\
+\code{B00003CXI1} & 36,636 & \code{asin-edition:B00003CXI1} & 1,282,898、1,282,907 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+复核时从首部图谱详情取 \code{input\_\allowbreak{}file\_\allowbreak{}id} 和 \code{record\_\allowbreak{}locator}，用来源回执找回对应输入，再按解压后的行号读取原始记录。商品目录行号属于另一份元数据文件。离线核对验证了两条映射和四个原始定位。若以后修订某个商品的匹配，可沿事件输出找到受影响的发行、作品和统计结果，重建相关快照后再比较变化。
+
+\clearpage
+\section{性能实验与关系库优化}
+
+\subsection{先核对完整结果，再测量规定范围}
+
+\begin{enumerate}
+\item 在 13 份 JSONL 的快照中，独立程序校验并读取查询所需的 9 份文件生成答案。按预期行数加一请求结果，检查额外尾行、顺序、列、空值、覆盖和来源。均分允许绝对差 \code{\(10^{-6}\)}，其他身份和计数严格相符。
+\item 三库入口带 \code{--verify-before-timing} 时在同一批连接上核对全部选中用例。Q09、Q16 还比较三个引擎对。两个结果各自与参考值相差 \code{7\(\times\)\(10^{-7}\)}、方向相反时，彼此差值可达 \code{1.4\(\times\)\(10^{-6}\)}，因此不能省略两两检查。任一用例不通过，整批停止在正确性阶段。
+\item 通过后每组各预热一次，再串行测量五轮，每轮轮换首个引擎。\code{execution\_\allowbreak{}ms} 从适配器发起业务查询到消费规定结果，计入覆盖查询以及适配器从引擎取回结果的时间，排除建连、浏览器与应用之间的传输及页面渲染。保留系统缓存。分开记录预热、实测和失败，使用五次实测的中位数及范围。\end{enumerate}
+
+各引擎的历史优化实验用于比较同一系统的两种实现。正式三库联测使用新一轮统一请求，微型样本只验证程序行为。
+
+\subsection{正式快照上的单库优化}
+
+以下均为 \code{snap-full-v4} 的\textbf{分模块历史实测}。表中单位为毫秒，五次测量取中位数。每行只比较同一引擎的两个版本，机器、环境和测量批次不同，不能跨表推断引擎排名。
+
+\textbf{关系库。} 单节点 openGauss 7.0.0-RC3，Docker 资源池 8 CPU、约 7.65 GiB，返回上限 100。加速倍数为基线中位耗时除以优化后中位耗时，使用未舍入值计算。
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
+查询 & 基线 & 优化后 & 加速倍数 \\
+\midrule
+Q08 演员参演 & 32.48 & 1.50 & 21.70\(\times\) \\
+Q09 均分大于 3 & 1,182.92 & 12.27 & 96.40\(\times\) \\
+Q14 冒险片二人组前 20 & 851.34 & 179.12 & 4.75\(\times\) \\
+Q16 五项联合筛选 & 560.97 & 9.19 & 61.05\(\times\) \\
+Q17 来源分类与原始记录 & 12,814.38 & 13,044.26 & 0.98\(\times\) \\
+Q20 首部来源归并 & 3,417.29 & 17.61 & 194.01\(\times\) \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+\clearpage
+\section{列式汇总与图遍历优化}
+
+\textbf{Spark。} Spark 3.5.5，\code{local[2]}、4 GiB driver 堆，64 个 shuffle 分区，返回上限 100。同会话交替两套布局的先后顺序。29 组请求中以下 8 组会读取作品汇总。
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
+查询 & 即时计算 & 物化汇总 & 中位耗时下降 \\
+\midrule
+Q09 均分大于 3 & 1,157.81 & 357.95 & 69.08\% \\
+Q10 正面评论 & 508.21 & 158.07 & 68.90\% \\
+Q14 二人组前 20 & 795.27 & 433.51 & 45.49\% \\
+Q14 二人组前 100 & 803.53 & 459.15 & 42.86\% \\
+Q15 三人组前 20 & 1,070.80 & 741.60 & 30.74\% \\
+Q15 三人组前 100 & 980.22 & 723.02 & 26.24\% \\
+Q16 2000--2011 年联合条件 & 924.83 & 525.78 & 43.15\% \\
+Q16 2001--2010 年与演员条件 & 745.02 & 325.16 & 56.36\% \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+基线文件共 74 个，1,802,277,773 字节。汇总文件增加 15,961 行、167,284 字节，构建与校验约 3.59 秒。按 Q09 每次节省 799.86 毫秒粗估，同一快照约查询 5 次可以抵消构建成本，估计未纳入并发或跨机器传输。
+
+\textbf{图数据库。} Neo4j Community 5.26.0，i5-1340P 主机，堆初始 1 GiB、上限 2 GiB。Q11 固定至少合作两部、取前 100 对，交错执行两种 Cypher，各预热一次、测五次。
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}lXrl@{}}\toprule
+起点 & 展开方式 & 中位耗时 & 变化 \\
+\midrule
+Person & 从演员沿参演关系找到电影及其他演员 & 1,765.213 & 基线 \\
+Movie & 从作品配对两名演员，按人物 ID 约束顺序 & 1,301.878 & 下降 26.25\% \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+两种写法的结果均与独立答案相符。当前方案通过改写遍历起点减少本轮耗时，无需增加永久合作边，也无需随评论或演职员更新维护冗余关系。该结果仅适用于当前参数和暖缓存状态。
+
+\clearpage
+\section{三库同轮测量}
+
+\subsection{同一份快照与同一批请求}
+
+主机为 Ryzen 9 7940HX。PostgreSQL 16.15 容器采用优化布局。Spark SQL 3.5.5 在 \code{local[2]} 下读取物化汇总，driver 堆 2 GiB，32 个 shuffle 分区。Neo4j 5.26.0 运行于宿主机，最大堆 1,100 MiB，页缓存 900 MiB。三者共享主机，保留预热后的缓存。
+
+20 项查询加 9 组补充参数，每库完整核对 28,036 行，87 次检查全部通过。Q09 和两组 Q16 的三对引擎均分最大绝对差均为 0，超出容差的行数为 0。随后各预热一次，轮换顺序测量五轮，共 435 次正式测量。下表取主参数组，返回上限 100 行，单位为毫秒，报告五次测量的中位数。
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
+用例 & PostgreSQL & Spark SQL & Neo4j \\
+\midrule
+Q01 年度统计 & 5.30 & 185.57 & 25.45 \\
+Q09 作品均分 & 4.30 & 340.15 & 504.13 \\
+Q11 演员合作前 20 & 1,266.58 & 717.00 & 1,055.49 \\
+Q14 二人组前 20 & 67.17 & 427.77 & 260.37 \\
+Q15 三人组前 20 & 195.26 & 591.96 & 723.57 \\
+Q16 组合筛选 & 21.01 & 409.15 & 25.83 \\
+Q17 来源与原始记录 & 562.84 & 7,538.33 & 1,828.01 \\
+Q19 系列发行条目 & 3.76 & 451.64 & 10.46 \\
+Q20 首部来源归并 & 3.91 & 5,850.38 & 10.23 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+\subsection{查询代价取决于访问路径}
+
+Q09 直接读取评分汇总，关系库只需返回排序后的前 100 行。Q11 要为大量作品配对演员再分组，Spark 在本轮更快。Q20 只追溯一部作品，关系库索引和图关系能缩小查找范围，Spark 则需连接多份血缘数据。小结果集可能仍需扫描大量输入。
+
+本轮 Q17 先按来源汇总原始记录数，再关联商品分类，减少了重复计数与排序。第 6 节是历史 openGauss 结果，SQL 和运行环境均不同，无法直接计算跨批次加速比。本机结果不能推断多台物理机的吞吐量。
+
+\subsection{证据范围}
+
+首轮有一次 Neo4j 演员合作查询请求失败，整批留档。表中仅使用从头复测成功的批次。计时明细和汇总分别见 \code{docs/evidence/joint/timing.json}、\code{summary.json}。
+
+\clearpage
+\section{正确性与边界测试}
+
+用两部电影、三条保留评论的 \code{fixture-v1} 验证三库调用和截断语义。PostgreSQL 16.15、Spark 3.5.5 \code{local[2]} 与 Neo4j 5.26.0 共用一台主机。下表选自 Spark 基线布局，\textbf{计时上限为 1 行}，各值为同一轮实验中五次测量的中位数，单位为毫秒。
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
+用例 & PostgreSQL & Spark SQL & Neo4j \\
+\midrule
+Q01 年度作品数 & 0.534 & 434.277 & 8.695 \\
+Q09 均分筛选 & 1.541 & 897.680 & 10.563 \\
+Q11 演员合作 & 0.559 & 418.054 & 5.089 \\
+Q14 二人组合热度 & 1.070 & 571.546 & 3.700 \\
+Q17 来源分类 & 0.692 & 462.961 & 3.744 \\
+Q20 映射事件 & 1.562 & 360.542 & 3.474 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+20 个用例在基线和物化两套布局合计完成 120 次完整核对、120 次预热及 600 次测量。微型数据上固定调度成本占比高。Q14 的 Spark 中位耗时从 571.546 毫秒增加到 608.867 毫秒，而正式快照前 20 名实验中有所下降。两轮规模、参数和上限各异，不能仅凭微型样本预测更大数据上的收益。
+
+反向验证只改人工答案副本中 Q09 第二行的评论数。即使测量只会取第一行，完整核对仍在三个引擎都检出错误，同批 Q01 也没有进入计时。另一次双 worker 实验将上限设为 100，基线和物化两套布局共完成 120 次完整核对及 600 次测量。排除探针后，两个 worker 分别完成基线查询任务 317、306 个，物化查询任务 236、240 个。两个容器共用一台物理主机。
+
+关系库装载、Spark 装载和图端装载均可追到同一份冻结清单。另有图端二次导入核对 13 类实体及关系数量。正式快照的 Spark 双 worker 实验中，两个 worker 分别完成 213、200 个查询任务。
+
+早期各库的 Q01--Q04、Q11、Q12、Q14--Q16 有 9 组参数不同。将 20 组共同编号的请求和这 9 组补充参数合并，得到 29 组请求。Spark 两种布局各返回 28,036 行，58 次完整核对均通过。历史结果复核从冻结数据重新计算 Q09 的 12,789 行，将关系库均分按 15 位有效数字表示并与两端归档指纹核对，其中 6,018 行均分末位有差异，最大绝对差约 5.33 \(\times\) \(10^{-15}\)，超出容差 0 行。
+
+完整测试条件和期望值见存储设计说明，本轮 167 项测试通过，跳过 0 项。
+
+\clearpage
+\section{复现与交付}
+
+\subsection{不依赖原始文件的集成测试}
+
+在项目根目录使用 Docker Compose v2 运行。该流程创建独立的人工测试数据、数据库和两个 Spark worker，执行装载、完整结果核对、计时与汇总。
+
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+docker compose -p etl-course-demo -f spark/standalone/compose.yaml build master
+docker compose -p etl-course-demo -f spark/standalone/compose.yaml up -d --wait master worker1 worker2 relational graphdb
+docker compose -p etl-course-demo -f spark/standalone/compose.yaml run --rm --no-deps driver
+\end{Verbatim}
+
+输出在 \code{data/b-standalone/fixture.<随机后缀>/}。先看 \code{workers.json} 的应用状态与 \code{summary.json} 的 \code{complete}，再看两份布局报告中的 \code{full\_\allowbreak{}verification} 和 \code{runs}。容器配置、回执字段及清理步骤见实验运行说明。
+
+\subsection{从来源重新生成数据}
+
+安装 Python 和各模块依赖，准备充足的磁盘空间，按来源许可获取输入。为每次运行指定尚未使用的快照 ID。以下示例会下载并处理数据。
+
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+python -m etl.run --data data --snapshot-id snap-repro-v1
+\end{Verbatim}
+
+外部目录会更新，重新下载可能改变数据量和匹配结果。保留本次下载回执、输入清单、规则版本和审计报告，以便复核。
+
+\subsection{复核本次正式快照}
+
+使用已交接的 \code{snap-full-v4} 数据。先比对冻结清单，再执行以下审计。按文档 17 的步骤完成三库装载及优化，生成独立答案，复核完整结果和同轮计时。关系库批量装载与图仓库离线导入分别见文档 19 和 18。
+
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+python -m etl.audit data/snapshots/snap-full-v4 --output data/reports/audit-full.json
+\end{Verbatim}
+
+按文档 17 第 2 至 4 节配置关系库优化布局、Spark 物化汇总、历史计时文件和血缘地址，启动查询页面和血缘服务。可用 Q09 检查均分和耗时，用 Q19 检查系列发行条目，用 Q20 查看首部电影的两条来源。
+
+\subsection*{随附材料的位置}
+在项目根目录查看 \code{etl/}、\code{relational/}、\code{spark/}、\code{graph/} 和 \code{app/}。
+原始下载回执为 \code{docs/evidence/source\_receipts.json}。
+三库联测、装载和回归回执在 \code{docs/evidence/joint/}。第 6、7 节的历史优化记录位于 \code{docs/evidence/} 下。
+\begin{itemize}
+\item 关系库 \quad \code{a04-full-comparison.json}
+\item Spark \quad \code{b-snap-full-v4/summary.json}
+\item 图数据库 \quad \code{member-c-integration-optimization.json}
+\end{itemize}
+\end{document}

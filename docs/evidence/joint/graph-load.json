@@ -1,0 +1,230 @@
+{
+  "started_at": "2026-12-20T15:54:51.472578+00:00",
+  "method": "Neo4j Community offline full import, strict references, zero bad tolerance, isolated database",
+  "snapshot_id": "snap-full-v4",
+  "schema_version": "v1.1",
+  "manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+  "version": [
+    {
+      "versions": [
+        "5.26.0"
+      ],
+      "edition": "community"
+    }
+  ],
+  "files": {
+    "source_record": {
+      "rows": 7911684,
+      "sha256": "223b720c58bb8883d4f890b4f2f1c17e17f7b979c186316cdb95c8755f983e72",
+      "relationships": {
+        "RECORD_OF": 7911684
+      },
+      "multiline": true
+    },
+    "lineage_event": {
+      "rows": 8666475,
+      "sha256": "9b2f254fddd8dd4f354f3fcfd4d7bcbb37109d805e7c7efe1e363efd1b2640d5",
+      "relationships": {
+        "IN_BATCH": 8666475
+      },
+      "multiline": true
+    },
+    "lineage_link": {
+      "rows": 9168207,
+      "sha256": "f38b64c88e6700b08ac50a14a8c432030cf4eb2ddb308e85bfcd9b11828d3f49",
+      "relationships": {
+        "LINEAGE_INPUT": 8666475,
+        "LINEAGE_OUTPUT": 501732
+      },
+      "multiline": false
+    },
+    "review": {
+      "rows": 466228,
+      "sha256": "74813126bdcc244ff8c2a25957a1a43fdfffcf9fc2f7c7af6172bee976fdff57",
+      "relationships": {
+        "REVIEWS_SOURCE": 466228,
+        "FROM_RECORD": 466228,
+        "WROTE": 466228
+      },
+      "multiline": true
+    },
+    "source_item": {
+      "rows": 253059,
+      "sha256": "a8e09631aa7494cda11b0355f6ace8c508874d77ab22bb866084d67109c60205",
+      "relationships": {
+        "SOURCE_OF": 17752
+      },
+      "multiline": true
+    },
+    "credit": {
+      "rows": 155568,
+      "sha256": "8138506dd0ad9e3f8e9836148426954d91718f03fa7c8969de5549611246ca20",
+      "relationships": {
+        "DIRECTED": 17590,
+        "ACTED_IN": 137978
+      },
+      "multiline": false
+    },
+    "user": {
+      "rows": 197898,
+      "sha256": "909c3e6c85f7bb8176b3566414fe4abd39f14bd094aa8fa10eee289a4cbb6bdf",
+      "relationships": {},
+      "multiline": true
+    },
+    "movie": {
+      "rows": 15961,
+      "sha256": "6e2c4d63908844d38340ebc3d4c31e5a3b7ad01b0b5b1b71f8a2e6c5ec5e81f0",
+      "relationships": {},
+      "multiline": false
+    },
+    "person": {
+      "rows": 85137,
+      "sha256": "aead7cb6909f037b4225d5a0023819e3a68a645902632d5b6fb95b03bb265da7",
+      "relationships": {},
+      "multiline": false
+    },
+    "version": {
+      "rows": 17752,
+      "sha256": "68b1a439e1ab7f0516b659c38d0e8e6dd93010ad805485c7994408c9a2f9794b",
+      "relationships": {
+        "VERSION_OF": 17752
+      },
+      "multiline": false
+    },
+    "movie_genre": {
+      "rows": 34388,
+      "sha256": "0385f503ba9d53383abc5fcdec301dafa85bc3078416c7cde31662b187901ac5",
+      "relationships": {
+        "HAS_GENRE": 34388
+      },
+      "multiline": false
+    },
+    "genre": {
+      "rows": 25,
+      "sha256": "b1be54fc3b6302899a745be00db4f358c3e26cf37f17db57754f34a492734fc8",
+      "relationships": {},
+      "multiline": false
+    },
+    "batch": {
+      "rows": 1,
+      "sha256": "e334b78a01514983b0d9e52f22430a250283b5e6d3a180c603aeecfd394c1dea",
+      "relationships": {},
+      "multiline": false
+    }
+  },
+  "counts": {
+    "movie": 15961,
+    "version": 17752,
+    "source_item": 253059,
+    "person": 85137,
+    "genre": 25,
+    "user": 197898,
+    "review": 466228,
+    "source_record": 7911684,
+    "lineage_event": 8666475,
+    "batch": 1,
+    "credit": 155568,
+    "movie_genre": 34388,
+    "lineage_link": 9168207
+  },
+  "relations": {
+    "ACTED_IN": 137978,
+    "DIRECTED": 17590,
+    "FROM_RECORD": 466228,
+    "HAS_GENRE": 34388,
+    "IN_BATCH": 8666475,
+    "LINEAGE_INPUT": 8666475,
+    "LINEAGE_OUTPUT": 501732,
+    "RECORD_OF": 7911684,
+    "REVIEWS_SOURCE": 466228,
+    "SOURCE_OF": 17752,
+    "VERSION_OF": 17752,
+    "WROTE": 466228
+  },
+  "sample_property_checks": {
+    "movie": true,
+    "version": true,
+    "source_item": true,
+    "person": true,
+    "genre": true,
+    "user": true,
+    "review": true,
+    "source_record": true,
+    "lineage_event": true,
+    "batch": true
+  },
+  "indexes": [
+    {
+      "name": "batch_gid",
+      "state": "ONLINE",
+      "type": "RANGE"
+    },
+    {
+      "name": "genre_gid",
+      "state": "ONLINE",
+      "type": "RANGE"
+    },
+    {
+      "name": "index_343aff4e",
+      "state": "ONLINE",
+      "type": "LOOKUP"
+    },
+    {
+      "name": "index_f7700477",
+      "state": "ONLINE",
+      "type": "LOOKUP"
+    },
+    {
+      "name": "lineageevent_gid",
+      "state": "ONLINE",
+      "type": "RANGE"
+    },
+    {
+      "name": "movie_gid",
+      "state": "ONLINE",
+      "type": "RANGE"
+    },
+    {
+      "name": "movie_snapshot",
+      "state": "ONLINE",
+      "type": "RANGE"
+    },
+    {
+      "name": "person_gid",
+      "state": "ONLINE",
+      "type": "RANGE"
+    },
+    {
+      "name": "review_gid",
+      "state": "ONLINE",
+      "type": "RANGE"
+    },
+    {
+      "name": "snapshot_id",
+      "state": "ONLINE",
+      "type": "RANGE"
+    },
+    {
+      "name": "sourceitem_gid",
+      "state": "ONLINE",
+      "type": "RANGE"
+    },
+    {
+      "name": "sourcerecord_gid",
+      "state": "ONLINE",
+      "type": "RANGE"
+    },
+    {
+      "name": "user_gid",
+      "state": "ONLINE",
+      "type": "RANGE"
+    },
+    {
+      "name": "version_gid",
+      "state": "ONLINE",
+      "type": "RANGE"
+    }
+  ],
+  "status": "ready",
+  "finished_at": "2026-12-20T15:58:11.543146+00:00"
+}

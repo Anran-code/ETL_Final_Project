@@ -1,6 +1,6 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
-const names = {relational: "关系型 · openGauss", spark: "Spark", graph: "图数据库"};
+const names = {relational: "关系型数据库", spark: "Spark", graph: "图数据库"};
 const statusNames = {ok: "执行成功", error: "执行失败", timeout: "查询超时"};
 const coverageNames = {excluded_unknown_year: "上映年份未知", excluded_insufficient_date_precision: "上映日期精度不足", unknown_lead_status: "主演状态未知", excluded_movies_without_reviews: "无有效评论作品"};
 const state = {catalog: null, config: null, query: null, last: null, engine: "relational", page: 0, token: 0, pending: false};

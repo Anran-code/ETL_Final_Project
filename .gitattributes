@@ -13,6 +13,9 @@ docs/evidence/b-full-check/*.json -text
 docs/evidence/b-snap-full-v4/*.json -text whitespace=cr-at-eol
 docs/evidence/b-acceptance/*.json -text
 docs/evidence/b-verified-timing/*.json -text
-docs/evidence/joint/*.json -text
+docs/evidence/joint/*.json -text whitespace=cr-at-eol
+# Keep both TeX files byte-identical to the published delivery receipt.
+docs/15-*.tex -text whitespace=cr-at-eol
+docs/16-*.tex -text whitespace=cr-at-eol
 # Keep the exact manifest bytes received by both the relational and graph loaders.
 docs/evidence/snap-full-v4-manifest.json -text whitespace=cr-at-eol

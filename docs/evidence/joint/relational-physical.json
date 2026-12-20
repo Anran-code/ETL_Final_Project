@@ -1,0 +1,127 @@
+{
+  "checked_at": "2026-12-20T16:43:28.486073+00:00",
+  "snapshot_id": "snap-full-v4",
+  "dataset_kind": "snapshot",
+  "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+  "layout": "optimized",
+  "load_receipt_matched": true,
+  "settings": {
+    "jit": "off",
+    "maintenance_work_mem": "160MB",
+    "max_connections": "20",
+    "max_parallel_workers_per_gather": "1",
+    "random_page_cost": "1.5",
+    "shared_buffers": "448MB",
+    "wal_level": "minimal",
+    "work_mem": "32MB"
+  },
+  "tables": {
+    "a04_movie_review_summary": {
+      "table_bytes": 1138688,
+      "index_bytes": 524288,
+      "total_bytes": 1662976
+    },
+    "batch": {
+      "table_bytes": 16384,
+      "index_bytes": 16384,
+      "total_bytes": 32768
+    },
+    "credit": {
+      "table_bytes": 15376384,
+      "index_bytes": 17940480,
+      "total_bytes": 33316864
+    },
+    "genre": {
+      "table_bytes": 16384,
+      "index_bytes": 16384,
+      "total_bytes": 32768
+    },
+    "lineage_event": {
+      "table_bytes": 1954922496,
+      "index_bytes": 431054848,
+      "total_bytes": 2385977344
+    },
+    "lineage_link": {
+      "table_bytes": 1315487744,
+      "index_bytes": 2063187968,
+      "total_bytes": 3378675712
+    },
+    "movie": {
+      "table_bytes": 5251072,
+      "index_bytes": 671744,
+      "total_bytes": 5922816
+    },
+    "movie_genre": {
+      "table_bytes": 2924544,
+      "index_bytes": 2940928,
+      "total_bytes": 5865472
+    },
+    "person": {
+      "table_bytes": 7749632,
+      "index_bytes": 3686400,
+      "total_bytes": 11436032
+    },
+    "review": {
+      "table_bytes": 591454208,
+      "index_bytes": 50765824,
+      "total_bytes": 642220032
+    },
+    "source_item": {
+      "table_bytes": 59785216,
+      "index_bytes": 12607488,
+      "total_bytes": 72392704
+    },
+    "source_record": {
+      "table_bytes": 2745892864,
+      "index_bytes": 529899520,
+      "total_bytes": 3275792384
+    },
+    "user": {
+      "table_bytes": 20422656,
+      "index_bytes": 8519680,
+      "total_bytes": 28942336
+    },
+    "version": {
+      "table_bytes": 2547712,
+      "index_bytes": 737280,
+      "total_bytes": 3284992
+    },
+    "warehouse_layout": {
+      "table_bytes": 16384,
+      "index_bytes": 0,
+      "total_bytes": 16384
+    },
+    "warehouse_receipt": {
+      "table_bytes": 16384,
+      "index_bytes": 16384,
+      "total_bytes": 32768
+    }
+  },
+  "a04_indices": {
+    "a04_credit_person": {
+      "bytes": 7749632,
+      "valid": true
+    },
+    "a04_genre_movie": {
+      "bytes": 1302528,
+      "valid": true
+    },
+    "a04_lineage_entity": {
+      "bytes": 1032429568,
+      "valid": true
+    },
+    "a04_record_source": {
+      "bytes": 62676992,
+      "valid": true
+    },
+    "a04_source_version": {
+      "bytes": 2375680,
+      "valid": true
+    }
+  },
+  "a04_increment_bytes_without_metadata": 1108197376,
+  "summary_rows": 15961,
+  "summary_review_count": 466228,
+  "validated_constraints_after_optimization": 39,
+  "passed": true
+}

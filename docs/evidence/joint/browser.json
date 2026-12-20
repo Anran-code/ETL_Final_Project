@@ -1,0 +1,309 @@
+{
+  "checked_at": "2026-12-20T17:27:41.660300+00:00",
+  "passed": true,
+  "snapshot_id": "snap-full-v4",
+  "dataset_kind": "snapshot",
+  "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+  "browser": "159.0.4402.55",
+  "cases": [
+    {
+      "query_id": "Q01",
+      "params": {},
+      "passed": true,
+      "comparison": "match",
+      "rows": 100
+    },
+    {
+      "query_id": "Q02",
+      "params": {},
+      "passed": true,
+      "comparison": "match",
+      "rows": 8
+    },
+    {
+      "query_id": "Q03",
+      "params": {},
+      "passed": true,
+      "comparison": "match",
+      "rows": 8
+    },
+    {
+      "query_id": "Q04",
+      "params": {},
+      "passed": true,
+      "comparison": "match",
+      "rows": 1
+    },
+    {
+      "query_id": "Q05",
+      "params": {
+        "title": "Harry Potter"
+      },
+      "passed": true,
+      "comparison": "match",
+      "rows": 8
+    },
+    {
+      "query_id": "Q06",
+      "params": {
+        "director_id": "nm0001060"
+      },
+      "passed": true,
+      "comparison": "match",
+      "rows": 1
+    },
+    {
+      "query_id": "Q07",
+      "params": {
+        "actor_id": "nm0705356"
+      },
+      "passed": true,
+      "comparison": "match",
+      "rows": 1
+    },
+    {
+      "query_id": "Q08",
+      "params": {
+        "actor_id": "nm0705356"
+      },
+      "passed": true,
+      "comparison": "match",
+      "rows": 1
+    },
+    {
+      "query_id": "Q09",
+      "params": {},
+      "passed": true,
+      "comparison": "prefix_match",
+      "rows": 100
+    },
+    {
+      "query_id": "Q10",
+      "params": {},
+      "passed": true,
+      "comparison": "prefix_match",
+      "rows": 100
+    },
+    {
+      "query_id": "Q11",
+      "params": {
+        "min_movies": 2,
+        "top_k": 20
+      },
+      "passed": true,
+      "comparison": "match",
+      "rows": 20
+    },
+    {
+      "query_id": "Q12",
+      "params": {
+        "min_movies": 2,
+        "top_k": 20
+      },
+      "passed": true,
+      "comparison": "match",
+      "rows": 20
+    },
+    {
+      "query_id": "Q13",
+      "params": {},
+      "passed": true,
+      "comparison": "match",
+      "rows": 25
+    },
+    {
+      "query_id": "Q14",
+      "params": {
+        "genre_id": "adventure",
+        "top_k": 20
+      },
+      "passed": true,
+      "comparison": "match",
+      "rows": 20
+    },
+    {
+      "query_id": "Q15",
+      "params": {
+        "genre_id": "adventure",
+        "top_k": 20
+      },
+      "passed": true,
+      "comparison": "match",
+      "rows": 20
+    },
+    {
+      "query_id": "Q16",
+      "params": {
+        "year_start": 2000,
+        "year_end": 2012,
+        "genre_id": "adventure",
+        "director_id": "nm0001060",
+        "actor_id": "nm0705356",
+        "min_score": 3
+      },
+      "passed": true,
+      "comparison": "match",
+      "rows": 2
+    },
+    {
+      "query_id": "Q17",
+      "params": {},
+      "passed": true,
+      "comparison": "match",
+      "rows": 1
+    },
+    {
+      "query_id": "Q18",
+      "params": {
+        "series_id": "harry_potter"
+      },
+      "passed": true,
+      "comparison": "match",
+      "rows": 8
+    },
+    {
+      "query_id": "Q19",
+      "params": {
+        "series_id": "harry_potter"
+      },
+      "passed": true,
+      "comparison": "match",
+      "rows": 8
+    },
+    {
+      "query_id": "Q20",
+      "params": {
+        "movie_id": "tt0241527"
+      },
+      "passed": true,
+      "comparison": "match",
+      "rows": 2
+    },
+    {
+      "query_id": "Q01",
+      "params": {
+        "year_start": 1800,
+        "year_end": 2100
+      },
+      "passed": true,
+      "comparison": "match",
+      "rows": 100
+    },
+    {
+      "query_id": "Q02",
+      "params": {
+        "year": 2001
+      },
+      "passed": true,
+      "comparison": "match",
+      "rows": 1
+    },
+    {
+      "query_id": "Q03",
+      "params": {
+        "year": 2001
+      },
+      "passed": true,
+      "comparison": "match",
+      "rows": 1
+    },
+    {
+      "query_id": "Q04",
+      "params": {
+        "start": "1990-01-01T00:00:00+00:00",
+        "end": "2027-01-01T00:00:00+00:00",
+        "weekday": 1
+      },
+      "passed": true,
+      "comparison": "match",
+      "rows": 0
+    },
+    {
+      "query_id": "Q11",
+      "params": {
+        "min_movies": 2,
+        "top_k": 100
+      },
+      "passed": true,
+      "comparison": "match",
+      "rows": 100
+    },
+    {
+      "query_id": "Q12",
+      "params": {
+        "min_movies": 2,
+        "top_k": 100
+      },
+      "passed": true,
+      "comparison": "match",
+      "rows": 100
+    },
+    {
+      "query_id": "Q14",
+      "params": {
+        "genre_id": "adventure",
+        "top_k": 100
+      },
+      "passed": true,
+      "comparison": "match",
+      "rows": 100
+    },
+    {
+      "query_id": "Q15",
+      "params": {
+        "genre_id": "adventure",
+        "top_k": 100
+      },
+      "passed": true,
+      "comparison": "match",
+      "rows": 100
+    },
+    {
+      "query_id": "Q16",
+      "params": {
+        "year_start": 2001,
+        "year_end": 2011,
+        "genre_id": null,
+        "director_id": null,
+        "actor_id": "nm0705356",
+        "min_score": null
+      },
+      "passed": true,
+      "comparison": "match",
+      "rows": 9
+    },
+    {
+      "query_id": "Q09",
+      "params": {
+        "min_score": 5
+      },
+      "passed": true,
+      "comparison": "match",
+      "rows": 0
+    },
+    {
+      "query_id": "Q20",
+      "params": {
+        "movie_id": "tt0241527"
+      },
+      "passed": true,
+      "comparison": "match",
+      "rows": 2
+    }
+  ],
+  "browser_errors": [],
+  "lineage_sources": 2,
+  "limit": 100,
+  "answer_sha256": "fef88d21f254e8e8c1cb409abe5e9f9da79bf1a54e6552fa1218829db370152f",
+  "screenshots": [
+    "browser-desktop.png",
+    "browser-mobile.png",
+    "browser-lineage.png",
+    "browser-series.png"
+  ],
+  "notes": [
+    "Real HTTP queries, three engine tabs, timing cards and three chart bars.",
+    "Empty results, default score reset, lineage raw locators and snapshot rejection checked.",
+    "Browser queries are independent of the repeated benchmark. Truncated results cover the returned prefix."
+  ]
+}

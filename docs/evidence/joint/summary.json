@@ -1,0 +1,3456 @@
+{
+  "dataset_kind": "snapshot",
+  "complete": true,
+  "reports": [
+    {
+      "run_id": "51ad4b9623d5486297c3c118a41bbcae",
+      "started_at": "2026-12-20T17:15:45.350475+00:00",
+      "snapshot_id": "snap-full-v4",
+      "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+      "schema_version": "v1.1",
+      "code_version": "073458b807391a321008d919ea1c2f22a32252949210e2535a5ebc401ff50adf",
+      "cache_state": "Full verification on the same clients before timing. One warmup per case and engine; persistent clients; no explicit cache flush",
+      "limit": 100,
+      "repeats": 5,
+      "targets": {
+        "relational": {
+          "engine": "relational",
+          "version": "PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+          "layout": "optimized",
+          "resources": {
+            "shared_buffers": "448MB",
+            "work_mem": "32MB",
+            "statement_timeout_ms": 600000,
+            "client_driver": "2.9.9 (dt dec pq3 ext lo64)",
+            "connection": "one connection per suite",
+            "allocation": {
+              "deployment": "Docker Desktop Linux, single Windows host, PostgreSQL 16.15",
+              "memory_limit_mib": 1200,
+              "shared_buffers_mib": 448,
+              "work_mem_mib": 32,
+              "storage": "separate bind-mounted data directory, NVMe"
+            }
+          }
+        },
+        "spark": {
+          "engine": "spark",
+          "version": "3.5.5",
+          "layout": "materialized",
+          "resources": {
+            "master": "local[2]",
+            "deploy_mode": "client",
+            "process_resources": [
+              {
+                "id": "driver",
+                "cores": 2,
+                "storage_memory_bytes": 1099746508
+              }
+            ],
+            "observed_host_count_including_driver": 1,
+            "driver_heap_max_bytes": 2147483648,
+            "session_time_zone": "UTC",
+            "default_filesystem": "file:///",
+            "shuffle_partitions": "32",
+            "allocation": {
+              "deployment": "Docker Desktop Linux, local[2], PySpark 3.5.5",
+              "driver_memory_mib": 2048,
+              "container_memory_limit_mib": 3200,
+              "container_cpu_limit": 4,
+              "shuffle_partitions": 32,
+              "storage": "read-only Parquet bind mount, NVMe"
+            }
+          }
+        },
+        "graph": {
+          "engine": "graph",
+          "version": "5.26.0",
+          "layout": "current",
+          "resources": {
+            "edition": "community",
+            "database": "neo4j",
+            "timeout_ms": 600000,
+            "connection": "Neo4j transactional HTTP; one read transaction per call",
+            "allocation": {
+              "deployment": "Windows host JVM, Neo4j Community 5.26.0, HTTP via host gateway",
+              "heap_max_mib": 1100,
+              "page_cache_mib": 900,
+              "java": "Corretto 22.0.2",
+              "storage": "native data directory, NVMe"
+            }
+          }
+        }
+      },
+      "cases": [
+        {
+          "query_id": "Q01",
+          "params": {},
+          "answer_sha256": "474454d822b02928cf632f0b3812484c48d472581e3377c7ea9eae25a54c3910"
+        },
+        {
+          "query_id": "Q02",
+          "params": {},
+          "answer_sha256": "2fcdad6d16ec390ee24880d0fc1048bc3277abe42ea66cef47b6d68675f6a693"
+        },
+        {
+          "query_id": "Q03",
+          "params": {},
+          "answer_sha256": "beb922116d78413621b436ce007d26272a10e5fc95cbd0c431ed0c0bb1cb00c5"
+        },
+        {
+          "query_id": "Q04",
+          "params": {},
+          "answer_sha256": "20effcdda97327ed203b8d3422963ecaa27ce0bd3100739c40564d26c30c1721"
+        },
+        {
+          "query_id": "Q05",
+          "params": {
+            "title": "Harry Potter"
+          },
+          "answer_sha256": "0b970448e2ae5ef4858dde649b3b885dccc2ca2be78d23f2e717449f4ba5b656"
+        },
+        {
+          "query_id": "Q06",
+          "params": {
+            "director_id": "nm0001060"
+          },
+          "answer_sha256": "0dd1d575db285c484540acc6be504b6086009d11ce424fabd4b40b0217a46249"
+        },
+        {
+          "query_id": "Q07",
+          "params": {
+            "actor_id": "nm0705356"
+          },
+          "answer_sha256": "68ccff86e37319cea7895e44d4ea473cde259234ba0462b6292f2f08b95054e3"
+        },
+        {
+          "query_id": "Q08",
+          "params": {
+            "actor_id": "nm0705356"
+          },
+          "answer_sha256": "eed7c47063efe90a1f3af2f233732321260ef2712a574c06f69df0bca9b17148"
+        },
+        {
+          "query_id": "Q09",
+          "params": {},
+          "answer_sha256": "c3c1fa498a7ca996489a098efb613904a3c553a33ffa483cbe204e6df2b609a5"
+        },
+        {
+          "query_id": "Q10",
+          "params": {},
+          "answer_sha256": "bfcfeec16fee160b452a4dee9a3dffbb3d9875a69796cdc0b044b60e7869c30e"
+        },
+        {
+          "query_id": "Q11",
+          "params": {
+            "min_movies": 2,
+            "top_k": 20
+          },
+          "answer_sha256": "2fb40a9863236982db7e54da694185e9699c6c51c5bad81ecde9141069f73274"
+        },
+        {
+          "query_id": "Q12",
+          "params": {
+            "min_movies": 2,
+            "top_k": 20
+          },
+          "answer_sha256": "e2264d7dfa2641901c0fba39e97e6847e113237bf269e400894f61fccfc4b6f0"
+        },
+        {
+          "query_id": "Q13",
+          "params": {},
+          "answer_sha256": "3c5eeb63add450635d0d197a6dbe25c0e31b1cfd0bee25affecfbec56f493b7b"
+        },
+        {
+          "query_id": "Q14",
+          "params": {
+            "genre_id": "adventure",
+            "top_k": 20
+          },
+          "answer_sha256": "e5f98b7977977f06eea571f67686ba231522f3f3f84323963274dbaa5595e44d"
+        },
+        {
+          "query_id": "Q15",
+          "params": {
+            "genre_id": "adventure",
+            "top_k": 20
+          },
+          "answer_sha256": "e848b250fe1bcfb2dbeeef8e60c45dc36b251bed784ee4153911933678e9e5fa"
+        },
+        {
+          "query_id": "Q16",
+          "params": {
+            "year_start": 2000,
+            "year_end": 2012,
+            "genre_id": "adventure",
+            "director_id": "nm0001060",
+            "actor_id": "nm0705356",
+            "min_score": 3
+          },
+          "answer_sha256": "c2ad5f308f1acfcc08a5845a6f54a7df8f95467a17f7ff6b9908b256ebf64ea7"
+        },
+        {
+          "query_id": "Q17",
+          "params": {},
+          "answer_sha256": "b4000a4cf27a03f27d83bda9c17637f1d57e23c803f4c225c4eac0350d9305ea"
+        },
+        {
+          "query_id": "Q18",
+          "params": {
+            "series_id": "harry_potter"
+          },
+          "answer_sha256": "124c62bf5df706973437a8fc9a381b54f5b806a05974e38ab6698f4730a39807"
+        },
+        {
+          "query_id": "Q19",
+          "params": {
+            "series_id": "harry_potter"
+          },
+          "answer_sha256": "a11c0cf1032499f4706876d72766013265616486ce895ae7a1d6623701e2f7c1"
+        },
+        {
+          "query_id": "Q20",
+          "params": {
+            "movie_id": "tt0241527"
+          },
+          "answer_sha256": "5cafecc3f2929f035e440517aae07c779ccc7f34221121557c5a0ac8ecb2b2fa"
+        },
+        {
+          "query_id": "Q01",
+          "params": {
+            "year_start": 1800,
+            "year_end": 2100
+          },
+          "answer_sha256": "d829a6fdd234821a03c8cfb9ac956767d5d89e31cd1cbf81bc61ea2b0bbfde6b"
+        },
+        {
+          "query_id": "Q02",
+          "params": {
+            "year": 2001
+          },
+          "answer_sha256": "aed045ae65b2d6bff1e2266bfa13d45f9deb4436e06b9bb60aefdbefd332d569"
+        },
+        {
+          "query_id": "Q03",
+          "params": {
+            "year": 2001
+          },
+          "answer_sha256": "f74d08b990450b9addc887fda01582c419c3e01bce215fa26fb865f99ccb5c3a"
+        },
+        {
+          "query_id": "Q04",
+          "params": {
+            "start": "1990-01-01T00:00:00+00:00",
+            "end": "2027-01-01T00:00:00+00:00",
+            "weekday": 1
+          },
+          "answer_sha256": "fc790fc10576d30248aa5ea30a9baff8ec9776f5f04cf93a544f4ac726ccb87d"
+        },
+        {
+          "query_id": "Q11",
+          "params": {
+            "min_movies": 2,
+            "top_k": 100
+          },
+          "answer_sha256": "7d0c8f71ea3f101109b996501136565e20102acbe95674552149a2880ac18ca3"
+        },
+        {
+          "query_id": "Q12",
+          "params": {
+            "min_movies": 2,
+            "top_k": 100
+          },
+          "answer_sha256": "73870cac717bc232c98a20535392936e0385fdb7c19db372ac0bdf812d10d005"
+        },
+        {
+          "query_id": "Q14",
+          "params": {
+            "genre_id": "adventure",
+            "top_k": 100
+          },
+          "answer_sha256": "4314532a95bf31e63bed6d7733ce66563e76717583d6a7d40a5319e899030bbb"
+        },
+        {
+          "query_id": "Q15",
+          "params": {
+            "genre_id": "adventure",
+            "top_k": 100
+          },
+          "answer_sha256": "ae1a0a5c69f82e9c15db7c71e41dd904ee81a0de40d3fef184dbf7c656f0d996"
+        },
+        {
+          "query_id": "Q16",
+          "params": {
+            "year_start": 2001,
+            "year_end": 2011,
+            "genre_id": null,
+            "director_id": null,
+            "actor_id": "nm0705356",
+            "min_score": null
+          },
+          "answer_sha256": "942c81ac57e109b409243640c8cb85ca3deff8caa2d0056b9e411d90540f94b0"
+        }
+      ],
+      "passed": true,
+      "aborted": false,
+      "dataset_kind": "snapshot",
+      "answer_sha256": "fef88d21f254e8e8c1cb409abe5e9f9da79bf1a54e6552fa1218829db370152f",
+      "client_platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+      "client_python": "3.11.18",
+      "timeout_s": 600.0,
+      "rows": [
+        {
+          "case_index": 0,
+          "query_id": "Q01",
+          "params": {},
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 5.383610000535555
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 5.301275999954669
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 4.846501999963948
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 5.877765000150248
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 4.9253260003752075
+            }
+          ],
+          "min_ms": 4.846501999963948,
+          "median_ms": 5.301275999954669,
+          "max_ms": 5.877765000150248
+        },
+        {
+          "case_index": 0,
+          "query_id": "Q01",
+          "params": {},
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 284.55621099965356
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 185.5679059999602
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 275.870206000036
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 179.0285719998792
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 177.85706700033188
+            }
+          ],
+          "min_ms": 177.85706700033188,
+          "median_ms": 185.5679059999602,
+          "max_ms": 284.55621099965356
+        },
+        {
+          "case_index": 0,
+          "query_id": "Q01",
+          "params": {},
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 46.561
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 26.495
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 23.487
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 25.452
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 18.375
+            }
+          ],
+          "min_ms": 18.375,
+          "median_ms": 25.452,
+          "max_ms": 46.561
+        },
+        {
+          "case_index": 1,
+          "query_id": "Q02",
+          "params": {},
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 4.963020000104734
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 4.098368999621016
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 5.363065999517858
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 4.465097000320384
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 4.51730500026315
+            }
+          ],
+          "min_ms": 4.098368999621016,
+          "median_ms": 4.51730500026315,
+          "max_ms": 5.363065999517858
+        },
+        {
+          "case_index": 1,
+          "query_id": "Q02",
+          "params": {},
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 238.4454189996177
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 271.512070999961
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 265.8309979997284
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 182.24063300021953
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 190.07112700001016
+            }
+          ],
+          "min_ms": 182.24063300021953,
+          "median_ms": 238.4454189996177,
+          "max_ms": 271.512070999961
+        },
+        {
+          "case_index": 1,
+          "query_id": "Q02",
+          "params": {},
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 31.592
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 24.544
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 21.888
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 23.464
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 22.87
+            }
+          ],
+          "min_ms": 21.888,
+          "median_ms": 23.464,
+          "max_ms": 31.592
+        },
+        {
+          "case_index": 2,
+          "query_id": "Q03",
+          "params": {},
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 5.252086999462335
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 4.137205000006361
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 4.442889000529249
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 5.125179000060598
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 4.793279000296025
+            }
+          ],
+          "min_ms": 4.137205000006361,
+          "median_ms": 4.793279000296025,
+          "max_ms": 5.252086999462335
+        },
+        {
+          "case_index": 2,
+          "query_id": "Q03",
+          "params": {},
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 227.59656099970016
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 256.2687149993508
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 267.3959180001475
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 186.768903000484
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 185.7515230003628
+            }
+          ],
+          "min_ms": 185.7515230003628,
+          "median_ms": 227.59656099970016,
+          "max_ms": 267.3959180001475
+        },
+        {
+          "case_index": 2,
+          "query_id": "Q03",
+          "params": {},
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 39.608
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 28.432
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 23.296
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 76.465
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 25.823
+            }
+          ],
+          "min_ms": 23.296,
+          "median_ms": 28.432,
+          "max_ms": 76.465
+        },
+        {
+          "case_index": 3,
+          "query_id": "Q04",
+          "params": {},
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 4.3270149999443674
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 5.34565200086945
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 4.647616000511334
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 5.224641999120649
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 4.739427999993495
+            }
+          ],
+          "min_ms": 4.3270149999443674,
+          "median_ms": 4.739427999993495,
+          "max_ms": 5.34565200086945
+        },
+        {
+          "case_index": 3,
+          "query_id": "Q04",
+          "params": {},
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 126.30091800019727
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 150.92665799966198
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 138.1712600004903
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 130.66018300014548
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 116.73772299945995
+            }
+          ],
+          "min_ms": 116.73772299945995,
+          "median_ms": 130.66018300014548,
+          "max_ms": 150.92665799966198
+        },
+        {
+          "case_index": 3,
+          "query_id": "Q04",
+          "params": {},
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 52.726
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 56.853
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 44.085
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 45.064
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 41.528
+            }
+          ],
+          "min_ms": 41.528,
+          "median_ms": 45.064,
+          "max_ms": 56.853
+        },
+        {
+          "case_index": 4,
+          "query_id": "Q05",
+          "params": {
+            "title": "Harry Potter"
+          },
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 11.072532999605755
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 11.343160000251373
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 9.772098999746959
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 10.658631999831414
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 9.784078999473422
+            }
+          ],
+          "min_ms": 9.772098999746959,
+          "median_ms": 10.658631999831414,
+          "max_ms": 11.343160000251373
+        },
+        {
+          "case_index": 4,
+          "query_id": "Q05",
+          "params": {
+            "title": "Harry Potter"
+          },
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 263.95237899942003
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 284.106179000446
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 284.9654900001042
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 202.72214399938093
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 217.39295099996525
+            }
+          ],
+          "min_ms": 202.72214399938093,
+          "median_ms": 263.95237899942003,
+          "max_ms": 284.9654900001042
+        },
+        {
+          "case_index": 4,
+          "query_id": "Q05",
+          "params": {
+            "title": "Harry Potter"
+          },
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 25.627
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 14.05
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 24.278
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 9.766
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 12.634
+            }
+          ],
+          "min_ms": 9.766,
+          "median_ms": 14.05,
+          "max_ms": 25.627
+        },
+        {
+          "case_index": 5,
+          "query_id": "Q06",
+          "params": {
+            "director_id": "nm0001060"
+          },
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 0.23413500002789078
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 0.4000369999630493
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 0.2919869994002511
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 0.24471500000800006
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 0.2598350001790095
+            }
+          ],
+          "min_ms": 0.23413500002789078,
+          "median_ms": 0.2598350001790095,
+          "max_ms": 0.4000369999630493
+        },
+        {
+          "case_index": 5,
+          "query_id": "Q06",
+          "params": {
+            "director_id": "nm0001060"
+          },
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 130.38275800045085
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 123.73503799972241
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 138.90217100015434
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 107.78168300021207
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 104.26284700042743
+            }
+          ],
+          "min_ms": 104.26284700042743,
+          "median_ms": 123.73503799972241,
+          "max_ms": 138.90217100015434
+        },
+        {
+          "case_index": 5,
+          "query_id": "Q06",
+          "params": {
+            "director_id": "nm0001060"
+          },
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 26.663
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 29.128
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 30.44
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 22.561
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 42.243
+            }
+          ],
+          "min_ms": 22.561,
+          "median_ms": 29.128,
+          "max_ms": 42.243
+        },
+        {
+          "case_index": 6,
+          "query_id": "Q07",
+          "params": {
+            "actor_id": "nm0705356"
+          },
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 0.6468069996117265
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 0.765687000239268
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 0.6391610004357062
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 0.4797629999302444
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 0.4639710004994413
+            }
+          ],
+          "min_ms": 0.4639710004994413,
+          "median_ms": 0.6391610004357062,
+          "max_ms": 0.765687000239268
+        },
+        {
+          "case_index": 6,
+          "query_id": "Q07",
+          "params": {
+            "actor_id": "nm0705356"
+          },
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 222.77054400001362
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 252.08469900007913
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 211.80024600016623
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 263.8178470006096
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 250.35469000067678
+            }
+          ],
+          "min_ms": 211.80024600016623,
+          "median_ms": 250.35469000067678,
+          "max_ms": 263.8178470006096
+        },
+        {
+          "case_index": 6,
+          "query_id": "Q07",
+          "params": {
+            "actor_id": "nm0705356"
+          },
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 69.998
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 48.197
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 44.008
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 56.609
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 48.565
+            }
+          ],
+          "min_ms": 44.008,
+          "median_ms": 48.565,
+          "max_ms": 69.998
+        },
+        {
+          "case_index": 7,
+          "query_id": "Q08",
+          "params": {
+            "actor_id": "nm0705356"
+          },
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 0.32188599925575545
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 0.23716099985904293
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 0.23025799964671023
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 0.2580419995865668
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 0.3867010000249138
+            }
+          ],
+          "min_ms": 0.23025799964671023,
+          "median_ms": 0.2580419995865668,
+          "max_ms": 0.3867010000249138
+        },
+        {
+          "case_index": 7,
+          "query_id": "Q08",
+          "params": {
+            "actor_id": "nm0705356"
+          },
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 104.99085299943545
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 106.8760870002734
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 100.42277000047761
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 95.90677799951663
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 91.20497700041597
+            }
+          ],
+          "min_ms": 91.20497700041597,
+          "median_ms": 100.42277000047761,
+          "max_ms": 106.8760870002734
+        },
+        {
+          "case_index": 7,
+          "query_id": "Q08",
+          "params": {
+            "actor_id": "nm0705356"
+          },
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 27.058
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 47.519
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 20.811
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 21.29
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 24.108
+            }
+          ],
+          "min_ms": 20.811,
+          "median_ms": 24.108,
+          "max_ms": 47.519
+        },
+        {
+          "case_index": 8,
+          "query_id": "Q09",
+          "params": {},
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 4.382804999295331
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 4.366132000541256
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 4.168003999438952
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 4.085538999788696
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 4.3033900001319125
+            }
+          ],
+          "min_ms": 4.085538999788696,
+          "median_ms": 4.3033900001319125,
+          "max_ms": 4.382804999295331
+        },
+        {
+          "case_index": 8,
+          "query_id": "Q09",
+          "params": {},
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 409.5298990005176
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 357.6038609999159
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 328.43102399965574
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 340.1530619994446
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 331.62459499999386
+            }
+          ],
+          "min_ms": 328.43102399965574,
+          "median_ms": 340.1530619994446,
+          "max_ms": 409.5298990005176
+        },
+        {
+          "case_index": 8,
+          "query_id": "Q09",
+          "params": {},
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 554.591
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 504.132
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 494.842
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 552.814
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 480.448
+            }
+          ],
+          "min_ms": 480.448,
+          "median_ms": 504.132,
+          "max_ms": 554.591
+        },
+        {
+          "case_index": 9,
+          "query_id": "Q10",
+          "params": {},
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 0.353196999640204
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 0.5882629993720911
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 0.7372520003627869
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 0.3864109994538012
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 0.47464199997193646
+            }
+          ],
+          "min_ms": 0.353196999640204,
+          "median_ms": 0.47464199997193646,
+          "max_ms": 0.7372520003627869
+        },
+        {
+          "case_index": 9,
+          "query_id": "Q10",
+          "params": {},
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 154.33265200044843
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 136.71136799985106
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 136.37676700000156
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 130.92021699958423
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 127.98195999948803
+            }
+          ],
+          "min_ms": 127.98195999948803,
+          "median_ms": 136.37676700000156,
+          "max_ms": 154.33265200044843
+        },
+        {
+          "case_index": 9,
+          "query_id": "Q10",
+          "params": {},
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 432.966
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 375.46
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 432.207
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 415.679
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 455.411
+            }
+          ],
+          "min_ms": 375.46,
+          "median_ms": 432.207,
+          "max_ms": 455.411
+        },
+        {
+          "case_index": 10,
+          "query_id": "Q11",
+          "params": {
+            "min_movies": 2,
+            "top_k": 20
+          },
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 1314.3648480008778
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 1241.1224470006346
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 1213.6578180006836
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 1584.8790110003392
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 1266.584726000474
+            }
+          ],
+          "min_ms": 1213.6578180006836,
+          "median_ms": 1266.584726000474,
+          "max_ms": 1584.8790110003392
+        },
+        {
+          "case_index": 10,
+          "query_id": "Q11",
+          "params": {
+            "min_movies": 2,
+            "top_k": 20
+          },
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 775.8114099997329
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 750.9818170001381
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 707.913505999386
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 716.9963569995161
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 710.9396380001272
+            }
+          ],
+          "min_ms": 707.913505999386,
+          "median_ms": 716.9963569995161,
+          "max_ms": 775.8114099997329
+        },
+        {
+          "case_index": 10,
+          "query_id": "Q11",
+          "params": {
+            "min_movies": 2,
+            "top_k": 20
+          },
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 1097.772
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 1040.292
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 1012.716
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 1066.235
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 1055.491
+            }
+          ],
+          "min_ms": 1012.716,
+          "median_ms": 1055.491,
+          "max_ms": 1097.772
+        },
+        {
+          "case_index": 11,
+          "query_id": "Q12",
+          "params": {
+            "min_movies": 2,
+            "top_k": 20
+          },
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 90.60127599968837
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 94.27228899949114
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 120.94921399966552
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 87.1576740000819
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 99.92344299917022
+            }
+          ],
+          "min_ms": 87.1576740000819,
+          "median_ms": 94.27228899949114,
+          "max_ms": 120.94921399966552
+        },
+        {
+          "case_index": 11,
+          "query_id": "Q12",
+          "params": {
+            "min_movies": 2,
+            "top_k": 20
+          },
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 375.78959800066514
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 374.329210999349
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 399.6101999991879
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 344.45185299955483
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 424.19415499989555
+            }
+          ],
+          "min_ms": 344.45185299955483,
+          "median_ms": 375.78959800066514,
+          "max_ms": 424.19415499989555
+        },
+        {
+          "case_index": 11,
+          "query_id": "Q12",
+          "params": {
+            "min_movies": 2,
+            "top_k": 20
+          },
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 173.696
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 201.72
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 162.714
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 149.58
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 187.777
+            }
+          ],
+          "min_ms": 149.58,
+          "median_ms": 173.696,
+          "max_ms": 201.72
+        },
+        {
+          "case_index": 12,
+          "query_id": "Q13",
+          "params": {},
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 3.7347369998315116
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 3.379445000064152
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 3.495326000120258
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 3.443775000050664
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 3.5822310001094593
+            }
+          ],
+          "min_ms": 3.379445000064152,
+          "median_ms": 3.495326000120258,
+          "max_ms": 3.7347369998315116
+        },
+        {
+          "case_index": 12,
+          "query_id": "Q13",
+          "params": {},
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 130.5563269997947
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 127.36561899964727
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 126.65093499981595
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 128.47953900018183
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 130.51956499930384
+            }
+          ],
+          "min_ms": 126.65093499981595,
+          "median_ms": 128.47953900018183,
+          "max_ms": 130.5563269997947
+        },
+        {
+          "case_index": 12,
+          "query_id": "Q13",
+          "params": {},
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 25.691
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 11.898
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 12.586
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 14.971
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 13.648
+            }
+          ],
+          "min_ms": 11.898,
+          "median_ms": 13.648,
+          "max_ms": 25.691
+        },
+        {
+          "case_index": 13,
+          "query_id": "Q14",
+          "params": {
+            "genre_id": "adventure",
+            "top_k": 20
+          },
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 64.90088100053981
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 66.25190999966435
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 67.29872199957754
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 67.17179699990083
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 70.83001599949057
+            }
+          ],
+          "min_ms": 64.90088100053981,
+          "median_ms": 67.17179699990083,
+          "max_ms": 70.83001599949057
+        },
+        {
+          "case_index": 13,
+          "query_id": "Q14",
+          "params": {
+            "genre_id": "adventure",
+            "top_k": 20
+          },
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 437.35776399989845
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 460.68651499990665
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 427.7726790005545
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 396.6019810004582
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 427.1577649997198
+            }
+          ],
+          "min_ms": 396.6019810004582,
+          "median_ms": 427.7726790005545,
+          "max_ms": 460.68651499990665
+        },
+        {
+          "case_index": 13,
+          "query_id": "Q14",
+          "params": {
+            "genre_id": "adventure",
+            "top_k": 20
+          },
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 261.867
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 265.243
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 253.568
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 260.367
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 258.478
+            }
+          ],
+          "min_ms": 253.568,
+          "median_ms": 260.367,
+          "max_ms": 265.243
+        },
+        {
+          "case_index": 14,
+          "query_id": "Q15",
+          "params": {
+            "genre_id": "adventure",
+            "top_k": 20
+          },
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 193.60594099998707
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 195.25653799973952
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 204.2187240003841
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 199.30960500005312
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 190.02994499987835
+            }
+          ],
+          "min_ms": 190.02994499987835,
+          "median_ms": 195.25653799973952,
+          "max_ms": 204.2187240003841
+        },
+        {
+          "case_index": 14,
+          "query_id": "Q15",
+          "params": {
+            "genre_id": "adventure",
+            "top_k": 20
+          },
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 641.5945199996713
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 581.8047940001634
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 591.9608989997869
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 612.8186289997757
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 550.5811610000819
+            }
+          ],
+          "min_ms": 550.5811610000819,
+          "median_ms": 591.9608989997869,
+          "max_ms": 641.5945199996713
+        },
+        {
+          "case_index": 14,
+          "query_id": "Q15",
+          "params": {
+            "genre_id": "adventure",
+            "top_k": 20
+          },
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 771.726
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 723.57
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 685.619
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 693.156
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 726.985
+            }
+          ],
+          "min_ms": 685.619,
+          "median_ms": 723.57,
+          "max_ms": 771.726
+        },
+        {
+          "case_index": 15,
+          "query_id": "Q16",
+          "params": {
+            "year_start": 2000,
+            "year_end": 2012,
+            "genre_id": "adventure",
+            "director_id": "nm0001060",
+            "actor_id": "nm0705356",
+            "min_score": 3
+          },
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 21.010342999943532
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 20.278158000110125
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 20.34412800003338
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 21.326385000065784
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 21.11907199923735
+            }
+          ],
+          "min_ms": 20.278158000110125,
+          "median_ms": 21.010342999943532,
+          "max_ms": 21.326385000065784
+        },
+        {
+          "case_index": 15,
+          "query_id": "Q16",
+          "params": {
+            "year_start": 2000,
+            "year_end": 2012,
+            "genre_id": "adventure",
+            "director_id": "nm0001060",
+            "actor_id": "nm0705356",
+            "min_score": 3
+          },
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 464.79481999995187
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 409.15159699943615
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 422.871431999738
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 355.3039800008264
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 382.7062760001354
+            }
+          ],
+          "min_ms": 355.3039800008264,
+          "median_ms": 409.15159699943615,
+          "max_ms": 464.79481999995187
+        },
+        {
+          "case_index": 15,
+          "query_id": "Q16",
+          "params": {
+            "year_start": 2000,
+            "year_end": 2012,
+            "genre_id": "adventure",
+            "director_id": "nm0001060",
+            "actor_id": "nm0705356",
+            "min_score": 3
+          },
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 44.644
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 30.132
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 22.541
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 25.829
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 22.359
+            }
+          ],
+          "min_ms": 22.359,
+          "median_ms": 25.829,
+          "max_ms": 44.644
+        },
+        {
+          "case_index": 16,
+          "query_id": "Q17",
+          "params": {},
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 585.6713489993126
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 573.2387500002005
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 550.9727119997478
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 558.8119260000894
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 562.8400599998713
+            }
+          ],
+          "min_ms": 550.9727119997478,
+          "median_ms": 562.8400599998713,
+          "max_ms": 585.6713489993126
+        },
+        {
+          "case_index": 16,
+          "query_id": "Q17",
+          "params": {},
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 7649.60331400016
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 7538.327684000251
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 6885.569772999588
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 7793.57492500003
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 6529.028711000137
+            }
+          ],
+          "min_ms": 6529.028711000137,
+          "median_ms": 7538.327684000251,
+          "max_ms": 7793.57492500003
+        },
+        {
+          "case_index": 16,
+          "query_id": "Q17",
+          "params": {},
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 1908.123
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 1883.411
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 1759.111
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 1828.013
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 1746.893
+            }
+          ],
+          "min_ms": 1746.893,
+          "median_ms": 1828.013,
+          "max_ms": 1908.123
+        },
+        {
+          "case_index": 17,
+          "query_id": "Q18",
+          "params": {
+            "series_id": "harry_potter"
+          },
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 2.517943000384548
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 2.5631079997765482
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 2.431193999655079
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 2.560163999987708
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 2.553751000050397
+            }
+          ],
+          "min_ms": 2.431193999655079,
+          "median_ms": 2.553751000050397,
+          "max_ms": 2.5631079997765482
+        },
+        {
+          "case_index": 17,
+          "query_id": "Q18",
+          "params": {
+            "series_id": "harry_potter"
+          },
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 123.57374599923787
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 125.11660200016195
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 129.45752599989646
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 144.6447359994636
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 120.88571599997522
+            }
+          ],
+          "min_ms": 120.88571599997522,
+          "median_ms": 125.11660200016195,
+          "max_ms": 144.6447359994636
+        },
+        {
+          "case_index": 17,
+          "query_id": "Q18",
+          "params": {
+            "series_id": "harry_potter"
+          },
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 16.32
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 10.687
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 10.807
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 10.597
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 9.686
+            }
+          ],
+          "min_ms": 9.686,
+          "median_ms": 10.687,
+          "max_ms": 16.32
+        },
+        {
+          "case_index": 18,
+          "query_id": "Q19",
+          "params": {
+            "series_id": "harry_potter"
+          },
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 3.5680229993886314
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 3.857704000438389
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 3.7582920003842446
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 3.922461000001931
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 3.7570149997918634
+            }
+          ],
+          "min_ms": 3.5680229993886314,
+          "median_ms": 3.7582920003842446,
+          "max_ms": 3.922461000001931
+        },
+        {
+          "case_index": 18,
+          "query_id": "Q19",
+          "params": {
+            "series_id": "harry_potter"
+          },
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 466.1686740000732
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 451.64211700011947
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 510.1602840004489
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 338.17334400009713
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 437.06943199958914
+            }
+          ],
+          "min_ms": 338.17334400009713,
+          "median_ms": 451.64211700011947,
+          "max_ms": 510.1602840004489
+        },
+        {
+          "case_index": 18,
+          "query_id": "Q19",
+          "params": {
+            "series_id": "harry_potter"
+          },
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 16.869
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 10.072
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 11.71
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 10.457
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 8.555
+            }
+          ],
+          "min_ms": 8.555,
+          "median_ms": 10.457,
+          "max_ms": 16.869
+        },
+        {
+          "case_index": 19,
+          "query_id": "Q20",
+          "params": {
+            "movie_id": "tt0241527"
+          },
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 3.7985909993949463
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 3.9142639998317463
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 3.9498349997302284
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 3.8769929997215513
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 4.570052999952168
+            }
+          ],
+          "min_ms": 3.7985909993949463,
+          "median_ms": 3.9142639998317463,
+          "max_ms": 4.570052999952168
+        },
+        {
+          "case_index": 19,
+          "query_id": "Q20",
+          "params": {
+            "movie_id": "tt0241527"
+          },
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 5997.824062999825
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 5850.377481000578
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 5613.1906050004545
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 6570.866342000045
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 5647.096783000052
+            }
+          ],
+          "min_ms": 5613.1906050004545,
+          "median_ms": 5850.377481000578,
+          "max_ms": 6570.866342000045
+        },
+        {
+          "case_index": 19,
+          "query_id": "Q20",
+          "params": {
+            "movie_id": "tt0241527"
+          },
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 10.233
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 13.76
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 9.982
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 8.453
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 13.733
+            }
+          ],
+          "min_ms": 8.453,
+          "median_ms": 10.233,
+          "max_ms": 13.76
+        },
+        {
+          "case_index": 20,
+          "query_id": "Q01",
+          "params": {
+            "year_start": 1800,
+            "year_end": 2100
+          },
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 5.7782459998634295
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 5.075641000075848
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 5.532103999939864
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 5.7140440003422555
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 4.765480000060052
+            }
+          ],
+          "min_ms": 4.765480000060052,
+          "median_ms": 5.532103999939864,
+          "max_ms": 5.7782459998634295
+        },
+        {
+          "case_index": 20,
+          "query_id": "Q01",
+          "params": {
+            "year_start": 1800,
+            "year_end": 2100
+          },
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 224.40797399940493
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 225.89908400004788
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 212.12574299988773
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 208.86983000036707
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 202.29259500047192
+            }
+          ],
+          "min_ms": 202.29259500047192,
+          "median_ms": 212.12574299988773,
+          "max_ms": 225.89908400004788
+        },
+        {
+          "case_index": 20,
+          "query_id": "Q01",
+          "params": {
+            "year_start": 1800,
+            "year_end": 2100
+          },
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 28.782
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 152.17
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 23.018
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 24.103
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 24.553
+            }
+          ],
+          "min_ms": 23.018,
+          "median_ms": 24.553,
+          "max_ms": 152.17
+        },
+        {
+          "case_index": 21,
+          "query_id": "Q02",
+          "params": {
+            "year": 2001
+          },
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 4.261822000444226
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 5.288674999974319
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 3.8820760000817245
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 5.299519999425684
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 4.407244000503852
+            }
+          ],
+          "min_ms": 3.8820760000817245,
+          "median_ms": 4.407244000503852,
+          "max_ms": 5.299519999425684
+        },
+        {
+          "case_index": 21,
+          "query_id": "Q02",
+          "params": {
+            "year": 2001
+          },
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 214.189475999774
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 217.54447000057553
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 194.11327600028017
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 198.5364939991996
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 194.26745700002357
+            }
+          ],
+          "min_ms": 194.11327600028017,
+          "median_ms": 198.5364939991996,
+          "max_ms": 217.54447000057553
+        },
+        {
+          "case_index": 21,
+          "query_id": "Q02",
+          "params": {
+            "year": 2001
+          },
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 20.861
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 35.708
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 25.276
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 20.987
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 20.34
+            }
+          ],
+          "min_ms": 20.34,
+          "median_ms": 20.987,
+          "max_ms": 35.708
+        },
+        {
+          "case_index": 22,
+          "query_id": "Q03",
+          "params": {
+            "year": 2001
+          },
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 4.1280209998149076
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 4.0353100002903375
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 4.2262930001015775
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 4.173068000454805
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 3.9307889992414857
+            }
+          ],
+          "min_ms": 3.9307889992414857,
+          "median_ms": 4.1280209998149076,
+          "max_ms": 4.2262930001015775
+        },
+        {
+          "case_index": 22,
+          "query_id": "Q03",
+          "params": {
+            "year": 2001
+          },
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 238.8997339994603
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 216.95011599967984
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 181.00124600005074
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 187.78282299990678
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 184.9550110000564
+            }
+          ],
+          "min_ms": 181.00124600005074,
+          "median_ms": 187.78282299990678,
+          "max_ms": 238.8997339994603
+        },
+        {
+          "case_index": 22,
+          "query_id": "Q03",
+          "params": {
+            "year": 2001
+          },
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 23.277
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 20.78
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 19.667
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 18.89
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 23.606
+            }
+          ],
+          "min_ms": 18.89,
+          "median_ms": 20.78,
+          "max_ms": 23.606
+        },
+        {
+          "case_index": 23,
+          "query_id": "Q04",
+          "params": {
+            "start": "1990-01-01T00:00:00+00:00",
+            "end": "2027-01-01T00:00:00+00:00",
+            "weekday": 1
+          },
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 4.290316999686183
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 3.7274019996402785
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 3.7251520006975625
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 3.7648359993909253
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 4.047896999509248
+            }
+          ],
+          "min_ms": 3.7251520006975625,
+          "median_ms": 3.7648359993909253,
+          "max_ms": 4.290316999686183
+        },
+        {
+          "case_index": 23,
+          "query_id": "Q04",
+          "params": {
+            "start": "1990-01-01T00:00:00+00:00",
+            "end": "2027-01-01T00:00:00+00:00",
+            "weekday": 1
+          },
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 101.50289299963333
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 116.72759100019903
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 119.70937499972933
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 100.03560899986041
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 94.50242000002618
+            }
+          ],
+          "min_ms": 94.50242000002618,
+          "median_ms": 101.50289299963333,
+          "max_ms": 119.70937499972933
+        },
+        {
+          "case_index": 23,
+          "query_id": "Q04",
+          "params": {
+            "start": "1990-01-01T00:00:00+00:00",
+            "end": "2027-01-01T00:00:00+00:00",
+            "weekday": 1
+          },
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 52.126
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 38.436
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 44.71
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 36.657
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 50.337
+            }
+          ],
+          "min_ms": 36.657,
+          "median_ms": 44.71,
+          "max_ms": 52.126
+        },
+        {
+          "case_index": 24,
+          "query_id": "Q11",
+          "params": {
+            "min_movies": 2,
+            "top_k": 100
+          },
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 1282.2547470004793
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 1219.8679260000063
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 1244.793354999274
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 1295.4479380005068
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 1368.7463559999742
+            }
+          ],
+          "min_ms": 1219.8679260000063,
+          "median_ms": 1282.2547470004793,
+          "max_ms": 1368.7463559999742
+        },
+        {
+          "case_index": 24,
+          "query_id": "Q11",
+          "params": {
+            "min_movies": 2,
+            "top_k": 100
+          },
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 736.4208139997572
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 765.2169309994861
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 645.8548600003269
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 674.9960919996738
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 700.1075059997675
+            }
+          ],
+          "min_ms": 645.8548600003269,
+          "median_ms": 700.1075059997675,
+          "max_ms": 765.2169309994861
+        },
+        {
+          "case_index": 24,
+          "query_id": "Q11",
+          "params": {
+            "min_movies": 2,
+            "top_k": 100
+          },
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 986.536
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 893.716
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 963.573
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 949.62
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 1076.539
+            }
+          ],
+          "min_ms": 893.716,
+          "median_ms": 963.573,
+          "max_ms": 1076.539
+        },
+        {
+          "case_index": 25,
+          "query_id": "Q12",
+          "params": {
+            "min_movies": 2,
+            "top_k": 100
+          },
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 98.15983899989078
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 131.04999999995925
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 100.96634999990783
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 90.64644200043404
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 98.61314699992363
+            }
+          ],
+          "min_ms": 90.64644200043404,
+          "median_ms": 98.61314699992363,
+          "max_ms": 131.04999999995925
+        },
+        {
+          "case_index": 25,
+          "query_id": "Q12",
+          "params": {
+            "min_movies": 2,
+            "top_k": 100
+          },
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 415.26735100069345
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 378.2724800003052
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 358.3002759996816
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 324.07610900008876
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 394.6063100001993
+            }
+          ],
+          "min_ms": 324.07610900008876,
+          "median_ms": 378.2724800003052,
+          "max_ms": 415.26735100069345
+        },
+        {
+          "case_index": 25,
+          "query_id": "Q12",
+          "params": {
+            "min_movies": 2,
+            "top_k": 100
+          },
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 274.157
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 285.914
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 270.308
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 178.002
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 268.38
+            }
+          ],
+          "min_ms": 178.002,
+          "median_ms": 270.308,
+          "max_ms": 285.914
+        },
+        {
+          "case_index": 26,
+          "query_id": "Q14",
+          "params": {
+            "genre_id": "adventure",
+            "top_k": 100
+          },
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 67.22002999958931
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 66.25395199989725
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 67.51907399939228
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 63.302690000455186
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 61.704364999968675
+            }
+          ],
+          "min_ms": 61.704364999968675,
+          "median_ms": 66.25395199989725,
+          "max_ms": 67.51907399939228
+        },
+        {
+          "case_index": 26,
+          "query_id": "Q14",
+          "params": {
+            "genre_id": "adventure",
+            "top_k": 100
+          },
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 470.6598809998468
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 482.2595830000864
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 461.09221300048375
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 407.4120340001173
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 398.62333800010674
+            }
+          ],
+          "min_ms": 398.62333800010674,
+          "median_ms": 461.09221300048375,
+          "max_ms": 482.2595830000864
+        },
+        {
+          "case_index": 26,
+          "query_id": "Q14",
+          "params": {
+            "genre_id": "adventure",
+            "top_k": 100
+          },
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 222.021
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 208.691
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 217.138
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 201.503
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 219.09
+            }
+          ],
+          "min_ms": 201.503,
+          "median_ms": 217.138,
+          "max_ms": 222.021
+        },
+        {
+          "case_index": 27,
+          "query_id": "Q15",
+          "params": {
+            "genre_id": "adventure",
+            "top_k": 100
+          },
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 188.72654999995575
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 192.890991999775
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 176.940093999292
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 197.55868900028872
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 181.97286399936274
+            }
+          ],
+          "min_ms": 176.940093999292,
+          "median_ms": 188.72654999995575,
+          "max_ms": 197.55868900028872
+        },
+        {
+          "case_index": 27,
+          "query_id": "Q15",
+          "params": {
+            "genre_id": "adventure",
+            "top_k": 100
+          },
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 619.2111059999661
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 603.112078999402
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 541.6518890006046
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 635.7668460004788
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 578.5905119992094
+            }
+          ],
+          "min_ms": 541.6518890006046,
+          "median_ms": 603.112078999402,
+          "max_ms": 635.7668460004788
+        },
+        {
+          "case_index": 27,
+          "query_id": "Q15",
+          "params": {
+            "genre_id": "adventure",
+            "top_k": 100
+          },
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 758.98
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 756.244
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 708.751
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 777.467
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 771.34
+            }
+          ],
+          "min_ms": 708.751,
+          "median_ms": 758.98,
+          "max_ms": 777.467
+        },
+        {
+          "case_index": 28,
+          "query_id": "Q16",
+          "params": {
+            "year_start": 2001,
+            "year_end": 2011,
+            "genre_id": null,
+            "director_id": null,
+            "actor_id": "nm0705356",
+            "min_score": null
+          },
+          "target": "relational",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 8.084009999947739
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 9.84803500068665
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 8.853143000123964
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 7.945008000206144
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 7.808172999830276
+            }
+          ],
+          "min_ms": 7.808172999830276,
+          "median_ms": 8.084009999947739,
+          "max_ms": 9.84803500068665
+        },
+        {
+          "case_index": 28,
+          "query_id": "Q16",
+          "params": {
+            "year_start": 2001,
+            "year_end": 2011,
+            "genre_id": null,
+            "director_id": null,
+            "actor_id": "nm0705356",
+            "min_score": null
+          },
+          "target": "spark",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 371.85416699958296
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 386.75819000036427
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 307.41679900074814
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 283.6634999994203
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 323.1191380000382
+            }
+          ],
+          "min_ms": 283.6634999994203,
+          "median_ms": 323.1191380000382,
+          "max_ms": 386.75819000036427
+        },
+        {
+          "case_index": 28,
+          "query_id": "Q16",
+          "params": {
+            "year_start": 2001,
+            "year_end": 2011,
+            "genre_id": null,
+            "director_id": null,
+            "actor_id": "nm0705356",
+            "min_score": null
+          },
+          "target": "graph",
+          "complete": true,
+          "issues": [],
+          "failures": [],
+          "measurements": [
+            {
+              "repeat": 1,
+              "execution_ms": 57.847
+            },
+            {
+              "repeat": 2,
+              "execution_ms": 56.789
+            },
+            {
+              "repeat": 3,
+              "execution_ms": 37.076
+            },
+            {
+              "repeat": 4,
+              "execution_ms": 37.111
+            },
+            {
+              "repeat": 5,
+              "execution_ms": 42.872
+            }
+          ],
+          "min_ms": 37.076,
+          "median_ms": 42.872,
+          "max_ms": 57.847
+        }
+      ],
+      "issues": [],
+      "complete": true,
+      "report_path": "/out/timing.json",
+      "report_sha256": "a17f730fd43f0de97ba95bbc27b6d36e9989187ea2c7d509f8ad64f4f395ea05"
+    }
+  ],
+  "layout_changes": []
+}

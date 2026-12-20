@@ -1,0 +1,216 @@
+\documentclass[UTF8,a4paper,zihao=-4,fontset=fandol]{ctexart}
+\usepackage[left=21mm,right=21mm,top=20mm,bottom=21mm,footskip=11mm]{geometry}
+\usepackage{booktabs,tabularx,array,enumitem,amsmath,tikz,fvextra}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{TeX Gyre Termes}
+\setmonofont{TeX Gyre Cursor}[Scale=0.9]
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2pt}
+\linespread{1.18}
+\raggedbottom
+\setlist{leftmargin=1.7em,itemsep=2pt,topsep=4pt}
+\ctexset{section={format=\Large\bfseries,beforeskip=9pt,afterskip=7pt},subsection={format=\large\bfseries,beforeskip=7pt,afterskip=4pt}}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{3em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+\begin{center}
+{\zihao{2}\bfseries Amazon 电影评论数据仓库\par}
+\vspace{3pt}
+{\zihao{3}数据存储设计说明\par}
+\vspace{5pt}
+数据存储与管理课程期末项目 \quad 快照 \code{snap-full-v4} \quad 规则 \code{snap-imdb-v3}
+\end{center}
+
+\section{一份快照如何支撑三种仓库}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,e/.style={draw,inner sep=5pt,align=center,font=\small},l/.style={-{Stealth[length=1.8mm]}}]
+\node[e] (a) at (0,0) {SNAP 评论、Amazon 商品目录、IMDb 与逐项复核记录};
+\node[e] (s) at (0,-1.55) {解析、清洗、作品归并与版本化快照\\13 份 JSONL、Schema、清单和审计报告};
+\draw[l] (a)--(s);
+\node[e] (p) at (-4.8,-3.6) {关系表与索引\\SQL};
+\node[e] (q) at (0,-3.6) {Parquet 与作品汇总\\Spark SQL};
+\node[e] (g) at (4.8,-3.6) {节点与关系\\Cypher};
+\node[e] (t) at (0,-5.6) {统一查询服务 Q01--Q20\\结果、计时与来源核对};
+\foreach \n in {p,q,g}{\draw[l] (s)--(\n);\draw[l] (\n)--(t);}
+\end{tikzpicture}
+
+图 1\quad 同一份快照的三条独立查询路径
+\end{center}
+
+三个仓库采用相同的字段定义、清单和稳定 ID，各自独立装载。清单 SHA-256 为 \code{b1571067dbc5cc71a1865b7a140fbc1e\allowbreak{}d736d1790dfda5b77cc4378b50ad52d3}。核对快照名、Schema 和清单字节哈希后，再按实体比较行数。13 份 JSONL 共 \textbf{26,972,383 行}，包含治理和血缘记录。图模型将部分行转换为关系，不能用节点总数直接与 JSONL 行数相等作验收条件。
+
+分析单位由查询问题决定。商品编号 ASIN 标识销售页面，发行条目保存版本，作品 ID 贯穿片名、年份与演职员。三库共用这些 ID、字段类型、空值语义与排序规则。装载后分别产生回执，应用检查来源再展示三种结果。
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}L{.23\linewidth}L{.32\linewidth}X@{}}\toprule
+存储 & 持久化内容 & 适合的工作 \\
+\midrule
+PostgreSQL / openGauss & 13 类实体表、索引、作品评分汇总 & 事务内装载、主外键校验、选择性过滤与回查 \\
+Spark SQL & 13 份列式数据集和可重建的作品汇总 & 批量扫描、跨表聚合、多条件统计 \\
+Neo4j & 10 类实体节点、12 种关系及快照元数据 & 合作网络、作品到来源及处理事件的多跳遍历 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+\clearpage
+\section{评论事实与作品维度的 E-R 模型}
+
+采用以有效评论为事实、商品与作品分层的雪花模型。每条保留评论唯一引用一条原始记录。用户缺失不妨碍有效评论入库。一个来源可以对应多条评论，一个发行条目可以有多个来源。人物和类别经桥表关联作品。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,entity/.style={draw,inner sep=4pt,align=center,font=\small},link/.style={-{Stealth[length=1.6mm]},thin},lab/.style={font=\scriptsize}]
+\node[entity] (m) at (0,0) {作品\\\code{movie}};
+\node[entity] (a) at (-4.7,0) {人物\\\code{person}};
+\node[entity] (g) at (4.7,0) {类别\\\code{genre}};
+\node[entity] (b) at (-4.7,-2.1) {演职关系\\\code{credit}};
+\node[entity] (v) at (0,-2.1) {发行条目\\\code{version}};
+\node[entity] (c) at (4.7,-2.1) {作品类别\\\code{movie\_genre}};
+\node[entity] (s) at (0,-4.3) {来源商品\\\code{source\_item}};
+\node[entity] (r) at (-4.7,-6.5) {原始定位\\\code{source\_record}};
+\node[entity] (f) at (0,-6.5) {评论事实\\\code{review}};
+\node[entity] (u) at (4.7,-6.5) {用户\\\code{user}};
+\node[entity] (h) at (-4.7,-8.9) {事件输入与输出\\\code{lineage\_link}};
+\node[entity] (e) at (0,-8.9) {处理事件\\\code{lineage\_event}};
+\node[entity] (d) at (4.7,-8.9) {批次\\\code{batch}};
+\foreach \from/\to in {a/b,g/c,m/v,s/f}{\draw[link] (\from)--node[lab,right]{1:N}(\to);}
+\draw[link] (m)--node[lab,above,sloped]{1:N}(b);
+\draw[link] (m)--node[lab,above,sloped]{1:N}(c);
+\draw[link] (v)--node[lab,right]{0..1:N}(s);
+\draw[link] (s)--node[lab,above,sloped]{0..1:N}(r);
+\draw[link] (r)--node[lab,above]{1:0..1}(f);
+\draw[link] (u)--node[lab,above]{0..1:N}(f);
+\draw[link] (d)--node[lab,above]{1:N}(e);
+\draw[link] (e)--node[lab,above]{1:N}(h);
+\draw[link,dashed] (h)--node[lab,right]{多态引用示例}(r);
+\end{tikzpicture}
+
+图 2\quad 评论事实、维度及血缘事件的实体联系
+\end{center}
+
+连线从父实体指向子实体。1 : N 表示每个子实体对应一个父实体，父实体可以没有子实体。0..1 表示这一侧允许缺失。虚线表示按类型和 ID 动态解析的血缘关联，原始记录是其中一个可回查对象。
+
+\subsection{粒度与连接约束}
+
+一条评论只对应一个来源。来源经发行条目映射到一部作品。按作品统计评论时，先把不同发行条目合并到作品粒度。按类别和演员展开时，把一条评论重复连接到同一组合的情况排除。人物与作品的关联还保留角色，避免把同一个人的导演身份和演员身份相加。
+
+同名不同年的电影按作品 ID 分列。未确定为电影的来源可以没有发行条目，仍保留原始记录和判定事件。模型允许不同来源共享一个发行条目，这与正式快照暂按 ASIN 划分发行条目的做法兼容。
+
+\clearpage
+\section{13 类实体与物理约束}
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}L{.21\linewidth}rX@{}}\toprule
+实体 & 正式行数 & 逻辑主键与主要内容 \\
+\midrule
+\code{movie} & 15,961 & \code{movie\_\allowbreak{}id}，规范片名、上映时间及精度、首次发现时间、系列 \\
+\code{version} & 17,752 & \code{version\_\allowbreak{}id}，作品外键、发行特征 \\
+\code{source\_\allowbreak{}item} & 253,059 & \code{source\_\allowbreak{}item\_\allowbreak{}id}，ASIN、URL、抓取时间、分类及依据，电影来源才关联版本 \\
+\code{person} & 85,137 & \code{person\_\allowbreak{}id}，规范姓名 \\
+\code{credit} & 155,568 & 作品、人物、角色联合主键，仅演员可标主演 \\
+\code{genre} & 25 & \code{genre\_\allowbreak{}id}，类别名称 \\
+\code{movie\_\allowbreak{}genre} & 34,388 & 作品、类别联合主键 \\
+\code{user} & 197,898 & \code{user\_\allowbreak{}id}，显示名 \\
+\code{review} & 466,228 & \code{review\_\allowbreak{}id}，原始记录、来源、用户、评分、票数、时间、摘要与正文 \\
+\code{source\_\allowbreak{}record} & 7,911,684 & \code{source\_\allowbreak{}record\_\allowbreak{}id}，原文件、行号、哈希、编码及最终去向 \\
+\code{batch} & 1 & \code{batch\_\allowbreak{}id}，快照、Schema、规则版本、处理时间 \\
+\code{lineage\_\allowbreak{}event} & 8,666,475 & \code{event\_\allowbreak{}id}，批次外键、操作、原因及时间 \\
+\code{lineage\_\allowbreak{}link} & 9,168,207 & 事件、输入或输出方向、实体类型及 ID 联合主键 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+物理 DDL规定 ID 按 C 排序，计数用 BIGINT，评分用 DOUBLE PRECISION，业务时刻使用带时区时间戳。主外键、唯一约束与 CHECK 限制非法角色、空值组合及评分范围。\code{lineage\_\allowbreak{}link} 可引用多类实体，发布前逐类核对目标存在性。
+
+关系库装载按快照隔离 schema，在同一事务内分批 COPY、检查引用并发布回执，任一步失败则回滚。优化脚本增加按人物、类别、版本、来源和血缘实体访问的索引，并将作品评分和、评论数、好评数持久化。查询时再以总分除以评论数，避免对各版本均分作等权平均。该汇总可由事实表重建，快照变化后需重新构建。
+
+完整建表语句与约束和实体字段定义随代码提交。表中记录数为正式快照装载量，同名测试数据使用独立快照。
+
+\clearpage
+\section{索引、反规范化与列式布局}
+
+\subsection{关系库的物理设计}
+
+评论事实通过来源表与版本表关联作品。常用回查从人物 ID、片种 ID 或血缘实体 ID 出发，复合索引将筛选列与关联列放在一起。基础主键、外键及校验约束在两种布局中都保留。
+
+反规范化只冗余可重新计算的指标。在作品粒度保存总评分、评论数和好评数，读取时计算均分。无评论时均分为空。按作品计数后再连接演员组合，避免一个类别关联放大评论条数。代价是额外的磁盘空间和刷新时间。索引与汇总见 \code{relational/optimize.py}。
+
+\subsection{分布式文件仓库}
+
+Schema 转换将字符串、整数、数值、布尔映射为对应的 Spark 类型，整数用 Long，数值用 Double，上映日用 Date，发现、评论和事件时刻用 Timestamp。可空性来自 \code{contracts/entities.json}。装载器逐文件校验字段、行数和哈希，转换为按快照和实体组织的 Parquet。查询使用 Spark SQL 执行连接、过滤和聚合，driver 与 executor 必须能用相同路径读取共享文件。
+
+作品汇总将评论经来源、版本归到作品，绑定源清单和聚合定义。Q09、Q10、Q14、Q15、Q16 可直接读取该汇总。热度查询仍需枚举符合条件的演员组合，物化只能节省其中一部分计算。基线可用于一次性分析，反复读相同快照时可将汇总构建成本摊入多次查询。
+
+目录按仓库根路径、快照 ID 和实体名分层。列定义见 \code{spark/snapshot\_schema.py}。读取器据此校验 Parquet 类型，执行计划可以按投影列与过滤条件减少读取。基线数据含 74 个文件，共 1,802,277,773 字节。作品汇总增加 15,961 行、167,284 字节。聚合定义变化或输入清单变化后，必须重新校验与构建汇总。
+
+双 worker 复测采用一台物理机和两个独立 worker 容器，使用同一个共享卷。生产部署需保证各节点能访问同一仓库路径，不能把单机数据解释为跨机扩展性。
+
+\subsection{建表约束示例}
+
+下列片段摘自 relational/schema.sql 的评论事实表，列类型与其他约束见随附的完整 DDL。
+
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+PRIMARY KEY ("review_id"),
+UNIQUE ("source_record_id"),
+FOREIGN KEY ("source_record_id") REFERENCES "source_record" ("source_record_id"),
+FOREIGN KEY ("source_item_id") REFERENCES "source_item" ("source_item_id"),
+FOREIGN KEY ("user_id") REFERENCES "user" ("user_id"),
+CHECK (score >= 1 AND score <= 5),
+CHECK (helpful_yes >= 0 AND helpful_total >= helpful_yes)
+\end{Verbatim}
+
+\clearpage
+\section{图模型与查询路径}
+
+图导入器展开十类实体节点，将 \code{credit}、\code{movie\_\allowbreak{}genre}、\code{lineage\_\allowbreak{}link} 表达为关系。每类节点用快照和稳定 ID 组合成 \code{gid} 并建立唯一约束。标准导入按批写入，核验完成后才允许查询 \code{ready} 快照。
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}L{.28\linewidth}X@{}}\toprule
+问题 & 图上的访问路径 \\
+\midrule
+哪些演员合作过 & \code{Person \(\rightarrow\) ACTED\_\allowbreak{}IN \(\rightarrow\) Movie \(\leftarrow\) ACTED\_\allowbreak{}IN \(\leftarrow\) Person}，按人物 ID 排序去重 \\
+一部作品有多少条评论 & \code{Review \(\rightarrow\) REVIEWS\_\allowbreak{}SOURCE \(\rightarrow\) SourceItem \(\rightarrow\) SOURCE\_\allowbreak{}OF \(\rightarrow\) Version \(\rightarrow\) VERSION\_\allowbreak{}OF \(\rightarrow\) Movie} \\
+为什么两个商品指向同一作品 & 通过 \code{LINEAGE\_\allowbreak{}INPUT}、\code{LINEAGE\_\allowbreak{}OUTPUT} 找到 \code{LineageEvent} 的输入和输出，再从 \code{IN\_\allowbreak{}BATCH} 定位规则批次 \\
+如何核查一条评论 & \code{Review \(\rightarrow\) FROM\_\allowbreak{}RECORD \(\rightarrow\) SourceRecord}，核对文件标识、原始行号和处理结果 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+按作品展开演员可直接枚举无序对。若一部作品有 \code{n} 位演员，可形成 \code{n(n-1)/2} 个无序对，三人组还会进一步增多。先筛选片种、限制同人重复并按唯一评论计热度，可以避免重复排列与多类别连接放大计数。
+
+\subsection{避免重复计算}
+
+Q11 从作品出发展开演员边，用人物 ID 固定无序对的方向。Q14、Q15 先把每部作品的独立评论数算好，再展开二人或三人组合，每部作品对每组人只贡献一次。这样不必为每一种演员排列重新遍历全部评论。
+
+Q17 按商品分类统计原始记录，以单个来源为范围去重，再按分类相加。每条原始记录至多关联一个来源。该查询只统计关联到非电影或待判定来源的记录。Q20 只选择同时指向商品与发行条目的映射事件，避免把别的处理步骤误当作归并依据。查询定义见 \code{graph/queries.py}。
+
+\subsection{数据质量与发布}
+
+快照元数据独立记录清单哈希、Schema 和就绪状态。读取端验证来源匹配且状态为 ready 后才执行查询。重复导入的验收分别核对节点和关系计数、冻结清单与完整答案。关系和节点不能直接相加后与 13 张表的总行数比较。
+
+\clearpage
+\section{数据表测试与验收}
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}L{.20\linewidth}L{.27\linewidth}X@{}}\toprule
+测试对象 & 输入或操作 & 通过条件 \\
+\midrule
+状态守恒 & 7 条原始输入 & 有效 3 条，非电影、待判定、重复、非法各 1 条 \\
+作品、版本、来源 & m1 有 v1、v2，s1 和 s2 属于 v1，s3 属于 v2 & Q05 版本 2，Q19 来源 3、成功抓取 2，Q20 可回查三条来源 \\
+评分与评论 & m1 评分 5、3，m2 评分 4 & Q09 均分均为 4，评论数分别为 2 和 1，Q10 各 1 条正面评论 \\
+角色与关联 & a、b 参演两部，c 仅参演 m1，导演均为 d & Q11 中 a 与 b 合作 2 部。Q14 两人组热度 3，Q15 三人组热度 2 \\
+阈值、空值和日期 & 恰好 3 分、没有评论、只知年份 & 严格大于 3 时排除等值，无评论均分为空，缺月份不进入按月统计 \\
+装载完整性 & 修改输入字节、重复导入、破坏关联 & 拒收不符输入，重跑不重复新增，缺失引用不能发布为就绪 \\
+界面与接口 & 三库失败、超时、来源不符、结果截断 & 明示状态，失败不生成成功耗时，截断不视作完整答案 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+\subsection{补充检查}
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}L{.26\linewidth}L{.31\linewidth}X@{}}\toprule
+涉及的表 & 操作 & 判定 \\
+\midrule
+user、review & 用户 ID 缺失，其他字段有效 & 用户引用置空，评论仍可参与统计 \\
+batch、lineage\_event、lineage\_link & 从 Q20 映射事件反查批次和输入 & 规则版本一致，输入输出均指向有效实体 \\
+person、credit、movie\_genre & 同名人物、一人多角色、电影多类别 & 以人物 ID 和角色区分，合作组合不重复 \\
+source\_record、source\_item & 相同分类下混入重复输入 & 原始来源口径保留全部输入，最终去向互斥 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+运行 \code{python scripts/ci\_\allowbreak{}tests.py} 前须配置测试专用三库并装载人工样本。完整过程见项目工作流。此次严格回归共 167 项通过，零跳过，包含表约束、重复装载、三库查询、来源不一致及故障处理。
+\end{document}

@@ -1,5 +1,7 @@
 # 组员 B 的 Spark 与三引擎实验验收
 
+本页保留模块实验的原始结论。全组正式快照的复测进度和证据以[交接记录](交接记录.md)和[正式联测与复现](17-正式联测与复现.md)为准。
+
 [交接记录](交接记录.md)按北京时间列出 H1–H4 的交付人、接收方、证据路径、实际完成时间和未解除的阻塞点。[PR #9](https://github.com/Anran-code/ETL_Final_Project/pull/9) 已于 2026-12-13 22:35:57 创建，22:35:58 请求 owner 审阅。首轮 [CI](https://github.com/Anran-code/ETL_Final_Project/actions/runs/49122416196) 于 22:39:19 通过。
 
 **2026-12-19 更新**　组员 B 唐荣炜（2452075）已在单机 `local[2]` 接收并装载正式快照 [snap-full-v4](evidence/b-snap-full-v4/received.json)。[13 表回执](evidence/b-snap-full-v4/spark-load.json)与交接结论见文末。正式多机和三库联合验收尚待同步。
