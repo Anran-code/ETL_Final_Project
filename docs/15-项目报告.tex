@@ -109,7 +109,7 @@ Q17 按\textbf{来源商品分类}统计，关联的原始记录包括该来源�
 \subsection{如何发现错误}
 
 \begin{itemize}
-\item 获取时记录来源 URL、下载时间、字节数与 SHA-256。正式数据从 \href{https://snap.stanford.edu/data/movies.txt.gz}{SNAP 压缩文本}解析，商品和人物信息由其他目录补全。来源下载与重新执行流程见获取说明。
+\item 获取时记录来源 URL、下载时间、字节数与 SHA-256。正式数据从 \href{https://snap.stanford.edu/data/movies.txt.gz}{SNAP 压缩文本}解析，商品和人物信息由其他目录补全。下载命令见第 10 节。
 \item 解析时保留文件、行号、记录指纹和编码。异常与重复单独留档，按批次核对五种最终去向是否与输入守恒。
 \item 建模时检查唯一键、引用完整性、日期精度、评分范围、票数与空值。装载后核对 13 类实体计数及清单。只有快照、规则和数据来源一致的三库结果才能比较。
 \item 测试先使用可手算样本，再将独立程序从 JSONL 得到的答案与每个引擎逐行比对。对评分均值使用绝对误差，对身份、行序和其他列进行精确检查。\end{itemize}
@@ -142,7 +142,7 @@ Q04 的首次发现时间取自商品目录下载记录。本批全部作品都�
 
 \subsection{核验方法}
 
-正式快照的 29 组 HTTP 请求和 6 项边界及故障探针均通过。Edge 浏览器完成 31 次提交，核验三库结果、耗时数值与柱状图、窄屏布局和血缘跳转。Q09、Q10 超过返回上限，另从适配器核对全部结果。接口与页面回执见联合验收目录的 http.json 和 browser.json。
+正式快照的 29 组 HTTP 请求和 6 项边界及故障探针均通过。Edge 浏览器完成 31 次提交，核验三库结果、耗时数值与柱状图、窄屏布局和血缘跳转。Q09、Q10 超过返回上限，另从适配器核对全部结果。接口与页面回执见报告所附的“实验数据”目录。
 
 \subsection{现场演示顺序}
 
@@ -289,7 +289,7 @@ Q09 直接读取评分汇总，关系库只需返回排序后的前 100 行。Q1
 
 \subsection{证据范围}
 
-首轮有一次 Neo4j 演员合作查询请求失败，整批留档。表中仅使用从头复测成功的批次。计时明细和汇总分别见 \code{docs/evidence/joint/timing.json}、\code{summary.json}。
+首轮有一次 Neo4j 演员合作查询请求失败，整批留档。表中仅使用从头复测成功的批次。计时明细和汇总分别见 附件中的 \code{timing.json}、\code{summary.json}。
 
 \clearpage
 \section{正确性与边界测试}
@@ -321,9 +321,18 @@ Q20 映射事件 & 1.562 & 360.542 & 3.474 \\
 \clearpage
 \section{复现与交付}
 
-\subsection{不依赖原始文件的集成测试}
+\subsection{离线检查数据表和查询口径}
 
-在项目根目录使用 Docker Compose v2 运行。该流程创建独立的人工测试数据、数据库和两个 Spark worker，执行装载、完整结果核对、计时与汇总。
+完整解压五个目录，保留相邻位置。目录 02 的“数据表测试用例”含 7 条输入、匹配目录、预期值和可执行脚本。脚本调用目录 01 的 ETL，在临时目录重建快照。进入目录 02 执行第一条命令。进入目录 03 执行第二条命令，核对 20 项查询的独立参考答案。
+
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+python -B 数据表测试用例/check_tables.py
+python -B -m unittest discover -s tests -p test_reference.py -v
+\end{Verbatim}
+
+\subsection{三库集成测试}
+
+在目录 03 使用 Docker Compose v2 运行。该流程用人工样本创建独立的测试库和两个 Spark worker，执行装载、完整结果核对、计时与汇总。容器清理与输出说明见同目录的《运行说明》。
 
 \begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
 docker compose -p etl-course-demo -f spark/standalone/compose.yaml build master
@@ -331,35 +340,26 @@ docker compose -p etl-course-demo -f spark/standalone/compose.yaml up -d --wait 
 docker compose -p etl-course-demo -f spark/standalone/compose.yaml run --rm --no-deps driver
 \end{Verbatim}
 
-输出在 \code{data/b-standalone/fixture.<随机后缀>/}。先看 \code{workers.json} 的应用状态与 \code{summary.json} 的 \code{complete}，再看两份布局报告中的 \code{full\_\allowbreak{}verification} 和 \code{runs}。容器配置、回执字段及清理步骤见实验运行说明。
+\subsection{从原始文件处理到正式查询}
 
-\subsection{从来源重新生成数据}
-
-安装 Python 和各模块依赖，准备充足的磁盘空间，按来源许可获取输入。为每次运行指定尚未使用的快照 ID。以下示例会下载并处理数据。
+从目录 01 执行以下命令，按来源许可下载、匹配、清洗和审计数据。新批次使用独立的目录和快照编号。IMDb 等外部数据会更新，重新下载后应保存新清单和下载回执。
 
 \begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
 python -m etl.run --data data --snapshot-id snap-repro-v1
 \end{Verbatim}
 
-外部目录会更新，重新下载可能改变数据量和匹配结果。保留本次下载回执、输入清单、规则版本和审计报告，以便复核。
+复核原实验时，使用已交接的 \code{snap-full-v4}。目录 03 的《运行说明》给出清单核对、三库装载、查询与统计命令。可用 Q09 检查均分和耗时，用 Q19 检查系列发行条目，用 Q20 追溯首部电影的两条来源。仅复核中位数时，使用随报告提供的计时明细即可。
 
-\subsection{复核本次正式快照}
+\subsection{图表数据与附件}
 
-使用已交接的 \code{snap-full-v4} 数据。先比对冻结清单，再执行以下审计。按文档 17 的步骤完成三库装载及优化，生成独立答案，复核完整结果和同轮计时。关系库批量装载与图仓库离线导入分别见文档 19 和 18。
-
-\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
-python -m etl.audit data/snapshots/snap-full-v4 --output data/reports/audit-full.json
-\end{Verbatim}
-
-按文档 17 第 2 至 4 节配置关系库优化布局、Spark 物化汇总、历史计时文件和血缘地址，启动查询页面和血缘服务。可用 Q09 检查均分和耗时，用 Q19 检查系列发行条目，用 Q20 查看首部电影的两条来源。
-
-\subsection*{随附材料的位置}
-在项目根目录查看 \code{etl/}、\code{relational/}、\code{spark/}、\code{graph/} 和 \code{app/}。
-原始下载回执为 \code{docs/evidence/source\_receipts.json}。
-三库联测、装载和回归回执在 \code{docs/evidence/joint/}。第 6、7 节的历史优化记录位于 \code{docs/evidence/} 下。
-\begin{itemize}
-\item 关系库 \quad \code{a04-full-comparison.json}
-\item Spark \quad \code{b-snap-full-v4/summary.json}
-\item 图数据库 \quad \code{member-c-integration-optimization.json}
-\end{itemize}
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}L{.27\linewidth}X@{}}\toprule
+核对内容 & 提交包内的位置 \\
+\midrule
+来源与版本 & 目录 01 的“数据来源.json”与目录 03 的 \code{cases/manifest.json} \\
+模型与测试 & 目录 02 的设计说明、DDL、Schema、图约束和数据表测试用例 \\
+各库优化前后 & 目录 04 的“实验数据”中，关系库优化、Spark 优化与图数据库优化三份 JSON \\
+同轮三库测量 & 同目录的 \code{timing.json} 和 \code{summary.json} \\
+接口与页面 & 同目录的 \code{http.json} 和 \code{browser.json} \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
 \end{document}

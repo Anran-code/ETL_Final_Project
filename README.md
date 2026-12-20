@@ -12,6 +12,12 @@
 | 项目报告 | [报告 PDF](docs/项目报告.pdf) · [LaTeX](docs/15-项目报告.tex) · [正式联合实验](docs/evidence/joint/) |
 | 五分钟答辩 | [全组答辩 PPT](docs/全组答辩.pptx)共六页。PowerPoint 演讲者视图中前五页为单人讲稿，末页列出可能的提问与回答。四名成员各占 25%。 |
 
+## 生成课程提交包
+
+在仓库根目录运行 `python -B scripts/submission/build.py data/课程提交.zip`，输出文件需使用未占用的名称。打包程序只选取五项课程材料及其运行依赖。[交付清单与校验记录](docs/evidence/joint/course-package.json)列出各目录的文件数。
+
+解压后保留五个相邻目录。进入目录 02，使用 `python -B 数据表测试用例/check_tables.py` 离线复核 13 张表。进入目录 03，按[查询和统计程序说明](scripts/submission/queries.md)复核独立答案和三库统计。下载及清洗步骤见[ETL 说明](scripts/submission/etl.md)。
+
 ## 如何复现
 
 - [正式联测与复现](docs/17-正式联测与复现.md)列出环境、装载、独立答案、计时和页面核验命令。[图仓库离线导入](docs/18-图仓库离线导入.md)及[关系库批量装载](docs/19-关系库批量装载.md)补充正式装载细节。
