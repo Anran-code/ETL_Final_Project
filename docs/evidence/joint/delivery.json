@@ -1,13 +1,13 @@
 {
-  "verified_at": "2026-12-21T02:26:08+08:00",
+  "verified_at": "2026-12-23T00:33:13+08:00",
   "files": {
     "15-项目报告.tex": {
-      "sha256": "1cd149e8ec7472e9ed4288ded5e2cb7ad7d2db610caaedaecd715b8c219085b4",
-      "written_at": "2026-12-21T02:09:10+08:00"
+      "sha256": "dde4dd0a4f0d0e0d7d6b676b47a8ae95cad1e633d1ea602fde516446892a78b1",
+      "written_at": "2026-12-23T00:31:20+08:00"
     },
     "项目报告.pdf": {
-      "sha256": "260f794283a03ce690dbeedc2b387a1abdefc6e6cff1cc1f77d25e0c0ee3d347",
-      "written_at": "2026-12-21T02:09:10+08:00"
+      "sha256": "39780ba8bdb04e47edf9ea51f145f592b3a0c25f0fbe14440953fa95853a4716",
+      "written_at": "2026-12-23T00:31:20+08:00"
     },
     "16-数据存储设计说明.tex": {
       "sha256": "3839a1374fa4e360b96cac0874322cd729c1237f9b173cb55c2a2329271f5cd5",
@@ -18,8 +18,8 @@
       "written_at": "2026-12-21T02:09:14+08:00"
     },
     "全组答辩.pptx": {
-      "sha256": "8611907a8495a6363c2be697507b9ebe9d8721439fa58df85bfb1e2ac5555698",
-      "written_at": "2026-12-21T02:15:58+08:00"
+      "sha256": "d3453ba6d45312d4dfd7d6f61df168ed5ecbc97d8be1232798c082c09d3f9c78",
+      "written_at": "2026-12-23T00:26:57+08:00"
     }
   },
   "report_pages": 10,
@@ -27,10 +27,16 @@
   "document_black_text": true,
   "slides": 6,
   "editable_charts": 2,
-  "baseline_notes_unchanged": true,
   "speaker_notes": 5,
   "qa_pairs": 8,
   "report_medians_checked": 27,
   "slide_medians_checked": 9,
+  "latency_reductions": [
+    "99.48%",
+    "69.08%",
+    "26.25%"
+  ],
+  "record_status_file": "record-status.json",
+  "record_status_sha256": "31290240e8f83e1a81310827aadca20e845c28bdd83b8e332c200b35e1a3962e",
   "timing_sha256": "a17f730fd43f0de97ba95bbc27b6d36e9989187ea2c7d509f8ad64f4f395ea05"
 }

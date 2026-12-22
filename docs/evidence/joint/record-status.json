@@ -1,0 +1,34 @@
+{
+  "snapshot_id": "snap-full-v4",
+  "verified_at": "2026-12-23T00:26:32+08:00",
+  "input_sha256": {
+    "source_item.jsonl": "a8e09631aa7494cda11b0355f6ace8c508874d77ab22bb866084d67109c60205",
+    "source_record.jsonl": "223b720c58bb8883d4f890b4f2f1c17e17f7b979c186316cdb95c8755f983e72"
+  },
+  "method": "Join source_record to source_item by source_item_id, group by source_item.classification and source_record.final_status. Count reason_code and candidate_count only when final_status is unknown.",
+  "raw_rows": 7911684,
+  "source_items": 253059,
+  "final_status_by_source_classification": {
+    "movie": {
+      "retained": 466228,
+      "invalid": 4,
+      "duplicate": 285
+    },
+    "non_movie": {
+      "non_movie": 295816,
+      "duplicate": 90
+    },
+    "unknown": {
+      "unknown": 7144451,
+      "duplicate": 4771,
+      "invalid": 39
+    }
+  },
+  "unknown_final_status_reasons": {
+    "asin_missing_from_catalog": 5705285,
+    "unresolved_multiple_candidates": 773357,
+    "unresolved_no_candidate": 461188,
+    "bundle_or_season_requires_review": 149612,
+    "unresolved_one_candidate": 55009
+  }
+}

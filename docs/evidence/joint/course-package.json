@@ -1,7 +1,7 @@
 {
   "name": "数据存储与管理-全组提交.zip",
-  "sha256": "5dc24fd45ac97c5e6b3dc3d4c88a053b5d478c00bc55d83518d1c32c7cf3c94c",
-  "bytes": 3308913,
+  "sha256": "17c5990194a393389dae790edb76edd782dd5b60cc27a3f3acd251d6898f0c17",
+  "bytes": 3259319,
   "files": 122,
   "groups": {
     "01_ETL脚本": 15,
@@ -10,8 +10,8 @@
     "04_项目报告": 9,
     "05_答辩PPT": 1
   },
-  "packed_at": "2026-12-21T02:26:09+08:00",
-  "verified_at": "2026-12-21T02:29:51+08:00",
+  "packed_at": "2026-12-23T00:33:49+08:00",
+  "verified_at": "2026-12-23T00:34:49+08:00",
   "verified": [
     "CRC",
     "fresh extraction",
@@ -19,6 +19,9 @@
     "20 query cases",
     "87 median groups",
     "query program identical to two-layout Docker run",
-    "PPTX, TeX and PDF hashes"
+    "PPTX, TeX and PDF hashes",
+    "119 unchanged files compared with the prior submission",
+    "6 slides, 5 scripts and 8 Q&A pairs",
+    "10 pages and four query results in section 4.2"
   ]
 }
