@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-12-23T00:33:13+08:00",
+  "verified_at": "2026-12-23T01:24:45+08:00",
   "files": {
     "15-项目报告.tex": {
       "sha256": "dde4dd0a4f0d0e0d7d6b676b47a8ae95cad1e633d1ea602fde516446892a78b1",
@@ -18,16 +18,18 @@
       "written_at": "2026-12-21T02:09:14+08:00"
     },
     "全组答辩.pptx": {
-      "sha256": "d3453ba6d45312d4dfd7d6f61df168ed5ecbc97d8be1232798c082c09d3f9c78",
-      "written_at": "2026-12-23T00:26:57+08:00"
+      "sha256": "4105c4d17e6c599a2d89d284e269d48a9a5baf2151bf674ae15077747cd5da12",
+      "written_at": "2026-12-23T01:22:16+08:00"
     }
   },
   "report_pages": 10,
   "design_pages": 6,
   "document_black_text": true,
-  "slides": 6,
-  "editable_charts": 2,
-  "speaker_notes": 5,
+  "slides": 8,
+  "editable_charts": 3,
+  "editable_tables": 2,
+  "speaker_notes": 7,
+  "note_characters": 933,
   "qa_pairs": 8,
   "report_medians_checked": 27,
   "slide_medians_checked": 9,

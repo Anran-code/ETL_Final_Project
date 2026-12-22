@@ -10,7 +10,7 @@
 | 存储设计与测试 | [设计说明 PDF](docs/数据存储设计说明.pdf) · [LaTeX](docs/16-数据存储设计说明.tex) · [DDL](relational/schema.sql) · [Spark Schema](spark/snapshot_schema.py) · [图导入](graph/importer.py) · [测试与样本](tests/) |
 | 查询和统计程序 | [查询契约](contracts/queries.json) · [关系查询](relational/query_sql.py) · [Spark SQL](spark/query_sql.py) · [Cypher](graph/queries.py) · [应用](app/) · [性能测试](benchmarks/) |
 | 项目报告 | [报告 PDF](docs/项目报告.pdf) · [LaTeX](docs/15-项目报告.tex) · [正式联合实验](docs/evidence/joint/) |
-| 五分钟答辩 | [全组答辩 PPT](docs/全组答辩.pptx)共六页。PowerPoint 演讲者视图中前五页为单人讲稿，末页列出可能的提问与回答。四名成员各占 25%。 |
+| 五分钟答辩 | [全组答辩 PPT](docs/全组答辩.pptx)共八页，含六页正文。PowerPoint 演讲者视图中前七页为单人讲稿，末页列出可能的提问与回答。四名成员各占 25%。 |
 
 ## 生成课程提交包
 
