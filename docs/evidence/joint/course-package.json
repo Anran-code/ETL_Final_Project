@@ -1,7 +1,7 @@
 {
   "name": "数据存储与管理-全组提交.zip",
-  "sha256": "fca62875a94500d9872b49225bbc3fffdac0b59dc199dd108f521bfa84408251",
-  "bytes": 3271999,
+  "sha256": "ab683550fae0961fc459f2b1c74f029a451ea2bdac0e3964bab5655a5d635d18",
+  "bytes": 3271348,
   "files": 122,
   "groups": {
     "01_ETL脚本": 15,
@@ -10,8 +10,8 @@
     "04_项目报告": 9,
     "05_答辩PPT": 1
   },
-  "packed_at": "2026-12-25T01:19:29+08:00",
-  "verified_at": "2026-12-25T01:20:28+08:00",
+  "packed_at": "2026-12-25T01:38:02+08:00",
+  "verified_at": "2026-12-25T01:38:10+08:00",
   "verified": [
     "CRC",
     "fresh extraction",
@@ -25,6 +25,7 @@
     "4 review locators, 8 film counts and the top Q15 result",
     "12-page report rebuilt from the archived LaTeX source with identical text and destinations",
     "28 TOC entries, 56 TOC links, 11 return links and 8 cross-references",
-    "30 single-engine and 27 joint medians in the report"
+    "30 single-engine and 27 joint medians in the report",
+    "Only the TOC hint removed, all hyperlink destinations and 11 rendered content pages unchanged"
   ]
 }
