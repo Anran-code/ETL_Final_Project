@@ -1,13 +1,13 @@
 {
-  "verified_at": "2026-12-23T01:24:45+08:00",
+  "verified_at": "2026-12-25T01:19:29+08:00",
   "files": {
     "15-项目报告.tex": {
-      "sha256": "dde4dd0a4f0d0e0d7d6b676b47a8ae95cad1e633d1ea602fde516446892a78b1",
-      "written_at": "2026-12-23T00:31:20+08:00"
+      "sha256": "6566eeaf1d3dd6aa27156780f67bbbb70fa76727060455830d07f308a78c8e2e",
+      "written_at": "2026-12-25T01:18:11+08:00"
     },
     "项目报告.pdf": {
-      "sha256": "39780ba8bdb04e47edf9ea51f145f592b3a0c25f0fbe14440953fa95853a4716",
-      "written_at": "2026-12-23T00:31:20+08:00"
+      "sha256": "9d612cf74c68b33667d153bd7073c5a5e3a82de52c6e257ee75ce515ddc0339c",
+      "written_at": "2026-12-25T01:18:53+08:00"
     },
     "16-数据存储设计说明.tex": {
       "sha256": "3839a1374fa4e360b96cac0874322cd729c1237f9b173cb55c2a2329271f5cd5",
@@ -22,7 +22,7 @@
       "written_at": "2026-12-23T01:22:16+08:00"
     }
   },
-  "report_pages": 10,
+  "report_pages": 12,
   "design_pages": 6,
   "document_black_text": true,
   "slides": 8,
@@ -40,5 +40,10 @@
   ],
   "record_status_file": "record-status.json",
   "record_status_sha256": "31290240e8f83e1a81310827aadca20e845c28bdd83b8e332c200b35e1a3962e",
-  "timing_sha256": "a17f730fd43f0de97ba95bbc27b6d36e9989187ea2c7d509f8ad64f4f395ea05"
+  "timing_sha256": "a17f730fd43f0de97ba95bbc27b6d36e9989187ea2c7d509f8ad64f4f395ea05",
+  "report_toc_entries": 28,
+  "report_toc_links": 56,
+  "report_return_links": 11,
+  "report_cross_references": 8,
+  "report_single_engine_medians_checked": 30
 }
