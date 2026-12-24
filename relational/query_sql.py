@@ -100,15 +100,19 @@ QUERIES = {
                    SELECT 1 FROM credit a WHERE a.movie_id = m.movie_id AND a.role = 'actor'
                                                           AND a.person_id = :actor_id))
                ORDER BY m.movie_id""",
-    "Q17": """SELECT count(DISTINCT CASE WHEN classification='non_movie' THEN s.source_item_id END)
-                         AS non_movie_source_count,
-                     count(CASE WHEN classification='non_movie' THEN r.source_record_id END)
-                         AS non_movie_record_count,
-                     count(DISTINCT CASE WHEN classification='unknown' THEN s.source_item_id END)
-                         AS unknown_source_count,
-                     count(CASE WHEN classification='unknown' THEN r.source_record_id END)
-                         AS unknown_record_count
-              FROM source_item s LEFT JOIN source_record r ON s.source_item_id = r.source_item_id""",
+    # Aggregate records first. Each source appears once even when it has no records.
+    "Q17": """WITH record_counts AS (
+                 SELECT source_item_id, count(*) AS n FROM source_record
+                 WHERE source_item_id IS NOT NULL GROUP BY source_item_id
+              )
+              SELECT count(CASE WHEN s.classification='non_movie' THEN 1 END) AS non_movie_source_count,
+                     CAST(coalesce(sum(CASE WHEN s.classification='non_movie' THEN r.n END), 0)
+                          AS BIGINT) AS non_movie_record_count,
+                     count(CASE WHEN s.classification='unknown' THEN 1 END) AS unknown_source_count,
+                     CAST(coalesce(sum(CASE WHEN s.classification='unknown' THEN r.n END), 0)
+                          AS BIGINT) AS unknown_record_count
+              FROM source_item s LEFT JOIN record_counts r ON s.source_item_id = r.source_item_id
+              WHERE s.classification IN ('non_movie','unknown')""",
     "Q18": """SELECT movie_id, canonical_title AS title, evidence_ref FROM movie
               WHERE series_id = :series_id ORDER BY movie_id""",
     "Q19": """SELECT m.movie_id, count(DISTINCT v.version_id) AS version_count,

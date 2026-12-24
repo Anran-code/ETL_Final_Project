@@ -1,0 +1,49 @@
+{
+  "verified_at": "2026-12-25T01:38:01+08:00",
+  "files": {
+    "15-项目报告.tex": {
+      "sha256": "7812b6f1348edd9c21287e6ba7e9ef5bfe1e73fc40bee6bbe43e605db232e37c",
+      "written_at": "2026-12-25T01:37:24+08:00"
+    },
+    "项目报告.pdf": {
+      "sha256": "22d2d33318441653d3bfef811315193131ed4c70a4720f3aefbfc125f14a7615",
+      "written_at": "2026-12-25T01:37:29+08:00"
+    },
+    "16-数据存储设计说明.tex": {
+      "sha256": "3839a1374fa4e360b96cac0874322cd729c1237f9b173cb55c2a2329271f5cd5",
+      "written_at": "2026-12-21T02:09:14+08:00"
+    },
+    "数据存储设计说明.pdf": {
+      "sha256": "b5e4e9592e079494e356b38e6d239c36f01c2a16b24a8119a3525f23f996fc8a",
+      "written_at": "2026-12-21T02:09:14+08:00"
+    },
+    "全组答辩.pptx": {
+      "sha256": "4105c4d17e6c599a2d89d284e269d48a9a5baf2151bf674ae15077747cd5da12",
+      "written_at": "2026-12-23T01:22:16+08:00"
+    }
+  },
+  "report_pages": 12,
+  "design_pages": 6,
+  "document_black_text": true,
+  "slides": 8,
+  "editable_charts": 3,
+  "editable_tables": 2,
+  "speaker_notes": 7,
+  "note_characters": 933,
+  "qa_pairs": 8,
+  "report_medians_checked": 27,
+  "slide_medians_checked": 9,
+  "latency_reductions": [
+    "99.48%",
+    "69.08%",
+    "26.25%"
+  ],
+  "record_status_file": "record-status.json",
+  "record_status_sha256": "31290240e8f83e1a81310827aadca20e845c28bdd83b8e332c200b35e1a3962e",
+  "timing_sha256": "a17f730fd43f0de97ba95bbc27b6d36e9989187ea2c7d509f8ad64f4f395ea05",
+  "report_toc_entries": 28,
+  "report_toc_links": 56,
+  "report_return_links": 11,
+  "report_cross_references": 8,
+  "report_single_engine_medians_checked": 30
+}

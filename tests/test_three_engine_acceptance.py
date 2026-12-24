@@ -42,7 +42,9 @@ class ThreeEngineAcceptanceTests(unittest.TestCase):
                      execution_ms=1, source_manifest_sha256='a' * 64)
                 for engine in ('relational', 'spark', 'graph')])
         for limit in (100, 1):
-            self.assertTrue(check_response(body(limit), case, 'fixture', 'a' * 64, limit)['passed'])
+            result = check_response(body(limit), case, 'fixture', 'a' * 64, limit)
+            self.assertTrue(result['passed'])
+            self.assertTrue(all('sample_rows' not in entry for entry in result['engines']))
         for mutation in ('hash', 'order', 'answer', 'comparison'):
             response = deepcopy(body())
             if mutation == 'hash':

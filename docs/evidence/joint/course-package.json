@@ -1,0 +1,25 @@
+{
+  "name": "数据存储与管理-全组提交.zip",
+  "sha256": "f6e1cc9ab758941b3902ea899e31f2c729970a126c369060185dd5e41fc26e7f",
+  "bytes": 3250102,
+  "files": 120,
+  "groups": {
+    "01_ETL脚本": 15,
+    "02_数据存储设计说明": 10,
+    "03_查询和统计程序": 86,
+    "04_项目报告": 8,
+    "05_答辩PPT": 1
+  },
+  "packed_at": "2026-12-25T01:48:04+08:00",
+  "verified_at": "2026-12-25T01:48:06+08:00",
+  "verified": [
+    "CRC",
+    "fresh extraction",
+    "no .tex files in the ZIP",
+    "all 120 retained files identical to the previous archive",
+    "both PDFs and the presentation match delivery.json",
+    "13 tables",
+    "20 query cases",
+    "87 median groups"
+  ]
+}

@@ -1,0 +1,451 @@
+\documentclass[UTF8,a4paper,zihao=-4,fontset=fandol]{ctexart}
+\usepackage[left=21mm,right=21mm,top=20mm,bottom=21mm,footskip=11mm]{geometry}
+\usepackage{booktabs,tabularx,array,enumitem,amsmath,fvextra,fancyhdr}
+\usepackage[unicode,hidelinks,linktoc=all,bookmarksopen=true,bookmarksnumbered=true]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Amazon 电影评论数据仓库项目报告},pdfauthor={雍致鸣、徐之涵、唐荣炜、马小云},pdfdisplaydoctitle=true,pdfpagemode=UseOutlines,pdfstartview=Fit}
+\setmainfont{TeX Gyre Termes}
+\setmonofont{TeX Gyre Cursor}[Scale=0.9]
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2pt}
+\linespread{1.18}
+\raggedbottom
+\setlist{leftmargin=1.7em,itemsep=2pt,topsep=4pt}
+\ctexset{section={format=\Large\bfseries,beforeskip=9pt,afterskip=7pt},subsection={format=\large\bfseries,beforeskip=7pt,afterskip=4pt}}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{3em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setcounter{tocdepth}{2}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\hyperref[sec:toc]{返回目录}\qquad\thepage}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1}\quad\ignorespaces}
+\newcommand{\seelink}[1]{\hyperref[#1]{第~\ref*{#1}~节}}
+\begin{document}
+\thispagestyle{empty}
+\phantomsection\label{sec:toc}
+\pdfbookmark[1]{目录}{contents}
+\begin{center}
+{\zihao{2}\bfseries Amazon 电影评论数据仓库\par}
+\vspace{3pt}
+{\zihao{3}项目报告\par}
+\vspace{5pt}
+数据存储与管理课程期末项目 \quad 快照 \code{snap-full-v4} \quad 规则 \code{snap-imdb-v3}
+\end{center}
+
+\begingroup
+\setlength{\parskip}{0pt}
+\renewcommand{\contentsname}{目录}
+\tableofcontents
+\endgroup
+\clearpage
+\section{项目概况与实验方法}\label{sec:overview}
+
+Amazon 评论以商品为单位，电影统计以作品为单位。项目将 17,752 个电影商品归并为 15,961 部作品，按评论 ID 去重后统计作品热度，避免同一条评论因关联多名演员而重复计数。关系库、Spark 文件仓库和图数据库分别装载相同的快照。
+
+原始数据共 7,911,684 条，清洗后保留 466,228 条有效电影评论。评分和热度统计覆盖 15,961 部作品。《哈利波特》正传的 8 部电影对应 14 个商品编号，共有 5,693 条有效评论。商品编号用于构造页面地址，评论来自斯坦福大学 SNAP 数据集。
+
+\subsection{团队分工}
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}l l X r@{}}\toprule
+姓名 & 学号 & 职责 & 贡献比例 \\
+\midrule
+雍致鸣 & 2452016 & 来源获取、ETL、治理与集成 & 25\% \\
+徐之涵 & 2351428 & 关系模型、统一接口与展示页面 & 25\% \\
+唐荣炜 & 2452075 & Spark 仓库、测量方法与统计 & 25\% \\
+马小云 & 2352626 & 图谱、合作查询与血缘追踪 & 25\% \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+四人贡献合计 100\%。数据模型、E-R 图、物理约束与表级测试见《数据存储设计说明》。
+
+\subsection{三种存储的分工与实验设计}\label{sec:scope}
+
+关系库按编号关联电影、商品和评论，Spark SQL 从列式文件批量汇总评分，Neo4j 沿作品、人物和处理事件查询合作关系与数据血缘。三个引擎独立执行 20 项查询和 9 组补充参数。\seelink{sec:queries}列出各项查询和统计口径。
+
+单库实验在同一引擎内先后测试两种实现，分别测量关系库索引与汇总表、Spark 预聚合、Neo4j 遍历起点的效果。三组实验的主机和资源配置不同。跨库比较采用同一台主机、同一份快照和相同请求，结果见\hyperref[sec:comparison]{三库对比总结}。
+
+\subsection{结果核验与计时方法}\label{sec:timing}
+
+独立程序从快照的 13 份 JSONL 文件中读取所需的 9 份，生成参考结果。核验请求的上限比预期行数多一行，用于检出多余结果。核验程序逐行比对列、顺序、空值、覆盖范围与来源，评分均值的绝对误差上限为 \(10^{-6}\)，其余字段逐项相等。
+
+三库联测使用 \code{--verify-before-timing} 参数，在同一组连接上核对完整结果。Q09 和两组 Q16 还对三个引擎的作品均分做两两比较。各组预热一次后保留缓存，轮换引擎顺序串行测量五轮。计时从适配器发出查询到取回规定行数为止，包括覆盖率查询与结果读取，建连、浏览器传输和页面渲染均在计时范围外。下文报告五次测量的中位数。
+
+\clearpage
+\section{三种存储方式的适用查询与优化对比}\label{sec:storage}
+
+三项实验均使用 \code{snap-full-v4}。每张表的两列耗时采用相同查询参数，单位为毫秒。加速倍数等于优化前中位耗时除以优化后中位耗时，降幅和倍数均用未舍入值计算。
+
+\subsection{关系型数据库（openGauss）的索引与评分汇总}\label{sec:rel}
+
+\topic{适用查询}关系库适合沿主外键查找一部电影的来源、查询演员参演的作品，以及按年份、类别、导演和演员组合筛选。Q20 给定《魔法石》的作品编号，先查发行条目和来源商品，再核对将两者关联起来的处理事件。
+
+\topic{索引设计}保留原表的主键、外键及校验约束，针对五类查询新增五个索引。
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}l L{.34\linewidth} X@{}}\toprule
+表 & 索引列（按顺序） & 支持的查询 \\
+\midrule
+\code{credit} & 人物 ID、角色、作品 ID & 按人物与角色查询参演作品 \\
+\code{movie\_genre} & 类别 ID、作品 ID & 在指定类别中筛选作品 \\
+\code{source\_item} & 发行条目 ID & 根据发行条目回查商品 \\
+\code{source\_record} & 来源商品 ID & 统计一个商品对应的原始记录 \\
+\code{lineage\_link} & 实体类型、方向、实体 ID、事件 ID & 按实体和输入输出方向查归并事件 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+\topic{作品评分汇总}基线查询联接评论、商品与发行条目后按作品分组。优化后，汇总表 \code{a04\_movie\_review\_summary} 以作品 ID 为主键，保存评分总和、评论数及评分至少 4 分的评论数。核对汇总评论数与快照一致后，查询视图切换到汇总表。作品均分由总分除以评论数，各商品按实际评论数加权。
+
+\topic{实测结果}单节点 openGauss 7.0.0-RC3，Docker 资源池为 8 个 CPU、约 7.65 GiB 内存。每项查询预热一次，返回上限 100 行。
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}X*{3}{R{.174\linewidth}}@{}}\toprule
+查询 & 优化前 & 优化后 & 加速倍数 \\
+\midrule
+Q08 演员参演作品数 & 32.48 & 1.50 & 21.70\(\times\) \\
+Q09 均分大于 3 & 1,182.92 & 12.27 & 96.40\(\times\) \\
+Q14 冒险片二人组前 20 & 851.34 & 179.12 & 4.75\(\times\) \\
+Q16 五项联合筛选 & 560.97 & 9.19 & 61.05\(\times\) \\
+Q17 来源分类与原始记录 & 12,814.38 & 13,044.26 & 0.98\(\times\) \\
+Q20 《魔法石》来源回查 & 3,417.29 & 17.61 & 194.01\(\times\) \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+\topic{结果解读}Q20 的执行计划使用了血缘关联表和来源商品表的索引，回查来源的中位耗时下降 99.48\%。Q09 直接读取作品评分汇总表，加速 96.40 倍。Q17 按来源分类统计原始记录，耗时增加 1.79\%。
+
+实验同时启用了索引和汇总表，测得的是整套布局的效果。索引、汇总表和布局元数据共增加 1,299,185,664 字节，含更新统计信息的构建耗时为 107.92 秒。
+
+\clearpage
+\subsection{分布式文件存储（Spark SQL）的列式读取与预聚合}\label{sec:spark}
+
+\topic{适用查询}作品均分（Q09）、正面评论数（Q10）和演员组合热度（Q14、Q15）都需要跨商品汇总评论。Spark SQL 先按作品汇总明细，再把作品的评论数关联到共同参演的演员组合。查询一组演员的热度时，同一条评论在该组合内只计算一次。
+
+\topic{文件布局}仓库按快照和实体分目录保存 Parquet 文件。装载器按数据字典检查字段类型、行数和文件哈希，查询按列读取所需字段。对照组和优化组都使用 Parquet，实验改变的是汇总结果的生成时点。
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}L{.18\linewidth}X X@{}}\toprule
+步骤 & 优化前（即时计算） & 优化后（物化汇总） \\
+\midrule
+关联与分组 & 每次联接评论、来源商品和发行条目，再按作品分组 & 在快照装载后完成一次关联与分组，将结果写入 Snappy 压缩的 Parquet 文件 \\
+读取与计算 & 从 466,228 条有效评论计算各作品的总分、评论数和正面评论数 & 读取 15,961 行作品汇总，用总分除以评论数，或直接读取正面评论数 \\
+一致性核验 & 逐行比对独立程序生成的参考结果 & 额外检查每部作品仅有一行，评论数之和与快照一致，再发布汇总文件 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+\topic{实测结果}Spark 3.5.5 使用 \code{local[2]}，驱动程序堆内存为 4 GiB，设 64 个 shuffle 分区，返回上限 100 行。两种布局在同一会话中交替执行。29 组请求中，以下 8 组查询读取作品汇总，表中耗时单位为毫秒。
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}X*{3}{R{.174\linewidth}}@{}}\toprule
+查询 & 即时计算 & 物化汇总 & 耗时降幅 \\
+\midrule
+Q09 均分大于 3 & 1,157.81 & 357.95 & 69.08\% \\
+Q10 正面评论 & 508.21 & 158.07 & 68.90\% \\
+Q14 二人组前 20 & 795.27 & 433.51 & 45.49\% \\
+Q14 二人组前 100 & 803.53 & 459.15 & 42.86\% \\
+Q15 三人组前 20 & 1,070.80 & 741.60 & 30.74\% \\
+Q15 三人组前 100 & 980.22 & 723.02 & 26.24\% \\
+Q16 2000--2011 年联合条件 & 924.83 & 525.78 & 43.15\% \\
+Q16 2001--2010 年与演员条件 & 745.02 & 325.16 & 56.36\% \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+\topic{收益与代价}基线有 74 个文件，共 1,802,277,773 字节。汇总文件增加 167,284 字节，构建与校验耗时 3.59 秒。读取汇总的 8 组查询中位耗时均下降，降幅为 26.24\% 至 69.08\%。Q09 的中位耗时减少 799.86 毫秒。Q15 仍需生成演员三人组并排序，取前 100 组时耗时下降 26.24\%。
+
+\clearpage
+\subsection{图数据库（Neo4j）的关系遍历与起点选择}\label{sec:graph}
+
+\topic{适用查询}演员合作（Q11）、导演与演员合作（Q12）和来源回查（Q20）都需要沿多层关系定位实体。图数据库用参演关系连接人物和作品，用归并事件的输入、输出关系连接商品和发行条目。
+
+\topic{优化对象}Q11 按共同参演的作品数排列演员组合。两种写法都按人物 ID 从小到大配对，避免同一对演员因顺序颠倒被计算两次。合作次数按不同作品计数。实验将快照筛选条件从人物节点移至作品节点，筛选范围和排序规则保持一致。
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}L{.17\linewidth}X X@{}}\toprule
+比较项 & 优化前（从人物出发） & 优化后（从作品出发） \\
+\midrule
+执行计划 & \code{NodeByLabelScan} 扫描人物节点，再按快照编号筛选 & \code{NodeIndexSeek} 通过作品的快照编号索引定位电影 \\
+关系遍历 & 从演员找到参演作品，再沿参演关系找到同片演员 & 从电影取得参演演员，按作品 ID 合并两组演员记录，得到演员对 \\
+统计与存储 & 对每对演员统计共同参演的不同作品数 & 沿用相同计数方式，复用已有参演关系，无需额外存储演员合作边 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+\topic{实测结果}Neo4j Community 5.26.0 运行于 i5-1340P 主机，初始堆内存 1 GiB，上限 2 GiB。Q11 要求至少合作两部作品，取前 100 对。两种写法各预热一次，交替测五轮（毫秒）。
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}X*{6}{R{.118\linewidth}}@{}}\toprule
+遍历起点 & 第 1 轮 & 第 2 轮 & 第 3 轮 & 第 4 轮 & 第 5 轮 & 中位耗时 \\
+\midrule
+人物 & 1,698.15 & 1,765.21 & 1,573.98 & 1,920.87 & 1,878.19 & 1,765.213 \\
+作品 & 1,301.88 & 1,503.87 & 1,262.58 & 1,262.84 & 1,391.72 & 1,301.878 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+两种写法返回的 100 对演员均与独立答案相符。改从作品出发后，中位耗时从 1,765.213 毫秒降至 1,301.878 毫秒，减少 463.335 毫秒，降幅为 26.25\%。各轮耗时显示到小数点后两位，中位数取自未舍入的计时记录。
+
+\topic{血缘回查}Q20 从作品出发，沿发行条目找到来源商品，再核对归并事件的两端。该事件的输入是来源商品，输出是相应的发行条目。这个条件区分了商品归并与其他处理步骤。
+
+《魔法石》对应两条商品归并记录。\seelink{sec:match}列出两件商品的匹配依据，\seelink{sec:locate}列出四条原始评论的位置。Q20 在三种引擎上的实测耗时见\hyperref[sec:comparison]{三库对比总结}。
+
+\clearpage
+\subsection*{三库对比总结}\label{sec:comparison}
+\addcontentsline{toc}{subsection}{\protect\numberline{}三库对比总结}
+
+\topic{各项优化的效果}按编号回查来源时，关系库的索引缩小了查找范围。Spark 在多项统计中复用同一份作品汇总。Neo4j 先通过索引定位电影，再沿参演关系找出同片演员。下表采用三个不同的查询，降幅仅用于比较各引擎自身的变化。
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}l X r r r@{}}\toprule
+存储方式 & 查询与优化措施 & 优化前（毫秒） & 优化后（毫秒） & 降幅 \\
+\midrule
+openGauss & Q20 回查来源，血缘与商品索引 & 3,417.29 & 17.61 & 99.48\% \\
+Spark SQL & Q09 作品均分，预聚合 & 1,157.81 & 357.95 & 69.08\% \\
+Neo4j & Q11 合作前 100 对，从作品遍历 & 1,765.213 & 1,301.878 & 26.25\% \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+\topic{相同条件下的三库比较}三库联测使用同一台 Ryzen 9 7940HX 主机。关系库采用 PostgreSQL 16.15。Spark SQL 3.5.5 使用 \code{local[2]}、2 GiB 驱动程序堆和 32 个 shuffle 分区。Neo4j 5.26.0 最大堆内存为 1,100 MiB，页缓存为 900 MiB。
+
+每库核对 29 组请求共 28,036 行，87 次检查全部通过。Q09 和两组 Q16 的三库均分最大绝对差为 0。预热后共完成 435 次正式测量。下表列出 9 组主参数的中位耗时，单位为毫秒，单次最多返回 100 行。
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}X*{3}{R{.174\linewidth}}@{}}\toprule
+用例 & PostgreSQL & Spark SQL & Neo4j \\
+\midrule
+Q01 年度统计 & 5.30 & 185.57 & 25.45 \\
+Q09 作品均分 & 4.30 & 340.15 & 504.13 \\
+Q11 演员合作前 20 对 & 1,266.58 & 717.00 & 1,055.49 \\
+Q14 二人组前 20 & 67.17 & 427.77 & 260.37 \\
+Q15 三人组前 20 & 195.26 & 591.96 & 723.57 \\
+Q16 组合筛选 & 21.01 & 409.15 & 25.83 \\
+Q17 来源与原始记录 & 562.84 & 7,538.33 & 1,828.01 \\
+Q19 系列发行条目 & 3.76 & 451.64 & 10.46 \\
+Q20 《魔法石》来源回查 & 3.91 & 5,850.38 & 10.23 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+\topic{查询选择}按作品编号回查来源时，PostgreSQL 查得两条映射，耗时 3.91 毫秒。Neo4j 沿归并关系遍历，耗时 10.23 毫秒。Spark SQL 需要联接多份血缘文件，耗时 5,850.38 毫秒。按作品批量生成演员对并取前 20 对时，Spark SQL 以 717.00 毫秒取得三库最低中位耗时。
+
+\topic{比较范围}Q17 按来源分类统计原始记录，openGauss 启用优化布局后中位耗时增加 1.79\%。联测中的 PostgreSQL 先按来源汇总记录，再关联商品分类。两次实验的 SQL 与运行环境不同，各自的耗时分别报告。
+
+三库联测仅反映单机预热后的查询延迟。首次实验中 Neo4j 的一次演员合作查询失败，整轮数据已排除。完整复测的计时与汇总见 \code{timing.json} 和 \code{summary.json}。
+
+\clearpage
+\section{数据质量保障与影响因素}\label{sec:quality}
+\subsection{数据来源与清洗规则}\label{sec:input}
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}L{.18\linewidth}L{.32\linewidth}X@{}}\toprule
+来源 & 关联方法 & 证据与限制 \\
+\midrule
+SNAP Amazon Movies and TV & 按商品编号字段划分评论，读取 ASIN、用户 ID、显示名、有用票数、评分、时间、摘要和正文 & 下载回执记录来源与文件哈希。保留多行文本、原始定位和解码方式 \\
+Amazon 商品目录 & 按 ASIN 查 2014、2018 商品目录，优先使用新版非空标题和分类证据 & 匹配目录保存文件哈希与行号。页面地址由 ASIN 生成，另行统计成功抓取的页面数 \\
+IMDb 非商业数据 & 标准化商品标题，匹配主标题或原始标题，明确给出年份时联合匹配。作品、人物按稳定 ID 关联 & 候选作品的上映年份截至 2012 年。数据覆盖年份、类别、导演和主要演员 \\
+系列补充资料 & 用系列映射核对正传，用补充记录补上映日和主演信息 & 8 部正传的上映日期来自院线上映资料 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+解析器先尝试 UTF-8，再以 Latin-1 回退并记下编码。评分只接收 1 至 5 的整数，票数校验条件为 \code{0 \(\leq\) helpful\_\allowbreak{}yes \(\leq\) helpful\_\allowbreak{}total}，评论时间换算为 UTC。缺失用户 ID 保留为空。对规范化后的完整评论计算指纹，借助磁盘 SQLite 索引去重，同一用户对同一商品的不同评论分别保留。
+
+商品分类依据 Amazon 目录、IMDb 候选和系列核实记录。按商品的电视类标签过滤了 251,910 条记录，按唯一匹配的 IMDb 电视作品过滤了 43,906 条记录。
+
+\subsection{清洗结果与来源统计}\label{sec:counts}
+
+ETL 先隔离异常记录，再去重，最后依据商品分类筛选电影评论。每条记录只计一次。
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}lrrX@{}}\toprule
+最终去向 & 记录数 & 占输入 & 处理结果 \\
+\midrule
+有效电影评论 & 466,228 & 5.89\% & 写入 \code{review} \\
+非电影 & 295,816 & 3.74\% & 留存过滤依据 \\
+未分类 & 7,144,451 & 90.30\% & 不计入电影或非电影 \\
+重复 & 5,146 & 0.065\% & 留存去重事件 \\
+异常 & 43 & 0.0005\% & 隔离评分或票数异常 \\
+\textbf{合计} & \textbf{7,911,684} & \textbf{100\%} & 以原始条数核对，分项百分比四舍五入 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+7,144,451 条未分类记录中，5,705,285 条在商品目录中没有对应的商品编号，1,289,554 条未通过 IMDb 匹配，149,612 条属于套装或剧季。
+
+按原始记录所属商品统计，23,574 个非电影来源对应 295,906 条原始记录，211,733 个未分类来源对应 7,149,261 条，17,752 个电影来源对应 466,517 条。三类来源共 253,059 个，合计 7,911,684 条原始记录。
+
+\clearpage
+\subsection{数据质量保障措施}\label{sec:checks}
+
+\begin{itemize}
+\item \textbf{核对输入文件。} 下载时记录 URL、时间、字节数和 SHA-256。评论取自 \href{https://snap.stanford.edu/data/movies.txt.gz}{SNAP 压缩文本}。商品目录和 IMDb 文件分别保留来源与哈希，下载与审计命令见\seelink{sec:reproduce}。
+\item \textbf{核对每条记录的去向。} 解析时保留文件编号、原文行号、编码和指纹。异常记录与重复记录分别留档。五类记录合计 7,911,684 条，与原始输入一致。
+\item \textbf{核对表间关系。} 建模时检查唯一键、引用完整性、日期精度、评分范围、票数与空值。装载后核对 13 类实体的记录数，确认三库的快照、规则版本与来源清单一致。
+\item \textbf{核对查询结果。} 先用可手算的样本验证规则，再将各库输出与独立程序从快照计算的结果逐行比对。针对返回上限的反向测试见\seelink{sec:test}。
+\end{itemize}
+
+\subsection{影响数据质量的因素}\label{sec:limits}
+
+\topic{输入异常与重复}评分或票数越界会影响统计的有效性，重复记录会抬高评论数。清洗程序隔离了 43 条异常记录，按评论指纹剔除 5,146 条重复记录。
+
+\topic{商品目录覆盖与作品匹配}原始记录中有 90.30\% 未能归类。其中 79.86\% 在商品目录中没有匹配项，统计结果仅覆盖已识别的电影。IMDb 候选年份截至 2012 年，标题中的介质与版本信息也影响匹配。《魔法石》的录像带版依靠系列资料核实作品归属，详见\seelink{sec:match}。
+
+\topic{统计粒度与字段缺失}同一部电影有多个商品，按商品计数会高估作品数。联接多名演员或多个类别时，项目按作品和评论 ID 分别去重。字段覆盖范围也决定了每类查询实际统计的作品集合。
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}L{.20\linewidth}L{.27\linewidth}X@{}}\toprule
+字段 & 覆盖作品数 / 15,961 & 对查询的影响 \\
+\midrule
+上映年份 & 15,961（100\%） & 可按年统计全部已识别作品 \\
+精确上映日期 & 8（0.05\%） & 月、季度统计仅覆盖有足够精度的作品，覆盖范围限于《哈利波特》正传 \\
+演员 & 14,654（91.81\%） & 合作与组合热度只覆盖有演职员记录的作品 \\
+已确认主演 & 8（0.05\%） & 主演统计仅计入有明确标记的作品 \\
+导演 & 15,829（99.17\%） & 导演筛选覆盖 15,829 部作品 \\
+类别 & 15,870（99.43\%） & 各类统计分别按作品去重，同一作品可属多类 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+月度与季度统计只覆盖有精确上映日的 8 部正传，年度统计覆盖 15,961 部作品。查询结果同时列出相应字段的覆盖数与作品总数。
+
+\clearpage
+\section{数据血缘的使用场景}\label{sec:lineage}
+
+血缘记录把来源文件、原始评论、商品、发行条目和作品联系起来。归并事件记录输入、输出、规则版本和匹配依据。以下四项核验使用同一份正式快照。
+
+\subsection{清洗审计与过滤数量核对}\label{sec:filter}
+
+Q17 按商品分类统计原始输入，23,574 个非电影来源共对应 295,906 条原始记录。按商品编号关联原始记录并核对最终去向，其中 90 条重复、0 条异常。去重后实际过滤 295,816 条，差额全部来自去重步骤。
+
+\subsection{作品、商品和网页数量核验}\label{sec:series}
+
+Q18 按系列编号 \code{harry\_potter} 找到 8 部正传。Q19 逐片核对发行条目与商品来源。14 个商品编号对应 14 个页面地址，成功抓取的页面数为 0。5,693 条有效评论来自 SNAP 的评论文件。
+
+\par\medskip\noindent\begingroup\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}Xrlrrrr@{}}\toprule
+作品 & 年份 & IMDb ID & 发行条目 & 页面标识 & 已抓取页面 & 有效评论 \\
+\midrule
+魔法石 & 2001 & tt0241527 & 2 & 2 & 0 & 4 \\
+密室 & 2002 & tt0295297 & 4 & 4 & 0 & 1,411 \\
+阿兹卡班的囚徒 & 2004 & tt0304141 & 1 & 1 & 0 & 10 \\
+火焰杯 & 2005 & tt0330373 & 2 & 2 & 0 & 1,116 \\
+凤凰社 & 2007 & tt0373889 & 1 & 1 & 0 & 826 \\
+混血王子 & 2009 & tt0417741 & 2 & 2 & 0 & 1,484 \\
+死亡圣器（上） & 2010 & tt0926084 & 1 & 1 & 0 & 832 \\
+死亡圣器（下） & 2011 & tt1201607 & 1 & 1 & 0 & 10 \\
+\textbf{8 部合计} &  &  & \textbf{14} & \textbf{14} & \textbf{0} & \textbf{5,693} \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+\subsection{同一作品下的商品归并核验}\label{sec:match}
+
+Q20 以作品编号 \code{tt0241527} 查到两条 \code{source\_to\_version} 事件。录像带版标题含 VHS 标记，片名匹配返回 0 个候选，系列规则将其关联到《魔法石》。双碟宽屏版按标准化片名匹配到同一作品。两个商品保留独立的发行条目，作品只计一次。
+
+\subsection{原始评论定位与评分复核}\label{sec:locate}
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}lrXl@{}}\toprule
+ASIN & 商品目录行 & 发行条目 ID & 原始评论起始行 \\
+\midrule
+\code{B00003CXI0} & 36,670 & \code{asin-edition:B00003CXI0} & 7,487,726、7,487,735 \\
+\code{B00003CXI1} & 36,636 & \code{asin-edition:B00003CXI1} & 1,282,898、1,282,907 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+商品目录行号用于定位商品标题。\code{input\_file\_id} 标识评论原始文件，\code{record\_locator} 记录在解压文本中的起始行。按原始记录 ID 将上述 4 个位置与评论表逐一核对，两个商品各有 2 条有效评论，评分均为 5 分，与 Q09 的作品均分 5.00 一致。
+
+\clearpage
+\section{查询设计与结果}\label{sec:queries}
+
+关系型 SQL、Spark SQL 和 Cypher 各自实现了 16 项业务查询和 4 项溯源查询。
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.14}%
+\begin{tabularx}{\linewidth}{@{}L{.16\linewidth}L{.27\linewidth}X@{}}\toprule
+编号 & 问题 & 比较口径 \\
+\midrule
+Q01--Q04 & 年、月、季度上映数及指定星期新增数 & 按作品计数，Q04 按项目首次发现时刻和 UTC 星期，时间区间左闭右开 \\
+Q05--Q08 & 片名与版本、导演、主演、参演作品数 & 同名作品分列，按人物 ID 区分同名人。主演只计入有明确标记的演员，参演包含主演 \\
+Q09、Q10 & 作品均分、正面评论 & 跨版本汇总，按作品筛选均分严格大于 3 的结果。正面评论采用评分至少 4 的代理指标，未做文本情感识别 \\
+Q11、Q12 & 演员合作、导演与演员合作 & 前者为无序对，后者保留角色方向并排除自合作。合作次数按不同作品数计 \\
+Q13--Q15 & 类别及最受关注的二人、三人组合 & 按所选类别内的去重评论数计算热度，并列时按人物 ID 排序 \\
+Q16 & 年份、类别、导演、演员、评分组合筛选 & 各项筛选条件取交集 \\
+Q17--Q20 & 非电影过滤、系列片目、来源统计与归并 & 分别统计来源、输入记录、作品、发行条目和已抓取页面 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+Q04 以项目首次记录时间统计新增作品。全部作品的首次记录日期均为 2026 年 12 月 2 日（UTC 周三），周二新增数为 0。该日期取自商品目录下载记录。
+
+\subsection{核验方法}\label{sec:verify}
+
+接口每次最多返回 100 行。三库核验直接比对完整结果，Q09 和 Q10 分别核对了 12,789 行和 14,482 行。榜单长度由 \code{top\_k} 确定。
+
+29 组 HTTP 请求和 6 项边界及故障测试全部通过。浏览器端完成 31 次查询提交，核验了结果、耗时、图表和血缘详情。
+
+\subsection{代表性查询结果}\label{sec:results}
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.14}%
+\begin{tabularx}{\linewidth}{@{}L{.28\linewidth}L{.29\linewidth}X@{}}\toprule
+查询条件 & 查询结果 & 统计口径 \\
+\midrule
+Q09，作品均分大于 3 & 12,789 部作品 & 汇总同一作品各发行条目的有效评论，按评论计算均分 \\
+Q17，非电影来源 & 23,574 个商品，涉及 295,906 条原始记录 & 按商品统计去重前的原始输入，其中包含 90 条重复记录 \\
+Q19，《哈利波特》正传 & 8 部作品，14 个发行条目 & 按 ASIN 统计发行条目。14 个页面标识中成功抓取数为 0 \\
+Q20，《魔法石》\newline \code{tt0241527} & 2 个商品来源，2 条映射事件 & 两个商品分别映射到发行条目，再归并到同一部作品 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+\clearpage
+\section{正确性与边界测试}\label{sec:test}
+
+用两部电影、三条保留评论的 \code{fixture-v1} 验证三库的查询结果与返回上限。PostgreSQL 16.15、Spark 3.5.5 \code{local[2]} 与 Neo4j 5.26.0 共用一台主机。下表选自 Spark 基线布局，\textbf{计时上限为 1 行}，各值为同一轮实验中五次测量的中位数，单位为毫秒。
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}X*{3}{R{.174\linewidth}}@{}}\toprule
+用例 & PostgreSQL & Spark SQL & Neo4j \\
+\midrule
+Q01 年度作品数 & 0.534 & 434.277 & 8.695 \\
+Q09 均分筛选 & 1.541 & 897.680 & 10.563 \\
+Q11 演员合作 & 0.559 & 418.054 & 5.089 \\
+Q14 二人组合热度 & 1.070 & 571.546 & 3.700 \\
+Q17 来源分类 & 0.692 & 462.961 & 3.744 \\
+Q20 映射事件 & 1.562 & 360.542 & 3.474 \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+\topic{两种布局的核对结果}20 个用例在基线和物化两套布局合计完成 120 次完整核对、120 次预热及 600 次测量。Q14 的 Spark 中位耗时从 571.546 毫秒增加到 608.867 毫秒，正式快照的前 20 名查询中，该值从 795.27 毫秒降至 433.51 毫秒。两轮实验的数据规模、参数与返回上限不同。
+
+\topic{返回上限与完整核验}反向测试修改了参考答案副本中 Q09 第二行的评论数。计时上限为 1 行，三个引擎的完整核验均检出了第二行的差异，Q01 和 Q09 均未进入计时。
+
+\topic{双工作节点测试}另一次双 worker 实验将上限设为 100，基线和物化两套布局共完成 120 次完整核对及 600 次测量。排除探针后，两个 worker 分别完成基线查询任务 317、306 个，物化查询任务 236、240 个。两个容器共用一台物理主机。
+
+关系库装载、Spark 装载和图端装载均使用同一份快照清单。图数据库在二次导入后核对了 13 类实体及关系数量。正式快照的 Spark 双 worker 实验中，两个 worker 分别完成 213、200 个查询任务。
+
+\topic{正式快照的复核}Q01--Q04、Q11、Q12、Q14--Q16 各有 1 组补充参数，与 20 组主参数合计构成 29 组请求。Spark 两种布局各返回 28,036 行，58 次完整核对均通过。独立程序从快照重算了 Q09 的 12,789 行结果。复核单库实验时，关系库均分按 15 位有效数字表示并与两端归档指纹核对，其中 6,018 行均分末位有差异，最大绝对差约 5.33 \(\times\) \(10^{-15}\)，超出容差 0 行。
+
+自动化测试通过 167 项，跳过 0 项。测试条件和期望值见数据存储设计说明。
+
+\clearpage
+\section{实验复现与数据附件}
+
+\subsection{数据表与查询结果的离线核验}
+
+目录 02 的“数据表测试用例”包含 7 条输入、匹配目录、预期值和可执行脚本。脚本调用相邻目录 01 的 ETL，在临时目录重建快照。下列两条命令的工作目录分别为 02 和 03，依次核验数据表和 20 项查询的独立参考答案。
+
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+python -B 数据表测试用例/check_tables.py
+python -B -m unittest discover -s tests -p test_reference.py -v
+\end{Verbatim}
+
+\subsection{三库集成测试}
+
+集成测试在目录 03 下使用 Docker Compose v2 和人工样本，创建独立测试库及两个 Spark worker，依次完成装载、完整结果核对、计时与汇总。
+
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+docker compose -p etl-course-demo -f spark/standalone/compose.yaml build master
+docker compose -p etl-course-demo -f spark/standalone/compose.yaml up -d --wait master worker1 worker2 relational graphdb
+docker compose -p etl-course-demo -f spark/standalone/compose.yaml run --rm --no-deps driver
+\end{Verbatim}
+
+\subsection{从原始文件处理到正式查询}\label{sec:reproduce}
+
+目录 01 的 ETL 命令依次执行数据下载、匹配、清洗和审计。下列命令将复现数据写入独立快照 \code{snap-repro-v1}。来源文件的版本由下载回执与文件哈希标识。
+
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+python -m etl.run --data data --snapshot-id snap-repro-v1
+\end{Verbatim}
+
+报告中的实验采用 \code{snap-full-v4}。目录 03 的《运行说明》列出了快照清单核对、三库装载及查询统计命令。三库联测的中位数取自目录 04 的计时明细。
+
+\subsection{实验数据与附件}
+
+\par\medskip\noindent\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\linewidth}{@{}L{.27\linewidth}X@{}}\toprule
+核对内容 & 提交包内的位置 \\
+\midrule
+来源与版本 & 目录 01 的“数据来源.json”与目录 03 的 \code{cases/manifest.json} \\
+模型与测试 & 目录 02 的设计说明、DDL、Schema、图约束和数据表测试用例 \\
+各库优化前后 & 目录 04 的“实验数据”中三份按存储方式命名的优化结果 \\
+同轮三库测量 & 同目录的 \code{timing.json} 和 \code{summary.json} \\
+接口与页面 & 同目录的 \code{http.json} 和 \code{browser.json} \\
+\bottomrule\end{tabularx}\endgroup\par\medskip
+\end{document}

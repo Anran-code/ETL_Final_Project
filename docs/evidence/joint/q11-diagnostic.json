@@ -1,0 +1,36 @@
+{
+  "snapshot_id": "snap-full-v4",
+  "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+  "run_id": "5e17bd357c6b4971ab068f202b9d0344",
+  "timing_file_sha256": "014977710ec96a9e1de8ad20f85f3cf3e88e85dbfb85498315b21a6a00dad4e9",
+  "run_index_zero_based": 465,
+  "target": "graph",
+  "query_id": "Q11",
+  "case_index": 10,
+  "repeat": 5,
+  "error_code": "ENGINE_UNAVAILABLE",
+  "failed_elapsed_ms": 35592.235316999904,
+  "client_timeout_s": 600.0,
+  "settings": {
+    "db.transaction.timeout": "0s",
+    "server.http.transaction_idle_timeout": "30s"
+  },
+  "observed_event": "Neo4j automatically rolled back HTTP transaction 284 due to timeout.",
+  "neo4j_event_at": "2026-12-21T01:04:46.984000+08:00",
+  "estimated_request_start": "2026-12-21T01:04:12.414190+08:00",
+  "estimated_request_end": "2026-12-21T01:04:48.006425+08:00",
+  "estimation": "Runner started_at plus preceding elapsed_ms. Polling gaps and file write time are outside the sum.",
+  "reported_file_write_minus_estimated_end_s": 0.327,
+  "successful_same_case_elapsed_ms": [
+    915.9005989995421,
+    839.1695069994967,
+    837.2683259995028,
+    1362.5292130000162,
+    935.754936000194
+  ],
+  "successful_median_ms": 915.9005989995421,
+  "interpretation": "Timing is consistent with the HTTP idle timeout. No per-request transaction identifier is available to prove causality.",
+  "recovery_check_at": "2026-12-21T01:11:42.984040+08:00",
+  "source_identity_verified": true,
+  "status": "ready"
+}

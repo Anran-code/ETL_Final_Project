@@ -1,0 +1,117 @@
+{
+  "snapshot_id": "snap-full-v4",
+  "schema_version": "v1.1",
+  "rule_version": "snap-imdb-v3",
+  "batch_id": "batch:snap-full-v4",
+  "source_manifest_sha256": "b1571067dbc5cc71a1865b7a140fbc1ed736d1790dfda5b77cc4378b50ad52d3",
+  "schema": "rel_88ede46f093cd78cebf039be3f721415",
+  "loaded_at": "2026-12-20T16:36:40.672638+00:00",
+  "database_version": "PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "counts": {
+    "batch": 1,
+    "movie": 15961,
+    "person": 85137,
+    "genre": 25,
+    "user": 197898,
+    "version": 17752,
+    "source_item": 253059,
+    "credit": 155568,
+    "movie_genre": 34388,
+    "source_record": 7911684,
+    "review": 466228,
+    "lineage_event": 8666475,
+    "lineage_link": 9168207
+  },
+  "rejected_rows": 0,
+  "primary_foreign_keys": "passed",
+  "lineage_references": "passed",
+  "final_status_counts": {
+    "unknown": 7144451,
+    "non_movie": 295816,
+    "retained": 466228,
+    "duplicate": 5146,
+    "invalid": 43
+  },
+  "publication": "atomic; reject entire snapshot on any error",
+  "load_method": "copy",
+  "entity_load_seconds": {
+    "batch": 0.007,
+    "movie": 0.921,
+    "person": 1.202,
+    "genre": 0.006,
+    "user": 2.668,
+    "version": 0.682,
+    "source_item": 9.552,
+    "credit": 8.639,
+    "movie_genre": 1.414,
+    "source_record": 425.373,
+    "review": 79.394,
+    "lineage_event": 287.374,
+    "lineage_link": 174.455
+  },
+  "load_seconds_before_commit": 2597.302,
+  "local_bulk_import": {
+    "method": "Original relational.load.load_snapshot COPY. Four large tables build primary, unique, and foreign keys after COPY within the same transaction, before validating lineage and publishing.",
+    "helper_sha256": "9cab59f9e4188d84c51e3604ec77ebc9d811258278bcf8a9cb6535a5ba621c68",
+    "original_loader_sha256": "de0b857ffc11f5d03ca558f2f5a27580c03d7624d549bf0c3bcd014b0b8dcf11",
+    "schema_sha256": "b64170dab213c5d292fff95a7bf5b420d85b6252c0b53c193f806515dd4a81bf",
+    "constraints_verified": 38,
+    "keys_built": [
+      {
+        "table": "source_record",
+        "key": "PRIMARY KEY (\"source_record_id\")",
+        "elapsed_s": 147.119
+      },
+      {
+        "table": "review",
+        "key": "PRIMARY KEY (\"review_id\")",
+        "elapsed_s": 18.047
+      },
+      {
+        "table": "review",
+        "key": "UNIQUE (\"source_record_id\")",
+        "elapsed_s": 19.03
+      },
+      {
+        "table": "lineage_event",
+        "key": "PRIMARY KEY (\"event_id\")",
+        "elapsed_s": 122.843
+      },
+      {
+        "table": "lineage_link",
+        "key": "PRIMARY KEY (\"event_id\", \"direction\", \"entity_type\", \"entity_id\")",
+        "elapsed_s": 148.27
+      },
+      {
+        "table": "source_record",
+        "key": "FOREIGN KEY (\"source_item_id\") REFERENCES \"source_item\" (\"source_item_id\")",
+        "elapsed_s": 88.968
+      },
+      {
+        "table": "review",
+        "key": "FOREIGN KEY (\"source_record_id\") REFERENCES \"source_record\" (\"source_record_id\")",
+        "elapsed_s": 104.208
+      },
+      {
+        "table": "review",
+        "key": "FOREIGN KEY (\"source_item_id\") REFERENCES \"source_item\" (\"source_item_id\")",
+        "elapsed_s": 13.786
+      },
+      {
+        "table": "review",
+        "key": "FOREIGN KEY (\"user_id\") REFERENCES \"user\" (\"user_id\")",
+        "elapsed_s": 9.413
+      },
+      {
+        "table": "lineage_event",
+        "key": "FOREIGN KEY (\"batch_id\") REFERENCES \"batch\" (\"batch_id\")",
+        "elapsed_s": 63.805
+      },
+      {
+        "table": "lineage_link",
+        "key": "FOREIGN KEY (\"event_id\") REFERENCES \"lineage_event\" (\"event_id\")",
+        "elapsed_s": 155.912
+      }
+    ]
+  }
+}
