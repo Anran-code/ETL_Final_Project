@@ -55,8 +55,7 @@ def entries():
     yield ETL + "/数据来源.json", EVIDENCE / "source_receipts.json"
     yield ETL + "/运行说明.md", HERE / "etl.md"
 
-    for filename in ("数据存储设计说明.pdf", "16-数据存储设计说明.tex"):
-        yield DESIGN + "/" + filename.removeprefix("16-"), DOCS / filename
+    yield DESIGN + "/数据存储设计说明.pdf", DOCS / "数据存储设计说明.pdf"
     for path in ("relational/schema.sql", "contracts/entities.json", "spark/snapshot_schema.py"):
         yield DESIGN + "/" + path, ROOT / path
     yield DESIGN + "/graph/schema.cypher", graph_schema()
@@ -92,8 +91,7 @@ def entries():
         raise ValueError("Unexpected fixture driver. Check the request source.")
     yield APP + "/" + driver, script.replace(command, 'cp cases/requests.json "$out/requests.json"').encode()
 
-    for filename in ("项目报告.pdf", "15-项目报告.tex"):
-        yield REPORT + "/" + filename.removeprefix("15-"), DOCS / filename
+    yield REPORT + "/项目报告.pdf", DOCS / "项目报告.pdf"
     for target, source in (
         ("关系库优化", "a04-full-comparison"), ("Spark优化", "b-snap-full-v4/summary"),
         ("图数据库优化", "member-c-integration-optimization"),

@@ -1,31 +1,25 @@
 {
   "name": "数据存储与管理-全组提交.zip",
-  "sha256": "ab683550fae0961fc459f2b1c74f029a451ea2bdac0e3964bab5655a5d635d18",
-  "bytes": 3271348,
-  "files": 122,
+  "sha256": "f6e1cc9ab758941b3902ea899e31f2c729970a126c369060185dd5e41fc26e7f",
+  "bytes": 3250102,
+  "files": 120,
   "groups": {
     "01_ETL脚本": 15,
-    "02_数据存储设计说明": 11,
+    "02_数据存储设计说明": 10,
     "03_查询和统计程序": 86,
-    "04_项目报告": 9,
+    "04_项目报告": 8,
     "05_答辩PPT": 1
   },
-  "packed_at": "2026-12-25T01:38:02+08:00",
-  "verified_at": "2026-12-25T01:38:10+08:00",
+  "packed_at": "2026-12-25T01:48:04+08:00",
+  "verified_at": "2026-12-25T01:48:06+08:00",
   "verified": [
     "CRC",
     "fresh extraction",
+    "no .tex files in the ZIP",
+    "all 120 retained files identical to the previous archive",
+    "both PDFs and the presentation match delivery.json",
     "13 tables",
     "20 query cases",
-    "87 median groups",
-    "query program identical to two-layout Docker run",
-    "120 files unchanged from the previous archive",
-    "8 slides, 7 speaker notes and 8 Q&A pairs",
-    "3 editable charts, 2 editable tables",
-    "4 review locators, 8 film counts and the top Q15 result",
-    "12-page report rebuilt from the archived LaTeX source with identical text and destinations",
-    "28 TOC entries, 56 TOC links, 11 return links and 8 cross-references",
-    "30 single-engine and 27 joint medians in the report",
-    "Only the TOC hint removed, all hyperlink destinations and 11 rendered content pages unchanged"
+    "87 median groups"
   ]
 }

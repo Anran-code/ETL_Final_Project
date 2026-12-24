@@ -14,7 +14,7 @@
 
 ## 生成课程提交包
 
-在仓库根目录运行 `python -B scripts/submission/build.py data/课程提交.zip`，输出文件需使用未占用的名称。打包程序只选取五项课程材料及其运行依赖。[交付清单与校验记录](docs/evidence/joint/course-package.json)列出各目录的文件数。
+在仓库根目录运行 `python -B scripts/submission/build.py data/课程提交.zip`，输出文件需使用未占用的名称。打包程序只选取五项课程材料及其运行依赖。设计说明和项目报告仅打包 PDF，LaTeX 源码保留在仓库的 `docs/` 目录。[交付清单与校验记录](docs/evidence/joint/course-package.json)列出各目录的文件数。
 
 解压后保留五个相邻目录。进入目录 02，使用 `python -B 数据表测试用例/check_tables.py` 离线复核 13 张表。进入目录 03，按[查询和统计程序说明](scripts/submission/queries.md)复核独立答案和三库统计。下载及清洗步骤见[ETL 说明](scripts/submission/etl.md)。
 
